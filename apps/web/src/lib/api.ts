@@ -714,8 +714,26 @@ const MOCK_DB: Record<string, any> = {
       { id: 'p1', trackingNumber: 'CRD-MK0000001', status: 'IN_TRANSIT', destCity: 'Lagos', createdAt: new Date(Date.now() - 86400000).toISOString(), recipient: { name: 'Bob Smith', deliveryAddress: '12 Marina Street, Lagos' }, statusHistory: [{ status: 'IN_TRANSIT', note: 'Out for delivery', createdAt: new Date(Date.now() - 3600000).toISOString() }, { status: 'PICKED_UP', note: null, createdAt: new Date(Date.now() - 7200000).toISOString() }] },
       { id: 'p2', trackingNumber: 'CRD-MK0000002', status: 'DELIVERED', destCity: 'Abuja', createdAt: new Date(Date.now() - 86400000 * 2).toISOString(), recipient: { name: 'Jane Doe', deliveryAddress: '8 Wuse Zone 5, Abuja' }, statusHistory: [{ status: 'DELIVERED', note: 'Delivered to recipient', createdAt: new Date(Date.now() - 86400000).toISOString() }] },
       { id: 'p3', trackingNumber: 'CRD-MK0000003', status: 'DELIVERY_ATTEMPTED', destCity: 'Port Harcourt', createdAt: new Date(Date.now() - 86400000 * 3).toISOString(), recipient: { name: 'Test User', deliveryAddress: '15 Ada George Rd, Port Harcourt' }, statusHistory: [{ status: 'DELIVERY_ATTEMPTED', note: 'Recipient did not answer call', createdAt: new Date(Date.now() - 86400000 * 2).toISOString() }] },
+      { id: 'p4', trackingNumber: 'CRD-MK0000004', status: 'ASSIGNED', destCity: 'Ibadan', createdAt: new Date(Date.now() - 86400000 * 4).toISOString(), recipient: { name: 'Chidi Okafor', deliveryAddress: '45 Ring Road, Ibadan' }, statusHistory: [{ status: 'ASSIGNED', note: 'Rider assigned', createdAt: new Date(Date.now() - 86400000 * 3).toISOString() }, { status: 'AWAITING_ASSIGNMENT', note: null, createdAt: new Date(Date.now() - 86400000 * 4).toISOString() }] },
+      { id: 'p5', trackingNumber: 'CRD-MK0000005', status: 'DELIVERED', destCity: 'Kano', createdAt: new Date(Date.now() - 86400000 * 10).toISOString(), recipient: { name: 'Aisha Bello', deliveryAddress: '3 Bompai Road, Kano' }, statusHistory: [{ status: 'DELIVERED', note: 'Signed by security', createdAt: new Date(Date.now() - 86400000 * 8).toISOString() }, { status: 'IN_TRANSIT', note: null, createdAt: new Date(Date.now() - 86400000 * 9).toISOString() }] },
     ],
-    meta: { total: 3, page: 1, limit: 20 },
+    meta: { total: 5, page: 1, limit: 20 },
+  },
+  'get /portal/invoices': [
+    { id: 'inv1', invoiceNumber: 'INV-2026-003', billingPeriodStart: new Date('2026-09-01').toISOString(), billingPeriodEnd: new Date('2026-09-30T23:59:59').toISOString(), dueDate: new Date('2026-10-15').toISOString(), totalAmount: 58200, status: 'PAID', _count: { lineItems: 10 } },
+    { id: 'inv2', invoiceNumber: 'INV-2026-004', billingPeriodStart: new Date('2026-10-01').toISOString(), billingPeriodEnd: new Date('2026-10-31T23:59:59').toISOString(), dueDate: new Date('2026-11-15').toISOString(), totalAmount: 45000, status: 'PAID', _count: { lineItems: 8 } },
+    { id: 'inv3', invoiceNumber: 'INV-2026-005', billingPeriodStart: new Date('2026-11-01').toISOString(), billingPeriodEnd: new Date('2026-11-27T23:59:59').toISOString(), dueDate: new Date('2026-12-15').toISOString(), totalAmount: 28500, status: 'SENT', _count: { lineItems: 5 } },
+  ],
+  'get /portal/statement': {
+    customer: { id: 'c1', name: 'Alice Corp' },
+    closingBalance: 28500,
+    rows: [
+      { date: new Date('2026-09-30').toISOString(), type: 'INVOICE', reference: 'INV-2026-003', description: 'Monthly billing — September 2026 (10 deliveries)', debit: 58200, credit: null, balance: 58200 },
+      { date: new Date('2026-10-14').toISOString(), type: 'PAYMENT', reference: 'PAY-2026-009', description: 'Bank transfer received', debit: null, credit: 58200, balance: 0 },
+      { date: new Date('2026-10-31').toISOString(), type: 'INVOICE', reference: 'INV-2026-004', description: 'Monthly billing — October 2026 (8 deliveries)', debit: 45000, credit: null, balance: 45000 },
+      { date: new Date('2026-11-13').toISOString(), type: 'PAYMENT', reference: 'PAY-2026-010', description: 'Bank transfer received', debit: null, credit: 45000, balance: 0 },
+      { date: new Date('2026-11-27').toISOString(), type: 'INVOICE', reference: 'INV-2026-005', description: 'Monthly billing — November 2026 (5 deliveries)', debit: 28500, credit: null, balance: 28500 },
+    ],
   },
 
   // -- Customer Service ----------------------------------------------------------
@@ -1274,6 +1292,10 @@ function mockAdapter(config: any): Promise<any> {
     (MOCK_DB['get /portal/dashboard'] as any).stats.total += 1;
     (MOCK_DB['get /portal/dashboard'] as any).stats.inProgress += 1;
     return created(req);
+  }
+
+  if (method === 'patch' && /^\/portal\/packages\/[^/]+\/reschedule$/.test(path)) {
+    return ok({ ok: true, message: 'Reschedule request received. Our team will contact you to confirm.' });
   }
 
   // Customer Service mutations
