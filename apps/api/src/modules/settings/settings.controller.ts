@@ -77,4 +77,14 @@ export class SettingsController {
   @Delete('pricing-matrix/:id')
   @ApiOperation({ summary: 'Delete a pricing matrix entry' })
   deletePricingMatrix(@Param('id') id: string) { return this.settingsService.deletePricingMatrix(id); }
+
+  @Get('communication-templates')
+  @ApiOperation({ summary: 'List all communication templates' })
+  getCommunicationTemplates() { return this.settingsService.getCommunicationTemplates(); }
+
+  @Patch('communication-templates/:id')
+  @ApiOperation({ summary: 'Update a communication template subject or body' })
+  updateCommunicationTemplate(@Param('id') id: string, @Body() dto: { subject?: string; body?: string }) {
+    return this.settingsService.updateCommunicationTemplate(id, dto);
+  }
 }

@@ -400,6 +400,7 @@ model Package {
   invoicedAt      DateTime?
   receiptReconciled   Boolean   @default(false)
   receiptReconciledAt DateTime?
+  csFlag              Boolean   @default(false)
 
   statusHistory   PackageStatusEvent[]
   deliveryAttempts DeliveryAttempt[]
@@ -718,6 +719,7 @@ model SystemSettings {
   invoiceFooterNote       String?
   smsEnabled               Boolean  @default(false)
   notificationRules        Json     @default("{}")
+  communicationTemplates   Json?
   createdAt                DateTime @default(now())
   updatedAt                DateTime @updatedAt
 

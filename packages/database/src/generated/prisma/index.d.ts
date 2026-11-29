@@ -149,6 +149,11 @@ export type InvoiceLineItem = $Result.DefaultSelection<Prisma.$InvoiceLineItemPa
  */
 export type InvoicePayment = $Result.DefaultSelection<Prisma.$InvoicePaymentPayload>
 /**
+ * Model InvoicePaymentProof
+ * 
+ */
+export type InvoicePaymentProof = $Result.DefaultSelection<Prisma.$InvoicePaymentProofPayload>
+/**
  * Model CODRemittance
  * 
  */
@@ -188,6 +193,16 @@ export type CustomerServiceCoverage = $Result.DefaultSelection<Prisma.$CustomerS
  * 
  */
 export type CustomerPickupLocation = $Result.DefaultSelection<Prisma.$CustomerPickupLocationPayload>
+/**
+ * Model Employee
+ * 
+ */
+export type Employee = $Result.DefaultSelection<Prisma.$EmployeePayload>
+/**
+ * Model CompanyPayrollRun
+ * 
+ */
+export type CompanyPayrollRun = $Result.DefaultSelection<Prisma.$CompanyPayrollRunPayload>
 /**
  * Model CustomerPricingOverride
  * 
@@ -920,6 +935,16 @@ export class PrismaClient<
   get invoicePayment(): Prisma.InvoicePaymentDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.invoicePaymentProof`: Exposes CRUD operations for the **InvoicePaymentProof** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more InvoicePaymentProofs
+    * const invoicePaymentProofs = await prisma.invoicePaymentProof.findMany()
+    * ```
+    */
+  get invoicePaymentProof(): Prisma.InvoicePaymentProofDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.cODRemittance`: Exposes CRUD operations for the **CODRemittance** model.
     * Example usage:
     * ```ts
@@ -998,6 +1023,26 @@ export class PrismaClient<
     * ```
     */
   get customerPickupLocation(): Prisma.CustomerPickupLocationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.employee`: Exposes CRUD operations for the **Employee** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Employees
+    * const employees = await prisma.employee.findMany()
+    * ```
+    */
+  get employee(): Prisma.EmployeeDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.companyPayrollRun`: Exposes CRUD operations for the **CompanyPayrollRun** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CompanyPayrollRuns
+    * const companyPayrollRuns = await prisma.companyPayrollRun.findMany()
+    * ```
+    */
+  get companyPayrollRun(): Prisma.CompanyPayrollRunDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.customerPricingOverride`: Exposes CRUD operations for the **CustomerPricingOverride** model.
@@ -1476,6 +1521,7 @@ export namespace Prisma {
     Invoice: 'Invoice',
     InvoiceLineItem: 'InvoiceLineItem',
     InvoicePayment: 'InvoicePayment',
+    InvoicePaymentProof: 'InvoicePaymentProof',
     CODRemittance: 'CODRemittance',
     CustomerInteraction: 'CustomerInteraction',
     Escalation: 'Escalation',
@@ -1484,6 +1530,8 @@ export namespace Prisma {
     Maintenance: 'Maintenance',
     CustomerServiceCoverage: 'CustomerServiceCoverage',
     CustomerPickupLocation: 'CustomerPickupLocation',
+    Employee: 'Employee',
+    CompanyPayrollRun: 'CompanyPayrollRun',
     CustomerPricingOverride: 'CustomerPricingOverride'
   };
 
@@ -1503,7 +1551,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "passwordResetToken" | "rider" | "vehicle" | "customer" | "recipient" | "package" | "customerOrder" | "deliveryOutcomeCorrection" | "packageStatusEvent" | "deliveryAttempt" | "failureReasonCode" | "dispatchManifest" | "assignment" | "proofOfDelivery" | "payment" | "paymentCorrection" | "expense" | "expenseCategoryOption" | "customerAccountAdjustment" | "systemSettings" | "zone" | "pricingMatrix" | "auditLog" | "invoice" | "invoiceLineItem" | "invoicePayment" | "cODRemittance" | "customerInteraction" | "escalation" | "escalationEvent" | "payrollRecord" | "maintenance" | "customerServiceCoverage" | "customerPickupLocation" | "customerPricingOverride"
+      modelProps: "user" | "passwordResetToken" | "rider" | "vehicle" | "customer" | "recipient" | "package" | "customerOrder" | "deliveryOutcomeCorrection" | "packageStatusEvent" | "deliveryAttempt" | "failureReasonCode" | "dispatchManifest" | "assignment" | "proofOfDelivery" | "payment" | "paymentCorrection" | "expense" | "expenseCategoryOption" | "customerAccountAdjustment" | "systemSettings" | "zone" | "pricingMatrix" | "auditLog" | "invoice" | "invoiceLineItem" | "invoicePayment" | "invoicePaymentProof" | "cODRemittance" | "customerInteraction" | "escalation" | "escalationEvent" | "payrollRecord" | "maintenance" | "customerServiceCoverage" | "customerPickupLocation" | "employee" | "companyPayrollRun" | "customerPricingOverride"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3505,6 +3553,80 @@ export namespace Prisma {
           }
         }
       }
+      InvoicePaymentProof: {
+        payload: Prisma.$InvoicePaymentProofPayload<ExtArgs>
+        fields: Prisma.InvoicePaymentProofFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.InvoicePaymentProofFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePaymentProofPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.InvoicePaymentProofFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePaymentProofPayload>
+          }
+          findFirst: {
+            args: Prisma.InvoicePaymentProofFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePaymentProofPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.InvoicePaymentProofFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePaymentProofPayload>
+          }
+          findMany: {
+            args: Prisma.InvoicePaymentProofFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePaymentProofPayload>[]
+          }
+          create: {
+            args: Prisma.InvoicePaymentProofCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePaymentProofPayload>
+          }
+          createMany: {
+            args: Prisma.InvoicePaymentProofCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.InvoicePaymentProofCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePaymentProofPayload>[]
+          }
+          delete: {
+            args: Prisma.InvoicePaymentProofDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePaymentProofPayload>
+          }
+          update: {
+            args: Prisma.InvoicePaymentProofUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePaymentProofPayload>
+          }
+          deleteMany: {
+            args: Prisma.InvoicePaymentProofDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.InvoicePaymentProofUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.InvoicePaymentProofUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePaymentProofPayload>[]
+          }
+          upsert: {
+            args: Prisma.InvoicePaymentProofUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$InvoicePaymentProofPayload>
+          }
+          aggregate: {
+            args: Prisma.InvoicePaymentProofAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateInvoicePaymentProof>
+          }
+          groupBy: {
+            args: Prisma.InvoicePaymentProofGroupByArgs<ExtArgs>
+            result: $Utils.Optional<InvoicePaymentProofGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.InvoicePaymentProofCountArgs<ExtArgs>
+            result: $Utils.Optional<InvoicePaymentProofCountAggregateOutputType> | number
+          }
+        }
+      }
       CODRemittance: {
         payload: Prisma.$CODRemittancePayload<ExtArgs>
         fields: Prisma.CODRemittanceFieldRefs
@@ -4097,6 +4219,154 @@ export namespace Prisma {
           }
         }
       }
+      Employee: {
+        payload: Prisma.$EmployeePayload<ExtArgs>
+        fields: Prisma.EmployeeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.EmployeeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.EmployeeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>
+          }
+          findFirst: {
+            args: Prisma.EmployeeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.EmployeeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>
+          }
+          findMany: {
+            args: Prisma.EmployeeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>[]
+          }
+          create: {
+            args: Prisma.EmployeeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>
+          }
+          createMany: {
+            args: Prisma.EmployeeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.EmployeeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>[]
+          }
+          delete: {
+            args: Prisma.EmployeeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>
+          }
+          update: {
+            args: Prisma.EmployeeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>
+          }
+          deleteMany: {
+            args: Prisma.EmployeeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.EmployeeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.EmployeeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>[]
+          }
+          upsert: {
+            args: Prisma.EmployeeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$EmployeePayload>
+          }
+          aggregate: {
+            args: Prisma.EmployeeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateEmployee>
+          }
+          groupBy: {
+            args: Prisma.EmployeeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<EmployeeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.EmployeeCountArgs<ExtArgs>
+            result: $Utils.Optional<EmployeeCountAggregateOutputType> | number
+          }
+        }
+      }
+      CompanyPayrollRun: {
+        payload: Prisma.$CompanyPayrollRunPayload<ExtArgs>
+        fields: Prisma.CompanyPayrollRunFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CompanyPayrollRunFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayrollRunPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CompanyPayrollRunFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayrollRunPayload>
+          }
+          findFirst: {
+            args: Prisma.CompanyPayrollRunFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayrollRunPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CompanyPayrollRunFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayrollRunPayload>
+          }
+          findMany: {
+            args: Prisma.CompanyPayrollRunFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayrollRunPayload>[]
+          }
+          create: {
+            args: Prisma.CompanyPayrollRunCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayrollRunPayload>
+          }
+          createMany: {
+            args: Prisma.CompanyPayrollRunCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CompanyPayrollRunCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayrollRunPayload>[]
+          }
+          delete: {
+            args: Prisma.CompanyPayrollRunDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayrollRunPayload>
+          }
+          update: {
+            args: Prisma.CompanyPayrollRunUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayrollRunPayload>
+          }
+          deleteMany: {
+            args: Prisma.CompanyPayrollRunDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CompanyPayrollRunUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CompanyPayrollRunUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayrollRunPayload>[]
+          }
+          upsert: {
+            args: Prisma.CompanyPayrollRunUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyPayrollRunPayload>
+          }
+          aggregate: {
+            args: Prisma.CompanyPayrollRunAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCompanyPayrollRun>
+          }
+          groupBy: {
+            args: Prisma.CompanyPayrollRunGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CompanyPayrollRunGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CompanyPayrollRunCountArgs<ExtArgs>
+            result: $Utils.Optional<CompanyPayrollRunCountAggregateOutputType> | number
+          }
+        }
+      }
       CustomerPricingOverride: {
         payload: Prisma.$CustomerPricingOverridePayload<ExtArgs>
         fields: Prisma.CustomerPricingOverrideFieldRefs
@@ -4294,6 +4564,7 @@ export namespace Prisma {
     invoice?: InvoiceOmit
     invoiceLineItem?: InvoiceLineItemOmit
     invoicePayment?: InvoicePaymentOmit
+    invoicePaymentProof?: InvoicePaymentProofOmit
     cODRemittance?: CODRemittanceOmit
     customerInteraction?: CustomerInteractionOmit
     escalation?: EscalationOmit
@@ -4302,6 +4573,8 @@ export namespace Prisma {
     maintenance?: MaintenanceOmit
     customerServiceCoverage?: CustomerServiceCoverageOmit
     customerPickupLocation?: CustomerPickupLocationOmit
+    employee?: EmployeeOmit
+    companyPayrollRun?: CompanyPayrollRunOmit
     customerPricingOverride?: CustomerPricingOverrideOmit
   }
 
@@ -4394,6 +4667,7 @@ export namespace Prisma {
     manifestsCreated: number
     invoicesCreated: number
     invoicePaymentsRecorded: number
+    invoiceProofsUploaded: number
     codRemittancesConfirmed: number
     interactions: number
     escalationsRaised: number
@@ -4421,6 +4695,7 @@ export namespace Prisma {
     manifestsCreated?: boolean | UserCountOutputTypeCountManifestsCreatedArgs
     invoicesCreated?: boolean | UserCountOutputTypeCountInvoicesCreatedArgs
     invoicePaymentsRecorded?: boolean | UserCountOutputTypeCountInvoicePaymentsRecordedArgs
+    invoiceProofsUploaded?: boolean | UserCountOutputTypeCountInvoiceProofsUploadedArgs
     codRemittancesConfirmed?: boolean | UserCountOutputTypeCountCodRemittancesConfirmedArgs
     interactions?: boolean | UserCountOutputTypeCountInteractionsArgs
     escalationsRaised?: boolean | UserCountOutputTypeCountEscalationsRaisedArgs
@@ -4522,6 +4797,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountInvoicePaymentsRecordedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: InvoicePaymentWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountInvoiceProofsUploadedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InvoicePaymentProofWhereInput
   }
 
   /**
@@ -5238,11 +5520,13 @@ export namespace Prisma {
   export type InvoiceCountOutputType = {
     lineItems: number
     payments: number
+    paymentProofs: number
   }
 
   export type InvoiceCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     lineItems?: boolean | InvoiceCountOutputTypeCountLineItemsArgs
     payments?: boolean | InvoiceCountOutputTypeCountPaymentsArgs
+    paymentProofs?: boolean | InvoiceCountOutputTypeCountPaymentProofsArgs
   }
 
   // Custom InputTypes
@@ -5268,6 +5552,13 @@ export namespace Prisma {
    */
   export type InvoiceCountOutputTypeCountPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: InvoicePaymentWhereInput
+  }
+
+  /**
+   * InvoiceCountOutputType without action
+   */
+  export type InvoiceCountOutputTypeCountPaymentProofsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InvoicePaymentProofWhereInput
   }
 
 
@@ -5330,6 +5621,37 @@ export namespace Prisma {
    */
   export type CustomerPickupLocationCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CustomerOrderWhereInput
+  }
+
+
+  /**
+   * Count Type EmployeeCountOutputType
+   */
+
+  export type EmployeeCountOutputType = {
+    payrollRuns: number
+  }
+
+  export type EmployeeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    payrollRuns?: boolean | EmployeeCountOutputTypeCountPayrollRunsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the EmployeeCountOutputType
+     */
+    select?: EmployeeCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * EmployeeCountOutputType without action
+   */
+  export type EmployeeCountOutputTypeCountPayrollRunsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CompanyPayrollRunWhereInput
   }
 
 
@@ -5569,6 +5891,7 @@ export namespace Prisma {
     manifestsCreated?: boolean | User$manifestsCreatedArgs<ExtArgs>
     invoicesCreated?: boolean | User$invoicesCreatedArgs<ExtArgs>
     invoicePaymentsRecorded?: boolean | User$invoicePaymentsRecordedArgs<ExtArgs>
+    invoiceProofsUploaded?: boolean | User$invoiceProofsUploadedArgs<ExtArgs>
     codRemittancesConfirmed?: boolean | User$codRemittancesConfirmedArgs<ExtArgs>
     interactions?: boolean | User$interactionsArgs<ExtArgs>
     escalationsRaised?: boolean | User$escalationsRaisedArgs<ExtArgs>
@@ -5647,6 +5970,7 @@ export namespace Prisma {
     manifestsCreated?: boolean | User$manifestsCreatedArgs<ExtArgs>
     invoicesCreated?: boolean | User$invoicesCreatedArgs<ExtArgs>
     invoicePaymentsRecorded?: boolean | User$invoicePaymentsRecordedArgs<ExtArgs>
+    invoiceProofsUploaded?: boolean | User$invoiceProofsUploadedArgs<ExtArgs>
     codRemittancesConfirmed?: boolean | User$codRemittancesConfirmedArgs<ExtArgs>
     interactions?: boolean | User$interactionsArgs<ExtArgs>
     escalationsRaised?: boolean | User$escalationsRaisedArgs<ExtArgs>
@@ -5685,6 +6009,7 @@ export namespace Prisma {
       manifestsCreated: Prisma.$DispatchManifestPayload<ExtArgs>[]
       invoicesCreated: Prisma.$InvoicePayload<ExtArgs>[]
       invoicePaymentsRecorded: Prisma.$InvoicePaymentPayload<ExtArgs>[]
+      invoiceProofsUploaded: Prisma.$InvoicePaymentProofPayload<ExtArgs>[]
       codRemittancesConfirmed: Prisma.$CODRemittancePayload<ExtArgs>[]
       interactions: Prisma.$CustomerInteractionPayload<ExtArgs>[]
       escalationsRaised: Prisma.$EscalationPayload<ExtArgs>[]
@@ -6119,6 +6444,7 @@ export namespace Prisma {
     manifestsCreated<T extends User$manifestsCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$manifestsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DispatchManifestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invoicesCreated<T extends User$invoicesCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$invoicesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invoicePaymentsRecorded<T extends User$invoicePaymentsRecordedArgs<ExtArgs> = {}>(args?: Subset<T, User$invoicePaymentsRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    invoiceProofsUploaded<T extends User$invoiceProofsUploadedArgs<ExtArgs> = {}>(args?: Subset<T, User$invoiceProofsUploadedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePaymentProofPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     codRemittancesConfirmed<T extends User$codRemittancesConfirmedArgs<ExtArgs> = {}>(args?: Subset<T, User$codRemittancesConfirmedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CODRemittancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     interactions<T extends User$interactionsArgs<ExtArgs> = {}>(args?: Subset<T, User$interactionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerInteractionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     escalationsRaised<T extends User$escalationsRaisedArgs<ExtArgs> = {}>(args?: Subset<T, User$escalationsRaisedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EscalationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6850,6 +7176,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: InvoicePaymentScalarFieldEnum | InvoicePaymentScalarFieldEnum[]
+  }
+
+  /**
+   * User.invoiceProofsUploaded
+   */
+  export type User$invoiceProofsUploadedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoicePaymentProof
+     */
+    select?: InvoicePaymentProofSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoicePaymentProof
+     */
+    omit?: InvoicePaymentProofOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoicePaymentProofInclude<ExtArgs> | null
+    where?: InvoicePaymentProofWhereInput
+    orderBy?: InvoicePaymentProofOrderByWithRelationInput | InvoicePaymentProofOrderByWithRelationInput[]
+    cursor?: InvoicePaymentProofWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InvoicePaymentProofScalarFieldEnum | InvoicePaymentProofScalarFieldEnum[]
   }
 
   /**
@@ -13722,6 +14072,7 @@ export namespace Prisma {
     invoicedAt: Date | null
     receiptReconciled: boolean | null
     receiptReconciledAt: Date | null
+    csFlag: boolean | null
   }
 
   export type PackageMaxAggregateOutputType = {
@@ -13765,6 +14116,7 @@ export namespace Prisma {
     invoicedAt: Date | null
     receiptReconciled: boolean | null
     receiptReconciledAt: Date | null
+    csFlag: boolean | null
   }
 
   export type PackageCountAggregateOutputType = {
@@ -13808,6 +14160,7 @@ export namespace Prisma {
     invoicedAt: number
     receiptReconciled: number
     receiptReconciledAt: number
+    csFlag: number
     _all: number
   }
 
@@ -13871,6 +14224,7 @@ export namespace Prisma {
     invoicedAt?: true
     receiptReconciled?: true
     receiptReconciledAt?: true
+    csFlag?: true
   }
 
   export type PackageMaxAggregateInputType = {
@@ -13914,6 +14268,7 @@ export namespace Prisma {
     invoicedAt?: true
     receiptReconciled?: true
     receiptReconciledAt?: true
+    csFlag?: true
   }
 
   export type PackageCountAggregateInputType = {
@@ -13957,6 +14312,7 @@ export namespace Prisma {
     invoicedAt?: true
     receiptReconciled?: true
     receiptReconciledAt?: true
+    csFlag?: true
     _all?: true
   }
 
@@ -14087,6 +14443,7 @@ export namespace Prisma {
     invoicedAt: Date | null
     receiptReconciled: boolean
     receiptReconciledAt: Date | null
+    csFlag: boolean
     _count: PackageCountAggregateOutputType | null
     _avg: PackageAvgAggregateOutputType | null
     _sum: PackageSumAggregateOutputType | null
@@ -14149,6 +14506,7 @@ export namespace Prisma {
     invoicedAt?: boolean
     receiptReconciled?: boolean
     receiptReconciledAt?: boolean
+    csFlag?: boolean
     sender?: boolean | CustomerDefaultArgs<ExtArgs>
     recipient?: boolean | RecipientDefaultArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
@@ -14209,6 +14567,7 @@ export namespace Prisma {
     invoicedAt?: boolean
     receiptReconciled?: boolean
     receiptReconciledAt?: boolean
+    csFlag?: boolean
     sender?: boolean | CustomerDefaultArgs<ExtArgs>
     recipient?: boolean | RecipientDefaultArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
@@ -14257,6 +14616,7 @@ export namespace Prisma {
     invoicedAt?: boolean
     receiptReconciled?: boolean
     receiptReconciledAt?: boolean
+    csFlag?: boolean
     sender?: boolean | CustomerDefaultArgs<ExtArgs>
     recipient?: boolean | RecipientDefaultArgs<ExtArgs>
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
@@ -14305,9 +14665,10 @@ export namespace Prisma {
     invoicedAt?: boolean
     receiptReconciled?: boolean
     receiptReconciledAt?: boolean
+    csFlag?: boolean
   }
 
-  export type PackageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "trackingNumber" | "orderReference" | "customerOrderId" | "description" | "weight" | "dimensionsLength" | "dimensionsWidth" | "dimensionsHeight" | "dimensionsUnit" | "declaredValue" | "deliveryFee" | "currency" | "specialInstructions" | "internalNotes" | "status" | "originStreet" | "originCity" | "originState" | "originCountry" | "originPostalCode" | "originLandmark" | "destStreet" | "destCity" | "destState" | "destCountry" | "destPostalCode" | "destLandmark" | "senderId" | "recipientId" | "createdById" | "fromZoneId" | "toZoneId" | "createdAt" | "updatedAt" | "reattemptAt" | "manifestId" | "invoicedAt" | "receiptReconciled" | "receiptReconciledAt", ExtArgs["result"]["package"]>
+  export type PackageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "trackingNumber" | "orderReference" | "customerOrderId" | "description" | "weight" | "dimensionsLength" | "dimensionsWidth" | "dimensionsHeight" | "dimensionsUnit" | "declaredValue" | "deliveryFee" | "currency" | "specialInstructions" | "internalNotes" | "status" | "originStreet" | "originCity" | "originState" | "originCountry" | "originPostalCode" | "originLandmark" | "destStreet" | "destCity" | "destState" | "destCountry" | "destPostalCode" | "destLandmark" | "senderId" | "recipientId" | "createdById" | "fromZoneId" | "toZoneId" | "createdAt" | "updatedAt" | "reattemptAt" | "manifestId" | "invoicedAt" | "receiptReconciled" | "receiptReconciledAt" | "csFlag", ExtArgs["result"]["package"]>
   export type PackageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     sender?: boolean | CustomerDefaultArgs<ExtArgs>
     recipient?: boolean | RecipientDefaultArgs<ExtArgs>
@@ -14403,6 +14764,7 @@ export namespace Prisma {
       invoicedAt: Date | null
       receiptReconciled: boolean
       receiptReconciledAt: Date | null
+      csFlag: boolean
     }, ExtArgs["result"]["package"]>
     composites: {}
   }
@@ -14882,6 +15244,7 @@ export namespace Prisma {
     readonly invoicedAt: FieldRef<"Package", 'DateTime'>
     readonly receiptReconciled: FieldRef<"Package", 'Boolean'>
     readonly receiptReconciledAt: FieldRef<"Package", 'DateTime'>
+    readonly csFlag: FieldRef<"Package", 'Boolean'>
   }
     
 
@@ -24958,6 +25321,10 @@ export namespace Prisma {
     customerId: string | null
     recordedById: string | null
     paymentDate: Date | null
+    paymentType: string | null
+    receiptData: Bytes | null
+    receiptMimeType: string | null
+    receiptFileName: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -24974,6 +25341,10 @@ export namespace Prisma {
     customerId: string | null
     recordedById: string | null
     paymentDate: Date | null
+    paymentType: string | null
+    receiptData: Bytes | null
+    receiptMimeType: string | null
+    receiptFileName: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -24990,6 +25361,10 @@ export namespace Prisma {
     customerId: number
     recordedById: number
     paymentDate: number
+    paymentType: number
+    receiptData: number
+    receiptMimeType: number
+    receiptFileName: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -25016,6 +25391,10 @@ export namespace Prisma {
     customerId?: true
     recordedById?: true
     paymentDate?: true
+    paymentType?: true
+    receiptData?: true
+    receiptMimeType?: true
+    receiptFileName?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -25032,6 +25411,10 @@ export namespace Prisma {
     customerId?: true
     recordedById?: true
     paymentDate?: true
+    paymentType?: true
+    receiptData?: true
+    receiptMimeType?: true
+    receiptFileName?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -25048,6 +25431,10 @@ export namespace Prisma {
     customerId?: true
     recordedById?: true
     paymentDate?: true
+    paymentType?: true
+    receiptData?: true
+    receiptMimeType?: true
+    receiptFileName?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -25151,6 +25538,10 @@ export namespace Prisma {
     customerId: string | null
     recordedById: string
     paymentDate: Date
+    paymentType: string
+    receiptData: Bytes | null
+    receiptMimeType: string | null
+    receiptFileName: string | null
     createdAt: Date
     updatedAt: Date
     _count: PaymentCountAggregateOutputType | null
@@ -25186,6 +25577,10 @@ export namespace Prisma {
     customerId?: boolean
     recordedById?: boolean
     paymentDate?: boolean
+    paymentType?: boolean
+    receiptData?: boolean
+    receiptMimeType?: boolean
+    receiptFileName?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     package?: boolean | Payment$packageArgs<ExtArgs>
@@ -25207,6 +25602,10 @@ export namespace Prisma {
     customerId?: boolean
     recordedById?: boolean
     paymentDate?: boolean
+    paymentType?: boolean
+    receiptData?: boolean
+    receiptMimeType?: boolean
+    receiptFileName?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     package?: boolean | Payment$packageArgs<ExtArgs>
@@ -25226,6 +25625,10 @@ export namespace Prisma {
     customerId?: boolean
     recordedById?: boolean
     paymentDate?: boolean
+    paymentType?: boolean
+    receiptData?: boolean
+    receiptMimeType?: boolean
+    receiptFileName?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     package?: boolean | Payment$packageArgs<ExtArgs>
@@ -25245,11 +25648,15 @@ export namespace Prisma {
     customerId?: boolean
     recordedById?: boolean
     paymentDate?: boolean
+    paymentType?: boolean
+    receiptData?: boolean
+    receiptMimeType?: boolean
+    receiptFileName?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type PaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "amount" | "currency" | "method" | "status" | "reference" | "notes" | "packageId" | "customerId" | "recordedById" | "paymentDate" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
+  export type PaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "amount" | "currency" | "method" | "status" | "reference" | "notes" | "packageId" | "customerId" | "recordedById" | "paymentDate" | "paymentType" | "receiptData" | "receiptMimeType" | "receiptFileName" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
   export type PaymentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     package?: boolean | Payment$packageArgs<ExtArgs>
     customer?: boolean | Payment$customerArgs<ExtArgs>
@@ -25288,6 +25695,10 @@ export namespace Prisma {
       customerId: string | null
       recordedById: string
       paymentDate: Date
+      paymentType: string
+      receiptData: Prisma.Bytes | null
+      receiptMimeType: string | null
+      receiptFileName: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["payment"]>
@@ -25728,6 +26139,10 @@ export namespace Prisma {
     readonly customerId: FieldRef<"Payment", 'String'>
     readonly recordedById: FieldRef<"Payment", 'String'>
     readonly paymentDate: FieldRef<"Payment", 'DateTime'>
+    readonly paymentType: FieldRef<"Payment", 'String'>
+    readonly receiptData: FieldRef<"Payment", 'Bytes'>
+    readonly receiptMimeType: FieldRef<"Payment", 'String'>
+    readonly receiptFileName: FieldRef<"Payment", 'String'>
     readonly createdAt: FieldRef<"Payment", 'DateTime'>
     readonly updatedAt: FieldRef<"Payment", 'DateTime'>
   }
@@ -27357,6 +27772,9 @@ export namespace Prisma {
     payee: string | null
     paymentMethod: $Enums.PaymentMethod | null
     attachmentUrl: string | null
+    attachmentData: Bytes | null
+    attachmentMimeType: string | null
+    attachmentFileName: string | null
     packageId: string | null
     riderId: string | null
     vehicleId: string | null
@@ -27379,6 +27797,9 @@ export namespace Prisma {
     payee: string | null
     paymentMethod: $Enums.PaymentMethod | null
     attachmentUrl: string | null
+    attachmentData: Bytes | null
+    attachmentMimeType: string | null
+    attachmentFileName: string | null
     packageId: string | null
     riderId: string | null
     vehicleId: string | null
@@ -27401,6 +27822,9 @@ export namespace Prisma {
     payee: number
     paymentMethod: number
     attachmentUrl: number
+    attachmentData: number
+    attachmentMimeType: number
+    attachmentFileName: number
     packageId: number
     riderId: number
     vehicleId: number
@@ -27433,6 +27857,9 @@ export namespace Prisma {
     payee?: true
     paymentMethod?: true
     attachmentUrl?: true
+    attachmentData?: true
+    attachmentMimeType?: true
+    attachmentFileName?: true
     packageId?: true
     riderId?: true
     vehicleId?: true
@@ -27455,6 +27882,9 @@ export namespace Prisma {
     payee?: true
     paymentMethod?: true
     attachmentUrl?: true
+    attachmentData?: true
+    attachmentMimeType?: true
+    attachmentFileName?: true
     packageId?: true
     riderId?: true
     vehicleId?: true
@@ -27477,6 +27907,9 @@ export namespace Prisma {
     payee?: true
     paymentMethod?: true
     attachmentUrl?: true
+    attachmentData?: true
+    attachmentMimeType?: true
+    attachmentFileName?: true
     packageId?: true
     riderId?: true
     vehicleId?: true
@@ -27586,6 +28019,9 @@ export namespace Prisma {
     payee: string | null
     paymentMethod: $Enums.PaymentMethod | null
     attachmentUrl: string | null
+    attachmentData: Bytes | null
+    attachmentMimeType: string | null
+    attachmentFileName: string | null
     packageId: string | null
     riderId: string | null
     vehicleId: string | null
@@ -27627,6 +28063,9 @@ export namespace Prisma {
     payee?: boolean
     paymentMethod?: boolean
     attachmentUrl?: boolean
+    attachmentData?: boolean
+    attachmentMimeType?: boolean
+    attachmentFileName?: boolean
     packageId?: boolean
     riderId?: boolean
     vehicleId?: boolean
@@ -27654,6 +28093,9 @@ export namespace Prisma {
     payee?: boolean
     paymentMethod?: boolean
     attachmentUrl?: boolean
+    attachmentData?: boolean
+    attachmentMimeType?: boolean
+    attachmentFileName?: boolean
     packageId?: boolean
     riderId?: boolean
     vehicleId?: boolean
@@ -27681,6 +28123,9 @@ export namespace Prisma {
     payee?: boolean
     paymentMethod?: boolean
     attachmentUrl?: boolean
+    attachmentData?: boolean
+    attachmentMimeType?: boolean
+    attachmentFileName?: boolean
     packageId?: boolean
     riderId?: boolean
     vehicleId?: boolean
@@ -27708,6 +28153,9 @@ export namespace Prisma {
     payee?: boolean
     paymentMethod?: boolean
     attachmentUrl?: boolean
+    attachmentData?: boolean
+    attachmentMimeType?: boolean
+    attachmentFileName?: boolean
     packageId?: boolean
     riderId?: boolean
     vehicleId?: boolean
@@ -27721,7 +28169,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type ExpenseOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "amount" | "currency" | "category" | "description" | "payee" | "paymentMethod" | "attachmentUrl" | "packageId" | "riderId" | "vehicleId" | "recordedById" | "expenseDate" | "approvalStatus" | "approvedById" | "approvedAt" | "approvalNote" | "createdAt" | "updatedAt", ExtArgs["result"]["expense"]>
+  export type ExpenseOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "amount" | "currency" | "category" | "description" | "payee" | "paymentMethod" | "attachmentUrl" | "attachmentData" | "attachmentMimeType" | "attachmentFileName" | "packageId" | "riderId" | "vehicleId" | "recordedById" | "expenseDate" | "approvalStatus" | "approvedById" | "approvedAt" | "approvalNote" | "createdAt" | "updatedAt", ExtArgs["result"]["expense"]>
   export type ExpenseInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     package?: boolean | Expense$packageArgs<ExtArgs>
     rider?: boolean | Expense$riderArgs<ExtArgs>
@@ -27762,6 +28210,9 @@ export namespace Prisma {
       payee: string | null
       paymentMethod: $Enums.PaymentMethod | null
       attachmentUrl: string | null
+      attachmentData: Prisma.Bytes | null
+      attachmentMimeType: string | null
+      attachmentFileName: string | null
       packageId: string | null
       riderId: string | null
       vehicleId: string | null
@@ -28209,6 +28660,9 @@ export namespace Prisma {
     readonly payee: FieldRef<"Expense", 'String'>
     readonly paymentMethod: FieldRef<"Expense", 'PaymentMethod'>
     readonly attachmentUrl: FieldRef<"Expense", 'String'>
+    readonly attachmentData: FieldRef<"Expense", 'Bytes'>
+    readonly attachmentMimeType: FieldRef<"Expense", 'String'>
+    readonly attachmentFileName: FieldRef<"Expense", 'String'>
     readonly packageId: FieldRef<"Expense", 'String'>
     readonly riderId: FieldRef<"Expense", 'String'>
     readonly vehicleId: FieldRef<"Expense", 'String'>
@@ -30938,6 +31392,8 @@ export namespace Prisma {
     invoicePaymentTermsDays: number
     invoiceFooterNote: number
     smsEnabled: number
+    notificationRules: number
+    communicationTemplates: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -31039,6 +31495,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: true
     invoiceFooterNote?: true
     smsEnabled?: true
+    notificationRules?: true
+    communicationTemplates?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -31151,6 +31609,8 @@ export namespace Prisma {
     invoicePaymentTermsDays: number
     invoiceFooterNote: string | null
     smsEnabled: boolean
+    notificationRules: JsonValue
+    communicationTemplates: JsonValue | null
     createdAt: Date
     updatedAt: Date
     _count: SystemSettingsCountAggregateOutputType | null
@@ -31195,6 +31655,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: boolean
     invoiceFooterNote?: boolean
     smsEnabled?: boolean
+    notificationRules?: boolean
+    communicationTemplates?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     zones?: boolean | SystemSettings$zonesArgs<ExtArgs>
@@ -31222,6 +31684,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: boolean
     invoiceFooterNote?: boolean
     smsEnabled?: boolean
+    notificationRules?: boolean
+    communicationTemplates?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["systemSettings"]>
@@ -31247,6 +31711,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: boolean
     invoiceFooterNote?: boolean
     smsEnabled?: boolean
+    notificationRules?: boolean
+    communicationTemplates?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }, ExtArgs["result"]["systemSettings"]>
@@ -31272,11 +31738,13 @@ export namespace Prisma {
     invoicePaymentTermsDays?: boolean
     invoiceFooterNote?: boolean
     smsEnabled?: boolean
+    notificationRules?: boolean
+    communicationTemplates?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type SystemSettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyName" | "address" | "phone" | "email" | "currency" | "flatDeliveryFee" | "weightSurcharge" | "vatRate" | "expenseApprovalThreshold" | "lowCreditThreshold" | "maxActiveAssignments" | "maxPackagesPerRider" | "maintenanceReviewDays" | "bankName" | "accountNumber" | "accountName" | "invoicePaymentTermsDays" | "invoiceFooterNote" | "smsEnabled" | "createdAt" | "updatedAt", ExtArgs["result"]["systemSettings"]>
+  export type SystemSettingsOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyName" | "address" | "phone" | "email" | "currency" | "flatDeliveryFee" | "weightSurcharge" | "vatRate" | "expenseApprovalThreshold" | "lowCreditThreshold" | "maxActiveAssignments" | "maxPackagesPerRider" | "maintenanceReviewDays" | "bankName" | "accountNumber" | "accountName" | "invoicePaymentTermsDays" | "invoiceFooterNote" | "smsEnabled" | "notificationRules" | "communicationTemplates" | "createdAt" | "updatedAt", ExtArgs["result"]["systemSettings"]>
   export type SystemSettingsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     zones?: boolean | SystemSettings$zonesArgs<ExtArgs>
     _count?: boolean | SystemSettingsCountOutputTypeDefaultArgs<ExtArgs>
@@ -31310,6 +31778,8 @@ export namespace Prisma {
       invoicePaymentTermsDays: number
       invoiceFooterNote: string | null
       smsEnabled: boolean
+      notificationRules: Prisma.JsonValue
+      communicationTemplates: Prisma.JsonValue | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["systemSettings"]>
@@ -31756,6 +32226,8 @@ export namespace Prisma {
     readonly invoicePaymentTermsDays: FieldRef<"SystemSettings", 'Int'>
     readonly invoiceFooterNote: FieldRef<"SystemSettings", 'String'>
     readonly smsEnabled: FieldRef<"SystemSettings", 'Boolean'>
+    readonly notificationRules: FieldRef<"SystemSettings", 'Json'>
+    readonly communicationTemplates: FieldRef<"SystemSettings", 'Json'>
     readonly createdAt: FieldRef<"SystemSettings", 'DateTime'>
     readonly updatedAt: FieldRef<"SystemSettings", 'DateTime'>
   }
@@ -35969,6 +36441,7 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     lineItems?: boolean | Invoice$lineItemsArgs<ExtArgs>
     payments?: boolean | Invoice$paymentsArgs<ExtArgs>
+    paymentProofs?: boolean | Invoice$paymentProofsArgs<ExtArgs>
     _count?: boolean | InvoiceCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["invoice"]>
 
@@ -36042,6 +36515,7 @@ export namespace Prisma {
     createdBy?: boolean | UserDefaultArgs<ExtArgs>
     lineItems?: boolean | Invoice$lineItemsArgs<ExtArgs>
     payments?: boolean | Invoice$paymentsArgs<ExtArgs>
+    paymentProofs?: boolean | Invoice$paymentProofsArgs<ExtArgs>
     _count?: boolean | InvoiceCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type InvoiceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -36060,6 +36534,7 @@ export namespace Prisma {
       createdBy: Prisma.$UserPayload<ExtArgs>
       lineItems: Prisma.$InvoiceLineItemPayload<ExtArgs>[]
       payments: Prisma.$InvoicePaymentPayload<ExtArgs>[]
+      paymentProofs: Prisma.$InvoicePaymentProofPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -36477,6 +36952,7 @@ export namespace Prisma {
     createdBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     lineItems<T extends Invoice$lineItemsArgs<ExtArgs> = {}>(args?: Subset<T, Invoice$lineItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoiceLineItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     payments<T extends Invoice$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, Invoice$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    paymentProofs<T extends Invoice$paymentProofsArgs<ExtArgs> = {}>(args?: Subset<T, Invoice$paymentProofsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePaymentProofPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -36964,6 +37440,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: InvoicePaymentScalarFieldEnum | InvoicePaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Invoice.paymentProofs
+   */
+  export type Invoice$paymentProofsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoicePaymentProof
+     */
+    select?: InvoicePaymentProofSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoicePaymentProof
+     */
+    omit?: InvoicePaymentProofOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoicePaymentProofInclude<ExtArgs> | null
+    where?: InvoicePaymentProofWhereInput
+    orderBy?: InvoicePaymentProofOrderByWithRelationInput | InvoicePaymentProofOrderByWithRelationInput[]
+    cursor?: InvoicePaymentProofWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: InvoicePaymentProofScalarFieldEnum | InvoicePaymentProofScalarFieldEnum[]
   }
 
   /**
@@ -39313,6 +39813,1098 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: InvoicePaymentInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model InvoicePaymentProof
+   */
+
+  export type AggregateInvoicePaymentProof = {
+    _count: InvoicePaymentProofCountAggregateOutputType | null
+    _min: InvoicePaymentProofMinAggregateOutputType | null
+    _max: InvoicePaymentProofMaxAggregateOutputType | null
+  }
+
+  export type InvoicePaymentProofMinAggregateOutputType = {
+    id: string | null
+    invoiceId: string | null
+    fileName: string | null
+    mimeType: string | null
+    fileData: Bytes | null
+    uploadedById: string | null
+    uploadedAt: Date | null
+  }
+
+  export type InvoicePaymentProofMaxAggregateOutputType = {
+    id: string | null
+    invoiceId: string | null
+    fileName: string | null
+    mimeType: string | null
+    fileData: Bytes | null
+    uploadedById: string | null
+    uploadedAt: Date | null
+  }
+
+  export type InvoicePaymentProofCountAggregateOutputType = {
+    id: number
+    invoiceId: number
+    fileName: number
+    mimeType: number
+    fileData: number
+    uploadedById: number
+    uploadedAt: number
+    _all: number
+  }
+
+
+  export type InvoicePaymentProofMinAggregateInputType = {
+    id?: true
+    invoiceId?: true
+    fileName?: true
+    mimeType?: true
+    fileData?: true
+    uploadedById?: true
+    uploadedAt?: true
+  }
+
+  export type InvoicePaymentProofMaxAggregateInputType = {
+    id?: true
+    invoiceId?: true
+    fileName?: true
+    mimeType?: true
+    fileData?: true
+    uploadedById?: true
+    uploadedAt?: true
+  }
+
+  export type InvoicePaymentProofCountAggregateInputType = {
+    id?: true
+    invoiceId?: true
+    fileName?: true
+    mimeType?: true
+    fileData?: true
+    uploadedById?: true
+    uploadedAt?: true
+    _all?: true
+  }
+
+  export type InvoicePaymentProofAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InvoicePaymentProof to aggregate.
+     */
+    where?: InvoicePaymentProofWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InvoicePaymentProofs to fetch.
+     */
+    orderBy?: InvoicePaymentProofOrderByWithRelationInput | InvoicePaymentProofOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: InvoicePaymentProofWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InvoicePaymentProofs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InvoicePaymentProofs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned InvoicePaymentProofs
+    **/
+    _count?: true | InvoicePaymentProofCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: InvoicePaymentProofMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: InvoicePaymentProofMaxAggregateInputType
+  }
+
+  export type GetInvoicePaymentProofAggregateType<T extends InvoicePaymentProofAggregateArgs> = {
+        [P in keyof T & keyof AggregateInvoicePaymentProof]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateInvoicePaymentProof[P]>
+      : GetScalarType<T[P], AggregateInvoicePaymentProof[P]>
+  }
+
+
+
+
+  export type InvoicePaymentProofGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: InvoicePaymentProofWhereInput
+    orderBy?: InvoicePaymentProofOrderByWithAggregationInput | InvoicePaymentProofOrderByWithAggregationInput[]
+    by: InvoicePaymentProofScalarFieldEnum[] | InvoicePaymentProofScalarFieldEnum
+    having?: InvoicePaymentProofScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: InvoicePaymentProofCountAggregateInputType | true
+    _min?: InvoicePaymentProofMinAggregateInputType
+    _max?: InvoicePaymentProofMaxAggregateInputType
+  }
+
+  export type InvoicePaymentProofGroupByOutputType = {
+    id: string
+    invoiceId: string
+    fileName: string
+    mimeType: string
+    fileData: Bytes
+    uploadedById: string
+    uploadedAt: Date
+    _count: InvoicePaymentProofCountAggregateOutputType | null
+    _min: InvoicePaymentProofMinAggregateOutputType | null
+    _max: InvoicePaymentProofMaxAggregateOutputType | null
+  }
+
+  type GetInvoicePaymentProofGroupByPayload<T extends InvoicePaymentProofGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<InvoicePaymentProofGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof InvoicePaymentProofGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], InvoicePaymentProofGroupByOutputType[P]>
+            : GetScalarType<T[P], InvoicePaymentProofGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type InvoicePaymentProofSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    invoiceId?: boolean
+    fileName?: boolean
+    mimeType?: boolean
+    fileData?: boolean
+    uploadedById?: boolean
+    uploadedAt?: boolean
+    invoice?: boolean | InvoiceDefaultArgs<ExtArgs>
+    uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["invoicePaymentProof"]>
+
+  export type InvoicePaymentProofSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    invoiceId?: boolean
+    fileName?: boolean
+    mimeType?: boolean
+    fileData?: boolean
+    uploadedById?: boolean
+    uploadedAt?: boolean
+    invoice?: boolean | InvoiceDefaultArgs<ExtArgs>
+    uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["invoicePaymentProof"]>
+
+  export type InvoicePaymentProofSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    invoiceId?: boolean
+    fileName?: boolean
+    mimeType?: boolean
+    fileData?: boolean
+    uploadedById?: boolean
+    uploadedAt?: boolean
+    invoice?: boolean | InvoiceDefaultArgs<ExtArgs>
+    uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["invoicePaymentProof"]>
+
+  export type InvoicePaymentProofSelectScalar = {
+    id?: boolean
+    invoiceId?: boolean
+    fileName?: boolean
+    mimeType?: boolean
+    fileData?: boolean
+    uploadedById?: boolean
+    uploadedAt?: boolean
+  }
+
+  export type InvoicePaymentProofOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "invoiceId" | "fileName" | "mimeType" | "fileData" | "uploadedById" | "uploadedAt", ExtArgs["result"]["invoicePaymentProof"]>
+  export type InvoicePaymentProofInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    invoice?: boolean | InvoiceDefaultArgs<ExtArgs>
+    uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type InvoicePaymentProofIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    invoice?: boolean | InvoiceDefaultArgs<ExtArgs>
+    uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type InvoicePaymentProofIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    invoice?: boolean | InvoiceDefaultArgs<ExtArgs>
+    uploadedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $InvoicePaymentProofPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "InvoicePaymentProof"
+    objects: {
+      invoice: Prisma.$InvoicePayload<ExtArgs>
+      uploadedBy: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      invoiceId: string
+      fileName: string
+      mimeType: string
+      fileData: Prisma.Bytes
+      uploadedById: string
+      uploadedAt: Date
+    }, ExtArgs["result"]["invoicePaymentProof"]>
+    composites: {}
+  }
+
+  type InvoicePaymentProofGetPayload<S extends boolean | null | undefined | InvoicePaymentProofDefaultArgs> = $Result.GetResult<Prisma.$InvoicePaymentProofPayload, S>
+
+  type InvoicePaymentProofCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<InvoicePaymentProofFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: InvoicePaymentProofCountAggregateInputType | true
+    }
+
+  export interface InvoicePaymentProofDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['InvoicePaymentProof'], meta: { name: 'InvoicePaymentProof' } }
+    /**
+     * Find zero or one InvoicePaymentProof that matches the filter.
+     * @param {InvoicePaymentProofFindUniqueArgs} args - Arguments to find a InvoicePaymentProof
+     * @example
+     * // Get one InvoicePaymentProof
+     * const invoicePaymentProof = await prisma.invoicePaymentProof.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends InvoicePaymentProofFindUniqueArgs>(args: SelectSubset<T, InvoicePaymentProofFindUniqueArgs<ExtArgs>>): Prisma__InvoicePaymentProofClient<$Result.GetResult<Prisma.$InvoicePaymentProofPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one InvoicePaymentProof that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {InvoicePaymentProofFindUniqueOrThrowArgs} args - Arguments to find a InvoicePaymentProof
+     * @example
+     * // Get one InvoicePaymentProof
+     * const invoicePaymentProof = await prisma.invoicePaymentProof.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends InvoicePaymentProofFindUniqueOrThrowArgs>(args: SelectSubset<T, InvoicePaymentProofFindUniqueOrThrowArgs<ExtArgs>>): Prisma__InvoicePaymentProofClient<$Result.GetResult<Prisma.$InvoicePaymentProofPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first InvoicePaymentProof that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoicePaymentProofFindFirstArgs} args - Arguments to find a InvoicePaymentProof
+     * @example
+     * // Get one InvoicePaymentProof
+     * const invoicePaymentProof = await prisma.invoicePaymentProof.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends InvoicePaymentProofFindFirstArgs>(args?: SelectSubset<T, InvoicePaymentProofFindFirstArgs<ExtArgs>>): Prisma__InvoicePaymentProofClient<$Result.GetResult<Prisma.$InvoicePaymentProofPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first InvoicePaymentProof that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoicePaymentProofFindFirstOrThrowArgs} args - Arguments to find a InvoicePaymentProof
+     * @example
+     * // Get one InvoicePaymentProof
+     * const invoicePaymentProof = await prisma.invoicePaymentProof.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends InvoicePaymentProofFindFirstOrThrowArgs>(args?: SelectSubset<T, InvoicePaymentProofFindFirstOrThrowArgs<ExtArgs>>): Prisma__InvoicePaymentProofClient<$Result.GetResult<Prisma.$InvoicePaymentProofPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more InvoicePaymentProofs that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoicePaymentProofFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all InvoicePaymentProofs
+     * const invoicePaymentProofs = await prisma.invoicePaymentProof.findMany()
+     * 
+     * // Get first 10 InvoicePaymentProofs
+     * const invoicePaymentProofs = await prisma.invoicePaymentProof.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const invoicePaymentProofWithIdOnly = await prisma.invoicePaymentProof.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends InvoicePaymentProofFindManyArgs>(args?: SelectSubset<T, InvoicePaymentProofFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePaymentProofPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a InvoicePaymentProof.
+     * @param {InvoicePaymentProofCreateArgs} args - Arguments to create a InvoicePaymentProof.
+     * @example
+     * // Create one InvoicePaymentProof
+     * const InvoicePaymentProof = await prisma.invoicePaymentProof.create({
+     *   data: {
+     *     // ... data to create a InvoicePaymentProof
+     *   }
+     * })
+     * 
+     */
+    create<T extends InvoicePaymentProofCreateArgs>(args: SelectSubset<T, InvoicePaymentProofCreateArgs<ExtArgs>>): Prisma__InvoicePaymentProofClient<$Result.GetResult<Prisma.$InvoicePaymentProofPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many InvoicePaymentProofs.
+     * @param {InvoicePaymentProofCreateManyArgs} args - Arguments to create many InvoicePaymentProofs.
+     * @example
+     * // Create many InvoicePaymentProofs
+     * const invoicePaymentProof = await prisma.invoicePaymentProof.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends InvoicePaymentProofCreateManyArgs>(args?: SelectSubset<T, InvoicePaymentProofCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many InvoicePaymentProofs and returns the data saved in the database.
+     * @param {InvoicePaymentProofCreateManyAndReturnArgs} args - Arguments to create many InvoicePaymentProofs.
+     * @example
+     * // Create many InvoicePaymentProofs
+     * const invoicePaymentProof = await prisma.invoicePaymentProof.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many InvoicePaymentProofs and only return the `id`
+     * const invoicePaymentProofWithIdOnly = await prisma.invoicePaymentProof.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends InvoicePaymentProofCreateManyAndReturnArgs>(args?: SelectSubset<T, InvoicePaymentProofCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePaymentProofPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a InvoicePaymentProof.
+     * @param {InvoicePaymentProofDeleteArgs} args - Arguments to delete one InvoicePaymentProof.
+     * @example
+     * // Delete one InvoicePaymentProof
+     * const InvoicePaymentProof = await prisma.invoicePaymentProof.delete({
+     *   where: {
+     *     // ... filter to delete one InvoicePaymentProof
+     *   }
+     * })
+     * 
+     */
+    delete<T extends InvoicePaymentProofDeleteArgs>(args: SelectSubset<T, InvoicePaymentProofDeleteArgs<ExtArgs>>): Prisma__InvoicePaymentProofClient<$Result.GetResult<Prisma.$InvoicePaymentProofPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one InvoicePaymentProof.
+     * @param {InvoicePaymentProofUpdateArgs} args - Arguments to update one InvoicePaymentProof.
+     * @example
+     * // Update one InvoicePaymentProof
+     * const invoicePaymentProof = await prisma.invoicePaymentProof.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends InvoicePaymentProofUpdateArgs>(args: SelectSubset<T, InvoicePaymentProofUpdateArgs<ExtArgs>>): Prisma__InvoicePaymentProofClient<$Result.GetResult<Prisma.$InvoicePaymentProofPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more InvoicePaymentProofs.
+     * @param {InvoicePaymentProofDeleteManyArgs} args - Arguments to filter InvoicePaymentProofs to delete.
+     * @example
+     * // Delete a few InvoicePaymentProofs
+     * const { count } = await prisma.invoicePaymentProof.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends InvoicePaymentProofDeleteManyArgs>(args?: SelectSubset<T, InvoicePaymentProofDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InvoicePaymentProofs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoicePaymentProofUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many InvoicePaymentProofs
+     * const invoicePaymentProof = await prisma.invoicePaymentProof.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends InvoicePaymentProofUpdateManyArgs>(args: SelectSubset<T, InvoicePaymentProofUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more InvoicePaymentProofs and returns the data updated in the database.
+     * @param {InvoicePaymentProofUpdateManyAndReturnArgs} args - Arguments to update many InvoicePaymentProofs.
+     * @example
+     * // Update many InvoicePaymentProofs
+     * const invoicePaymentProof = await prisma.invoicePaymentProof.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more InvoicePaymentProofs and only return the `id`
+     * const invoicePaymentProofWithIdOnly = await prisma.invoicePaymentProof.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends InvoicePaymentProofUpdateManyAndReturnArgs>(args: SelectSubset<T, InvoicePaymentProofUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePaymentProofPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one InvoicePaymentProof.
+     * @param {InvoicePaymentProofUpsertArgs} args - Arguments to update or create a InvoicePaymentProof.
+     * @example
+     * // Update or create a InvoicePaymentProof
+     * const invoicePaymentProof = await prisma.invoicePaymentProof.upsert({
+     *   create: {
+     *     // ... data to create a InvoicePaymentProof
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the InvoicePaymentProof we want to update
+     *   }
+     * })
+     */
+    upsert<T extends InvoicePaymentProofUpsertArgs>(args: SelectSubset<T, InvoicePaymentProofUpsertArgs<ExtArgs>>): Prisma__InvoicePaymentProofClient<$Result.GetResult<Prisma.$InvoicePaymentProofPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of InvoicePaymentProofs.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoicePaymentProofCountArgs} args - Arguments to filter InvoicePaymentProofs to count.
+     * @example
+     * // Count the number of InvoicePaymentProofs
+     * const count = await prisma.invoicePaymentProof.count({
+     *   where: {
+     *     // ... the filter for the InvoicePaymentProofs we want to count
+     *   }
+     * })
+    **/
+    count<T extends InvoicePaymentProofCountArgs>(
+      args?: Subset<T, InvoicePaymentProofCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], InvoicePaymentProofCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a InvoicePaymentProof.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoicePaymentProofAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends InvoicePaymentProofAggregateArgs>(args: Subset<T, InvoicePaymentProofAggregateArgs>): Prisma.PrismaPromise<GetInvoicePaymentProofAggregateType<T>>
+
+    /**
+     * Group by InvoicePaymentProof.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {InvoicePaymentProofGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends InvoicePaymentProofGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: InvoicePaymentProofGroupByArgs['orderBy'] }
+        : { orderBy?: InvoicePaymentProofGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, InvoicePaymentProofGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetInvoicePaymentProofGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the InvoicePaymentProof model
+   */
+  readonly fields: InvoicePaymentProofFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for InvoicePaymentProof.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__InvoicePaymentProofClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    invoice<T extends InvoiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, InvoiceDefaultArgs<ExtArgs>>): Prisma__InvoiceClient<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    uploadedBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the InvoicePaymentProof model
+   */
+  interface InvoicePaymentProofFieldRefs {
+    readonly id: FieldRef<"InvoicePaymentProof", 'String'>
+    readonly invoiceId: FieldRef<"InvoicePaymentProof", 'String'>
+    readonly fileName: FieldRef<"InvoicePaymentProof", 'String'>
+    readonly mimeType: FieldRef<"InvoicePaymentProof", 'String'>
+    readonly fileData: FieldRef<"InvoicePaymentProof", 'Bytes'>
+    readonly uploadedById: FieldRef<"InvoicePaymentProof", 'String'>
+    readonly uploadedAt: FieldRef<"InvoicePaymentProof", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * InvoicePaymentProof findUnique
+   */
+  export type InvoicePaymentProofFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoicePaymentProof
+     */
+    select?: InvoicePaymentProofSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoicePaymentProof
+     */
+    omit?: InvoicePaymentProofOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoicePaymentProofInclude<ExtArgs> | null
+    /**
+     * Filter, which InvoicePaymentProof to fetch.
+     */
+    where: InvoicePaymentProofWhereUniqueInput
+  }
+
+  /**
+   * InvoicePaymentProof findUniqueOrThrow
+   */
+  export type InvoicePaymentProofFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoicePaymentProof
+     */
+    select?: InvoicePaymentProofSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoicePaymentProof
+     */
+    omit?: InvoicePaymentProofOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoicePaymentProofInclude<ExtArgs> | null
+    /**
+     * Filter, which InvoicePaymentProof to fetch.
+     */
+    where: InvoicePaymentProofWhereUniqueInput
+  }
+
+  /**
+   * InvoicePaymentProof findFirst
+   */
+  export type InvoicePaymentProofFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoicePaymentProof
+     */
+    select?: InvoicePaymentProofSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoicePaymentProof
+     */
+    omit?: InvoicePaymentProofOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoicePaymentProofInclude<ExtArgs> | null
+    /**
+     * Filter, which InvoicePaymentProof to fetch.
+     */
+    where?: InvoicePaymentProofWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InvoicePaymentProofs to fetch.
+     */
+    orderBy?: InvoicePaymentProofOrderByWithRelationInput | InvoicePaymentProofOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InvoicePaymentProofs.
+     */
+    cursor?: InvoicePaymentProofWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InvoicePaymentProofs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InvoicePaymentProofs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InvoicePaymentProofs.
+     */
+    distinct?: InvoicePaymentProofScalarFieldEnum | InvoicePaymentProofScalarFieldEnum[]
+  }
+
+  /**
+   * InvoicePaymentProof findFirstOrThrow
+   */
+  export type InvoicePaymentProofFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoicePaymentProof
+     */
+    select?: InvoicePaymentProofSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoicePaymentProof
+     */
+    omit?: InvoicePaymentProofOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoicePaymentProofInclude<ExtArgs> | null
+    /**
+     * Filter, which InvoicePaymentProof to fetch.
+     */
+    where?: InvoicePaymentProofWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InvoicePaymentProofs to fetch.
+     */
+    orderBy?: InvoicePaymentProofOrderByWithRelationInput | InvoicePaymentProofOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for InvoicePaymentProofs.
+     */
+    cursor?: InvoicePaymentProofWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InvoicePaymentProofs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InvoicePaymentProofs.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of InvoicePaymentProofs.
+     */
+    distinct?: InvoicePaymentProofScalarFieldEnum | InvoicePaymentProofScalarFieldEnum[]
+  }
+
+  /**
+   * InvoicePaymentProof findMany
+   */
+  export type InvoicePaymentProofFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoicePaymentProof
+     */
+    select?: InvoicePaymentProofSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoicePaymentProof
+     */
+    omit?: InvoicePaymentProofOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoicePaymentProofInclude<ExtArgs> | null
+    /**
+     * Filter, which InvoicePaymentProofs to fetch.
+     */
+    where?: InvoicePaymentProofWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of InvoicePaymentProofs to fetch.
+     */
+    orderBy?: InvoicePaymentProofOrderByWithRelationInput | InvoicePaymentProofOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing InvoicePaymentProofs.
+     */
+    cursor?: InvoicePaymentProofWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` InvoicePaymentProofs from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` InvoicePaymentProofs.
+     */
+    skip?: number
+    distinct?: InvoicePaymentProofScalarFieldEnum | InvoicePaymentProofScalarFieldEnum[]
+  }
+
+  /**
+   * InvoicePaymentProof create
+   */
+  export type InvoicePaymentProofCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoicePaymentProof
+     */
+    select?: InvoicePaymentProofSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoicePaymentProof
+     */
+    omit?: InvoicePaymentProofOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoicePaymentProofInclude<ExtArgs> | null
+    /**
+     * The data needed to create a InvoicePaymentProof.
+     */
+    data: XOR<InvoicePaymentProofCreateInput, InvoicePaymentProofUncheckedCreateInput>
+  }
+
+  /**
+   * InvoicePaymentProof createMany
+   */
+  export type InvoicePaymentProofCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many InvoicePaymentProofs.
+     */
+    data: InvoicePaymentProofCreateManyInput | InvoicePaymentProofCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * InvoicePaymentProof createManyAndReturn
+   */
+  export type InvoicePaymentProofCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoicePaymentProof
+     */
+    select?: InvoicePaymentProofSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoicePaymentProof
+     */
+    omit?: InvoicePaymentProofOmit<ExtArgs> | null
+    /**
+     * The data used to create many InvoicePaymentProofs.
+     */
+    data: InvoicePaymentProofCreateManyInput | InvoicePaymentProofCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoicePaymentProofIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * InvoicePaymentProof update
+   */
+  export type InvoicePaymentProofUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoicePaymentProof
+     */
+    select?: InvoicePaymentProofSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoicePaymentProof
+     */
+    omit?: InvoicePaymentProofOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoicePaymentProofInclude<ExtArgs> | null
+    /**
+     * The data needed to update a InvoicePaymentProof.
+     */
+    data: XOR<InvoicePaymentProofUpdateInput, InvoicePaymentProofUncheckedUpdateInput>
+    /**
+     * Choose, which InvoicePaymentProof to update.
+     */
+    where: InvoicePaymentProofWhereUniqueInput
+  }
+
+  /**
+   * InvoicePaymentProof updateMany
+   */
+  export type InvoicePaymentProofUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update InvoicePaymentProofs.
+     */
+    data: XOR<InvoicePaymentProofUpdateManyMutationInput, InvoicePaymentProofUncheckedUpdateManyInput>
+    /**
+     * Filter which InvoicePaymentProofs to update
+     */
+    where?: InvoicePaymentProofWhereInput
+    /**
+     * Limit how many InvoicePaymentProofs to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * InvoicePaymentProof updateManyAndReturn
+   */
+  export type InvoicePaymentProofUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoicePaymentProof
+     */
+    select?: InvoicePaymentProofSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoicePaymentProof
+     */
+    omit?: InvoicePaymentProofOmit<ExtArgs> | null
+    /**
+     * The data used to update InvoicePaymentProofs.
+     */
+    data: XOR<InvoicePaymentProofUpdateManyMutationInput, InvoicePaymentProofUncheckedUpdateManyInput>
+    /**
+     * Filter which InvoicePaymentProofs to update
+     */
+    where?: InvoicePaymentProofWhereInput
+    /**
+     * Limit how many InvoicePaymentProofs to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoicePaymentProofIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * InvoicePaymentProof upsert
+   */
+  export type InvoicePaymentProofUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoicePaymentProof
+     */
+    select?: InvoicePaymentProofSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoicePaymentProof
+     */
+    omit?: InvoicePaymentProofOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoicePaymentProofInclude<ExtArgs> | null
+    /**
+     * The filter to search for the InvoicePaymentProof to update in case it exists.
+     */
+    where: InvoicePaymentProofWhereUniqueInput
+    /**
+     * In case the InvoicePaymentProof found by the `where` argument doesn't exist, create a new InvoicePaymentProof with this data.
+     */
+    create: XOR<InvoicePaymentProofCreateInput, InvoicePaymentProofUncheckedCreateInput>
+    /**
+     * In case the InvoicePaymentProof was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<InvoicePaymentProofUpdateInput, InvoicePaymentProofUncheckedUpdateInput>
+  }
+
+  /**
+   * InvoicePaymentProof delete
+   */
+  export type InvoicePaymentProofDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoicePaymentProof
+     */
+    select?: InvoicePaymentProofSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoicePaymentProof
+     */
+    omit?: InvoicePaymentProofOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoicePaymentProofInclude<ExtArgs> | null
+    /**
+     * Filter which InvoicePaymentProof to delete.
+     */
+    where: InvoicePaymentProofWhereUniqueInput
+  }
+
+  /**
+   * InvoicePaymentProof deleteMany
+   */
+  export type InvoicePaymentProofDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which InvoicePaymentProofs to delete
+     */
+    where?: InvoicePaymentProofWhereInput
+    /**
+     * Limit how many InvoicePaymentProofs to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * InvoicePaymentProof without action
+   */
+  export type InvoicePaymentProofDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the InvoicePaymentProof
+     */
+    select?: InvoicePaymentProofSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the InvoicePaymentProof
+     */
+    omit?: InvoicePaymentProofOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: InvoicePaymentProofInclude<ExtArgs> | null
   }
 
 
@@ -47527,6 +49119,7 @@ export namespace Prisma {
     state: string | null
     contactName: string | null
     contactPhone: string | null
+    instructions: string | null
     isDefault: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -47541,6 +49134,7 @@ export namespace Prisma {
     state: string | null
     contactName: string | null
     contactPhone: string | null
+    instructions: string | null
     isDefault: boolean | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -47555,6 +49149,7 @@ export namespace Prisma {
     state: number
     contactName: number
     contactPhone: number
+    instructions: number
     isDefault: number
     createdAt: number
     updatedAt: number
@@ -47571,6 +49166,7 @@ export namespace Prisma {
     state?: true
     contactName?: true
     contactPhone?: true
+    instructions?: true
     isDefault?: true
     createdAt?: true
     updatedAt?: true
@@ -47585,6 +49181,7 @@ export namespace Prisma {
     state?: true
     contactName?: true
     contactPhone?: true
+    instructions?: true
     isDefault?: true
     createdAt?: true
     updatedAt?: true
@@ -47599,6 +49196,7 @@ export namespace Prisma {
     state?: true
     contactName?: true
     contactPhone?: true
+    instructions?: true
     isDefault?: true
     createdAt?: true
     updatedAt?: true
@@ -47686,6 +49284,7 @@ export namespace Prisma {
     state: string | null
     contactName: string | null
     contactPhone: string | null
+    instructions: string | null
     isDefault: boolean
     createdAt: Date
     updatedAt: Date
@@ -47717,6 +49316,7 @@ export namespace Prisma {
     state?: boolean
     contactName?: boolean
     contactPhone?: boolean
+    instructions?: boolean
     isDefault?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -47734,6 +49334,7 @@ export namespace Prisma {
     state?: boolean
     contactName?: boolean
     contactPhone?: boolean
+    instructions?: boolean
     isDefault?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -47749,6 +49350,7 @@ export namespace Prisma {
     state?: boolean
     contactName?: boolean
     contactPhone?: boolean
+    instructions?: boolean
     isDefault?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -47764,12 +49366,13 @@ export namespace Prisma {
     state?: boolean
     contactName?: boolean
     contactPhone?: boolean
+    instructions?: boolean
     isDefault?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type CustomerPickupLocationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "customerId" | "label" | "address" | "city" | "state" | "contactName" | "contactPhone" | "isDefault" | "createdAt" | "updatedAt", ExtArgs["result"]["customerPickupLocation"]>
+  export type CustomerPickupLocationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "customerId" | "label" | "address" | "city" | "state" | "contactName" | "contactPhone" | "instructions" | "isDefault" | "createdAt" | "updatedAt", ExtArgs["result"]["customerPickupLocation"]>
   export type CustomerPickupLocationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customer?: boolean | CustomerDefaultArgs<ExtArgs>
     orders?: boolean | CustomerPickupLocation$ordersArgs<ExtArgs>
@@ -47797,6 +49400,7 @@ export namespace Prisma {
       state: string | null
       contactName: string | null
       contactPhone: string | null
+      instructions: string | null
       isDefault: boolean
       createdAt: Date
       updatedAt: Date
@@ -48233,6 +49837,7 @@ export namespace Prisma {
     readonly state: FieldRef<"CustomerPickupLocation", 'String'>
     readonly contactName: FieldRef<"CustomerPickupLocation", 'String'>
     readonly contactPhone: FieldRef<"CustomerPickupLocation", 'String'>
+    readonly instructions: FieldRef<"CustomerPickupLocation", 'String'>
     readonly isDefault: FieldRef<"CustomerPickupLocation", 'Boolean'>
     readonly createdAt: FieldRef<"CustomerPickupLocation", 'DateTime'>
     readonly updatedAt: FieldRef<"CustomerPickupLocation", 'DateTime'>
@@ -48671,6 +50276,2610 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: CustomerPickupLocationInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Employee
+   */
+
+  export type AggregateEmployee = {
+    _count: EmployeeCountAggregateOutputType | null
+    _avg: EmployeeAvgAggregateOutputType | null
+    _sum: EmployeeSumAggregateOutputType | null
+    _min: EmployeeMinAggregateOutputType | null
+    _max: EmployeeMaxAggregateOutputType | null
+  }
+
+  export type EmployeeAvgAggregateOutputType = {
+    basicSalary: Decimal | null
+    housingAllowance: Decimal | null
+    transportAllowance: Decimal | null
+    ratePerDelivery: Decimal | null
+  }
+
+  export type EmployeeSumAggregateOutputType = {
+    basicSalary: Decimal | null
+    housingAllowance: Decimal | null
+    transportAllowance: Decimal | null
+    ratePerDelivery: Decimal | null
+  }
+
+  export type EmployeeMinAggregateOutputType = {
+    id: string | null
+    name: string | null
+    email: string | null
+    phone: string | null
+    role: string | null
+    department: string | null
+    employmentType: string | null
+    basicSalary: Decimal | null
+    housingAllowance: Decimal | null
+    transportAllowance: Decimal | null
+    ratePerDelivery: Decimal | null
+    bankName: string | null
+    accountNumber: string | null
+    accountHolderName: string | null
+    pensionPin: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type EmployeeMaxAggregateOutputType = {
+    id: string | null
+    name: string | null
+    email: string | null
+    phone: string | null
+    role: string | null
+    department: string | null
+    employmentType: string | null
+    basicSalary: Decimal | null
+    housingAllowance: Decimal | null
+    transportAllowance: Decimal | null
+    ratePerDelivery: Decimal | null
+    bankName: string | null
+    accountNumber: string | null
+    accountHolderName: string | null
+    pensionPin: string | null
+    isActive: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type EmployeeCountAggregateOutputType = {
+    id: number
+    name: number
+    email: number
+    phone: number
+    role: number
+    department: number
+    employmentType: number
+    basicSalary: number
+    housingAllowance: number
+    transportAllowance: number
+    ratePerDelivery: number
+    bankName: number
+    accountNumber: number
+    accountHolderName: number
+    pensionPin: number
+    additions: number
+    isActive: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type EmployeeAvgAggregateInputType = {
+    basicSalary?: true
+    housingAllowance?: true
+    transportAllowance?: true
+    ratePerDelivery?: true
+  }
+
+  export type EmployeeSumAggregateInputType = {
+    basicSalary?: true
+    housingAllowance?: true
+    transportAllowance?: true
+    ratePerDelivery?: true
+  }
+
+  export type EmployeeMinAggregateInputType = {
+    id?: true
+    name?: true
+    email?: true
+    phone?: true
+    role?: true
+    department?: true
+    employmentType?: true
+    basicSalary?: true
+    housingAllowance?: true
+    transportAllowance?: true
+    ratePerDelivery?: true
+    bankName?: true
+    accountNumber?: true
+    accountHolderName?: true
+    pensionPin?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type EmployeeMaxAggregateInputType = {
+    id?: true
+    name?: true
+    email?: true
+    phone?: true
+    role?: true
+    department?: true
+    employmentType?: true
+    basicSalary?: true
+    housingAllowance?: true
+    transportAllowance?: true
+    ratePerDelivery?: true
+    bankName?: true
+    accountNumber?: true
+    accountHolderName?: true
+    pensionPin?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type EmployeeCountAggregateInputType = {
+    id?: true
+    name?: true
+    email?: true
+    phone?: true
+    role?: true
+    department?: true
+    employmentType?: true
+    basicSalary?: true
+    housingAllowance?: true
+    transportAllowance?: true
+    ratePerDelivery?: true
+    bankName?: true
+    accountNumber?: true
+    accountHolderName?: true
+    pensionPin?: true
+    additions?: true
+    isActive?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type EmployeeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Employee to aggregate.
+     */
+    where?: EmployeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Employees to fetch.
+     */
+    orderBy?: EmployeeOrderByWithRelationInput | EmployeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: EmployeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Employees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Employees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Employees
+    **/
+    _count?: true | EmployeeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: EmployeeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: EmployeeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: EmployeeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: EmployeeMaxAggregateInputType
+  }
+
+  export type GetEmployeeAggregateType<T extends EmployeeAggregateArgs> = {
+        [P in keyof T & keyof AggregateEmployee]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateEmployee[P]>
+      : GetScalarType<T[P], AggregateEmployee[P]>
+  }
+
+
+
+
+  export type EmployeeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: EmployeeWhereInput
+    orderBy?: EmployeeOrderByWithAggregationInput | EmployeeOrderByWithAggregationInput[]
+    by: EmployeeScalarFieldEnum[] | EmployeeScalarFieldEnum
+    having?: EmployeeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: EmployeeCountAggregateInputType | true
+    _avg?: EmployeeAvgAggregateInputType
+    _sum?: EmployeeSumAggregateInputType
+    _min?: EmployeeMinAggregateInputType
+    _max?: EmployeeMaxAggregateInputType
+  }
+
+  export type EmployeeGroupByOutputType = {
+    id: string
+    name: string
+    email: string
+    phone: string | null
+    role: string
+    department: string
+    employmentType: string
+    basicSalary: Decimal
+    housingAllowance: Decimal
+    transportAllowance: Decimal
+    ratePerDelivery: Decimal
+    bankName: string | null
+    accountNumber: string | null
+    accountHolderName: string | null
+    pensionPin: string | null
+    additions: JsonValue
+    isActive: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: EmployeeCountAggregateOutputType | null
+    _avg: EmployeeAvgAggregateOutputType | null
+    _sum: EmployeeSumAggregateOutputType | null
+    _min: EmployeeMinAggregateOutputType | null
+    _max: EmployeeMaxAggregateOutputType | null
+  }
+
+  type GetEmployeeGroupByPayload<T extends EmployeeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<EmployeeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof EmployeeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], EmployeeGroupByOutputType[P]>
+            : GetScalarType<T[P], EmployeeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type EmployeeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    email?: boolean
+    phone?: boolean
+    role?: boolean
+    department?: boolean
+    employmentType?: boolean
+    basicSalary?: boolean
+    housingAllowance?: boolean
+    transportAllowance?: boolean
+    ratePerDelivery?: boolean
+    bankName?: boolean
+    accountNumber?: boolean
+    accountHolderName?: boolean
+    pensionPin?: boolean
+    additions?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    payrollRuns?: boolean | Employee$payrollRunsArgs<ExtArgs>
+    _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["employee"]>
+
+  export type EmployeeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    email?: boolean
+    phone?: boolean
+    role?: boolean
+    department?: boolean
+    employmentType?: boolean
+    basicSalary?: boolean
+    housingAllowance?: boolean
+    transportAllowance?: boolean
+    ratePerDelivery?: boolean
+    bankName?: boolean
+    accountNumber?: boolean
+    accountHolderName?: boolean
+    pensionPin?: boolean
+    additions?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["employee"]>
+
+  export type EmployeeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    email?: boolean
+    phone?: boolean
+    role?: boolean
+    department?: boolean
+    employmentType?: boolean
+    basicSalary?: boolean
+    housingAllowance?: boolean
+    transportAllowance?: boolean
+    ratePerDelivery?: boolean
+    bankName?: boolean
+    accountNumber?: boolean
+    accountHolderName?: boolean
+    pensionPin?: boolean
+    additions?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["employee"]>
+
+  export type EmployeeSelectScalar = {
+    id?: boolean
+    name?: boolean
+    email?: boolean
+    phone?: boolean
+    role?: boolean
+    department?: boolean
+    employmentType?: boolean
+    basicSalary?: boolean
+    housingAllowance?: boolean
+    transportAllowance?: boolean
+    ratePerDelivery?: boolean
+    bankName?: boolean
+    accountNumber?: boolean
+    accountHolderName?: boolean
+    pensionPin?: boolean
+    additions?: boolean
+    isActive?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type EmployeeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "name" | "email" | "phone" | "role" | "department" | "employmentType" | "basicSalary" | "housingAllowance" | "transportAllowance" | "ratePerDelivery" | "bankName" | "accountNumber" | "accountHolderName" | "pensionPin" | "additions" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["employee"]>
+  export type EmployeeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    payrollRuns?: boolean | Employee$payrollRunsArgs<ExtArgs>
+    _count?: boolean | EmployeeCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type EmployeeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type EmployeeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $EmployeePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Employee"
+    objects: {
+      payrollRuns: Prisma.$CompanyPayrollRunPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      name: string
+      email: string
+      phone: string | null
+      role: string
+      department: string
+      employmentType: string
+      basicSalary: Prisma.Decimal
+      housingAllowance: Prisma.Decimal
+      transportAllowance: Prisma.Decimal
+      ratePerDelivery: Prisma.Decimal
+      bankName: string | null
+      accountNumber: string | null
+      accountHolderName: string | null
+      pensionPin: string | null
+      additions: Prisma.JsonValue
+      isActive: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["employee"]>
+    composites: {}
+  }
+
+  type EmployeeGetPayload<S extends boolean | null | undefined | EmployeeDefaultArgs> = $Result.GetResult<Prisma.$EmployeePayload, S>
+
+  type EmployeeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<EmployeeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: EmployeeCountAggregateInputType | true
+    }
+
+  export interface EmployeeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Employee'], meta: { name: 'Employee' } }
+    /**
+     * Find zero or one Employee that matches the filter.
+     * @param {EmployeeFindUniqueArgs} args - Arguments to find a Employee
+     * @example
+     * // Get one Employee
+     * const employee = await prisma.employee.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends EmployeeFindUniqueArgs>(args: SelectSubset<T, EmployeeFindUniqueArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Employee that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {EmployeeFindUniqueOrThrowArgs} args - Arguments to find a Employee
+     * @example
+     * // Get one Employee
+     * const employee = await prisma.employee.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends EmployeeFindUniqueOrThrowArgs>(args: SelectSubset<T, EmployeeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Employee that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeFindFirstArgs} args - Arguments to find a Employee
+     * @example
+     * // Get one Employee
+     * const employee = await prisma.employee.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends EmployeeFindFirstArgs>(args?: SelectSubset<T, EmployeeFindFirstArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Employee that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeFindFirstOrThrowArgs} args - Arguments to find a Employee
+     * @example
+     * // Get one Employee
+     * const employee = await prisma.employee.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends EmployeeFindFirstOrThrowArgs>(args?: SelectSubset<T, EmployeeFindFirstOrThrowArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Employees that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Employees
+     * const employees = await prisma.employee.findMany()
+     * 
+     * // Get first 10 Employees
+     * const employees = await prisma.employee.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const employeeWithIdOnly = await prisma.employee.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends EmployeeFindManyArgs>(args?: SelectSubset<T, EmployeeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Employee.
+     * @param {EmployeeCreateArgs} args - Arguments to create a Employee.
+     * @example
+     * // Create one Employee
+     * const Employee = await prisma.employee.create({
+     *   data: {
+     *     // ... data to create a Employee
+     *   }
+     * })
+     * 
+     */
+    create<T extends EmployeeCreateArgs>(args: SelectSubset<T, EmployeeCreateArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Employees.
+     * @param {EmployeeCreateManyArgs} args - Arguments to create many Employees.
+     * @example
+     * // Create many Employees
+     * const employee = await prisma.employee.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends EmployeeCreateManyArgs>(args?: SelectSubset<T, EmployeeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Employees and returns the data saved in the database.
+     * @param {EmployeeCreateManyAndReturnArgs} args - Arguments to create many Employees.
+     * @example
+     * // Create many Employees
+     * const employee = await prisma.employee.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Employees and only return the `id`
+     * const employeeWithIdOnly = await prisma.employee.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends EmployeeCreateManyAndReturnArgs>(args?: SelectSubset<T, EmployeeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Employee.
+     * @param {EmployeeDeleteArgs} args - Arguments to delete one Employee.
+     * @example
+     * // Delete one Employee
+     * const Employee = await prisma.employee.delete({
+     *   where: {
+     *     // ... filter to delete one Employee
+     *   }
+     * })
+     * 
+     */
+    delete<T extends EmployeeDeleteArgs>(args: SelectSubset<T, EmployeeDeleteArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Employee.
+     * @param {EmployeeUpdateArgs} args - Arguments to update one Employee.
+     * @example
+     * // Update one Employee
+     * const employee = await prisma.employee.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends EmployeeUpdateArgs>(args: SelectSubset<T, EmployeeUpdateArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Employees.
+     * @param {EmployeeDeleteManyArgs} args - Arguments to filter Employees to delete.
+     * @example
+     * // Delete a few Employees
+     * const { count } = await prisma.employee.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends EmployeeDeleteManyArgs>(args?: SelectSubset<T, EmployeeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Employees.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Employees
+     * const employee = await prisma.employee.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends EmployeeUpdateManyArgs>(args: SelectSubset<T, EmployeeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Employees and returns the data updated in the database.
+     * @param {EmployeeUpdateManyAndReturnArgs} args - Arguments to update many Employees.
+     * @example
+     * // Update many Employees
+     * const employee = await prisma.employee.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Employees and only return the `id`
+     * const employeeWithIdOnly = await prisma.employee.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends EmployeeUpdateManyAndReturnArgs>(args: SelectSubset<T, EmployeeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Employee.
+     * @param {EmployeeUpsertArgs} args - Arguments to update or create a Employee.
+     * @example
+     * // Update or create a Employee
+     * const employee = await prisma.employee.upsert({
+     *   create: {
+     *     // ... data to create a Employee
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Employee we want to update
+     *   }
+     * })
+     */
+    upsert<T extends EmployeeUpsertArgs>(args: SelectSubset<T, EmployeeUpsertArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Employees.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeCountArgs} args - Arguments to filter Employees to count.
+     * @example
+     * // Count the number of Employees
+     * const count = await prisma.employee.count({
+     *   where: {
+     *     // ... the filter for the Employees we want to count
+     *   }
+     * })
+    **/
+    count<T extends EmployeeCountArgs>(
+      args?: Subset<T, EmployeeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], EmployeeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Employee.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends EmployeeAggregateArgs>(args: Subset<T, EmployeeAggregateArgs>): Prisma.PrismaPromise<GetEmployeeAggregateType<T>>
+
+    /**
+     * Group by Employee.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {EmployeeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends EmployeeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: EmployeeGroupByArgs['orderBy'] }
+        : { orderBy?: EmployeeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, EmployeeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetEmployeeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Employee model
+   */
+  readonly fields: EmployeeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Employee.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__EmployeeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    payrollRuns<T extends Employee$payrollRunsArgs<ExtArgs> = {}>(args?: Subset<T, Employee$payrollRunsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyPayrollRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Employee model
+   */
+  interface EmployeeFieldRefs {
+    readonly id: FieldRef<"Employee", 'String'>
+    readonly name: FieldRef<"Employee", 'String'>
+    readonly email: FieldRef<"Employee", 'String'>
+    readonly phone: FieldRef<"Employee", 'String'>
+    readonly role: FieldRef<"Employee", 'String'>
+    readonly department: FieldRef<"Employee", 'String'>
+    readonly employmentType: FieldRef<"Employee", 'String'>
+    readonly basicSalary: FieldRef<"Employee", 'Decimal'>
+    readonly housingAllowance: FieldRef<"Employee", 'Decimal'>
+    readonly transportAllowance: FieldRef<"Employee", 'Decimal'>
+    readonly ratePerDelivery: FieldRef<"Employee", 'Decimal'>
+    readonly bankName: FieldRef<"Employee", 'String'>
+    readonly accountNumber: FieldRef<"Employee", 'String'>
+    readonly accountHolderName: FieldRef<"Employee", 'String'>
+    readonly pensionPin: FieldRef<"Employee", 'String'>
+    readonly additions: FieldRef<"Employee", 'Json'>
+    readonly isActive: FieldRef<"Employee", 'Boolean'>
+    readonly createdAt: FieldRef<"Employee", 'DateTime'>
+    readonly updatedAt: FieldRef<"Employee", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Employee findUnique
+   */
+  export type EmployeeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which Employee to fetch.
+     */
+    where: EmployeeWhereUniqueInput
+  }
+
+  /**
+   * Employee findUniqueOrThrow
+   */
+  export type EmployeeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which Employee to fetch.
+     */
+    where: EmployeeWhereUniqueInput
+  }
+
+  /**
+   * Employee findFirst
+   */
+  export type EmployeeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which Employee to fetch.
+     */
+    where?: EmployeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Employees to fetch.
+     */
+    orderBy?: EmployeeOrderByWithRelationInput | EmployeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Employees.
+     */
+    cursor?: EmployeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Employees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Employees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Employees.
+     */
+    distinct?: EmployeeScalarFieldEnum | EmployeeScalarFieldEnum[]
+  }
+
+  /**
+   * Employee findFirstOrThrow
+   */
+  export type EmployeeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which Employee to fetch.
+     */
+    where?: EmployeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Employees to fetch.
+     */
+    orderBy?: EmployeeOrderByWithRelationInput | EmployeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Employees.
+     */
+    cursor?: EmployeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Employees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Employees.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Employees.
+     */
+    distinct?: EmployeeScalarFieldEnum | EmployeeScalarFieldEnum[]
+  }
+
+  /**
+   * Employee findMany
+   */
+  export type EmployeeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * Filter, which Employees to fetch.
+     */
+    where?: EmployeeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Employees to fetch.
+     */
+    orderBy?: EmployeeOrderByWithRelationInput | EmployeeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Employees.
+     */
+    cursor?: EmployeeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Employees from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Employees.
+     */
+    skip?: number
+    distinct?: EmployeeScalarFieldEnum | EmployeeScalarFieldEnum[]
+  }
+
+  /**
+   * Employee create
+   */
+  export type EmployeeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Employee.
+     */
+    data: XOR<EmployeeCreateInput, EmployeeUncheckedCreateInput>
+  }
+
+  /**
+   * Employee createMany
+   */
+  export type EmployeeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Employees.
+     */
+    data: EmployeeCreateManyInput | EmployeeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Employee createManyAndReturn
+   */
+  export type EmployeeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * The data used to create many Employees.
+     */
+    data: EmployeeCreateManyInput | EmployeeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Employee update
+   */
+  export type EmployeeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Employee.
+     */
+    data: XOR<EmployeeUpdateInput, EmployeeUncheckedUpdateInput>
+    /**
+     * Choose, which Employee to update.
+     */
+    where: EmployeeWhereUniqueInput
+  }
+
+  /**
+   * Employee updateMany
+   */
+  export type EmployeeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Employees.
+     */
+    data: XOR<EmployeeUpdateManyMutationInput, EmployeeUncheckedUpdateManyInput>
+    /**
+     * Filter which Employees to update
+     */
+    where?: EmployeeWhereInput
+    /**
+     * Limit how many Employees to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Employee updateManyAndReturn
+   */
+  export type EmployeeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * The data used to update Employees.
+     */
+    data: XOR<EmployeeUpdateManyMutationInput, EmployeeUncheckedUpdateManyInput>
+    /**
+     * Filter which Employees to update
+     */
+    where?: EmployeeWhereInput
+    /**
+     * Limit how many Employees to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Employee upsert
+   */
+  export type EmployeeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Employee to update in case it exists.
+     */
+    where: EmployeeWhereUniqueInput
+    /**
+     * In case the Employee found by the `where` argument doesn't exist, create a new Employee with this data.
+     */
+    create: XOR<EmployeeCreateInput, EmployeeUncheckedCreateInput>
+    /**
+     * In case the Employee was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<EmployeeUpdateInput, EmployeeUncheckedUpdateInput>
+  }
+
+  /**
+   * Employee delete
+   */
+  export type EmployeeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+    /**
+     * Filter which Employee to delete.
+     */
+    where: EmployeeWhereUniqueInput
+  }
+
+  /**
+   * Employee deleteMany
+   */
+  export type EmployeeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Employees to delete
+     */
+    where?: EmployeeWhereInput
+    /**
+     * Limit how many Employees to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Employee.payrollRuns
+   */
+  export type Employee$payrollRunsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyPayrollRun
+     */
+    select?: CompanyPayrollRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyPayrollRun
+     */
+    omit?: CompanyPayrollRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyPayrollRunInclude<ExtArgs> | null
+    where?: CompanyPayrollRunWhereInput
+    orderBy?: CompanyPayrollRunOrderByWithRelationInput | CompanyPayrollRunOrderByWithRelationInput[]
+    cursor?: CompanyPayrollRunWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CompanyPayrollRunScalarFieldEnum | CompanyPayrollRunScalarFieldEnum[]
+  }
+
+  /**
+   * Employee without action
+   */
+  export type EmployeeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Employee
+     */
+    select?: EmployeeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Employee
+     */
+    omit?: EmployeeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: EmployeeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CompanyPayrollRun
+   */
+
+  export type AggregateCompanyPayrollRun = {
+    _count: CompanyPayrollRunCountAggregateOutputType | null
+    _avg: CompanyPayrollRunAvgAggregateOutputType | null
+    _sum: CompanyPayrollRunSumAggregateOutputType | null
+    _min: CompanyPayrollRunMinAggregateOutputType | null
+    _max: CompanyPayrollRunMaxAggregateOutputType | null
+  }
+
+  export type CompanyPayrollRunAvgAggregateOutputType = {
+    deliveries: number | null
+    basicPay: Decimal | null
+    housingAllowance: Decimal | null
+    transportAllowance: Decimal | null
+    bonus: Decimal | null
+    additionsTotal: Decimal | null
+    grossPay: Decimal | null
+    taxPAYE: Decimal | null
+    pension: Decimal | null
+    nhf: Decimal | null
+    netPay: Decimal | null
+  }
+
+  export type CompanyPayrollRunSumAggregateOutputType = {
+    deliveries: number | null
+    basicPay: Decimal | null
+    housingAllowance: Decimal | null
+    transportAllowance: Decimal | null
+    bonus: Decimal | null
+    additionsTotal: Decimal | null
+    grossPay: Decimal | null
+    taxPAYE: Decimal | null
+    pension: Decimal | null
+    nhf: Decimal | null
+    netPay: Decimal | null
+  }
+
+  export type CompanyPayrollRunMinAggregateOutputType = {
+    id: string | null
+    employeeId: string | null
+    period: string | null
+    deliveries: number | null
+    basicPay: Decimal | null
+    housingAllowance: Decimal | null
+    transportAllowance: Decimal | null
+    bonus: Decimal | null
+    additionsTotal: Decimal | null
+    grossPay: Decimal | null
+    taxPAYE: Decimal | null
+    pension: Decimal | null
+    nhf: Decimal | null
+    netPay: Decimal | null
+    status: string | null
+    paidAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CompanyPayrollRunMaxAggregateOutputType = {
+    id: string | null
+    employeeId: string | null
+    period: string | null
+    deliveries: number | null
+    basicPay: Decimal | null
+    housingAllowance: Decimal | null
+    transportAllowance: Decimal | null
+    bonus: Decimal | null
+    additionsTotal: Decimal | null
+    grossPay: Decimal | null
+    taxPAYE: Decimal | null
+    pension: Decimal | null
+    nhf: Decimal | null
+    netPay: Decimal | null
+    status: string | null
+    paidAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type CompanyPayrollRunCountAggregateOutputType = {
+    id: number
+    employeeId: number
+    period: number
+    deliveries: number
+    basicPay: number
+    housingAllowance: number
+    transportAllowance: number
+    bonus: number
+    additions: number
+    additionsTotal: number
+    grossPay: number
+    taxPAYE: number
+    pension: number
+    nhf: number
+    netPay: number
+    status: number
+    paidAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type CompanyPayrollRunAvgAggregateInputType = {
+    deliveries?: true
+    basicPay?: true
+    housingAllowance?: true
+    transportAllowance?: true
+    bonus?: true
+    additionsTotal?: true
+    grossPay?: true
+    taxPAYE?: true
+    pension?: true
+    nhf?: true
+    netPay?: true
+  }
+
+  export type CompanyPayrollRunSumAggregateInputType = {
+    deliveries?: true
+    basicPay?: true
+    housingAllowance?: true
+    transportAllowance?: true
+    bonus?: true
+    additionsTotal?: true
+    grossPay?: true
+    taxPAYE?: true
+    pension?: true
+    nhf?: true
+    netPay?: true
+  }
+
+  export type CompanyPayrollRunMinAggregateInputType = {
+    id?: true
+    employeeId?: true
+    period?: true
+    deliveries?: true
+    basicPay?: true
+    housingAllowance?: true
+    transportAllowance?: true
+    bonus?: true
+    additionsTotal?: true
+    grossPay?: true
+    taxPAYE?: true
+    pension?: true
+    nhf?: true
+    netPay?: true
+    status?: true
+    paidAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CompanyPayrollRunMaxAggregateInputType = {
+    id?: true
+    employeeId?: true
+    period?: true
+    deliveries?: true
+    basicPay?: true
+    housingAllowance?: true
+    transportAllowance?: true
+    bonus?: true
+    additionsTotal?: true
+    grossPay?: true
+    taxPAYE?: true
+    pension?: true
+    nhf?: true
+    netPay?: true
+    status?: true
+    paidAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type CompanyPayrollRunCountAggregateInputType = {
+    id?: true
+    employeeId?: true
+    period?: true
+    deliveries?: true
+    basicPay?: true
+    housingAllowance?: true
+    transportAllowance?: true
+    bonus?: true
+    additions?: true
+    additionsTotal?: true
+    grossPay?: true
+    taxPAYE?: true
+    pension?: true
+    nhf?: true
+    netPay?: true
+    status?: true
+    paidAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type CompanyPayrollRunAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CompanyPayrollRun to aggregate.
+     */
+    where?: CompanyPayrollRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CompanyPayrollRuns to fetch.
+     */
+    orderBy?: CompanyPayrollRunOrderByWithRelationInput | CompanyPayrollRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CompanyPayrollRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CompanyPayrollRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CompanyPayrollRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CompanyPayrollRuns
+    **/
+    _count?: true | CompanyPayrollRunCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CompanyPayrollRunAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CompanyPayrollRunSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CompanyPayrollRunMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CompanyPayrollRunMaxAggregateInputType
+  }
+
+  export type GetCompanyPayrollRunAggregateType<T extends CompanyPayrollRunAggregateArgs> = {
+        [P in keyof T & keyof AggregateCompanyPayrollRun]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCompanyPayrollRun[P]>
+      : GetScalarType<T[P], AggregateCompanyPayrollRun[P]>
+  }
+
+
+
+
+  export type CompanyPayrollRunGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CompanyPayrollRunWhereInput
+    orderBy?: CompanyPayrollRunOrderByWithAggregationInput | CompanyPayrollRunOrderByWithAggregationInput[]
+    by: CompanyPayrollRunScalarFieldEnum[] | CompanyPayrollRunScalarFieldEnum
+    having?: CompanyPayrollRunScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CompanyPayrollRunCountAggregateInputType | true
+    _avg?: CompanyPayrollRunAvgAggregateInputType
+    _sum?: CompanyPayrollRunSumAggregateInputType
+    _min?: CompanyPayrollRunMinAggregateInputType
+    _max?: CompanyPayrollRunMaxAggregateInputType
+  }
+
+  export type CompanyPayrollRunGroupByOutputType = {
+    id: string
+    employeeId: string
+    period: string
+    deliveries: number
+    basicPay: Decimal
+    housingAllowance: Decimal
+    transportAllowance: Decimal
+    bonus: Decimal
+    additions: JsonValue
+    additionsTotal: Decimal
+    grossPay: Decimal
+    taxPAYE: Decimal
+    pension: Decimal
+    nhf: Decimal
+    netPay: Decimal
+    status: string
+    paidAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: CompanyPayrollRunCountAggregateOutputType | null
+    _avg: CompanyPayrollRunAvgAggregateOutputType | null
+    _sum: CompanyPayrollRunSumAggregateOutputType | null
+    _min: CompanyPayrollRunMinAggregateOutputType | null
+    _max: CompanyPayrollRunMaxAggregateOutputType | null
+  }
+
+  type GetCompanyPayrollRunGroupByPayload<T extends CompanyPayrollRunGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CompanyPayrollRunGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CompanyPayrollRunGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CompanyPayrollRunGroupByOutputType[P]>
+            : GetScalarType<T[P], CompanyPayrollRunGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CompanyPayrollRunSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    period?: boolean
+    deliveries?: boolean
+    basicPay?: boolean
+    housingAllowance?: boolean
+    transportAllowance?: boolean
+    bonus?: boolean
+    additions?: boolean
+    additionsTotal?: boolean
+    grossPay?: boolean
+    taxPAYE?: boolean
+    pension?: boolean
+    nhf?: boolean
+    netPay?: boolean
+    status?: boolean
+    paidAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["companyPayrollRun"]>
+
+  export type CompanyPayrollRunSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    period?: boolean
+    deliveries?: boolean
+    basicPay?: boolean
+    housingAllowance?: boolean
+    transportAllowance?: boolean
+    bonus?: boolean
+    additions?: boolean
+    additionsTotal?: boolean
+    grossPay?: boolean
+    taxPAYE?: boolean
+    pension?: boolean
+    nhf?: boolean
+    netPay?: boolean
+    status?: boolean
+    paidAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["companyPayrollRun"]>
+
+  export type CompanyPayrollRunSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    employeeId?: boolean
+    period?: boolean
+    deliveries?: boolean
+    basicPay?: boolean
+    housingAllowance?: boolean
+    transportAllowance?: boolean
+    bonus?: boolean
+    additions?: boolean
+    additionsTotal?: boolean
+    grossPay?: boolean
+    taxPAYE?: boolean
+    pension?: boolean
+    nhf?: boolean
+    netPay?: boolean
+    status?: boolean
+    paidAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["companyPayrollRun"]>
+
+  export type CompanyPayrollRunSelectScalar = {
+    id?: boolean
+    employeeId?: boolean
+    period?: boolean
+    deliveries?: boolean
+    basicPay?: boolean
+    housingAllowance?: boolean
+    transportAllowance?: boolean
+    bonus?: boolean
+    additions?: boolean
+    additionsTotal?: boolean
+    grossPay?: boolean
+    taxPAYE?: boolean
+    pension?: boolean
+    nhf?: boolean
+    netPay?: boolean
+    status?: boolean
+    paidAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type CompanyPayrollRunOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "employeeId" | "period" | "deliveries" | "basicPay" | "housingAllowance" | "transportAllowance" | "bonus" | "additions" | "additionsTotal" | "grossPay" | "taxPAYE" | "pension" | "nhf" | "netPay" | "status" | "paidAt" | "createdAt" | "updatedAt", ExtArgs["result"]["companyPayrollRun"]>
+  export type CompanyPayrollRunInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+  export type CompanyPayrollRunIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+  export type CompanyPayrollRunIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employee?: boolean | EmployeeDefaultArgs<ExtArgs>
+  }
+
+  export type $CompanyPayrollRunPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CompanyPayrollRun"
+    objects: {
+      employee: Prisma.$EmployeePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      employeeId: string
+      period: string
+      deliveries: number
+      basicPay: Prisma.Decimal
+      housingAllowance: Prisma.Decimal
+      transportAllowance: Prisma.Decimal
+      bonus: Prisma.Decimal
+      additions: Prisma.JsonValue
+      additionsTotal: Prisma.Decimal
+      grossPay: Prisma.Decimal
+      taxPAYE: Prisma.Decimal
+      pension: Prisma.Decimal
+      nhf: Prisma.Decimal
+      netPay: Prisma.Decimal
+      status: string
+      paidAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["companyPayrollRun"]>
+    composites: {}
+  }
+
+  type CompanyPayrollRunGetPayload<S extends boolean | null | undefined | CompanyPayrollRunDefaultArgs> = $Result.GetResult<Prisma.$CompanyPayrollRunPayload, S>
+
+  type CompanyPayrollRunCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CompanyPayrollRunFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CompanyPayrollRunCountAggregateInputType | true
+    }
+
+  export interface CompanyPayrollRunDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CompanyPayrollRun'], meta: { name: 'CompanyPayrollRun' } }
+    /**
+     * Find zero or one CompanyPayrollRun that matches the filter.
+     * @param {CompanyPayrollRunFindUniqueArgs} args - Arguments to find a CompanyPayrollRun
+     * @example
+     * // Get one CompanyPayrollRun
+     * const companyPayrollRun = await prisma.companyPayrollRun.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CompanyPayrollRunFindUniqueArgs>(args: SelectSubset<T, CompanyPayrollRunFindUniqueArgs<ExtArgs>>): Prisma__CompanyPayrollRunClient<$Result.GetResult<Prisma.$CompanyPayrollRunPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CompanyPayrollRun that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CompanyPayrollRunFindUniqueOrThrowArgs} args - Arguments to find a CompanyPayrollRun
+     * @example
+     * // Get one CompanyPayrollRun
+     * const companyPayrollRun = await prisma.companyPayrollRun.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CompanyPayrollRunFindUniqueOrThrowArgs>(args: SelectSubset<T, CompanyPayrollRunFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CompanyPayrollRunClient<$Result.GetResult<Prisma.$CompanyPayrollRunPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CompanyPayrollRun that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyPayrollRunFindFirstArgs} args - Arguments to find a CompanyPayrollRun
+     * @example
+     * // Get one CompanyPayrollRun
+     * const companyPayrollRun = await prisma.companyPayrollRun.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CompanyPayrollRunFindFirstArgs>(args?: SelectSubset<T, CompanyPayrollRunFindFirstArgs<ExtArgs>>): Prisma__CompanyPayrollRunClient<$Result.GetResult<Prisma.$CompanyPayrollRunPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CompanyPayrollRun that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyPayrollRunFindFirstOrThrowArgs} args - Arguments to find a CompanyPayrollRun
+     * @example
+     * // Get one CompanyPayrollRun
+     * const companyPayrollRun = await prisma.companyPayrollRun.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CompanyPayrollRunFindFirstOrThrowArgs>(args?: SelectSubset<T, CompanyPayrollRunFindFirstOrThrowArgs<ExtArgs>>): Prisma__CompanyPayrollRunClient<$Result.GetResult<Prisma.$CompanyPayrollRunPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CompanyPayrollRuns that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyPayrollRunFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CompanyPayrollRuns
+     * const companyPayrollRuns = await prisma.companyPayrollRun.findMany()
+     * 
+     * // Get first 10 CompanyPayrollRuns
+     * const companyPayrollRuns = await prisma.companyPayrollRun.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const companyPayrollRunWithIdOnly = await prisma.companyPayrollRun.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CompanyPayrollRunFindManyArgs>(args?: SelectSubset<T, CompanyPayrollRunFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyPayrollRunPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CompanyPayrollRun.
+     * @param {CompanyPayrollRunCreateArgs} args - Arguments to create a CompanyPayrollRun.
+     * @example
+     * // Create one CompanyPayrollRun
+     * const CompanyPayrollRun = await prisma.companyPayrollRun.create({
+     *   data: {
+     *     // ... data to create a CompanyPayrollRun
+     *   }
+     * })
+     * 
+     */
+    create<T extends CompanyPayrollRunCreateArgs>(args: SelectSubset<T, CompanyPayrollRunCreateArgs<ExtArgs>>): Prisma__CompanyPayrollRunClient<$Result.GetResult<Prisma.$CompanyPayrollRunPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CompanyPayrollRuns.
+     * @param {CompanyPayrollRunCreateManyArgs} args - Arguments to create many CompanyPayrollRuns.
+     * @example
+     * // Create many CompanyPayrollRuns
+     * const companyPayrollRun = await prisma.companyPayrollRun.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CompanyPayrollRunCreateManyArgs>(args?: SelectSubset<T, CompanyPayrollRunCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CompanyPayrollRuns and returns the data saved in the database.
+     * @param {CompanyPayrollRunCreateManyAndReturnArgs} args - Arguments to create many CompanyPayrollRuns.
+     * @example
+     * // Create many CompanyPayrollRuns
+     * const companyPayrollRun = await prisma.companyPayrollRun.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CompanyPayrollRuns and only return the `id`
+     * const companyPayrollRunWithIdOnly = await prisma.companyPayrollRun.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CompanyPayrollRunCreateManyAndReturnArgs>(args?: SelectSubset<T, CompanyPayrollRunCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyPayrollRunPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CompanyPayrollRun.
+     * @param {CompanyPayrollRunDeleteArgs} args - Arguments to delete one CompanyPayrollRun.
+     * @example
+     * // Delete one CompanyPayrollRun
+     * const CompanyPayrollRun = await prisma.companyPayrollRun.delete({
+     *   where: {
+     *     // ... filter to delete one CompanyPayrollRun
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CompanyPayrollRunDeleteArgs>(args: SelectSubset<T, CompanyPayrollRunDeleteArgs<ExtArgs>>): Prisma__CompanyPayrollRunClient<$Result.GetResult<Prisma.$CompanyPayrollRunPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CompanyPayrollRun.
+     * @param {CompanyPayrollRunUpdateArgs} args - Arguments to update one CompanyPayrollRun.
+     * @example
+     * // Update one CompanyPayrollRun
+     * const companyPayrollRun = await prisma.companyPayrollRun.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CompanyPayrollRunUpdateArgs>(args: SelectSubset<T, CompanyPayrollRunUpdateArgs<ExtArgs>>): Prisma__CompanyPayrollRunClient<$Result.GetResult<Prisma.$CompanyPayrollRunPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CompanyPayrollRuns.
+     * @param {CompanyPayrollRunDeleteManyArgs} args - Arguments to filter CompanyPayrollRuns to delete.
+     * @example
+     * // Delete a few CompanyPayrollRuns
+     * const { count } = await prisma.companyPayrollRun.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CompanyPayrollRunDeleteManyArgs>(args?: SelectSubset<T, CompanyPayrollRunDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CompanyPayrollRuns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyPayrollRunUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CompanyPayrollRuns
+     * const companyPayrollRun = await prisma.companyPayrollRun.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CompanyPayrollRunUpdateManyArgs>(args: SelectSubset<T, CompanyPayrollRunUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CompanyPayrollRuns and returns the data updated in the database.
+     * @param {CompanyPayrollRunUpdateManyAndReturnArgs} args - Arguments to update many CompanyPayrollRuns.
+     * @example
+     * // Update many CompanyPayrollRuns
+     * const companyPayrollRun = await prisma.companyPayrollRun.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CompanyPayrollRuns and only return the `id`
+     * const companyPayrollRunWithIdOnly = await prisma.companyPayrollRun.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CompanyPayrollRunUpdateManyAndReturnArgs>(args: SelectSubset<T, CompanyPayrollRunUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyPayrollRunPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CompanyPayrollRun.
+     * @param {CompanyPayrollRunUpsertArgs} args - Arguments to update or create a CompanyPayrollRun.
+     * @example
+     * // Update or create a CompanyPayrollRun
+     * const companyPayrollRun = await prisma.companyPayrollRun.upsert({
+     *   create: {
+     *     // ... data to create a CompanyPayrollRun
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CompanyPayrollRun we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CompanyPayrollRunUpsertArgs>(args: SelectSubset<T, CompanyPayrollRunUpsertArgs<ExtArgs>>): Prisma__CompanyPayrollRunClient<$Result.GetResult<Prisma.$CompanyPayrollRunPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CompanyPayrollRuns.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyPayrollRunCountArgs} args - Arguments to filter CompanyPayrollRuns to count.
+     * @example
+     * // Count the number of CompanyPayrollRuns
+     * const count = await prisma.companyPayrollRun.count({
+     *   where: {
+     *     // ... the filter for the CompanyPayrollRuns we want to count
+     *   }
+     * })
+    **/
+    count<T extends CompanyPayrollRunCountArgs>(
+      args?: Subset<T, CompanyPayrollRunCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CompanyPayrollRunCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CompanyPayrollRun.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyPayrollRunAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CompanyPayrollRunAggregateArgs>(args: Subset<T, CompanyPayrollRunAggregateArgs>): Prisma.PrismaPromise<GetCompanyPayrollRunAggregateType<T>>
+
+    /**
+     * Group by CompanyPayrollRun.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyPayrollRunGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CompanyPayrollRunGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CompanyPayrollRunGroupByArgs['orderBy'] }
+        : { orderBy?: CompanyPayrollRunGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CompanyPayrollRunGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCompanyPayrollRunGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CompanyPayrollRun model
+   */
+  readonly fields: CompanyPayrollRunFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CompanyPayrollRun.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CompanyPayrollRunClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employee<T extends EmployeeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, EmployeeDefaultArgs<ExtArgs>>): Prisma__EmployeeClient<$Result.GetResult<Prisma.$EmployeePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CompanyPayrollRun model
+   */
+  interface CompanyPayrollRunFieldRefs {
+    readonly id: FieldRef<"CompanyPayrollRun", 'String'>
+    readonly employeeId: FieldRef<"CompanyPayrollRun", 'String'>
+    readonly period: FieldRef<"CompanyPayrollRun", 'String'>
+    readonly deliveries: FieldRef<"CompanyPayrollRun", 'Int'>
+    readonly basicPay: FieldRef<"CompanyPayrollRun", 'Decimal'>
+    readonly housingAllowance: FieldRef<"CompanyPayrollRun", 'Decimal'>
+    readonly transportAllowance: FieldRef<"CompanyPayrollRun", 'Decimal'>
+    readonly bonus: FieldRef<"CompanyPayrollRun", 'Decimal'>
+    readonly additions: FieldRef<"CompanyPayrollRun", 'Json'>
+    readonly additionsTotal: FieldRef<"CompanyPayrollRun", 'Decimal'>
+    readonly grossPay: FieldRef<"CompanyPayrollRun", 'Decimal'>
+    readonly taxPAYE: FieldRef<"CompanyPayrollRun", 'Decimal'>
+    readonly pension: FieldRef<"CompanyPayrollRun", 'Decimal'>
+    readonly nhf: FieldRef<"CompanyPayrollRun", 'Decimal'>
+    readonly netPay: FieldRef<"CompanyPayrollRun", 'Decimal'>
+    readonly status: FieldRef<"CompanyPayrollRun", 'String'>
+    readonly paidAt: FieldRef<"CompanyPayrollRun", 'DateTime'>
+    readonly createdAt: FieldRef<"CompanyPayrollRun", 'DateTime'>
+    readonly updatedAt: FieldRef<"CompanyPayrollRun", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CompanyPayrollRun findUnique
+   */
+  export type CompanyPayrollRunFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyPayrollRun
+     */
+    select?: CompanyPayrollRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyPayrollRun
+     */
+    omit?: CompanyPayrollRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyPayrollRunInclude<ExtArgs> | null
+    /**
+     * Filter, which CompanyPayrollRun to fetch.
+     */
+    where: CompanyPayrollRunWhereUniqueInput
+  }
+
+  /**
+   * CompanyPayrollRun findUniqueOrThrow
+   */
+  export type CompanyPayrollRunFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyPayrollRun
+     */
+    select?: CompanyPayrollRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyPayrollRun
+     */
+    omit?: CompanyPayrollRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyPayrollRunInclude<ExtArgs> | null
+    /**
+     * Filter, which CompanyPayrollRun to fetch.
+     */
+    where: CompanyPayrollRunWhereUniqueInput
+  }
+
+  /**
+   * CompanyPayrollRun findFirst
+   */
+  export type CompanyPayrollRunFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyPayrollRun
+     */
+    select?: CompanyPayrollRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyPayrollRun
+     */
+    omit?: CompanyPayrollRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyPayrollRunInclude<ExtArgs> | null
+    /**
+     * Filter, which CompanyPayrollRun to fetch.
+     */
+    where?: CompanyPayrollRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CompanyPayrollRuns to fetch.
+     */
+    orderBy?: CompanyPayrollRunOrderByWithRelationInput | CompanyPayrollRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CompanyPayrollRuns.
+     */
+    cursor?: CompanyPayrollRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CompanyPayrollRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CompanyPayrollRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CompanyPayrollRuns.
+     */
+    distinct?: CompanyPayrollRunScalarFieldEnum | CompanyPayrollRunScalarFieldEnum[]
+  }
+
+  /**
+   * CompanyPayrollRun findFirstOrThrow
+   */
+  export type CompanyPayrollRunFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyPayrollRun
+     */
+    select?: CompanyPayrollRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyPayrollRun
+     */
+    omit?: CompanyPayrollRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyPayrollRunInclude<ExtArgs> | null
+    /**
+     * Filter, which CompanyPayrollRun to fetch.
+     */
+    where?: CompanyPayrollRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CompanyPayrollRuns to fetch.
+     */
+    orderBy?: CompanyPayrollRunOrderByWithRelationInput | CompanyPayrollRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CompanyPayrollRuns.
+     */
+    cursor?: CompanyPayrollRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CompanyPayrollRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CompanyPayrollRuns.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CompanyPayrollRuns.
+     */
+    distinct?: CompanyPayrollRunScalarFieldEnum | CompanyPayrollRunScalarFieldEnum[]
+  }
+
+  /**
+   * CompanyPayrollRun findMany
+   */
+  export type CompanyPayrollRunFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyPayrollRun
+     */
+    select?: CompanyPayrollRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyPayrollRun
+     */
+    omit?: CompanyPayrollRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyPayrollRunInclude<ExtArgs> | null
+    /**
+     * Filter, which CompanyPayrollRuns to fetch.
+     */
+    where?: CompanyPayrollRunWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CompanyPayrollRuns to fetch.
+     */
+    orderBy?: CompanyPayrollRunOrderByWithRelationInput | CompanyPayrollRunOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CompanyPayrollRuns.
+     */
+    cursor?: CompanyPayrollRunWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CompanyPayrollRuns from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CompanyPayrollRuns.
+     */
+    skip?: number
+    distinct?: CompanyPayrollRunScalarFieldEnum | CompanyPayrollRunScalarFieldEnum[]
+  }
+
+  /**
+   * CompanyPayrollRun create
+   */
+  export type CompanyPayrollRunCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyPayrollRun
+     */
+    select?: CompanyPayrollRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyPayrollRun
+     */
+    omit?: CompanyPayrollRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyPayrollRunInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CompanyPayrollRun.
+     */
+    data: XOR<CompanyPayrollRunCreateInput, CompanyPayrollRunUncheckedCreateInput>
+  }
+
+  /**
+   * CompanyPayrollRun createMany
+   */
+  export type CompanyPayrollRunCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CompanyPayrollRuns.
+     */
+    data: CompanyPayrollRunCreateManyInput | CompanyPayrollRunCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CompanyPayrollRun createManyAndReturn
+   */
+  export type CompanyPayrollRunCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyPayrollRun
+     */
+    select?: CompanyPayrollRunSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyPayrollRun
+     */
+    omit?: CompanyPayrollRunOmit<ExtArgs> | null
+    /**
+     * The data used to create many CompanyPayrollRuns.
+     */
+    data: CompanyPayrollRunCreateManyInput | CompanyPayrollRunCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyPayrollRunIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CompanyPayrollRun update
+   */
+  export type CompanyPayrollRunUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyPayrollRun
+     */
+    select?: CompanyPayrollRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyPayrollRun
+     */
+    omit?: CompanyPayrollRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyPayrollRunInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CompanyPayrollRun.
+     */
+    data: XOR<CompanyPayrollRunUpdateInput, CompanyPayrollRunUncheckedUpdateInput>
+    /**
+     * Choose, which CompanyPayrollRun to update.
+     */
+    where: CompanyPayrollRunWhereUniqueInput
+  }
+
+  /**
+   * CompanyPayrollRun updateMany
+   */
+  export type CompanyPayrollRunUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CompanyPayrollRuns.
+     */
+    data: XOR<CompanyPayrollRunUpdateManyMutationInput, CompanyPayrollRunUncheckedUpdateManyInput>
+    /**
+     * Filter which CompanyPayrollRuns to update
+     */
+    where?: CompanyPayrollRunWhereInput
+    /**
+     * Limit how many CompanyPayrollRuns to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CompanyPayrollRun updateManyAndReturn
+   */
+  export type CompanyPayrollRunUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyPayrollRun
+     */
+    select?: CompanyPayrollRunSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyPayrollRun
+     */
+    omit?: CompanyPayrollRunOmit<ExtArgs> | null
+    /**
+     * The data used to update CompanyPayrollRuns.
+     */
+    data: XOR<CompanyPayrollRunUpdateManyMutationInput, CompanyPayrollRunUncheckedUpdateManyInput>
+    /**
+     * Filter which CompanyPayrollRuns to update
+     */
+    where?: CompanyPayrollRunWhereInput
+    /**
+     * Limit how many CompanyPayrollRuns to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyPayrollRunIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CompanyPayrollRun upsert
+   */
+  export type CompanyPayrollRunUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyPayrollRun
+     */
+    select?: CompanyPayrollRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyPayrollRun
+     */
+    omit?: CompanyPayrollRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyPayrollRunInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CompanyPayrollRun to update in case it exists.
+     */
+    where: CompanyPayrollRunWhereUniqueInput
+    /**
+     * In case the CompanyPayrollRun found by the `where` argument doesn't exist, create a new CompanyPayrollRun with this data.
+     */
+    create: XOR<CompanyPayrollRunCreateInput, CompanyPayrollRunUncheckedCreateInput>
+    /**
+     * In case the CompanyPayrollRun was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CompanyPayrollRunUpdateInput, CompanyPayrollRunUncheckedUpdateInput>
+  }
+
+  /**
+   * CompanyPayrollRun delete
+   */
+  export type CompanyPayrollRunDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyPayrollRun
+     */
+    select?: CompanyPayrollRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyPayrollRun
+     */
+    omit?: CompanyPayrollRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyPayrollRunInclude<ExtArgs> | null
+    /**
+     * Filter which CompanyPayrollRun to delete.
+     */
+    where: CompanyPayrollRunWhereUniqueInput
+  }
+
+  /**
+   * CompanyPayrollRun deleteMany
+   */
+  export type CompanyPayrollRunDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CompanyPayrollRuns to delete
+     */
+    where?: CompanyPayrollRunWhereInput
+    /**
+     * Limit how many CompanyPayrollRuns to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CompanyPayrollRun without action
+   */
+  export type CompanyPayrollRunDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyPayrollRun
+     */
+    select?: CompanyPayrollRunSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyPayrollRun
+     */
+    omit?: CompanyPayrollRunOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyPayrollRunInclude<ExtArgs> | null
   }
 
 
@@ -49973,7 +54182,8 @@ export namespace Prisma {
     manifestId: 'manifestId',
     invoicedAt: 'invoicedAt',
     receiptReconciled: 'receiptReconciled',
-    receiptReconciledAt: 'receiptReconciledAt'
+    receiptReconciledAt: 'receiptReconciledAt',
+    csFlag: 'csFlag'
   };
 
   export type PackageScalarFieldEnum = (typeof PackageScalarFieldEnum)[keyof typeof PackageScalarFieldEnum]
@@ -50113,6 +54323,10 @@ export namespace Prisma {
     customerId: 'customerId',
     recordedById: 'recordedById',
     paymentDate: 'paymentDate',
+    paymentType: 'paymentType',
+    receiptData: 'receiptData',
+    receiptMimeType: 'receiptMimeType',
+    receiptFileName: 'receiptFileName',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -50142,6 +54356,9 @@ export namespace Prisma {
     payee: 'payee',
     paymentMethod: 'paymentMethod',
     attachmentUrl: 'attachmentUrl',
+    attachmentData: 'attachmentData',
+    attachmentMimeType: 'attachmentMimeType',
+    attachmentFileName: 'attachmentFileName',
     packageId: 'packageId',
     riderId: 'riderId',
     vehicleId: 'vehicleId',
@@ -50203,6 +54420,8 @@ export namespace Prisma {
     invoicePaymentTermsDays: 'invoicePaymentTermsDays',
     invoiceFooterNote: 'invoiceFooterNote',
     smsEnabled: 'smsEnabled',
+    notificationRules: 'notificationRules',
+    communicationTemplates: 'communicationTemplates',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -50305,6 +54524,19 @@ export namespace Prisma {
   };
 
   export type InvoicePaymentScalarFieldEnum = (typeof InvoicePaymentScalarFieldEnum)[keyof typeof InvoicePaymentScalarFieldEnum]
+
+
+  export const InvoicePaymentProofScalarFieldEnum: {
+    id: 'id',
+    invoiceId: 'invoiceId',
+    fileName: 'fileName',
+    mimeType: 'mimeType',
+    fileData: 'fileData',
+    uploadedById: 'uploadedById',
+    uploadedAt: 'uploadedAt'
+  };
+
+  export type InvoicePaymentProofScalarFieldEnum = (typeof InvoicePaymentProofScalarFieldEnum)[keyof typeof InvoicePaymentProofScalarFieldEnum]
 
 
   export const CODRemittanceScalarFieldEnum: {
@@ -50428,12 +54660,63 @@ export namespace Prisma {
     state: 'state',
     contactName: 'contactName',
     contactPhone: 'contactPhone',
+    instructions: 'instructions',
     isDefault: 'isDefault',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type CustomerPickupLocationScalarFieldEnum = (typeof CustomerPickupLocationScalarFieldEnum)[keyof typeof CustomerPickupLocationScalarFieldEnum]
+
+
+  export const EmployeeScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    email: 'email',
+    phone: 'phone',
+    role: 'role',
+    department: 'department',
+    employmentType: 'employmentType',
+    basicSalary: 'basicSalary',
+    housingAllowance: 'housingAllowance',
+    transportAllowance: 'transportAllowance',
+    ratePerDelivery: 'ratePerDelivery',
+    bankName: 'bankName',
+    accountNumber: 'accountNumber',
+    accountHolderName: 'accountHolderName',
+    pensionPin: 'pensionPin',
+    additions: 'additions',
+    isActive: 'isActive',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type EmployeeScalarFieldEnum = (typeof EmployeeScalarFieldEnum)[keyof typeof EmployeeScalarFieldEnum]
+
+
+  export const CompanyPayrollRunScalarFieldEnum: {
+    id: 'id',
+    employeeId: 'employeeId',
+    period: 'period',
+    deliveries: 'deliveries',
+    basicPay: 'basicPay',
+    housingAllowance: 'housingAllowance',
+    transportAllowance: 'transportAllowance',
+    bonus: 'bonus',
+    additions: 'additions',
+    additionsTotal: 'additionsTotal',
+    grossPay: 'grossPay',
+    taxPAYE: 'taxPAYE',
+    pension: 'pension',
+    nhf: 'nhf',
+    netPay: 'netPay',
+    status: 'status',
+    paidAt: 'paidAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type CompanyPayrollRunScalarFieldEnum = (typeof CompanyPayrollRunScalarFieldEnum)[keyof typeof CompanyPayrollRunScalarFieldEnum]
 
 
   export const CustomerPricingOverrideScalarFieldEnum: {
@@ -50456,6 +54739,13 @@ export namespace Prisma {
   };
 
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
   export const NullableJsonNullValueInput: {
@@ -50770,6 +55060,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Bytes'
+   */
+  export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
+    
+
+
+  /**
+   * Reference to a field of type 'Bytes[]'
+   */
+  export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
+    
+
+
+  /**
    * Reference to a field of type 'ExpenseCategory'
    */
   export type EnumExpenseCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ExpenseCategory'>
@@ -50784,20 +55088,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'AuditAction'
-   */
-  export type EnumAuditActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuditAction'>
-    
-
-
-  /**
-   * Reference to a field of type 'AuditAction[]'
-   */
-  export type ListEnumAuditActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuditAction[]'>
-    
-
-
-  /**
    * Reference to a field of type 'Json'
    */
   export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -50808,6 +55098,20 @@ export namespace Prisma {
    * Reference to a field of type 'QueryMode'
    */
   export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'AuditAction'
+   */
+  export type EnumAuditActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuditAction'>
+    
+
+
+  /**
+   * Reference to a field of type 'AuditAction[]'
+   */
+  export type ListEnumAuditActionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AuditAction[]'>
     
 
 
@@ -50926,6 +55230,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestListRelationFilter
     invoicesCreated?: InvoiceListRelationFilter
     invoicePaymentsRecorded?: InvoicePaymentListRelationFilter
+    invoiceProofsUploaded?: InvoicePaymentProofListRelationFilter
     codRemittancesConfirmed?: CODRemittanceListRelationFilter
     interactions?: CustomerInteractionListRelationFilter
     escalationsRaised?: EscalationListRelationFilter
@@ -50967,6 +55272,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestOrderByRelationAggregateInput
     invoicesCreated?: InvoiceOrderByRelationAggregateInput
     invoicePaymentsRecorded?: InvoicePaymentOrderByRelationAggregateInput
+    invoiceProofsUploaded?: InvoicePaymentProofOrderByRelationAggregateInput
     codRemittancesConfirmed?: CODRemittanceOrderByRelationAggregateInput
     interactions?: CustomerInteractionOrderByRelationAggregateInput
     escalationsRaised?: EscalationOrderByRelationAggregateInput
@@ -51011,6 +55317,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestListRelationFilter
     invoicesCreated?: InvoiceListRelationFilter
     invoicePaymentsRecorded?: InvoicePaymentListRelationFilter
+    invoiceProofsUploaded?: InvoicePaymentProofListRelationFilter
     codRemittancesConfirmed?: CODRemittanceListRelationFilter
     interactions?: CustomerInteractionListRelationFilter
     escalationsRaised?: EscalationListRelationFilter
@@ -51613,6 +55920,7 @@ export namespace Prisma {
     invoicedAt?: DateTimeNullableFilter<"Package"> | Date | string | null
     receiptReconciled?: BoolFilter<"Package"> | boolean
     receiptReconciledAt?: DateTimeNullableFilter<"Package"> | Date | string | null
+    csFlag?: BoolFilter<"Package"> | boolean
     sender?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
     recipient?: XOR<RecipientScalarRelationFilter, RecipientWhereInput>
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -51672,6 +55980,7 @@ export namespace Prisma {
     invoicedAt?: SortOrderInput | SortOrder
     receiptReconciled?: SortOrder
     receiptReconciledAt?: SortOrderInput | SortOrder
+    csFlag?: SortOrder
     sender?: CustomerOrderByWithRelationInput
     recipient?: RecipientOrderByWithRelationInput
     createdBy?: UserOrderByWithRelationInput
@@ -51734,6 +56043,7 @@ export namespace Prisma {
     invoicedAt?: DateTimeNullableFilter<"Package"> | Date | string | null
     receiptReconciled?: BoolFilter<"Package"> | boolean
     receiptReconciledAt?: DateTimeNullableFilter<"Package"> | Date | string | null
+    csFlag?: BoolFilter<"Package"> | boolean
     sender?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
     recipient?: XOR<RecipientScalarRelationFilter, RecipientWhereInput>
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -51793,6 +56103,7 @@ export namespace Prisma {
     invoicedAt?: SortOrderInput | SortOrder
     receiptReconciled?: SortOrder
     receiptReconciledAt?: SortOrderInput | SortOrder
+    csFlag?: SortOrder
     _count?: PackageCountOrderByAggregateInput
     _avg?: PackageAvgOrderByAggregateInput
     _max?: PackageMaxOrderByAggregateInput
@@ -51844,6 +56155,7 @@ export namespace Prisma {
     invoicedAt?: DateTimeNullableWithAggregatesFilter<"Package"> | Date | string | null
     receiptReconciled?: BoolWithAggregatesFilter<"Package"> | boolean
     receiptReconciledAt?: DateTimeNullableWithAggregatesFilter<"Package"> | Date | string | null
+    csFlag?: BoolWithAggregatesFilter<"Package"> | boolean
   }
 
   export type CustomerOrderWhereInput = {
@@ -52530,6 +56842,10 @@ export namespace Prisma {
     customerId?: StringNullableFilter<"Payment"> | string | null
     recordedById?: StringFilter<"Payment"> | string
     paymentDate?: DateTimeFilter<"Payment"> | Date | string
+    paymentType?: StringFilter<"Payment"> | string
+    receiptData?: BytesNullableFilter<"Payment"> | Bytes | null
+    receiptMimeType?: StringNullableFilter<"Payment"> | string | null
+    receiptFileName?: StringNullableFilter<"Payment"> | string | null
     createdAt?: DateTimeFilter<"Payment"> | Date | string
     updatedAt?: DateTimeFilter<"Payment"> | Date | string
     package?: XOR<PackageNullableScalarRelationFilter, PackageWhereInput> | null
@@ -52550,6 +56866,10 @@ export namespace Prisma {
     customerId?: SortOrderInput | SortOrder
     recordedById?: SortOrder
     paymentDate?: SortOrder
+    paymentType?: SortOrder
+    receiptData?: SortOrderInput | SortOrder
+    receiptMimeType?: SortOrderInput | SortOrder
+    receiptFileName?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     package?: PackageOrderByWithRelationInput
@@ -52573,6 +56893,10 @@ export namespace Prisma {
     customerId?: StringNullableFilter<"Payment"> | string | null
     recordedById?: StringFilter<"Payment"> | string
     paymentDate?: DateTimeFilter<"Payment"> | Date | string
+    paymentType?: StringFilter<"Payment"> | string
+    receiptData?: BytesNullableFilter<"Payment"> | Bytes | null
+    receiptMimeType?: StringNullableFilter<"Payment"> | string | null
+    receiptFileName?: StringNullableFilter<"Payment"> | string | null
     createdAt?: DateTimeFilter<"Payment"> | Date | string
     updatedAt?: DateTimeFilter<"Payment"> | Date | string
     package?: XOR<PackageNullableScalarRelationFilter, PackageWhereInput> | null
@@ -52593,6 +56917,10 @@ export namespace Prisma {
     customerId?: SortOrderInput | SortOrder
     recordedById?: SortOrder
     paymentDate?: SortOrder
+    paymentType?: SortOrder
+    receiptData?: SortOrderInput | SortOrder
+    receiptMimeType?: SortOrderInput | SortOrder
+    receiptFileName?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: PaymentCountOrderByAggregateInput
@@ -52617,6 +56945,10 @@ export namespace Prisma {
     customerId?: StringNullableWithAggregatesFilter<"Payment"> | string | null
     recordedById?: StringWithAggregatesFilter<"Payment"> | string
     paymentDate?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
+    paymentType?: StringWithAggregatesFilter<"Payment"> | string
+    receiptData?: BytesNullableWithAggregatesFilter<"Payment"> | Bytes | null
+    receiptMimeType?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    receiptFileName?: StringNullableWithAggregatesFilter<"Payment"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Payment"> | Date | string
   }
@@ -52700,6 +57032,9 @@ export namespace Prisma {
     payee?: StringNullableFilter<"Expense"> | string | null
     paymentMethod?: EnumPaymentMethodNullableFilter<"Expense"> | $Enums.PaymentMethod | null
     attachmentUrl?: StringNullableFilter<"Expense"> | string | null
+    attachmentData?: BytesNullableFilter<"Expense"> | Bytes | null
+    attachmentMimeType?: StringNullableFilter<"Expense"> | string | null
+    attachmentFileName?: StringNullableFilter<"Expense"> | string | null
     packageId?: StringNullableFilter<"Expense"> | string | null
     riderId?: StringNullableFilter<"Expense"> | string | null
     vehicleId?: StringNullableFilter<"Expense"> | string | null
@@ -52727,6 +57062,9 @@ export namespace Prisma {
     payee?: SortOrderInput | SortOrder
     paymentMethod?: SortOrderInput | SortOrder
     attachmentUrl?: SortOrderInput | SortOrder
+    attachmentData?: SortOrderInput | SortOrder
+    attachmentMimeType?: SortOrderInput | SortOrder
+    attachmentFileName?: SortOrderInput | SortOrder
     packageId?: SortOrderInput | SortOrder
     riderId?: SortOrderInput | SortOrder
     vehicleId?: SortOrderInput | SortOrder
@@ -52757,6 +57095,9 @@ export namespace Prisma {
     payee?: StringNullableFilter<"Expense"> | string | null
     paymentMethod?: EnumPaymentMethodNullableFilter<"Expense"> | $Enums.PaymentMethod | null
     attachmentUrl?: StringNullableFilter<"Expense"> | string | null
+    attachmentData?: BytesNullableFilter<"Expense"> | Bytes | null
+    attachmentMimeType?: StringNullableFilter<"Expense"> | string | null
+    attachmentFileName?: StringNullableFilter<"Expense"> | string | null
     packageId?: StringNullableFilter<"Expense"> | string | null
     riderId?: StringNullableFilter<"Expense"> | string | null
     vehicleId?: StringNullableFilter<"Expense"> | string | null
@@ -52784,6 +57125,9 @@ export namespace Prisma {
     payee?: SortOrderInput | SortOrder
     paymentMethod?: SortOrderInput | SortOrder
     attachmentUrl?: SortOrderInput | SortOrder
+    attachmentData?: SortOrderInput | SortOrder
+    attachmentMimeType?: SortOrderInput | SortOrder
+    attachmentFileName?: SortOrderInput | SortOrder
     packageId?: SortOrderInput | SortOrder
     riderId?: SortOrderInput | SortOrder
     vehicleId?: SortOrderInput | SortOrder
@@ -52814,6 +57158,9 @@ export namespace Prisma {
     payee?: StringNullableWithAggregatesFilter<"Expense"> | string | null
     paymentMethod?: EnumPaymentMethodNullableWithAggregatesFilter<"Expense"> | $Enums.PaymentMethod | null
     attachmentUrl?: StringNullableWithAggregatesFilter<"Expense"> | string | null
+    attachmentData?: BytesNullableWithAggregatesFilter<"Expense"> | Bytes | null
+    attachmentMimeType?: StringNullableWithAggregatesFilter<"Expense"> | string | null
+    attachmentFileName?: StringNullableWithAggregatesFilter<"Expense"> | string | null
     packageId?: StringNullableWithAggregatesFilter<"Expense"> | string | null
     riderId?: StringNullableWithAggregatesFilter<"Expense"> | string | null
     vehicleId?: StringNullableWithAggregatesFilter<"Expense"> | string | null
@@ -52973,6 +57320,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: IntFilter<"SystemSettings"> | number
     invoiceFooterNote?: StringNullableFilter<"SystemSettings"> | string | null
     smsEnabled?: BoolFilter<"SystemSettings"> | boolean
+    notificationRules?: JsonFilter<"SystemSettings">
+    communicationTemplates?: JsonNullableFilter<"SystemSettings">
     createdAt?: DateTimeFilter<"SystemSettings"> | Date | string
     updatedAt?: DateTimeFilter<"SystemSettings"> | Date | string
     zones?: ZoneListRelationFilter
@@ -52999,6 +57348,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: SortOrder
     invoiceFooterNote?: SortOrderInput | SortOrder
     smsEnabled?: SortOrder
+    notificationRules?: SortOrder
+    communicationTemplates?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     zones?: ZoneOrderByRelationAggregateInput
@@ -53028,6 +57379,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: IntFilter<"SystemSettings"> | number
     invoiceFooterNote?: StringNullableFilter<"SystemSettings"> | string | null
     smsEnabled?: BoolFilter<"SystemSettings"> | boolean
+    notificationRules?: JsonFilter<"SystemSettings">
+    communicationTemplates?: JsonNullableFilter<"SystemSettings">
     createdAt?: DateTimeFilter<"SystemSettings"> | Date | string
     updatedAt?: DateTimeFilter<"SystemSettings"> | Date | string
     zones?: ZoneListRelationFilter
@@ -53054,6 +57407,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: SortOrder
     invoiceFooterNote?: SortOrderInput | SortOrder
     smsEnabled?: SortOrder
+    notificationRules?: SortOrder
+    communicationTemplates?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: SystemSettingsCountOrderByAggregateInput
@@ -53087,6 +57442,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: IntWithAggregatesFilter<"SystemSettings"> | number
     invoiceFooterNote?: StringNullableWithAggregatesFilter<"SystemSettings"> | string | null
     smsEnabled?: BoolWithAggregatesFilter<"SystemSettings"> | boolean
+    notificationRules?: JsonWithAggregatesFilter<"SystemSettings">
+    communicationTemplates?: JsonNullableWithAggregatesFilter<"SystemSettings">
     createdAt?: DateTimeWithAggregatesFilter<"SystemSettings"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"SystemSettings"> | Date | string
   }
@@ -53353,6 +57710,7 @@ export namespace Prisma {
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     lineItems?: InvoiceLineItemListRelationFilter
     payments?: InvoicePaymentListRelationFilter
+    paymentProofs?: InvoicePaymentProofListRelationFilter
   }
 
   export type InvoiceOrderByWithRelationInput = {
@@ -53377,6 +57735,7 @@ export namespace Prisma {
     createdBy?: UserOrderByWithRelationInput
     lineItems?: InvoiceLineItemOrderByRelationAggregateInput
     payments?: InvoicePaymentOrderByRelationAggregateInput
+    paymentProofs?: InvoicePaymentProofOrderByRelationAggregateInput
   }
 
   export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
@@ -53404,6 +57763,7 @@ export namespace Prisma {
     createdBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     lineItems?: InvoiceLineItemListRelationFilter
     payments?: InvoicePaymentListRelationFilter
+    paymentProofs?: InvoicePaymentProofListRelationFilter
   }, "id" | "invoiceNumber">
 
   export type InvoiceOrderByWithAggregationInput = {
@@ -53612,6 +57972,74 @@ export namespace Prisma {
     recordedById?: StringWithAggregatesFilter<"InvoicePayment"> | string
     recordedAt?: DateTimeWithAggregatesFilter<"InvoicePayment"> | Date | string
     createdAt?: DateTimeWithAggregatesFilter<"InvoicePayment"> | Date | string
+  }
+
+  export type InvoicePaymentProofWhereInput = {
+    AND?: InvoicePaymentProofWhereInput | InvoicePaymentProofWhereInput[]
+    OR?: InvoicePaymentProofWhereInput[]
+    NOT?: InvoicePaymentProofWhereInput | InvoicePaymentProofWhereInput[]
+    id?: StringFilter<"InvoicePaymentProof"> | string
+    invoiceId?: StringFilter<"InvoicePaymentProof"> | string
+    fileName?: StringFilter<"InvoicePaymentProof"> | string
+    mimeType?: StringFilter<"InvoicePaymentProof"> | string
+    fileData?: BytesFilter<"InvoicePaymentProof"> | Bytes
+    uploadedById?: StringFilter<"InvoicePaymentProof"> | string
+    uploadedAt?: DateTimeFilter<"InvoicePaymentProof"> | Date | string
+    invoice?: XOR<InvoiceScalarRelationFilter, InvoiceWhereInput>
+    uploadedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type InvoicePaymentProofOrderByWithRelationInput = {
+    id?: SortOrder
+    invoiceId?: SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    fileData?: SortOrder
+    uploadedById?: SortOrder
+    uploadedAt?: SortOrder
+    invoice?: InvoiceOrderByWithRelationInput
+    uploadedBy?: UserOrderByWithRelationInput
+  }
+
+  export type InvoicePaymentProofWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: InvoicePaymentProofWhereInput | InvoicePaymentProofWhereInput[]
+    OR?: InvoicePaymentProofWhereInput[]
+    NOT?: InvoicePaymentProofWhereInput | InvoicePaymentProofWhereInput[]
+    invoiceId?: StringFilter<"InvoicePaymentProof"> | string
+    fileName?: StringFilter<"InvoicePaymentProof"> | string
+    mimeType?: StringFilter<"InvoicePaymentProof"> | string
+    fileData?: BytesFilter<"InvoicePaymentProof"> | Bytes
+    uploadedById?: StringFilter<"InvoicePaymentProof"> | string
+    uploadedAt?: DateTimeFilter<"InvoicePaymentProof"> | Date | string
+    invoice?: XOR<InvoiceScalarRelationFilter, InvoiceWhereInput>
+    uploadedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type InvoicePaymentProofOrderByWithAggregationInput = {
+    id?: SortOrder
+    invoiceId?: SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    fileData?: SortOrder
+    uploadedById?: SortOrder
+    uploadedAt?: SortOrder
+    _count?: InvoicePaymentProofCountOrderByAggregateInput
+    _max?: InvoicePaymentProofMaxOrderByAggregateInput
+    _min?: InvoicePaymentProofMinOrderByAggregateInput
+  }
+
+  export type InvoicePaymentProofScalarWhereWithAggregatesInput = {
+    AND?: InvoicePaymentProofScalarWhereWithAggregatesInput | InvoicePaymentProofScalarWhereWithAggregatesInput[]
+    OR?: InvoicePaymentProofScalarWhereWithAggregatesInput[]
+    NOT?: InvoicePaymentProofScalarWhereWithAggregatesInput | InvoicePaymentProofScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"InvoicePaymentProof"> | string
+    invoiceId?: StringWithAggregatesFilter<"InvoicePaymentProof"> | string
+    fileName?: StringWithAggregatesFilter<"InvoicePaymentProof"> | string
+    mimeType?: StringWithAggregatesFilter<"InvoicePaymentProof"> | string
+    fileData?: BytesWithAggregatesFilter<"InvoicePaymentProof"> | Bytes
+    uploadedById?: StringWithAggregatesFilter<"InvoicePaymentProof"> | string
+    uploadedAt?: DateTimeWithAggregatesFilter<"InvoicePaymentProof"> | Date | string
   }
 
   export type CODRemittanceWhereInput = {
@@ -54227,6 +58655,7 @@ export namespace Prisma {
     state?: StringNullableFilter<"CustomerPickupLocation"> | string | null
     contactName?: StringNullableFilter<"CustomerPickupLocation"> | string | null
     contactPhone?: StringNullableFilter<"CustomerPickupLocation"> | string | null
+    instructions?: StringNullableFilter<"CustomerPickupLocation"> | string | null
     isDefault?: BoolFilter<"CustomerPickupLocation"> | boolean
     createdAt?: DateTimeFilter<"CustomerPickupLocation"> | Date | string
     updatedAt?: DateTimeFilter<"CustomerPickupLocation"> | Date | string
@@ -54243,6 +58672,7 @@ export namespace Prisma {
     state?: SortOrderInput | SortOrder
     contactName?: SortOrderInput | SortOrder
     contactPhone?: SortOrderInput | SortOrder
+    instructions?: SortOrderInput | SortOrder
     isDefault?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -54262,6 +58692,7 @@ export namespace Prisma {
     state?: StringNullableFilter<"CustomerPickupLocation"> | string | null
     contactName?: StringNullableFilter<"CustomerPickupLocation"> | string | null
     contactPhone?: StringNullableFilter<"CustomerPickupLocation"> | string | null
+    instructions?: StringNullableFilter<"CustomerPickupLocation"> | string | null
     isDefault?: BoolFilter<"CustomerPickupLocation"> | boolean
     createdAt?: DateTimeFilter<"CustomerPickupLocation"> | Date | string
     updatedAt?: DateTimeFilter<"CustomerPickupLocation"> | Date | string
@@ -54278,6 +58709,7 @@ export namespace Prisma {
     state?: SortOrderInput | SortOrder
     contactName?: SortOrderInput | SortOrder
     contactPhone?: SortOrderInput | SortOrder
+    instructions?: SortOrderInput | SortOrder
     isDefault?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -54298,9 +58730,265 @@ export namespace Prisma {
     state?: StringNullableWithAggregatesFilter<"CustomerPickupLocation"> | string | null
     contactName?: StringNullableWithAggregatesFilter<"CustomerPickupLocation"> | string | null
     contactPhone?: StringNullableWithAggregatesFilter<"CustomerPickupLocation"> | string | null
+    instructions?: StringNullableWithAggregatesFilter<"CustomerPickupLocation"> | string | null
     isDefault?: BoolWithAggregatesFilter<"CustomerPickupLocation"> | boolean
     createdAt?: DateTimeWithAggregatesFilter<"CustomerPickupLocation"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"CustomerPickupLocation"> | Date | string
+  }
+
+  export type EmployeeWhereInput = {
+    AND?: EmployeeWhereInput | EmployeeWhereInput[]
+    OR?: EmployeeWhereInput[]
+    NOT?: EmployeeWhereInput | EmployeeWhereInput[]
+    id?: StringFilter<"Employee"> | string
+    name?: StringFilter<"Employee"> | string
+    email?: StringFilter<"Employee"> | string
+    phone?: StringNullableFilter<"Employee"> | string | null
+    role?: StringFilter<"Employee"> | string
+    department?: StringFilter<"Employee"> | string
+    employmentType?: StringFilter<"Employee"> | string
+    basicSalary?: DecimalFilter<"Employee"> | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFilter<"Employee"> | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFilter<"Employee"> | Decimal | DecimalJsLike | number | string
+    ratePerDelivery?: DecimalFilter<"Employee"> | Decimal | DecimalJsLike | number | string
+    bankName?: StringNullableFilter<"Employee"> | string | null
+    accountNumber?: StringNullableFilter<"Employee"> | string | null
+    accountHolderName?: StringNullableFilter<"Employee"> | string | null
+    pensionPin?: StringNullableFilter<"Employee"> | string | null
+    additions?: JsonFilter<"Employee">
+    isActive?: BoolFilter<"Employee"> | boolean
+    createdAt?: DateTimeFilter<"Employee"> | Date | string
+    updatedAt?: DateTimeFilter<"Employee"> | Date | string
+    payrollRuns?: CompanyPayrollRunListRelationFilter
+  }
+
+  export type EmployeeOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    phone?: SortOrderInput | SortOrder
+    role?: SortOrder
+    department?: SortOrder
+    employmentType?: SortOrder
+    basicSalary?: SortOrder
+    housingAllowance?: SortOrder
+    transportAllowance?: SortOrder
+    ratePerDelivery?: SortOrder
+    bankName?: SortOrderInput | SortOrder
+    accountNumber?: SortOrderInput | SortOrder
+    accountHolderName?: SortOrderInput | SortOrder
+    pensionPin?: SortOrderInput | SortOrder
+    additions?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    payrollRuns?: CompanyPayrollRunOrderByRelationAggregateInput
+  }
+
+  export type EmployeeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    email?: string
+    AND?: EmployeeWhereInput | EmployeeWhereInput[]
+    OR?: EmployeeWhereInput[]
+    NOT?: EmployeeWhereInput | EmployeeWhereInput[]
+    name?: StringFilter<"Employee"> | string
+    phone?: StringNullableFilter<"Employee"> | string | null
+    role?: StringFilter<"Employee"> | string
+    department?: StringFilter<"Employee"> | string
+    employmentType?: StringFilter<"Employee"> | string
+    basicSalary?: DecimalFilter<"Employee"> | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFilter<"Employee"> | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFilter<"Employee"> | Decimal | DecimalJsLike | number | string
+    ratePerDelivery?: DecimalFilter<"Employee"> | Decimal | DecimalJsLike | number | string
+    bankName?: StringNullableFilter<"Employee"> | string | null
+    accountNumber?: StringNullableFilter<"Employee"> | string | null
+    accountHolderName?: StringNullableFilter<"Employee"> | string | null
+    pensionPin?: StringNullableFilter<"Employee"> | string | null
+    additions?: JsonFilter<"Employee">
+    isActive?: BoolFilter<"Employee"> | boolean
+    createdAt?: DateTimeFilter<"Employee"> | Date | string
+    updatedAt?: DateTimeFilter<"Employee"> | Date | string
+    payrollRuns?: CompanyPayrollRunListRelationFilter
+  }, "id" | "email">
+
+  export type EmployeeOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    phone?: SortOrderInput | SortOrder
+    role?: SortOrder
+    department?: SortOrder
+    employmentType?: SortOrder
+    basicSalary?: SortOrder
+    housingAllowance?: SortOrder
+    transportAllowance?: SortOrder
+    ratePerDelivery?: SortOrder
+    bankName?: SortOrderInput | SortOrder
+    accountNumber?: SortOrderInput | SortOrder
+    accountHolderName?: SortOrderInput | SortOrder
+    pensionPin?: SortOrderInput | SortOrder
+    additions?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: EmployeeCountOrderByAggregateInput
+    _avg?: EmployeeAvgOrderByAggregateInput
+    _max?: EmployeeMaxOrderByAggregateInput
+    _min?: EmployeeMinOrderByAggregateInput
+    _sum?: EmployeeSumOrderByAggregateInput
+  }
+
+  export type EmployeeScalarWhereWithAggregatesInput = {
+    AND?: EmployeeScalarWhereWithAggregatesInput | EmployeeScalarWhereWithAggregatesInput[]
+    OR?: EmployeeScalarWhereWithAggregatesInput[]
+    NOT?: EmployeeScalarWhereWithAggregatesInput | EmployeeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"Employee"> | string
+    name?: StringWithAggregatesFilter<"Employee"> | string
+    email?: StringWithAggregatesFilter<"Employee"> | string
+    phone?: StringNullableWithAggregatesFilter<"Employee"> | string | null
+    role?: StringWithAggregatesFilter<"Employee"> | string
+    department?: StringWithAggregatesFilter<"Employee"> | string
+    employmentType?: StringWithAggregatesFilter<"Employee"> | string
+    basicSalary?: DecimalWithAggregatesFilter<"Employee"> | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalWithAggregatesFilter<"Employee"> | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalWithAggregatesFilter<"Employee"> | Decimal | DecimalJsLike | number | string
+    ratePerDelivery?: DecimalWithAggregatesFilter<"Employee"> | Decimal | DecimalJsLike | number | string
+    bankName?: StringNullableWithAggregatesFilter<"Employee"> | string | null
+    accountNumber?: StringNullableWithAggregatesFilter<"Employee"> | string | null
+    accountHolderName?: StringNullableWithAggregatesFilter<"Employee"> | string | null
+    pensionPin?: StringNullableWithAggregatesFilter<"Employee"> | string | null
+    additions?: JsonWithAggregatesFilter<"Employee">
+    isActive?: BoolWithAggregatesFilter<"Employee"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"Employee"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"Employee"> | Date | string
+  }
+
+  export type CompanyPayrollRunWhereInput = {
+    AND?: CompanyPayrollRunWhereInput | CompanyPayrollRunWhereInput[]
+    OR?: CompanyPayrollRunWhereInput[]
+    NOT?: CompanyPayrollRunWhereInput | CompanyPayrollRunWhereInput[]
+    id?: StringFilter<"CompanyPayrollRun"> | string
+    employeeId?: StringFilter<"CompanyPayrollRun"> | string
+    period?: StringFilter<"CompanyPayrollRun"> | string
+    deliveries?: IntFilter<"CompanyPayrollRun"> | number
+    basicPay?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    bonus?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    additions?: JsonFilter<"CompanyPayrollRun">
+    additionsTotal?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    grossPay?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    taxPAYE?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    pension?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    nhf?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    netPay?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    status?: StringFilter<"CompanyPayrollRun"> | string
+    paidAt?: DateTimeNullableFilter<"CompanyPayrollRun"> | Date | string | null
+    createdAt?: DateTimeFilter<"CompanyPayrollRun"> | Date | string
+    updatedAt?: DateTimeFilter<"CompanyPayrollRun"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }
+
+  export type CompanyPayrollRunOrderByWithRelationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    period?: SortOrder
+    deliveries?: SortOrder
+    basicPay?: SortOrder
+    housingAllowance?: SortOrder
+    transportAllowance?: SortOrder
+    bonus?: SortOrder
+    additions?: SortOrder
+    additionsTotal?: SortOrder
+    grossPay?: SortOrder
+    taxPAYE?: SortOrder
+    pension?: SortOrder
+    nhf?: SortOrder
+    netPay?: SortOrder
+    status?: SortOrder
+    paidAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    employee?: EmployeeOrderByWithRelationInput
+  }
+
+  export type CompanyPayrollRunWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    employeeId_period?: CompanyPayrollRunEmployeeIdPeriodCompoundUniqueInput
+    AND?: CompanyPayrollRunWhereInput | CompanyPayrollRunWhereInput[]
+    OR?: CompanyPayrollRunWhereInput[]
+    NOT?: CompanyPayrollRunWhereInput | CompanyPayrollRunWhereInput[]
+    employeeId?: StringFilter<"CompanyPayrollRun"> | string
+    period?: StringFilter<"CompanyPayrollRun"> | string
+    deliveries?: IntFilter<"CompanyPayrollRun"> | number
+    basicPay?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    bonus?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    additions?: JsonFilter<"CompanyPayrollRun">
+    additionsTotal?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    grossPay?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    taxPAYE?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    pension?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    nhf?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    netPay?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    status?: StringFilter<"CompanyPayrollRun"> | string
+    paidAt?: DateTimeNullableFilter<"CompanyPayrollRun"> | Date | string | null
+    createdAt?: DateTimeFilter<"CompanyPayrollRun"> | Date | string
+    updatedAt?: DateTimeFilter<"CompanyPayrollRun"> | Date | string
+    employee?: XOR<EmployeeScalarRelationFilter, EmployeeWhereInput>
+  }, "id" | "employeeId_period">
+
+  export type CompanyPayrollRunOrderByWithAggregationInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    period?: SortOrder
+    deliveries?: SortOrder
+    basicPay?: SortOrder
+    housingAllowance?: SortOrder
+    transportAllowance?: SortOrder
+    bonus?: SortOrder
+    additions?: SortOrder
+    additionsTotal?: SortOrder
+    grossPay?: SortOrder
+    taxPAYE?: SortOrder
+    pension?: SortOrder
+    nhf?: SortOrder
+    netPay?: SortOrder
+    status?: SortOrder
+    paidAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: CompanyPayrollRunCountOrderByAggregateInput
+    _avg?: CompanyPayrollRunAvgOrderByAggregateInput
+    _max?: CompanyPayrollRunMaxOrderByAggregateInput
+    _min?: CompanyPayrollRunMinOrderByAggregateInput
+    _sum?: CompanyPayrollRunSumOrderByAggregateInput
+  }
+
+  export type CompanyPayrollRunScalarWhereWithAggregatesInput = {
+    AND?: CompanyPayrollRunScalarWhereWithAggregatesInput | CompanyPayrollRunScalarWhereWithAggregatesInput[]
+    OR?: CompanyPayrollRunScalarWhereWithAggregatesInput[]
+    NOT?: CompanyPayrollRunScalarWhereWithAggregatesInput | CompanyPayrollRunScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"CompanyPayrollRun"> | string
+    employeeId?: StringWithAggregatesFilter<"CompanyPayrollRun"> | string
+    period?: StringWithAggregatesFilter<"CompanyPayrollRun"> | string
+    deliveries?: IntWithAggregatesFilter<"CompanyPayrollRun"> | number
+    basicPay?: DecimalWithAggregatesFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalWithAggregatesFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalWithAggregatesFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    bonus?: DecimalWithAggregatesFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    additions?: JsonWithAggregatesFilter<"CompanyPayrollRun">
+    additionsTotal?: DecimalWithAggregatesFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    grossPay?: DecimalWithAggregatesFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    taxPAYE?: DecimalWithAggregatesFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    pension?: DecimalWithAggregatesFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    nhf?: DecimalWithAggregatesFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    netPay?: DecimalWithAggregatesFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    status?: StringWithAggregatesFilter<"CompanyPayrollRun"> | string
+    paidAt?: DateTimeNullableWithAggregatesFilter<"CompanyPayrollRun"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"CompanyPayrollRun"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"CompanyPayrollRun"> | Date | string
   }
 
   export type CustomerPricingOverrideWhereInput = {
@@ -54399,6 +59087,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -54440,6 +59129,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -54479,6 +59169,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -54520,6 +59211,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -55206,6 +59898,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
@@ -55265,6 +59958,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
@@ -55314,6 +60008,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
@@ -55373,6 +60068,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
@@ -55427,6 +60123,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
   }
 
   export type PackageUpdateManyMutationInput = {
@@ -55465,6 +60162,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PackageUncheckedUpdateManyInput = {
@@ -55508,6 +60206,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type CustomerOrderCreateInput = {
@@ -56204,6 +60903,10 @@ export namespace Prisma {
     reference?: string | null
     notes?: string | null
     paymentDate: Date | string
+    paymentType?: string
+    receiptData?: Bytes | null
+    receiptMimeType?: string | null
+    receiptFileName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     package?: PackageCreateNestedOneWithoutPaymentsInput
@@ -56224,6 +60927,10 @@ export namespace Prisma {
     customerId?: string | null
     recordedById: string
     paymentDate: Date | string
+    paymentType?: string
+    receiptData?: Bytes | null
+    receiptMimeType?: string | null
+    receiptFileName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     corrections?: PaymentCorrectionUncheckedCreateNestedManyWithoutPaymentInput
@@ -56238,6 +60945,10 @@ export namespace Prisma {
     reference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     package?: PackageUpdateOneWithoutPaymentsNestedInput
@@ -56258,6 +60969,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     corrections?: PaymentCorrectionUncheckedUpdateManyWithoutPaymentNestedInput
@@ -56275,6 +60990,10 @@ export namespace Prisma {
     customerId?: string | null
     recordedById: string
     paymentDate: Date | string
+    paymentType?: string
+    receiptData?: Bytes | null
+    receiptMimeType?: string | null
+    receiptFileName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -56288,6 +61007,10 @@ export namespace Prisma {
     reference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -56304,6 +61027,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -56386,6 +61113,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     expenseDate: Date | string
     approvalStatus?: string
     approvedAt?: Date | string | null
@@ -56408,6 +61138,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     packageId?: string | null
     riderId?: string | null
     vehicleId?: string | null
@@ -56430,6 +61163,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     expenseDate?: DateTimeFieldUpdateOperationsInput | Date | string
     approvalStatus?: StringFieldUpdateOperationsInput | string
     approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -56452,6 +61188,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     riderId?: NullableStringFieldUpdateOperationsInput | string | null
     vehicleId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -56474,6 +61213,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     packageId?: string | null
     riderId?: string | null
     vehicleId?: string | null
@@ -56496,6 +61238,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     expenseDate?: DateTimeFieldUpdateOperationsInput | Date | string
     approvalStatus?: StringFieldUpdateOperationsInput | string
     approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -56513,6 +61258,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     riderId?: NullableStringFieldUpdateOperationsInput | string | null
     vehicleId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -56671,6 +61419,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: number
     invoiceFooterNote?: string | null
     smsEnabled?: boolean
+    notificationRules?: JsonNullValueInput | InputJsonValue
+    communicationTemplates?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     zones?: ZoneCreateNestedManyWithoutSettingsInput
@@ -56697,6 +61447,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: number
     invoiceFooterNote?: string | null
     smsEnabled?: boolean
+    notificationRules?: JsonNullValueInput | InputJsonValue
+    communicationTemplates?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
     zones?: ZoneUncheckedCreateNestedManyWithoutSettingsInput
@@ -56723,6 +61475,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: IntFieldUpdateOperationsInput | number
     invoiceFooterNote?: NullableStringFieldUpdateOperationsInput | string | null
     smsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    notificationRules?: JsonNullValueInput | InputJsonValue
+    communicationTemplates?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     zones?: ZoneUpdateManyWithoutSettingsNestedInput
@@ -56749,6 +61503,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: IntFieldUpdateOperationsInput | number
     invoiceFooterNote?: NullableStringFieldUpdateOperationsInput | string | null
     smsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    notificationRules?: JsonNullValueInput | InputJsonValue
+    communicationTemplates?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     zones?: ZoneUncheckedUpdateManyWithoutSettingsNestedInput
@@ -56775,6 +61531,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: number
     invoiceFooterNote?: string | null
     smsEnabled?: boolean
+    notificationRules?: JsonNullValueInput | InputJsonValue
+    communicationTemplates?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -56800,6 +61558,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: IntFieldUpdateOperationsInput | number
     invoiceFooterNote?: NullableStringFieldUpdateOperationsInput | string | null
     smsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    notificationRules?: JsonNullValueInput | InputJsonValue
+    communicationTemplates?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -56825,6 +61585,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: IntFieldUpdateOperationsInput | number
     invoiceFooterNote?: NullableStringFieldUpdateOperationsInput | string | null
     smsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    notificationRules?: JsonNullValueInput | InputJsonValue
+    communicationTemplates?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -57102,6 +61864,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutInvoicesCreatedInput
     lineItems?: InvoiceLineItemCreateNestedManyWithoutInvoiceInput
     payments?: InvoicePaymentCreateNestedManyWithoutInvoiceInput
+    paymentProofs?: InvoicePaymentProofCreateNestedManyWithoutInvoiceInput
   }
 
   export type InvoiceUncheckedCreateInput = {
@@ -57124,6 +61887,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     lineItems?: InvoiceLineItemUncheckedCreateNestedManyWithoutInvoiceInput
     payments?: InvoicePaymentUncheckedCreateNestedManyWithoutInvoiceInput
+    paymentProofs?: InvoicePaymentProofUncheckedCreateNestedManyWithoutInvoiceInput
   }
 
   export type InvoiceUpdateInput = {
@@ -57146,6 +61910,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutInvoicesCreatedNestedInput
     lineItems?: InvoiceLineItemUpdateManyWithoutInvoiceNestedInput
     payments?: InvoicePaymentUpdateManyWithoutInvoiceNestedInput
+    paymentProofs?: InvoicePaymentProofUpdateManyWithoutInvoiceNestedInput
   }
 
   export type InvoiceUncheckedUpdateInput = {
@@ -57168,6 +61933,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lineItems?: InvoiceLineItemUncheckedUpdateManyWithoutInvoiceNestedInput
     payments?: InvoicePaymentUncheckedUpdateManyWithoutInvoiceNestedInput
+    paymentProofs?: InvoicePaymentProofUncheckedUpdateManyWithoutInvoiceNestedInput
   }
 
   export type InvoiceCreateManyInput = {
@@ -57390,6 +62156,74 @@ export namespace Prisma {
     recordedById?: StringFieldUpdateOperationsInput | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoicePaymentProofCreateInput = {
+    id: string
+    fileName: string
+    mimeType: string
+    fileData: Bytes
+    uploadedAt?: Date | string
+    invoice: InvoiceCreateNestedOneWithoutPaymentProofsInput
+    uploadedBy: UserCreateNestedOneWithoutInvoiceProofsUploadedInput
+  }
+
+  export type InvoicePaymentProofUncheckedCreateInput = {
+    id: string
+    invoiceId: string
+    fileName: string
+    mimeType: string
+    fileData: Bytes
+    uploadedById: string
+    uploadedAt?: Date | string
+  }
+
+  export type InvoicePaymentProofUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileData?: BytesFieldUpdateOperationsInput | Bytes
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoice?: InvoiceUpdateOneRequiredWithoutPaymentProofsNestedInput
+    uploadedBy?: UserUpdateOneRequiredWithoutInvoiceProofsUploadedNestedInput
+  }
+
+  export type InvoicePaymentProofUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceId?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileData?: BytesFieldUpdateOperationsInput | Bytes
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoicePaymentProofCreateManyInput = {
+    id: string
+    invoiceId: string
+    fileName: string
+    mimeType: string
+    fileData: Bytes
+    uploadedById: string
+    uploadedAt?: Date | string
+  }
+
+  export type InvoicePaymentProofUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileData?: BytesFieldUpdateOperationsInput | Bytes
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoicePaymentProofUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceId?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileData?: BytesFieldUpdateOperationsInput | Bytes
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CODRemittanceCreateInput = {
@@ -58024,6 +62858,7 @@ export namespace Prisma {
     state?: string | null
     contactName?: string | null
     contactPhone?: string | null
+    instructions?: string | null
     isDefault?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -58040,6 +62875,7 @@ export namespace Prisma {
     state?: string | null
     contactName?: string | null
     contactPhone?: string | null
+    instructions?: string | null
     isDefault?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -58054,6 +62890,7 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     contactName?: NullableStringFieldUpdateOperationsInput | string | null
     contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     isDefault?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58070,6 +62907,7 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     contactName?: NullableStringFieldUpdateOperationsInput | string | null
     contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     isDefault?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58085,6 +62923,7 @@ export namespace Prisma {
     state?: string | null
     contactName?: string | null
     contactPhone?: string | null
+    instructions?: string | null
     isDefault?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -58098,6 +62937,7 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     contactName?: NullableStringFieldUpdateOperationsInput | string | null
     contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     isDefault?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -58112,7 +62952,319 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     contactName?: NullableStringFieldUpdateOperationsInput | string | null
     contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     isDefault?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmployeeCreateInput = {
+    id: string
+    name: string
+    email: string
+    phone?: string | null
+    role: string
+    department: string
+    employmentType: string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    housingAllowance?: Decimal | DecimalJsLike | number | string
+    transportAllowance?: Decimal | DecimalJsLike | number | string
+    ratePerDelivery?: Decimal | DecimalJsLike | number | string
+    bankName?: string | null
+    accountNumber?: string | null
+    accountHolderName?: string | null
+    pensionPin?: string | null
+    additions?: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    payrollRuns?: CompanyPayrollRunCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUncheckedCreateInput = {
+    id: string
+    name: string
+    email: string
+    phone?: string | null
+    role: string
+    department: string
+    employmentType: string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    housingAllowance?: Decimal | DecimalJsLike | number | string
+    transportAllowance?: Decimal | DecimalJsLike | number | string
+    ratePerDelivery?: Decimal | DecimalJsLike | number | string
+    bankName?: string | null
+    accountNumber?: string | null
+    accountHolderName?: string | null
+    pensionPin?: string | null
+    additions?: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    payrollRuns?: CompanyPayrollRunUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type EmployeeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    department?: StringFieldUpdateOperationsInput | string
+    employmentType?: StringFieldUpdateOperationsInput | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ratePerDelivery?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    accountHolderName?: NullableStringFieldUpdateOperationsInput | string | null
+    pensionPin?: NullableStringFieldUpdateOperationsInput | string | null
+    additions?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payrollRuns?: CompanyPayrollRunUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    department?: StringFieldUpdateOperationsInput | string
+    employmentType?: StringFieldUpdateOperationsInput | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ratePerDelivery?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    accountHolderName?: NullableStringFieldUpdateOperationsInput | string | null
+    pensionPin?: NullableStringFieldUpdateOperationsInput | string | null
+    additions?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payrollRuns?: CompanyPayrollRunUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type EmployeeCreateManyInput = {
+    id: string
+    name: string
+    email: string
+    phone?: string | null
+    role: string
+    department: string
+    employmentType: string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    housingAllowance?: Decimal | DecimalJsLike | number | string
+    transportAllowance?: Decimal | DecimalJsLike | number | string
+    ratePerDelivery?: Decimal | DecimalJsLike | number | string
+    bankName?: string | null
+    accountNumber?: string | null
+    accountHolderName?: string | null
+    pensionPin?: string | null
+    additions?: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type EmployeeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    department?: StringFieldUpdateOperationsInput | string
+    employmentType?: StringFieldUpdateOperationsInput | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ratePerDelivery?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    accountHolderName?: NullableStringFieldUpdateOperationsInput | string | null
+    pensionPin?: NullableStringFieldUpdateOperationsInput | string | null
+    additions?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmployeeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    department?: StringFieldUpdateOperationsInput | string
+    employmentType?: StringFieldUpdateOperationsInput | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ratePerDelivery?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    accountHolderName?: NullableStringFieldUpdateOperationsInput | string | null
+    pensionPin?: NullableStringFieldUpdateOperationsInput | string | null
+    additions?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompanyPayrollRunCreateInput = {
+    id: string
+    period: string
+    deliveries?: number
+    basicPay: Decimal | DecimalJsLike | number | string
+    housingAllowance: Decimal | DecimalJsLike | number | string
+    transportAllowance: Decimal | DecimalJsLike | number | string
+    bonus?: Decimal | DecimalJsLike | number | string
+    additions?: JsonNullValueInput | InputJsonValue
+    additionsTotal?: Decimal | DecimalJsLike | number | string
+    grossPay: Decimal | DecimalJsLike | number | string
+    taxPAYE: Decimal | DecimalJsLike | number | string
+    pension: Decimal | DecimalJsLike | number | string
+    nhf: Decimal | DecimalJsLike | number | string
+    netPay: Decimal | DecimalJsLike | number | string
+    status?: string
+    paidAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employee: EmployeeCreateNestedOneWithoutPayrollRunsInput
+  }
+
+  export type CompanyPayrollRunUncheckedCreateInput = {
+    id: string
+    employeeId: string
+    period: string
+    deliveries?: number
+    basicPay: Decimal | DecimalJsLike | number | string
+    housingAllowance: Decimal | DecimalJsLike | number | string
+    transportAllowance: Decimal | DecimalJsLike | number | string
+    bonus?: Decimal | DecimalJsLike | number | string
+    additions?: JsonNullValueInput | InputJsonValue
+    additionsTotal?: Decimal | DecimalJsLike | number | string
+    grossPay: Decimal | DecimalJsLike | number | string
+    taxPAYE: Decimal | DecimalJsLike | number | string
+    pension: Decimal | DecimalJsLike | number | string
+    nhf: Decimal | DecimalJsLike | number | string
+    netPay: Decimal | DecimalJsLike | number | string
+    status?: string
+    paidAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CompanyPayrollRunUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    period?: StringFieldUpdateOperationsInput | string
+    deliveries?: IntFieldUpdateOperationsInput | number
+    basicPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additions?: JsonNullValueInput | InputJsonValue
+    additionsTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxPAYE?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pension?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nhf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    netPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: StringFieldUpdateOperationsInput | string
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: EmployeeUpdateOneRequiredWithoutPayrollRunsNestedInput
+  }
+
+  export type CompanyPayrollRunUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    period?: StringFieldUpdateOperationsInput | string
+    deliveries?: IntFieldUpdateOperationsInput | number
+    basicPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additions?: JsonNullValueInput | InputJsonValue
+    additionsTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxPAYE?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pension?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nhf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    netPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: StringFieldUpdateOperationsInput | string
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompanyPayrollRunCreateManyInput = {
+    id: string
+    employeeId: string
+    period: string
+    deliveries?: number
+    basicPay: Decimal | DecimalJsLike | number | string
+    housingAllowance: Decimal | DecimalJsLike | number | string
+    transportAllowance: Decimal | DecimalJsLike | number | string
+    bonus?: Decimal | DecimalJsLike | number | string
+    additions?: JsonNullValueInput | InputJsonValue
+    additionsTotal?: Decimal | DecimalJsLike | number | string
+    grossPay: Decimal | DecimalJsLike | number | string
+    taxPAYE: Decimal | DecimalJsLike | number | string
+    pension: Decimal | DecimalJsLike | number | string
+    nhf: Decimal | DecimalJsLike | number | string
+    netPay: Decimal | DecimalJsLike | number | string
+    status?: string
+    paidAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CompanyPayrollRunUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    period?: StringFieldUpdateOperationsInput | string
+    deliveries?: IntFieldUpdateOperationsInput | number
+    basicPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additions?: JsonNullValueInput | InputJsonValue
+    additionsTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxPAYE?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pension?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nhf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    netPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: StringFieldUpdateOperationsInput | string
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompanyPayrollRunUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: StringFieldUpdateOperationsInput | string
+    period?: StringFieldUpdateOperationsInput | string
+    deliveries?: IntFieldUpdateOperationsInput | number
+    basicPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additions?: JsonNullValueInput | InputJsonValue
+    additionsTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxPAYE?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pension?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nhf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    netPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: StringFieldUpdateOperationsInput | string
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -58330,6 +63482,12 @@ export namespace Prisma {
     none?: InvoicePaymentWhereInput
   }
 
+  export type InvoicePaymentProofListRelationFilter = {
+    every?: InvoicePaymentProofWhereInput
+    some?: InvoicePaymentProofWhereInput
+    none?: InvoicePaymentProofWhereInput
+  }
+
   export type CODRemittanceListRelationFilter = {
     every?: CODRemittanceWhereInput
     some?: CODRemittanceWhereInput
@@ -58435,6 +63593,10 @@ export namespace Prisma {
   }
 
   export type InvoicePaymentOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type InvoicePaymentProofOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -59223,6 +64385,7 @@ export namespace Prisma {
     invoicedAt?: SortOrder
     receiptReconciled?: SortOrder
     receiptReconciledAt?: SortOrder
+    csFlag?: SortOrder
   }
 
   export type PackageAvgOrderByAggregateInput = {
@@ -59275,6 +64438,7 @@ export namespace Prisma {
     invoicedAt?: SortOrder
     receiptReconciled?: SortOrder
     receiptReconciledAt?: SortOrder
+    csFlag?: SortOrder
   }
 
   export type PackageMinOrderByAggregateInput = {
@@ -59318,6 +64482,7 @@ export namespace Prisma {
     invoicedAt?: SortOrder
     receiptReconciled?: SortOrder
     receiptReconciledAt?: SortOrder
+    csFlag?: SortOrder
   }
 
   export type PackageSumOrderByAggregateInput = {
@@ -59794,6 +64959,13 @@ export namespace Prisma {
     not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
   }
 
+  export type BytesNullableFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel> | null
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableFilter<$PrismaModel> | Bytes | null
+  }
+
   export type PackageNullableScalarRelationFilter = {
     is?: PackageWhereInput | null
     isNot?: PackageWhereInput | null
@@ -59821,6 +64993,10 @@ export namespace Prisma {
     customerId?: SortOrder
     recordedById?: SortOrder
     paymentDate?: SortOrder
+    paymentType?: SortOrder
+    receiptData?: SortOrder
+    receiptMimeType?: SortOrder
+    receiptFileName?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -59841,6 +65017,10 @@ export namespace Prisma {
     customerId?: SortOrder
     recordedById?: SortOrder
     paymentDate?: SortOrder
+    paymentType?: SortOrder
+    receiptData?: SortOrder
+    receiptMimeType?: SortOrder
+    receiptFileName?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -59857,6 +65037,10 @@ export namespace Prisma {
     customerId?: SortOrder
     recordedById?: SortOrder
     paymentDate?: SortOrder
+    paymentType?: SortOrder
+    receiptData?: SortOrder
+    receiptMimeType?: SortOrder
+    receiptFileName?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -59899,6 +65083,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentStatusFilter<$PrismaModel>
     _max?: NestedEnumPaymentStatusFilter<$PrismaModel>
+  }
+
+  export type BytesNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel> | null
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableWithAggregatesFilter<$PrismaModel> | Bytes | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBytesNullableFilter<$PrismaModel>
+    _max?: NestedBytesNullableFilter<$PrismaModel>
   }
 
   export type PaymentScalarRelationFilter = {
@@ -59974,6 +65168,9 @@ export namespace Prisma {
     payee?: SortOrder
     paymentMethod?: SortOrder
     attachmentUrl?: SortOrder
+    attachmentData?: SortOrder
+    attachmentMimeType?: SortOrder
+    attachmentFileName?: SortOrder
     packageId?: SortOrder
     riderId?: SortOrder
     vehicleId?: SortOrder
@@ -60000,6 +65197,9 @@ export namespace Prisma {
     payee?: SortOrder
     paymentMethod?: SortOrder
     attachmentUrl?: SortOrder
+    attachmentData?: SortOrder
+    attachmentMimeType?: SortOrder
+    attachmentFileName?: SortOrder
     packageId?: SortOrder
     riderId?: SortOrder
     vehicleId?: SortOrder
@@ -60022,6 +65222,9 @@ export namespace Prisma {
     payee?: SortOrder
     paymentMethod?: SortOrder
     attachmentUrl?: SortOrder
+    attachmentData?: SortOrder
+    attachmentMimeType?: SortOrder
+    attachmentFileName?: SortOrder
     packageId?: SortOrder
     riderId?: SortOrder
     vehicleId?: SortOrder
@@ -60120,6 +65323,52 @@ export namespace Prisma {
   export type CustomerAccountAdjustmentSumOrderByAggregateInput = {
     amount?: SortOrder
   }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+  export type JsonNullableFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type ZoneListRelationFilter = {
     every?: ZoneWhereInput
@@ -60152,6 +65401,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: SortOrder
     invoiceFooterNote?: SortOrder
     smsEnabled?: SortOrder
+    notificationRules?: SortOrder
+    communicationTemplates?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -60228,6 +65479,58 @@ export namespace Prisma {
     maxPackagesPerRider?: SortOrder
     maintenanceReviewDays?: SortOrder
     invoicePaymentTermsDays?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedJsonNullableFilter<$PrismaModel>
+    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type StringNullableListFilter<$PrismaModel = never> = {
@@ -60361,29 +65664,6 @@ export namespace Prisma {
     notIn?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
     not?: NestedEnumAuditActionFilter<$PrismaModel> | $Enums.AuditAction
   }
-  export type JsonNullableFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-  }
 
   export type AuditLogCountOrderByAggregateInput = {
     id?: SortOrder
@@ -60428,32 +65708,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAuditActionFilter<$PrismaModel>
     _max?: NestedEnumAuditActionFilter<$PrismaModel>
-  }
-  export type JsonNullableWithAggregatesFilter<$PrismaModel = never> =
-    | PatchUndefined<
-        Either<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
-        Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>
-      >
-    | OptionalFlat<Omit<Required<JsonNullableWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
-
-  export type JsonNullableWithAggregatesFilterBase<$PrismaModel = never> = {
-    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    path?: string[]
-    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
-    string_contains?: string | StringFieldRefInput<$PrismaModel>
-    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
-    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
-    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
-    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
-    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedJsonNullableFilter<$PrismaModel>
-    _max?: NestedJsonNullableFilter<$PrismaModel>
   }
 
   export type EnumInvoiceStatusFilter<$PrismaModel = never> = {
@@ -60642,6 +65896,53 @@ export namespace Prisma {
 
   export type InvoicePaymentSumOrderByAggregateInput = {
     amount?: SortOrder
+  }
+
+  export type BytesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesFilter<$PrismaModel> | Bytes
+  }
+
+  export type InvoicePaymentProofCountOrderByAggregateInput = {
+    id?: SortOrder
+    invoiceId?: SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    fileData?: SortOrder
+    uploadedById?: SortOrder
+    uploadedAt?: SortOrder
+  }
+
+  export type InvoicePaymentProofMaxOrderByAggregateInput = {
+    id?: SortOrder
+    invoiceId?: SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    fileData?: SortOrder
+    uploadedById?: SortOrder
+    uploadedAt?: SortOrder
+  }
+
+  export type InvoicePaymentProofMinOrderByAggregateInput = {
+    id?: SortOrder
+    invoiceId?: SortOrder
+    fileName?: SortOrder
+    mimeType?: SortOrder
+    fileData?: SortOrder
+    uploadedById?: SortOrder
+    uploadedAt?: SortOrder
+  }
+
+  export type BytesWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesWithAggregatesFilter<$PrismaModel> | Bytes
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBytesFilter<$PrismaModel>
+    _max?: NestedBytesFilter<$PrismaModel>
   }
 
   export type CODRemittanceCountOrderByAggregateInput = {
@@ -61067,6 +66368,7 @@ export namespace Prisma {
     state?: SortOrder
     contactName?: SortOrder
     contactPhone?: SortOrder
+    instructions?: SortOrder
     isDefault?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -61081,6 +66383,7 @@ export namespace Prisma {
     state?: SortOrder
     contactName?: SortOrder
     contactPhone?: SortOrder
+    instructions?: SortOrder
     isDefault?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -61095,9 +66398,200 @@ export namespace Prisma {
     state?: SortOrder
     contactName?: SortOrder
     contactPhone?: SortOrder
+    instructions?: SortOrder
     isDefault?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+  }
+
+  export type CompanyPayrollRunListRelationFilter = {
+    every?: CompanyPayrollRunWhereInput
+    some?: CompanyPayrollRunWhereInput
+    none?: CompanyPayrollRunWhereInput
+  }
+
+  export type CompanyPayrollRunOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type EmployeeCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    role?: SortOrder
+    department?: SortOrder
+    employmentType?: SortOrder
+    basicSalary?: SortOrder
+    housingAllowance?: SortOrder
+    transportAllowance?: SortOrder
+    ratePerDelivery?: SortOrder
+    bankName?: SortOrder
+    accountNumber?: SortOrder
+    accountHolderName?: SortOrder
+    pensionPin?: SortOrder
+    additions?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EmployeeAvgOrderByAggregateInput = {
+    basicSalary?: SortOrder
+    housingAllowance?: SortOrder
+    transportAllowance?: SortOrder
+    ratePerDelivery?: SortOrder
+  }
+
+  export type EmployeeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    role?: SortOrder
+    department?: SortOrder
+    employmentType?: SortOrder
+    basicSalary?: SortOrder
+    housingAllowance?: SortOrder
+    transportAllowance?: SortOrder
+    ratePerDelivery?: SortOrder
+    bankName?: SortOrder
+    accountNumber?: SortOrder
+    accountHolderName?: SortOrder
+    pensionPin?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EmployeeMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    email?: SortOrder
+    phone?: SortOrder
+    role?: SortOrder
+    department?: SortOrder
+    employmentType?: SortOrder
+    basicSalary?: SortOrder
+    housingAllowance?: SortOrder
+    transportAllowance?: SortOrder
+    ratePerDelivery?: SortOrder
+    bankName?: SortOrder
+    accountNumber?: SortOrder
+    accountHolderName?: SortOrder
+    pensionPin?: SortOrder
+    isActive?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type EmployeeSumOrderByAggregateInput = {
+    basicSalary?: SortOrder
+    housingAllowance?: SortOrder
+    transportAllowance?: SortOrder
+    ratePerDelivery?: SortOrder
+  }
+
+  export type EmployeeScalarRelationFilter = {
+    is?: EmployeeWhereInput
+    isNot?: EmployeeWhereInput
+  }
+
+  export type CompanyPayrollRunEmployeeIdPeriodCompoundUniqueInput = {
+    employeeId: string
+    period: string
+  }
+
+  export type CompanyPayrollRunCountOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    period?: SortOrder
+    deliveries?: SortOrder
+    basicPay?: SortOrder
+    housingAllowance?: SortOrder
+    transportAllowance?: SortOrder
+    bonus?: SortOrder
+    additions?: SortOrder
+    additionsTotal?: SortOrder
+    grossPay?: SortOrder
+    taxPAYE?: SortOrder
+    pension?: SortOrder
+    nhf?: SortOrder
+    netPay?: SortOrder
+    status?: SortOrder
+    paidAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CompanyPayrollRunAvgOrderByAggregateInput = {
+    deliveries?: SortOrder
+    basicPay?: SortOrder
+    housingAllowance?: SortOrder
+    transportAllowance?: SortOrder
+    bonus?: SortOrder
+    additionsTotal?: SortOrder
+    grossPay?: SortOrder
+    taxPAYE?: SortOrder
+    pension?: SortOrder
+    nhf?: SortOrder
+    netPay?: SortOrder
+  }
+
+  export type CompanyPayrollRunMaxOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    period?: SortOrder
+    deliveries?: SortOrder
+    basicPay?: SortOrder
+    housingAllowance?: SortOrder
+    transportAllowance?: SortOrder
+    bonus?: SortOrder
+    additionsTotal?: SortOrder
+    grossPay?: SortOrder
+    taxPAYE?: SortOrder
+    pension?: SortOrder
+    nhf?: SortOrder
+    netPay?: SortOrder
+    status?: SortOrder
+    paidAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CompanyPayrollRunMinOrderByAggregateInput = {
+    id?: SortOrder
+    employeeId?: SortOrder
+    period?: SortOrder
+    deliveries?: SortOrder
+    basicPay?: SortOrder
+    housingAllowance?: SortOrder
+    transportAllowance?: SortOrder
+    bonus?: SortOrder
+    additionsTotal?: SortOrder
+    grossPay?: SortOrder
+    taxPAYE?: SortOrder
+    pension?: SortOrder
+    nhf?: SortOrder
+    netPay?: SortOrder
+    status?: SortOrder
+    paidAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type CompanyPayrollRunSumOrderByAggregateInput = {
+    deliveries?: SortOrder
+    basicPay?: SortOrder
+    housingAllowance?: SortOrder
+    transportAllowance?: SortOrder
+    bonus?: SortOrder
+    additionsTotal?: SortOrder
+    grossPay?: SortOrder
+    taxPAYE?: SortOrder
+    pension?: SortOrder
+    nhf?: SortOrder
+    netPay?: SortOrder
   }
 
   export type CustomerPricingOverrideCountOrderByAggregateInput = {
@@ -61226,6 +66720,13 @@ export namespace Prisma {
     connectOrCreate?: InvoicePaymentCreateOrConnectWithoutRecordedByInput | InvoicePaymentCreateOrConnectWithoutRecordedByInput[]
     createMany?: InvoicePaymentCreateManyRecordedByInputEnvelope
     connect?: InvoicePaymentWhereUniqueInput | InvoicePaymentWhereUniqueInput[]
+  }
+
+  export type InvoicePaymentProofCreateNestedManyWithoutUploadedByInput = {
+    create?: XOR<InvoicePaymentProofCreateWithoutUploadedByInput, InvoicePaymentProofUncheckedCreateWithoutUploadedByInput> | InvoicePaymentProofCreateWithoutUploadedByInput[] | InvoicePaymentProofUncheckedCreateWithoutUploadedByInput[]
+    connectOrCreate?: InvoicePaymentProofCreateOrConnectWithoutUploadedByInput | InvoicePaymentProofCreateOrConnectWithoutUploadedByInput[]
+    createMany?: InvoicePaymentProofCreateManyUploadedByInputEnvelope
+    connect?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
   }
 
   export type CODRemittanceCreateNestedManyWithoutConfirmedByInput = {
@@ -61406,6 +66907,13 @@ export namespace Prisma {
     connectOrCreate?: InvoicePaymentCreateOrConnectWithoutRecordedByInput | InvoicePaymentCreateOrConnectWithoutRecordedByInput[]
     createMany?: InvoicePaymentCreateManyRecordedByInputEnvelope
     connect?: InvoicePaymentWhereUniqueInput | InvoicePaymentWhereUniqueInput[]
+  }
+
+  export type InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput = {
+    create?: XOR<InvoicePaymentProofCreateWithoutUploadedByInput, InvoicePaymentProofUncheckedCreateWithoutUploadedByInput> | InvoicePaymentProofCreateWithoutUploadedByInput[] | InvoicePaymentProofUncheckedCreateWithoutUploadedByInput[]
+    connectOrCreate?: InvoicePaymentProofCreateOrConnectWithoutUploadedByInput | InvoicePaymentProofCreateOrConnectWithoutUploadedByInput[]
+    createMany?: InvoicePaymentProofCreateManyUploadedByInputEnvelope
+    connect?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
   }
 
   export type CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput = {
@@ -61685,6 +67193,20 @@ export namespace Prisma {
     update?: InvoicePaymentUpdateWithWhereUniqueWithoutRecordedByInput | InvoicePaymentUpdateWithWhereUniqueWithoutRecordedByInput[]
     updateMany?: InvoicePaymentUpdateManyWithWhereWithoutRecordedByInput | InvoicePaymentUpdateManyWithWhereWithoutRecordedByInput[]
     deleteMany?: InvoicePaymentScalarWhereInput | InvoicePaymentScalarWhereInput[]
+  }
+
+  export type InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput = {
+    create?: XOR<InvoicePaymentProofCreateWithoutUploadedByInput, InvoicePaymentProofUncheckedCreateWithoutUploadedByInput> | InvoicePaymentProofCreateWithoutUploadedByInput[] | InvoicePaymentProofUncheckedCreateWithoutUploadedByInput[]
+    connectOrCreate?: InvoicePaymentProofCreateOrConnectWithoutUploadedByInput | InvoicePaymentProofCreateOrConnectWithoutUploadedByInput[]
+    upsert?: InvoicePaymentProofUpsertWithWhereUniqueWithoutUploadedByInput | InvoicePaymentProofUpsertWithWhereUniqueWithoutUploadedByInput[]
+    createMany?: InvoicePaymentProofCreateManyUploadedByInputEnvelope
+    set?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    disconnect?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    delete?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    connect?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    update?: InvoicePaymentProofUpdateWithWhereUniqueWithoutUploadedByInput | InvoicePaymentProofUpdateWithWhereUniqueWithoutUploadedByInput[]
+    updateMany?: InvoicePaymentProofUpdateManyWithWhereWithoutUploadedByInput | InvoicePaymentProofUpdateManyWithWhereWithoutUploadedByInput[]
+    deleteMany?: InvoicePaymentProofScalarWhereInput | InvoicePaymentProofScalarWhereInput[]
   }
 
   export type CODRemittanceUpdateManyWithoutConfirmedByNestedInput = {
@@ -62041,6 +67563,20 @@ export namespace Prisma {
     update?: InvoicePaymentUpdateWithWhereUniqueWithoutRecordedByInput | InvoicePaymentUpdateWithWhereUniqueWithoutRecordedByInput[]
     updateMany?: InvoicePaymentUpdateManyWithWhereWithoutRecordedByInput | InvoicePaymentUpdateManyWithWhereWithoutRecordedByInput[]
     deleteMany?: InvoicePaymentScalarWhereInput | InvoicePaymentScalarWhereInput[]
+  }
+
+  export type InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput = {
+    create?: XOR<InvoicePaymentProofCreateWithoutUploadedByInput, InvoicePaymentProofUncheckedCreateWithoutUploadedByInput> | InvoicePaymentProofCreateWithoutUploadedByInput[] | InvoicePaymentProofUncheckedCreateWithoutUploadedByInput[]
+    connectOrCreate?: InvoicePaymentProofCreateOrConnectWithoutUploadedByInput | InvoicePaymentProofCreateOrConnectWithoutUploadedByInput[]
+    upsert?: InvoicePaymentProofUpsertWithWhereUniqueWithoutUploadedByInput | InvoicePaymentProofUpsertWithWhereUniqueWithoutUploadedByInput[]
+    createMany?: InvoicePaymentProofCreateManyUploadedByInputEnvelope
+    set?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    disconnect?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    delete?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    connect?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    update?: InvoicePaymentProofUpdateWithWhereUniqueWithoutUploadedByInput | InvoicePaymentProofUpdateWithWhereUniqueWithoutUploadedByInput[]
+    updateMany?: InvoicePaymentProofUpdateManyWithWhereWithoutUploadedByInput | InvoicePaymentProofUpdateManyWithWhereWithoutUploadedByInput[]
+    deleteMany?: InvoicePaymentProofScalarWhereInput | InvoicePaymentProofScalarWhereInput[]
   }
 
   export type CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput = {
@@ -64323,6 +69859,10 @@ export namespace Prisma {
     set?: $Enums.PaymentStatus
   }
 
+  export type NullableBytesFieldUpdateOperationsInput = {
+    set?: Bytes | null
+  }
+
   export type PackageUpdateOneWithoutPaymentsNestedInput = {
     create?: XOR<PackageCreateWithoutPaymentsInput, PackageUncheckedCreateWithoutPaymentsInput>
     connectOrCreate?: PackageCreateOrConnectWithoutPaymentsInput
@@ -64770,6 +70310,13 @@ export namespace Prisma {
     connect?: InvoicePaymentWhereUniqueInput | InvoicePaymentWhereUniqueInput[]
   }
 
+  export type InvoicePaymentProofCreateNestedManyWithoutInvoiceInput = {
+    create?: XOR<InvoicePaymentProofCreateWithoutInvoiceInput, InvoicePaymentProofUncheckedCreateWithoutInvoiceInput> | InvoicePaymentProofCreateWithoutInvoiceInput[] | InvoicePaymentProofUncheckedCreateWithoutInvoiceInput[]
+    connectOrCreate?: InvoicePaymentProofCreateOrConnectWithoutInvoiceInput | InvoicePaymentProofCreateOrConnectWithoutInvoiceInput[]
+    createMany?: InvoicePaymentProofCreateManyInvoiceInputEnvelope
+    connect?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+  }
+
   export type InvoiceLineItemUncheckedCreateNestedManyWithoutInvoiceInput = {
     create?: XOR<InvoiceLineItemCreateWithoutInvoiceInput, InvoiceLineItemUncheckedCreateWithoutInvoiceInput> | InvoiceLineItemCreateWithoutInvoiceInput[] | InvoiceLineItemUncheckedCreateWithoutInvoiceInput[]
     connectOrCreate?: InvoiceLineItemCreateOrConnectWithoutInvoiceInput | InvoiceLineItemCreateOrConnectWithoutInvoiceInput[]
@@ -64782,6 +70329,13 @@ export namespace Prisma {
     connectOrCreate?: InvoicePaymentCreateOrConnectWithoutInvoiceInput | InvoicePaymentCreateOrConnectWithoutInvoiceInput[]
     createMany?: InvoicePaymentCreateManyInvoiceInputEnvelope
     connect?: InvoicePaymentWhereUniqueInput | InvoicePaymentWhereUniqueInput[]
+  }
+
+  export type InvoicePaymentProofUncheckedCreateNestedManyWithoutInvoiceInput = {
+    create?: XOR<InvoicePaymentProofCreateWithoutInvoiceInput, InvoicePaymentProofUncheckedCreateWithoutInvoiceInput> | InvoicePaymentProofCreateWithoutInvoiceInput[] | InvoicePaymentProofUncheckedCreateWithoutInvoiceInput[]
+    connectOrCreate?: InvoicePaymentProofCreateOrConnectWithoutInvoiceInput | InvoicePaymentProofCreateOrConnectWithoutInvoiceInput[]
+    createMany?: InvoicePaymentProofCreateManyInvoiceInputEnvelope
+    connect?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
   }
 
   export type EnumInvoiceStatusFieldUpdateOperationsInput = {
@@ -64832,6 +70386,20 @@ export namespace Prisma {
     deleteMany?: InvoicePaymentScalarWhereInput | InvoicePaymentScalarWhereInput[]
   }
 
+  export type InvoicePaymentProofUpdateManyWithoutInvoiceNestedInput = {
+    create?: XOR<InvoicePaymentProofCreateWithoutInvoiceInput, InvoicePaymentProofUncheckedCreateWithoutInvoiceInput> | InvoicePaymentProofCreateWithoutInvoiceInput[] | InvoicePaymentProofUncheckedCreateWithoutInvoiceInput[]
+    connectOrCreate?: InvoicePaymentProofCreateOrConnectWithoutInvoiceInput | InvoicePaymentProofCreateOrConnectWithoutInvoiceInput[]
+    upsert?: InvoicePaymentProofUpsertWithWhereUniqueWithoutInvoiceInput | InvoicePaymentProofUpsertWithWhereUniqueWithoutInvoiceInput[]
+    createMany?: InvoicePaymentProofCreateManyInvoiceInputEnvelope
+    set?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    disconnect?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    delete?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    connect?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    update?: InvoicePaymentProofUpdateWithWhereUniqueWithoutInvoiceInput | InvoicePaymentProofUpdateWithWhereUniqueWithoutInvoiceInput[]
+    updateMany?: InvoicePaymentProofUpdateManyWithWhereWithoutInvoiceInput | InvoicePaymentProofUpdateManyWithWhereWithoutInvoiceInput[]
+    deleteMany?: InvoicePaymentProofScalarWhereInput | InvoicePaymentProofScalarWhereInput[]
+  }
+
   export type InvoiceLineItemUncheckedUpdateManyWithoutInvoiceNestedInput = {
     create?: XOR<InvoiceLineItemCreateWithoutInvoiceInput, InvoiceLineItemUncheckedCreateWithoutInvoiceInput> | InvoiceLineItemCreateWithoutInvoiceInput[] | InvoiceLineItemUncheckedCreateWithoutInvoiceInput[]
     connectOrCreate?: InvoiceLineItemCreateOrConnectWithoutInvoiceInput | InvoiceLineItemCreateOrConnectWithoutInvoiceInput[]
@@ -64858,6 +70426,20 @@ export namespace Prisma {
     update?: InvoicePaymentUpdateWithWhereUniqueWithoutInvoiceInput | InvoicePaymentUpdateWithWhereUniqueWithoutInvoiceInput[]
     updateMany?: InvoicePaymentUpdateManyWithWhereWithoutInvoiceInput | InvoicePaymentUpdateManyWithWhereWithoutInvoiceInput[]
     deleteMany?: InvoicePaymentScalarWhereInput | InvoicePaymentScalarWhereInput[]
+  }
+
+  export type InvoicePaymentProofUncheckedUpdateManyWithoutInvoiceNestedInput = {
+    create?: XOR<InvoicePaymentProofCreateWithoutInvoiceInput, InvoicePaymentProofUncheckedCreateWithoutInvoiceInput> | InvoicePaymentProofCreateWithoutInvoiceInput[] | InvoicePaymentProofUncheckedCreateWithoutInvoiceInput[]
+    connectOrCreate?: InvoicePaymentProofCreateOrConnectWithoutInvoiceInput | InvoicePaymentProofCreateOrConnectWithoutInvoiceInput[]
+    upsert?: InvoicePaymentProofUpsertWithWhereUniqueWithoutInvoiceInput | InvoicePaymentProofUpsertWithWhereUniqueWithoutInvoiceInput[]
+    createMany?: InvoicePaymentProofCreateManyInvoiceInputEnvelope
+    set?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    disconnect?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    delete?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    connect?: InvoicePaymentProofWhereUniqueInput | InvoicePaymentProofWhereUniqueInput[]
+    update?: InvoicePaymentProofUpdateWithWhereUniqueWithoutInvoiceInput | InvoicePaymentProofUpdateWithWhereUniqueWithoutInvoiceInput[]
+    updateMany?: InvoicePaymentProofUpdateManyWithWhereWithoutInvoiceInput | InvoicePaymentProofUpdateManyWithWhereWithoutInvoiceInput[]
+    deleteMany?: InvoicePaymentProofScalarWhereInput | InvoicePaymentProofScalarWhereInput[]
   }
 
   export type InvoiceCreateNestedOneWithoutLineItemsInput = {
@@ -64916,6 +70498,38 @@ export namespace Prisma {
     upsert?: UserUpsertWithoutInvoicePaymentsRecordedInput
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutInvoicePaymentsRecordedInput, UserUpdateWithoutInvoicePaymentsRecordedInput>, UserUncheckedUpdateWithoutInvoicePaymentsRecordedInput>
+  }
+
+  export type InvoiceCreateNestedOneWithoutPaymentProofsInput = {
+    create?: XOR<InvoiceCreateWithoutPaymentProofsInput, InvoiceUncheckedCreateWithoutPaymentProofsInput>
+    connectOrCreate?: InvoiceCreateOrConnectWithoutPaymentProofsInput
+    connect?: InvoiceWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutInvoiceProofsUploadedInput = {
+    create?: XOR<UserCreateWithoutInvoiceProofsUploadedInput, UserUncheckedCreateWithoutInvoiceProofsUploadedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInvoiceProofsUploadedInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type BytesFieldUpdateOperationsInput = {
+    set?: Bytes
+  }
+
+  export type InvoiceUpdateOneRequiredWithoutPaymentProofsNestedInput = {
+    create?: XOR<InvoiceCreateWithoutPaymentProofsInput, InvoiceUncheckedCreateWithoutPaymentProofsInput>
+    connectOrCreate?: InvoiceCreateOrConnectWithoutPaymentProofsInput
+    upsert?: InvoiceUpsertWithoutPaymentProofsInput
+    connect?: InvoiceWhereUniqueInput
+    update?: XOR<XOR<InvoiceUpdateToOneWithWhereWithoutPaymentProofsInput, InvoiceUpdateWithoutPaymentProofsInput>, InvoiceUncheckedUpdateWithoutPaymentProofsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutInvoiceProofsUploadedNestedInput = {
+    create?: XOR<UserCreateWithoutInvoiceProofsUploadedInput, UserUncheckedCreateWithoutInvoiceProofsUploadedInput>
+    connectOrCreate?: UserCreateOrConnectWithoutInvoiceProofsUploadedInput
+    upsert?: UserUpsertWithoutInvoiceProofsUploadedInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutInvoiceProofsUploadedInput, UserUpdateWithoutInvoiceProofsUploadedInput>, UserUncheckedUpdateWithoutInvoiceProofsUploadedInput>
   }
 
   export type RiderCreateNestedOneWithoutCodRemittancesInput = {
@@ -65282,6 +70896,62 @@ export namespace Prisma {
     update?: CustomerOrderUpdateWithWhereUniqueWithoutPickupLocationInput | CustomerOrderUpdateWithWhereUniqueWithoutPickupLocationInput[]
     updateMany?: CustomerOrderUpdateManyWithWhereWithoutPickupLocationInput | CustomerOrderUpdateManyWithWhereWithoutPickupLocationInput[]
     deleteMany?: CustomerOrderScalarWhereInput | CustomerOrderScalarWhereInput[]
+  }
+
+  export type CompanyPayrollRunCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<CompanyPayrollRunCreateWithoutEmployeeInput, CompanyPayrollRunUncheckedCreateWithoutEmployeeInput> | CompanyPayrollRunCreateWithoutEmployeeInput[] | CompanyPayrollRunUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: CompanyPayrollRunCreateOrConnectWithoutEmployeeInput | CompanyPayrollRunCreateOrConnectWithoutEmployeeInput[]
+    createMany?: CompanyPayrollRunCreateManyEmployeeInputEnvelope
+    connect?: CompanyPayrollRunWhereUniqueInput | CompanyPayrollRunWhereUniqueInput[]
+  }
+
+  export type CompanyPayrollRunUncheckedCreateNestedManyWithoutEmployeeInput = {
+    create?: XOR<CompanyPayrollRunCreateWithoutEmployeeInput, CompanyPayrollRunUncheckedCreateWithoutEmployeeInput> | CompanyPayrollRunCreateWithoutEmployeeInput[] | CompanyPayrollRunUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: CompanyPayrollRunCreateOrConnectWithoutEmployeeInput | CompanyPayrollRunCreateOrConnectWithoutEmployeeInput[]
+    createMany?: CompanyPayrollRunCreateManyEmployeeInputEnvelope
+    connect?: CompanyPayrollRunWhereUniqueInput | CompanyPayrollRunWhereUniqueInput[]
+  }
+
+  export type CompanyPayrollRunUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<CompanyPayrollRunCreateWithoutEmployeeInput, CompanyPayrollRunUncheckedCreateWithoutEmployeeInput> | CompanyPayrollRunCreateWithoutEmployeeInput[] | CompanyPayrollRunUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: CompanyPayrollRunCreateOrConnectWithoutEmployeeInput | CompanyPayrollRunCreateOrConnectWithoutEmployeeInput[]
+    upsert?: CompanyPayrollRunUpsertWithWhereUniqueWithoutEmployeeInput | CompanyPayrollRunUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: CompanyPayrollRunCreateManyEmployeeInputEnvelope
+    set?: CompanyPayrollRunWhereUniqueInput | CompanyPayrollRunWhereUniqueInput[]
+    disconnect?: CompanyPayrollRunWhereUniqueInput | CompanyPayrollRunWhereUniqueInput[]
+    delete?: CompanyPayrollRunWhereUniqueInput | CompanyPayrollRunWhereUniqueInput[]
+    connect?: CompanyPayrollRunWhereUniqueInput | CompanyPayrollRunWhereUniqueInput[]
+    update?: CompanyPayrollRunUpdateWithWhereUniqueWithoutEmployeeInput | CompanyPayrollRunUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: CompanyPayrollRunUpdateManyWithWhereWithoutEmployeeInput | CompanyPayrollRunUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: CompanyPayrollRunScalarWhereInput | CompanyPayrollRunScalarWhereInput[]
+  }
+
+  export type CompanyPayrollRunUncheckedUpdateManyWithoutEmployeeNestedInput = {
+    create?: XOR<CompanyPayrollRunCreateWithoutEmployeeInput, CompanyPayrollRunUncheckedCreateWithoutEmployeeInput> | CompanyPayrollRunCreateWithoutEmployeeInput[] | CompanyPayrollRunUncheckedCreateWithoutEmployeeInput[]
+    connectOrCreate?: CompanyPayrollRunCreateOrConnectWithoutEmployeeInput | CompanyPayrollRunCreateOrConnectWithoutEmployeeInput[]
+    upsert?: CompanyPayrollRunUpsertWithWhereUniqueWithoutEmployeeInput | CompanyPayrollRunUpsertWithWhereUniqueWithoutEmployeeInput[]
+    createMany?: CompanyPayrollRunCreateManyEmployeeInputEnvelope
+    set?: CompanyPayrollRunWhereUniqueInput | CompanyPayrollRunWhereUniqueInput[]
+    disconnect?: CompanyPayrollRunWhereUniqueInput | CompanyPayrollRunWhereUniqueInput[]
+    delete?: CompanyPayrollRunWhereUniqueInput | CompanyPayrollRunWhereUniqueInput[]
+    connect?: CompanyPayrollRunWhereUniqueInput | CompanyPayrollRunWhereUniqueInput[]
+    update?: CompanyPayrollRunUpdateWithWhereUniqueWithoutEmployeeInput | CompanyPayrollRunUpdateWithWhereUniqueWithoutEmployeeInput[]
+    updateMany?: CompanyPayrollRunUpdateManyWithWhereWithoutEmployeeInput | CompanyPayrollRunUpdateManyWithWhereWithoutEmployeeInput[]
+    deleteMany?: CompanyPayrollRunScalarWhereInput | CompanyPayrollRunScalarWhereInput[]
+  }
+
+  export type EmployeeCreateNestedOneWithoutPayrollRunsInput = {
+    create?: XOR<EmployeeCreateWithoutPayrollRunsInput, EmployeeUncheckedCreateWithoutPayrollRunsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutPayrollRunsInput
+    connect?: EmployeeWhereUniqueInput
+  }
+
+  export type EmployeeUpdateOneRequiredWithoutPayrollRunsNestedInput = {
+    create?: XOR<EmployeeCreateWithoutPayrollRunsInput, EmployeeUncheckedCreateWithoutPayrollRunsInput>
+    connectOrCreate?: EmployeeCreateOrConnectWithoutPayrollRunsInput
+    upsert?: EmployeeUpsertWithoutPayrollRunsInput
+    connect?: EmployeeWhereUniqueInput
+    update?: XOR<XOR<EmployeeUpdateToOneWithWhereWithoutPayrollRunsInput, EmployeeUpdateWithoutPayrollRunsInput>, EmployeeUncheckedUpdateWithoutPayrollRunsInput>
   }
 
   export type CustomerCreateNestedOneWithoutPricingOverrideInput = {
@@ -65787,6 +71457,13 @@ export namespace Prisma {
     not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
   }
 
+  export type NestedBytesNullableFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel> | null
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableFilter<$PrismaModel> | Bytes | null
+  }
+
   export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
@@ -65823,6 +71500,16 @@ export namespace Prisma {
     _max?: NestedEnumPaymentStatusFilter<$PrismaModel>
   }
 
+  export type NestedBytesNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel> | null
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel> | null
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel> | null
+    not?: NestedBytesNullableWithAggregatesFilter<$PrismaModel> | Bytes | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedBytesNullableFilter<$PrismaModel>
+    _max?: NestedBytesNullableFilter<$PrismaModel>
+  }
+
   export type NestedEnumExpenseCategoryFilter<$PrismaModel = never> = {
     equals?: $Enums.ExpenseCategory | EnumExpenseCategoryFieldRefInput<$PrismaModel>
     in?: $Enums.ExpenseCategory[] | ListEnumExpenseCategoryFieldRefInput<$PrismaModel>
@@ -65856,22 +71543,28 @@ export namespace Prisma {
     _min?: NestedEnumPaymentMethodNullableFilter<$PrismaModel>
     _max?: NestedEnumPaymentMethodNullableFilter<$PrismaModel>
   }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
 
-  export type NestedEnumAuditActionFilter<$PrismaModel = never> = {
-    equals?: $Enums.AuditAction | EnumAuditActionFieldRefInput<$PrismaModel>
-    in?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
-    notIn?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
-    not?: NestedEnumAuditActionFilter<$PrismaModel> | $Enums.AuditAction
-  }
-
-  export type NestedEnumAuditActionWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: $Enums.AuditAction | EnumAuditActionFieldRefInput<$PrismaModel>
-    in?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
-    notIn?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
-    not?: NestedEnumAuditActionWithAggregatesFilter<$PrismaModel> | $Enums.AuditAction
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedEnumAuditActionFilter<$PrismaModel>
-    _max?: NestedEnumAuditActionFilter<$PrismaModel>
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
   export type NestedJsonNullableFilter<$PrismaModel = never> =
     | PatchUndefined<
@@ -65897,6 +71590,23 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type NestedEnumAuditActionFilter<$PrismaModel = never> = {
+    equals?: $Enums.AuditAction | EnumAuditActionFieldRefInput<$PrismaModel>
+    in?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
+    not?: NestedEnumAuditActionFilter<$PrismaModel> | $Enums.AuditAction
+  }
+
+  export type NestedEnumAuditActionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.AuditAction | EnumAuditActionFieldRefInput<$PrismaModel>
+    in?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.AuditAction[] | ListEnumAuditActionFieldRefInput<$PrismaModel>
+    not?: NestedEnumAuditActionWithAggregatesFilter<$PrismaModel> | $Enums.AuditAction
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumAuditActionFilter<$PrismaModel>
+    _max?: NestedEnumAuditActionFilter<$PrismaModel>
+  }
+
   export type NestedEnumInvoiceStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.InvoiceStatus | EnumInvoiceStatusFieldRefInput<$PrismaModel>
     in?: $Enums.InvoiceStatus[] | ListEnumInvoiceStatusFieldRefInput<$PrismaModel>
@@ -65912,6 +71622,23 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumInvoiceStatusFilter<$PrismaModel>
     _max?: NestedEnumInvoiceStatusFilter<$PrismaModel>
+  }
+
+  export type NestedBytesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesFilter<$PrismaModel> | Bytes
+  }
+
+  export type NestedBytesWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Bytes | BytesFieldRefInput<$PrismaModel>
+    in?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    notIn?: Bytes[] | ListBytesFieldRefInput<$PrismaModel>
+    not?: NestedBytesWithAggregatesFilter<$PrismaModel> | Bytes
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBytesFilter<$PrismaModel>
+    _max?: NestedBytesFilter<$PrismaModel>
   }
 
   export type NestedEnumInteractionChannelFilter<$PrismaModel = never> = {
@@ -66086,6 +71813,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     statusHistory?: PackageStatusEventCreateNestedManyWithoutPackageInput
@@ -66143,6 +71871,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
@@ -66243,6 +71972,10 @@ export namespace Prisma {
     reference?: string | null
     notes?: string | null
     paymentDate: Date | string
+    paymentType?: string
+    receiptData?: Bytes | null
+    receiptMimeType?: string | null
+    receiptFileName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     package?: PackageCreateNestedOneWithoutPaymentsInput
@@ -66261,6 +71994,10 @@ export namespace Prisma {
     packageId?: string | null
     customerId?: string | null
     paymentDate: Date | string
+    paymentType?: string
+    receiptData?: Bytes | null
+    receiptMimeType?: string | null
+    receiptFileName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     corrections?: PaymentCorrectionUncheckedCreateNestedManyWithoutPaymentInput
@@ -66285,6 +72022,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     expenseDate: Date | string
     approvalStatus?: string
     approvedAt?: Date | string | null
@@ -66306,6 +72046,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     packageId?: string | null
     riderId?: string | null
     vehicleId?: string | null
@@ -66477,6 +72220,7 @@ export namespace Prisma {
     customer: CustomerCreateNestedOneWithoutInvoicesInput
     lineItems?: InvoiceLineItemCreateNestedManyWithoutInvoiceInput
     payments?: InvoicePaymentCreateNestedManyWithoutInvoiceInput
+    paymentProofs?: InvoicePaymentProofCreateNestedManyWithoutInvoiceInput
   }
 
   export type InvoiceUncheckedCreateWithoutCreatedByInput = {
@@ -66498,6 +72242,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     lineItems?: InvoiceLineItemUncheckedCreateNestedManyWithoutInvoiceInput
     payments?: InvoicePaymentUncheckedCreateNestedManyWithoutInvoiceInput
+    paymentProofs?: InvoicePaymentProofUncheckedCreateNestedManyWithoutInvoiceInput
   }
 
   export type InvoiceCreateOrConnectWithoutCreatedByInput = {
@@ -66539,6 +72284,34 @@ export namespace Prisma {
 
   export type InvoicePaymentCreateManyRecordedByInputEnvelope = {
     data: InvoicePaymentCreateManyRecordedByInput | InvoicePaymentCreateManyRecordedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InvoicePaymentProofCreateWithoutUploadedByInput = {
+    id: string
+    fileName: string
+    mimeType: string
+    fileData: Bytes
+    uploadedAt?: Date | string
+    invoice: InvoiceCreateNestedOneWithoutPaymentProofsInput
+  }
+
+  export type InvoicePaymentProofUncheckedCreateWithoutUploadedByInput = {
+    id: string
+    invoiceId: string
+    fileName: string
+    mimeType: string
+    fileData: Bytes
+    uploadedAt?: Date | string
+  }
+
+  export type InvoicePaymentProofCreateOrConnectWithoutUploadedByInput = {
+    where: InvoicePaymentProofWhereUniqueInput
+    create: XOR<InvoicePaymentProofCreateWithoutUploadedByInput, InvoicePaymentProofUncheckedCreateWithoutUploadedByInput>
+  }
+
+  export type InvoicePaymentProofCreateManyUploadedByInputEnvelope = {
+    data: InvoicePaymentProofCreateManyUploadedByInput | InvoicePaymentProofCreateManyUploadedByInput[]
     skipDuplicates?: boolean
   }
 
@@ -66947,6 +72720,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     expenseDate: Date | string
     approvalStatus?: string
     approvedAt?: Date | string | null
@@ -66968,6 +72744,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     packageId?: string | null
     riderId?: string | null
     vehicleId?: string | null
@@ -67196,6 +72975,7 @@ export namespace Prisma {
     invoicedAt?: DateTimeNullableFilter<"Package"> | Date | string | null
     receiptReconciled?: BoolFilter<"Package"> | boolean
     receiptReconciledAt?: DateTimeNullableFilter<"Package"> | Date | string | null
+    csFlag?: BoolFilter<"Package"> | boolean
   }
 
   export type PackageStatusEventUpsertWithWhereUniqueWithoutPerformedByInput = {
@@ -67292,6 +73072,10 @@ export namespace Prisma {
     customerId?: StringNullableFilter<"Payment"> | string | null
     recordedById?: StringFilter<"Payment"> | string
     paymentDate?: DateTimeFilter<"Payment"> | Date | string
+    paymentType?: StringFilter<"Payment"> | string
+    receiptData?: BytesNullableFilter<"Payment"> | Bytes | null
+    receiptMimeType?: StringNullableFilter<"Payment"> | string | null
+    receiptFileName?: StringNullableFilter<"Payment"> | string | null
     createdAt?: DateTimeFilter<"Payment"> | Date | string
     updatedAt?: DateTimeFilter<"Payment"> | Date | string
   }
@@ -67324,6 +73108,9 @@ export namespace Prisma {
     payee?: StringNullableFilter<"Expense"> | string | null
     paymentMethod?: EnumPaymentMethodNullableFilter<"Expense"> | $Enums.PaymentMethod | null
     attachmentUrl?: StringNullableFilter<"Expense"> | string | null
+    attachmentData?: BytesNullableFilter<"Expense"> | Bytes | null
+    attachmentMimeType?: StringNullableFilter<"Expense"> | string | null
+    attachmentFileName?: StringNullableFilter<"Expense"> | string | null
     packageId?: StringNullableFilter<"Expense"> | string | null
     riderId?: StringNullableFilter<"Expense"> | string | null
     vehicleId?: StringNullableFilter<"Expense"> | string | null
@@ -67529,6 +73316,35 @@ export namespace Prisma {
     recordedById?: StringFilter<"InvoicePayment"> | string
     recordedAt?: DateTimeFilter<"InvoicePayment"> | Date | string
     createdAt?: DateTimeFilter<"InvoicePayment"> | Date | string
+  }
+
+  export type InvoicePaymentProofUpsertWithWhereUniqueWithoutUploadedByInput = {
+    where: InvoicePaymentProofWhereUniqueInput
+    update: XOR<InvoicePaymentProofUpdateWithoutUploadedByInput, InvoicePaymentProofUncheckedUpdateWithoutUploadedByInput>
+    create: XOR<InvoicePaymentProofCreateWithoutUploadedByInput, InvoicePaymentProofUncheckedCreateWithoutUploadedByInput>
+  }
+
+  export type InvoicePaymentProofUpdateWithWhereUniqueWithoutUploadedByInput = {
+    where: InvoicePaymentProofWhereUniqueInput
+    data: XOR<InvoicePaymentProofUpdateWithoutUploadedByInput, InvoicePaymentProofUncheckedUpdateWithoutUploadedByInput>
+  }
+
+  export type InvoicePaymentProofUpdateManyWithWhereWithoutUploadedByInput = {
+    where: InvoicePaymentProofScalarWhereInput
+    data: XOR<InvoicePaymentProofUpdateManyMutationInput, InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByInput>
+  }
+
+  export type InvoicePaymentProofScalarWhereInput = {
+    AND?: InvoicePaymentProofScalarWhereInput | InvoicePaymentProofScalarWhereInput[]
+    OR?: InvoicePaymentProofScalarWhereInput[]
+    NOT?: InvoicePaymentProofScalarWhereInput | InvoicePaymentProofScalarWhereInput[]
+    id?: StringFilter<"InvoicePaymentProof"> | string
+    invoiceId?: StringFilter<"InvoicePaymentProof"> | string
+    fileName?: StringFilter<"InvoicePaymentProof"> | string
+    mimeType?: StringFilter<"InvoicePaymentProof"> | string
+    fileData?: BytesFilter<"InvoicePaymentProof"> | Bytes
+    uploadedById?: StringFilter<"InvoicePaymentProof"> | string
+    uploadedAt?: DateTimeFilter<"InvoicePaymentProof"> | Date | string
   }
 
   export type CODRemittanceUpsertWithWhereUniqueWithoutConfirmedByInput = {
@@ -67968,6 +73784,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -68008,6 +73825,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -68062,6 +73880,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -68102,6 +73921,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -68140,6 +73960,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -68180,6 +74001,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -68274,6 +74096,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     expenseDate: Date | string
     approvalStatus?: string
     approvedAt?: Date | string | null
@@ -68295,6 +74120,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     packageId?: string | null
     vehicleId?: string | null
     recordedById: string
@@ -68533,6 +74361,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -68573,6 +74402,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -68831,6 +74661,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     expenseDate: Date | string
     approvalStatus?: string
     approvedAt?: Date | string | null
@@ -68852,6 +74685,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     packageId?: string | null
     riderId?: string | null
     recordedById: string
@@ -69067,6 +74903,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
     statusHistory?: PackageStatusEventCreateNestedManyWithoutPackageInput
@@ -69124,6 +74961,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
@@ -69156,6 +74994,10 @@ export namespace Prisma {
     reference?: string | null
     notes?: string | null
     paymentDate: Date | string
+    paymentType?: string
+    receiptData?: Bytes | null
+    receiptMimeType?: string | null
+    receiptFileName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     package?: PackageCreateNestedOneWithoutPaymentsInput
@@ -69174,6 +75016,10 @@ export namespace Prisma {
     packageId?: string | null
     recordedById: string
     paymentDate: Date | string
+    paymentType?: string
+    receiptData?: Bytes | null
+    receiptMimeType?: string | null
+    receiptFileName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     corrections?: PaymentCorrectionUncheckedCreateNestedManyWithoutPaymentInput
@@ -69208,6 +75054,7 @@ export namespace Prisma {
     createdBy: UserCreateNestedOneWithoutInvoicesCreatedInput
     lineItems?: InvoiceLineItemCreateNestedManyWithoutInvoiceInput
     payments?: InvoicePaymentCreateNestedManyWithoutInvoiceInput
+    paymentProofs?: InvoicePaymentProofCreateNestedManyWithoutInvoiceInput
   }
 
   export type InvoiceUncheckedCreateWithoutCustomerInput = {
@@ -69229,6 +75076,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     lineItems?: InvoiceLineItemUncheckedCreateNestedManyWithoutInvoiceInput
     payments?: InvoicePaymentUncheckedCreateNestedManyWithoutInvoiceInput
+    paymentProofs?: InvoicePaymentProofUncheckedCreateNestedManyWithoutInvoiceInput
   }
 
   export type InvoiceCreateOrConnectWithoutCustomerInput = {
@@ -69321,6 +75169,7 @@ export namespace Prisma {
     state?: string | null
     contactName?: string | null
     contactPhone?: string | null
+    instructions?: string | null
     isDefault?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -69335,6 +75184,7 @@ export namespace Prisma {
     state?: string | null
     contactName?: string | null
     contactPhone?: string | null
+    instructions?: string | null
     isDefault?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -69474,6 +75324,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -69513,6 +75364,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -69674,6 +75526,7 @@ export namespace Prisma {
     state?: StringNullableFilter<"CustomerPickupLocation"> | string | null
     contactName?: StringNullableFilter<"CustomerPickupLocation"> | string | null
     contactPhone?: StringNullableFilter<"CustomerPickupLocation"> | string | null
+    instructions?: StringNullableFilter<"CustomerPickupLocation"> | string | null
     isDefault?: BoolFilter<"CustomerPickupLocation"> | boolean
     createdAt?: DateTimeFilter<"CustomerPickupLocation"> | Date | string
     updatedAt?: DateTimeFilter<"CustomerPickupLocation"> | Date | string
@@ -69828,6 +75681,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
     statusHistory?: PackageStatusEventCreateNestedManyWithoutPackageInput
@@ -69885,6 +75739,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
@@ -70035,6 +75890,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -70075,6 +75931,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -70231,6 +76088,10 @@ export namespace Prisma {
     reference?: string | null
     notes?: string | null
     paymentDate: Date | string
+    paymentType?: string
+    receiptData?: Bytes | null
+    receiptMimeType?: string | null
+    receiptFileName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     customer?: CustomerCreateNestedOneWithoutPaymentsInput
@@ -70249,6 +76110,10 @@ export namespace Prisma {
     customerId?: string | null
     recordedById: string
     paymentDate: Date | string
+    paymentType?: string
+    receiptData?: Bytes | null
+    receiptMimeType?: string | null
+    receiptFileName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     corrections?: PaymentCorrectionUncheckedCreateNestedManyWithoutPaymentInput
@@ -70273,6 +76138,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     expenseDate: Date | string
     approvalStatus?: string
     approvedAt?: Date | string | null
@@ -70294,6 +76162,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     riderId?: string | null
     vehicleId?: string | null
     recordedById: string
@@ -70683,6 +76554,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -70723,6 +76595,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -71136,6 +77009,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -71176,6 +77050,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -71203,6 +77078,7 @@ export namespace Prisma {
     state?: string | null
     contactName?: string | null
     contactPhone?: string | null
+    instructions?: string | null
     isDefault?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -71218,6 +77094,7 @@ export namespace Prisma {
     state?: string | null
     contactName?: string | null
     contactPhone?: string | null
+    instructions?: string | null
     isDefault?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -71252,6 +77129,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -71292,6 +77170,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -71335,6 +77214,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -71375,6 +77255,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -71430,6 +77311,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
@@ -71487,6 +77369,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
@@ -71612,6 +77495,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -71652,6 +77536,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -71685,6 +77570,7 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     contactName?: NullableStringFieldUpdateOperationsInput | string | null
     contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     isDefault?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -71700,6 +77586,7 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     contactName?: NullableStringFieldUpdateOperationsInput | string | null
     contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     isDefault?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -71740,6 +77627,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -71780,6 +77668,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -71829,6 +77718,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -71869,6 +77759,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -71935,6 +77826,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
@@ -71993,6 +77885,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
@@ -72034,6 +77927,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -72074,6 +77968,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -72140,6 +78035,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
@@ -72198,6 +78094,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
@@ -72245,6 +78142,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -72285,6 +78183,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -72335,6 +78234,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
@@ -72393,6 +78293,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
     proofOfDelivery?: ProofOfDeliveryUncheckedCreateNestedOneWithoutPackageInput
@@ -72433,6 +78334,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -72473,6 +78375,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -72561,6 +78464,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
@@ -72619,6 +78523,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
     proofOfDelivery?: ProofOfDeliveryUncheckedUpdateOneWithoutPackageNestedInput
@@ -72665,6 +78570,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -72705,6 +78611,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -72783,6 +78690,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
@@ -72841,6 +78749,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
     proofOfDelivery?: ProofOfDeliveryUncheckedCreateNestedOneWithoutPackageInput
@@ -72977,6 +78886,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
@@ -73035,6 +78945,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
     proofOfDelivery?: ProofOfDeliveryUncheckedUpdateOneWithoutPackageNestedInput
@@ -73301,6 +79212,7 @@ export namespace Prisma {
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -73341,6 +79253,7 @@ export namespace Prisma {
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -73397,6 +79310,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
@@ -73454,6 +79368,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
@@ -73568,6 +79483,7 @@ export namespace Prisma {
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -73608,6 +79524,7 @@ export namespace Prisma {
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -73675,6 +79592,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
@@ -73733,6 +79651,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     proofOfDelivery?: ProofOfDeliveryUncheckedCreateNestedOneWithoutPackageInput
@@ -73824,6 +79743,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -73864,6 +79784,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -73994,6 +79915,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
@@ -74052,6 +79974,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     proofOfDelivery?: ProofOfDeliveryUncheckedUpdateOneWithoutPackageNestedInput
@@ -74155,6 +80078,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -74195,6 +80119,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -74297,6 +80222,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
@@ -74355,6 +80281,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
@@ -74395,6 +80322,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -74435,6 +80363,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -74502,6 +80431,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
@@ -74560,6 +80490,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
@@ -74606,6 +80537,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -74646,6 +80578,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -74697,6 +80630,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
@@ -74755,6 +80689,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
@@ -74856,6 +80791,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -74896,6 +80832,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -74991,6 +80928,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
@@ -75049,6 +80987,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
@@ -75162,6 +81101,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -75202,6 +81142,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -75255,6 +81196,10 @@ export namespace Prisma {
     reference?: string | null
     notes?: string | null
     paymentDate: Date | string
+    paymentType?: string
+    receiptData?: Bytes | null
+    receiptMimeType?: string | null
+    receiptFileName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     package?: PackageCreateNestedOneWithoutPaymentsInput
@@ -75274,6 +81219,10 @@ export namespace Prisma {
     customerId?: string | null
     recordedById: string
     paymentDate: Date | string
+    paymentType?: string
+    receiptData?: Bytes | null
+    receiptMimeType?: string | null
+    receiptFileName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -75303,6 +81252,10 @@ export namespace Prisma {
     reference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     package?: PackageUpdateOneWithoutPaymentsNestedInput
@@ -75322,6 +81275,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -75362,6 +81319,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
@@ -75420,6 +81378,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
@@ -75552,6 +81511,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -75592,6 +81552,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -75636,6 +81597,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -75676,6 +81638,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -75742,6 +81705,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
@@ -75800,6 +81764,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
@@ -75950,6 +81915,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -75990,6 +81956,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -76040,6 +82007,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -76080,6 +82048,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -76179,6 +82148,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -76219,6 +82189,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -76340,6 +82311,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -76380,6 +82352,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -76481,6 +82454,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: number
     invoiceFooterNote?: string | null
     smsEnabled?: boolean
+    notificationRules?: JsonNullValueInput | InputJsonValue
+    communicationTemplates?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -76506,6 +82481,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: number
     invoiceFooterNote?: string | null
     smsEnabled?: boolean
+    notificationRules?: JsonNullValueInput | InputJsonValue
+    communicationTemplates?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -76663,6 +82640,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: IntFieldUpdateOperationsInput | number
     invoiceFooterNote?: NullableStringFieldUpdateOperationsInput | string | null
     smsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    notificationRules?: JsonNullValueInput | InputJsonValue
+    communicationTemplates?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -76688,6 +82667,8 @@ export namespace Prisma {
     invoicePaymentTermsDays?: IntFieldUpdateOperationsInput | number
     invoiceFooterNote?: NullableStringFieldUpdateOperationsInput | string | null
     smsEnabled?: BoolFieldUpdateOperationsInput | boolean
+    notificationRules?: JsonNullValueInput | InputJsonValue
+    communicationTemplates?: NullableJsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -76933,6 +82914,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -76973,6 +82955,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -77027,6 +83010,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -77067,6 +83051,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -77166,6 +83151,7 @@ export namespace Prisma {
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -77206,6 +83192,7 @@ export namespace Prisma {
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -77287,6 +83274,34 @@ export namespace Prisma {
 
   export type InvoicePaymentCreateManyInvoiceInputEnvelope = {
     data: InvoicePaymentCreateManyInvoiceInput | InvoicePaymentCreateManyInvoiceInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type InvoicePaymentProofCreateWithoutInvoiceInput = {
+    id: string
+    fileName: string
+    mimeType: string
+    fileData: Bytes
+    uploadedAt?: Date | string
+    uploadedBy: UserCreateNestedOneWithoutInvoiceProofsUploadedInput
+  }
+
+  export type InvoicePaymentProofUncheckedCreateWithoutInvoiceInput = {
+    id: string
+    fileName: string
+    mimeType: string
+    fileData: Bytes
+    uploadedById: string
+    uploadedAt?: Date | string
+  }
+
+  export type InvoicePaymentProofCreateOrConnectWithoutInvoiceInput = {
+    where: InvoicePaymentProofWhereUniqueInput
+    create: XOR<InvoicePaymentProofCreateWithoutInvoiceInput, InvoicePaymentProofUncheckedCreateWithoutInvoiceInput>
+  }
+
+  export type InvoicePaymentProofCreateManyInvoiceInputEnvelope = {
+    data: InvoicePaymentProofCreateManyInvoiceInput | InvoicePaymentProofCreateManyInvoiceInput[]
     skipDuplicates?: boolean
   }
 
@@ -77391,6 +83406,7 @@ export namespace Prisma {
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -77431,6 +83447,7 @@ export namespace Prisma {
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -77478,6 +83495,22 @@ export namespace Prisma {
     data: XOR<InvoicePaymentUpdateManyMutationInput, InvoicePaymentUncheckedUpdateManyWithoutInvoiceInput>
   }
 
+  export type InvoicePaymentProofUpsertWithWhereUniqueWithoutInvoiceInput = {
+    where: InvoicePaymentProofWhereUniqueInput
+    update: XOR<InvoicePaymentProofUpdateWithoutInvoiceInput, InvoicePaymentProofUncheckedUpdateWithoutInvoiceInput>
+    create: XOR<InvoicePaymentProofCreateWithoutInvoiceInput, InvoicePaymentProofUncheckedCreateWithoutInvoiceInput>
+  }
+
+  export type InvoicePaymentProofUpdateWithWhereUniqueWithoutInvoiceInput = {
+    where: InvoicePaymentProofWhereUniqueInput
+    data: XOR<InvoicePaymentProofUpdateWithoutInvoiceInput, InvoicePaymentProofUncheckedUpdateWithoutInvoiceInput>
+  }
+
+  export type InvoicePaymentProofUpdateManyWithWhereWithoutInvoiceInput = {
+    where: InvoicePaymentProofScalarWhereInput
+    data: XOR<InvoicePaymentProofUpdateManyMutationInput, InvoicePaymentProofUncheckedUpdateManyWithoutInvoiceInput>
+  }
+
   export type InvoiceCreateWithoutLineItemsInput = {
     id?: string
     invoiceNumber: string
@@ -77497,6 +83530,7 @@ export namespace Prisma {
     customer: CustomerCreateNestedOneWithoutInvoicesInput
     createdBy: UserCreateNestedOneWithoutInvoicesCreatedInput
     payments?: InvoicePaymentCreateNestedManyWithoutInvoiceInput
+    paymentProofs?: InvoicePaymentProofCreateNestedManyWithoutInvoiceInput
   }
 
   export type InvoiceUncheckedCreateWithoutLineItemsInput = {
@@ -77518,6 +83552,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     payments?: InvoicePaymentUncheckedCreateNestedManyWithoutInvoiceInput
+    paymentProofs?: InvoicePaymentProofUncheckedCreateNestedManyWithoutInvoiceInput
   }
 
   export type InvoiceCreateOrConnectWithoutLineItemsInput = {
@@ -77561,6 +83596,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
@@ -77619,6 +83655,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
@@ -77666,6 +83703,7 @@ export namespace Prisma {
     customer?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInvoicesCreatedNestedInput
     payments?: InvoicePaymentUpdateManyWithoutInvoiceNestedInput
+    paymentProofs?: InvoicePaymentProofUpdateManyWithoutInvoiceNestedInput
   }
 
   export type InvoiceUncheckedUpdateWithoutLineItemsInput = {
@@ -77687,6 +83725,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payments?: InvoicePaymentUncheckedUpdateManyWithoutInvoiceNestedInput
+    paymentProofs?: InvoicePaymentProofUncheckedUpdateManyWithoutInvoiceNestedInput
   }
 
   export type PackageUpsertWithoutInvoiceLineItemsInput = {
@@ -77736,6 +83775,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
@@ -77794,6 +83834,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
@@ -77825,6 +83866,7 @@ export namespace Prisma {
     customer: CustomerCreateNestedOneWithoutInvoicesInput
     createdBy: UserCreateNestedOneWithoutInvoicesCreatedInput
     lineItems?: InvoiceLineItemCreateNestedManyWithoutInvoiceInput
+    paymentProofs?: InvoicePaymentProofCreateNestedManyWithoutInvoiceInput
   }
 
   export type InvoiceUncheckedCreateWithoutPaymentsInput = {
@@ -77846,6 +83888,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     lineItems?: InvoiceLineItemUncheckedCreateNestedManyWithoutInvoiceInput
+    paymentProofs?: InvoicePaymentProofUncheckedCreateNestedManyWithoutInvoiceInput
   }
 
   export type InvoiceCreateOrConnectWithoutPaymentsInput = {
@@ -77876,6 +83919,7 @@ export namespace Prisma {
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -77916,6 +83960,7 @@ export namespace Prisma {
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -77966,6 +84011,7 @@ export namespace Prisma {
     customer?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutInvoicesCreatedNestedInput
     lineItems?: InvoiceLineItemUpdateManyWithoutInvoiceNestedInput
+    paymentProofs?: InvoicePaymentProofUpdateManyWithoutInvoiceNestedInput
   }
 
   export type InvoiceUncheckedUpdateWithoutPaymentsInput = {
@@ -77987,6 +84033,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lineItems?: InvoiceLineItemUncheckedUpdateManyWithoutInvoiceNestedInput
+    paymentProofs?: InvoicePaymentProofUncheckedUpdateManyWithoutInvoiceNestedInput
   }
 
   export type UserUpsertWithoutInvoicePaymentsRecordedInput = {
@@ -78023,6 +84070,7 @@ export namespace Prisma {
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -78063,6 +84111,287 @@ export namespace Prisma {
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
+    codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
+    interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
+    escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
+    payrollPaid?: PayrollRecordUncheckedUpdateManyWithoutPaidByNestedInput
+    escalationEvents?: EscalationEventUncheckedUpdateManyWithoutChangedByNestedInput
+    customerServiceCoverage?: CustomerServiceCoverageUncheckedUpdateManyWithoutStaffUserNestedInput
+    coverageAssignmentsMade?: CustomerServiceCoverageUncheckedUpdateManyWithoutAssignedByNestedInput
+    customerOrdersCreated?: CustomerOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+    customerOrdersCollected?: CustomerOrderUncheckedUpdateManyWithoutCollectedByNestedInput
+    customerOrdersReceived?: CustomerOrderUncheckedUpdateManyWithoutOfficeReceivedByNestedInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
+    expensesApproved?: ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentUncheckedUpdateManyWithoutRecordedByNestedInput
+  }
+
+  export type InvoiceCreateWithoutPaymentProofsInput = {
+    id?: string
+    invoiceNumber: string
+    status?: $Enums.InvoiceStatus
+    subtotal: Decimal | DecimalJsLike | number | string
+    vatRate?: Decimal | DecimalJsLike | number | string
+    vatAmount: Decimal | DecimalJsLike | number | string
+    totalAmount: Decimal | DecimalJsLike | number | string
+    dueDate: Date | string
+    billingPeriodStart: Date | string
+    billingPeriodEnd: Date | string
+    notes?: string | null
+    pdfUrl?: string | null
+    sentAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    customer: CustomerCreateNestedOneWithoutInvoicesInput
+    createdBy: UserCreateNestedOneWithoutInvoicesCreatedInput
+    lineItems?: InvoiceLineItemCreateNestedManyWithoutInvoiceInput
+    payments?: InvoicePaymentCreateNestedManyWithoutInvoiceInput
+  }
+
+  export type InvoiceUncheckedCreateWithoutPaymentProofsInput = {
+    id?: string
+    invoiceNumber: string
+    customerId: string
+    status?: $Enums.InvoiceStatus
+    subtotal: Decimal | DecimalJsLike | number | string
+    vatRate?: Decimal | DecimalJsLike | number | string
+    vatAmount: Decimal | DecimalJsLike | number | string
+    totalAmount: Decimal | DecimalJsLike | number | string
+    dueDate: Date | string
+    billingPeriodStart: Date | string
+    billingPeriodEnd: Date | string
+    notes?: string | null
+    pdfUrl?: string | null
+    sentAt?: Date | string | null
+    createdById: string
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    lineItems?: InvoiceLineItemUncheckedCreateNestedManyWithoutInvoiceInput
+    payments?: InvoicePaymentUncheckedCreateNestedManyWithoutInvoiceInput
+  }
+
+  export type InvoiceCreateOrConnectWithoutPaymentProofsInput = {
+    where: InvoiceWhereUniqueInput
+    create: XOR<InvoiceCreateWithoutPaymentProofsInput, InvoiceUncheckedCreateWithoutPaymentProofsInput>
+  }
+
+  export type UserCreateWithoutInvoiceProofsUploadedInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    password: string
+    phone?: string | null
+    role?: $Enums.UserRole
+    status?: $Enums.UserStatus
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    rider?: RiderCreateNestedOneWithoutUserInput
+    packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
+    packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
+    assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
+    paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
+    expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    auditLogs?: AuditLogCreateNestedManyWithoutUserInput
+    proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
+    passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
+    invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
+    invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
+    interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
+    escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
+    payrollPaid?: PayrollRecordCreateNestedManyWithoutPaidByInput
+    escalationEvents?: EscalationEventCreateNestedManyWithoutChangedByInput
+    customerServiceCoverage?: CustomerServiceCoverageCreateNestedManyWithoutStaffUserInput
+    coverageAssignmentsMade?: CustomerServiceCoverageCreateNestedManyWithoutAssignedByInput
+    customerOrdersCreated?: CustomerOrderCreateNestedManyWithoutCreatedByInput
+    customerOrdersCollected?: CustomerOrderCreateNestedManyWithoutCollectedByInput
+    customerOrdersReceived?: CustomerOrderCreateNestedManyWithoutOfficeReceivedByInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionCreateNestedManyWithoutCorrectedByInput
+    expensesApproved?: ExpenseCreateNestedManyWithoutApprovedByInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentCreateNestedManyWithoutRecordedByInput
+    portalCustomer?: CustomerCreateNestedOneWithoutPortalUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutInvoiceProofsUploadedInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    password: string
+    phone?: string | null
+    customerId?: string | null
+    role?: $Enums.UserRole
+    status?: $Enums.UserStatus
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    rider?: RiderUncheckedCreateNestedOneWithoutUserInput
+    packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
+    packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
+    assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
+    proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
+    passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
+    invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+    invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
+    interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
+    escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
+    payrollPaid?: PayrollRecordUncheckedCreateNestedManyWithoutPaidByInput
+    escalationEvents?: EscalationEventUncheckedCreateNestedManyWithoutChangedByInput
+    customerServiceCoverage?: CustomerServiceCoverageUncheckedCreateNestedManyWithoutStaffUserInput
+    coverageAssignmentsMade?: CustomerServiceCoverageUncheckedCreateNestedManyWithoutAssignedByInput
+    customerOrdersCreated?: CustomerOrderUncheckedCreateNestedManyWithoutCreatedByInput
+    customerOrdersCollected?: CustomerOrderUncheckedCreateNestedManyWithoutCollectedByInput
+    customerOrdersReceived?: CustomerOrderUncheckedCreateNestedManyWithoutOfficeReceivedByInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
+    expensesApproved?: ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentUncheckedCreateNestedManyWithoutRecordedByInput
+  }
+
+  export type UserCreateOrConnectWithoutInvoiceProofsUploadedInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutInvoiceProofsUploadedInput, UserUncheckedCreateWithoutInvoiceProofsUploadedInput>
+  }
+
+  export type InvoiceUpsertWithoutPaymentProofsInput = {
+    update: XOR<InvoiceUpdateWithoutPaymentProofsInput, InvoiceUncheckedUpdateWithoutPaymentProofsInput>
+    create: XOR<InvoiceCreateWithoutPaymentProofsInput, InvoiceUncheckedCreateWithoutPaymentProofsInput>
+    where?: InvoiceWhereInput
+  }
+
+  export type InvoiceUpdateToOneWithWhereWithoutPaymentProofsInput = {
+    where?: InvoiceWhereInput
+    data: XOR<InvoiceUpdateWithoutPaymentProofsInput, InvoiceUncheckedUpdateWithoutPaymentProofsInput>
+  }
+
+  export type InvoiceUpdateWithoutPaymentProofsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    status?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+    subtotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    billingPeriodStart?: DateTimeFieldUpdateOperationsInput | Date | string
+    billingPeriodEnd?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    customer?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+    createdBy?: UserUpdateOneRequiredWithoutInvoicesCreatedNestedInput
+    lineItems?: InvoiceLineItemUpdateManyWithoutInvoiceNestedInput
+    payments?: InvoicePaymentUpdateManyWithoutInvoiceNestedInput
+  }
+
+  export type InvoiceUncheckedUpdateWithoutPaymentProofsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceNumber?: StringFieldUpdateOperationsInput | string
+    customerId?: StringFieldUpdateOperationsInput | string
+    status?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+    subtotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatRate?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    dueDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    billingPeriodStart?: DateTimeFieldUpdateOperationsInput | Date | string
+    billingPeriodEnd?: DateTimeFieldUpdateOperationsInput | Date | string
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    pdfUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    sentAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    lineItems?: InvoiceLineItemUncheckedUpdateManyWithoutInvoiceNestedInput
+    payments?: InvoicePaymentUncheckedUpdateManyWithoutInvoiceNestedInput
+  }
+
+  export type UserUpsertWithoutInvoiceProofsUploadedInput = {
+    update: XOR<UserUpdateWithoutInvoiceProofsUploadedInput, UserUncheckedUpdateWithoutInvoiceProofsUploadedInput>
+    create: XOR<UserCreateWithoutInvoiceProofsUploadedInput, UserUncheckedCreateWithoutInvoiceProofsUploadedInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutInvoiceProofsUploadedInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutInvoiceProofsUploadedInput, UserUncheckedUpdateWithoutInvoiceProofsUploadedInput>
+  }
+
+  export type UserUpdateWithoutInvoiceProofsUploadedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rider?: RiderUpdateOneWithoutUserNestedInput
+    packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
+    packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
+    assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
+    paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
+    expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
+    proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
+    passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
+    invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
+    invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
+    interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
+    escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
+    payrollPaid?: PayrollRecordUpdateManyWithoutPaidByNestedInput
+    escalationEvents?: EscalationEventUpdateManyWithoutChangedByNestedInput
+    customerServiceCoverage?: CustomerServiceCoverageUpdateManyWithoutStaffUserNestedInput
+    coverageAssignmentsMade?: CustomerServiceCoverageUpdateManyWithoutAssignedByNestedInput
+    customerOrdersCreated?: CustomerOrderUpdateManyWithoutCreatedByNestedInput
+    customerOrdersCollected?: CustomerOrderUpdateManyWithoutCollectedByNestedInput
+    customerOrdersReceived?: CustomerOrderUpdateManyWithoutOfficeReceivedByNestedInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionUpdateManyWithoutCorrectedByNestedInput
+    expensesApproved?: ExpenseUpdateManyWithoutApprovedByNestedInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentUpdateManyWithoutRecordedByNestedInput
+    portalCustomer?: CustomerUpdateOneWithoutPortalUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutInvoiceProofsUploadedInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
+    packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
+    packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
+    assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
+    proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
+    passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
+    invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+    invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -78165,6 +84494,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
@@ -78223,6 +84553,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
@@ -78264,6 +84595,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
     payrollPaid?: PayrollRecordCreateNestedManyWithoutPaidByInput
@@ -78304,6 +84636,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
     payrollPaid?: PayrollRecordUncheckedCreateNestedManyWithoutPaidByInput
@@ -78427,6 +84760,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
@@ -78485,6 +84819,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
@@ -78532,6 +84867,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
     payrollPaid?: PayrollRecordUpdateManyWithoutPaidByNestedInput
@@ -78572,6 +84908,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
     payrollPaid?: PayrollRecordUncheckedUpdateManyWithoutPaidByNestedInput
@@ -78622,6 +84959,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
@@ -78680,6 +85018,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
@@ -78782,6 +85121,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
     payrollPaid?: PayrollRecordCreateNestedManyWithoutPaidByInput
@@ -78822,6 +85162,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
     payrollPaid?: PayrollRecordUncheckedCreateNestedManyWithoutPaidByInput
@@ -78888,6 +85229,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
@@ -78946,6 +85288,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
@@ -79060,6 +85403,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
     payrollPaid?: PayrollRecordUpdateManyWithoutPaidByNestedInput
@@ -79100,6 +85444,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
     payrollPaid?: PayrollRecordUncheckedUpdateManyWithoutPaidByNestedInput
@@ -79150,6 +85495,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     sender: CustomerCreateNestedOneWithoutPackagesInput
     recipient: RecipientCreateNestedOneWithoutPackagesInput
     createdBy: UserCreateNestedOneWithoutPackagesCreatedInput
@@ -79208,6 +85554,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
     statusHistory?: PackageStatusEventUncheckedCreateNestedManyWithoutPackageInput
     deliveryAttempts?: DeliveryAttemptUncheckedCreateNestedManyWithoutPackageInput
     assignments?: AssignmentUncheckedCreateNestedManyWithoutPackageInput
@@ -79336,6 +85683,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     payrollPaid?: PayrollRecordCreateNestedManyWithoutPaidByInput
@@ -79376,6 +85724,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     payrollPaid?: PayrollRecordUncheckedCreateNestedManyWithoutPaidByInput
@@ -79442,6 +85791,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
@@ -79500,6 +85850,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
@@ -79630,6 +85981,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     payrollPaid?: PayrollRecordUpdateManyWithoutPaidByNestedInput
@@ -79670,6 +86022,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     payrollPaid?: PayrollRecordUncheckedUpdateManyWithoutPaidByNestedInput
@@ -79743,6 +86096,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -79783,6 +86137,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -79878,6 +86233,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -79918,6 +86274,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -80007,6 +86364,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -80047,6 +86405,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -80158,6 +86517,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -80198,6 +86558,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -80324,6 +86685,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -80364,6 +86726,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -80468,6 +86831,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
@@ -80508,6 +86872,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
     codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
     interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
     escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
@@ -80562,6 +86927,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -80602,6 +86968,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -80718,6 +87085,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -80758,6 +87126,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -80966,6 +87335,203 @@ export namespace Prisma {
     data: XOR<CustomerOrderUpdateManyMutationInput, CustomerOrderUncheckedUpdateManyWithoutPickupLocationInput>
   }
 
+  export type CompanyPayrollRunCreateWithoutEmployeeInput = {
+    id: string
+    period: string
+    deliveries?: number
+    basicPay: Decimal | DecimalJsLike | number | string
+    housingAllowance: Decimal | DecimalJsLike | number | string
+    transportAllowance: Decimal | DecimalJsLike | number | string
+    bonus?: Decimal | DecimalJsLike | number | string
+    additions?: JsonNullValueInput | InputJsonValue
+    additionsTotal?: Decimal | DecimalJsLike | number | string
+    grossPay: Decimal | DecimalJsLike | number | string
+    taxPAYE: Decimal | DecimalJsLike | number | string
+    pension: Decimal | DecimalJsLike | number | string
+    nhf: Decimal | DecimalJsLike | number | string
+    netPay: Decimal | DecimalJsLike | number | string
+    status?: string
+    paidAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CompanyPayrollRunUncheckedCreateWithoutEmployeeInput = {
+    id: string
+    period: string
+    deliveries?: number
+    basicPay: Decimal | DecimalJsLike | number | string
+    housingAllowance: Decimal | DecimalJsLike | number | string
+    transportAllowance: Decimal | DecimalJsLike | number | string
+    bonus?: Decimal | DecimalJsLike | number | string
+    additions?: JsonNullValueInput | InputJsonValue
+    additionsTotal?: Decimal | DecimalJsLike | number | string
+    grossPay: Decimal | DecimalJsLike | number | string
+    taxPAYE: Decimal | DecimalJsLike | number | string
+    pension: Decimal | DecimalJsLike | number | string
+    nhf: Decimal | DecimalJsLike | number | string
+    netPay: Decimal | DecimalJsLike | number | string
+    status?: string
+    paidAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CompanyPayrollRunCreateOrConnectWithoutEmployeeInput = {
+    where: CompanyPayrollRunWhereUniqueInput
+    create: XOR<CompanyPayrollRunCreateWithoutEmployeeInput, CompanyPayrollRunUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type CompanyPayrollRunCreateManyEmployeeInputEnvelope = {
+    data: CompanyPayrollRunCreateManyEmployeeInput | CompanyPayrollRunCreateManyEmployeeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CompanyPayrollRunUpsertWithWhereUniqueWithoutEmployeeInput = {
+    where: CompanyPayrollRunWhereUniqueInput
+    update: XOR<CompanyPayrollRunUpdateWithoutEmployeeInput, CompanyPayrollRunUncheckedUpdateWithoutEmployeeInput>
+    create: XOR<CompanyPayrollRunCreateWithoutEmployeeInput, CompanyPayrollRunUncheckedCreateWithoutEmployeeInput>
+  }
+
+  export type CompanyPayrollRunUpdateWithWhereUniqueWithoutEmployeeInput = {
+    where: CompanyPayrollRunWhereUniqueInput
+    data: XOR<CompanyPayrollRunUpdateWithoutEmployeeInput, CompanyPayrollRunUncheckedUpdateWithoutEmployeeInput>
+  }
+
+  export type CompanyPayrollRunUpdateManyWithWhereWithoutEmployeeInput = {
+    where: CompanyPayrollRunScalarWhereInput
+    data: XOR<CompanyPayrollRunUpdateManyMutationInput, CompanyPayrollRunUncheckedUpdateManyWithoutEmployeeInput>
+  }
+
+  export type CompanyPayrollRunScalarWhereInput = {
+    AND?: CompanyPayrollRunScalarWhereInput | CompanyPayrollRunScalarWhereInput[]
+    OR?: CompanyPayrollRunScalarWhereInput[]
+    NOT?: CompanyPayrollRunScalarWhereInput | CompanyPayrollRunScalarWhereInput[]
+    id?: StringFilter<"CompanyPayrollRun"> | string
+    employeeId?: StringFilter<"CompanyPayrollRun"> | string
+    period?: StringFilter<"CompanyPayrollRun"> | string
+    deliveries?: IntFilter<"CompanyPayrollRun"> | number
+    basicPay?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    bonus?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    additions?: JsonFilter<"CompanyPayrollRun">
+    additionsTotal?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    grossPay?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    taxPAYE?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    pension?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    nhf?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    netPay?: DecimalFilter<"CompanyPayrollRun"> | Decimal | DecimalJsLike | number | string
+    status?: StringFilter<"CompanyPayrollRun"> | string
+    paidAt?: DateTimeNullableFilter<"CompanyPayrollRun"> | Date | string | null
+    createdAt?: DateTimeFilter<"CompanyPayrollRun"> | Date | string
+    updatedAt?: DateTimeFilter<"CompanyPayrollRun"> | Date | string
+  }
+
+  export type EmployeeCreateWithoutPayrollRunsInput = {
+    id: string
+    name: string
+    email: string
+    phone?: string | null
+    role: string
+    department: string
+    employmentType: string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    housingAllowance?: Decimal | DecimalJsLike | number | string
+    transportAllowance?: Decimal | DecimalJsLike | number | string
+    ratePerDelivery?: Decimal | DecimalJsLike | number | string
+    bankName?: string | null
+    accountNumber?: string | null
+    accountHolderName?: string | null
+    pensionPin?: string | null
+    additions?: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type EmployeeUncheckedCreateWithoutPayrollRunsInput = {
+    id: string
+    name: string
+    email: string
+    phone?: string | null
+    role: string
+    department: string
+    employmentType: string
+    basicSalary?: Decimal | DecimalJsLike | number | string
+    housingAllowance?: Decimal | DecimalJsLike | number | string
+    transportAllowance?: Decimal | DecimalJsLike | number | string
+    ratePerDelivery?: Decimal | DecimalJsLike | number | string
+    bankName?: string | null
+    accountNumber?: string | null
+    accountHolderName?: string | null
+    pensionPin?: string | null
+    additions?: JsonNullValueInput | InputJsonValue
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type EmployeeCreateOrConnectWithoutPayrollRunsInput = {
+    where: EmployeeWhereUniqueInput
+    create: XOR<EmployeeCreateWithoutPayrollRunsInput, EmployeeUncheckedCreateWithoutPayrollRunsInput>
+  }
+
+  export type EmployeeUpsertWithoutPayrollRunsInput = {
+    update: XOR<EmployeeUpdateWithoutPayrollRunsInput, EmployeeUncheckedUpdateWithoutPayrollRunsInput>
+    create: XOR<EmployeeCreateWithoutPayrollRunsInput, EmployeeUncheckedCreateWithoutPayrollRunsInput>
+    where?: EmployeeWhereInput
+  }
+
+  export type EmployeeUpdateToOneWithWhereWithoutPayrollRunsInput = {
+    where?: EmployeeWhereInput
+    data: XOR<EmployeeUpdateWithoutPayrollRunsInput, EmployeeUncheckedUpdateWithoutPayrollRunsInput>
+  }
+
+  export type EmployeeUpdateWithoutPayrollRunsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    department?: StringFieldUpdateOperationsInput | string
+    employmentType?: StringFieldUpdateOperationsInput | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ratePerDelivery?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    accountHolderName?: NullableStringFieldUpdateOperationsInput | string | null
+    pensionPin?: NullableStringFieldUpdateOperationsInput | string | null
+    additions?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type EmployeeUncheckedUpdateWithoutPayrollRunsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: StringFieldUpdateOperationsInput | string
+    department?: StringFieldUpdateOperationsInput | string
+    employmentType?: StringFieldUpdateOperationsInput | string
+    basicSalary?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ratePerDelivery?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bankName?: NullableStringFieldUpdateOperationsInput | string | null
+    accountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    accountHolderName?: NullableStringFieldUpdateOperationsInput | string | null
+    pensionPin?: NullableStringFieldUpdateOperationsInput | string | null
+    additions?: JsonNullValueInput | InputJsonValue
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type CustomerCreateWithoutPricingOverrideInput = {
     id?: string
     name: string
@@ -81134,6 +87700,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
   }
 
   export type PackageStatusEventCreateManyPerformedByInput = {
@@ -81170,6 +87737,10 @@ export namespace Prisma {
     packageId?: string | null
     customerId?: string | null
     paymentDate: Date | string
+    paymentType?: string
+    receiptData?: Bytes | null
+    receiptMimeType?: string | null
+    receiptFileName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -81183,6 +87754,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     packageId?: string | null
     riderId?: string | null
     vehicleId?: string | null
@@ -81267,6 +87841,15 @@ export namespace Prisma {
     notes?: string | null
     recordedAt?: Date | string
     createdAt?: Date | string
+  }
+
+  export type InvoicePaymentProofCreateManyUploadedByInput = {
+    id: string
+    invoiceId: string
+    fileName: string
+    mimeType: string
+    fileData: Bytes
+    uploadedAt?: Date | string
   }
 
   export type CODRemittanceCreateManyConfirmedByInput = {
@@ -81417,6 +88000,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     packageId?: string | null
     riderId?: string | null
     vehicleId?: string | null
@@ -81474,6 +88060,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     statusHistory?: PackageStatusEventUpdateManyWithoutPackageNestedInput
@@ -81531,6 +88118,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
@@ -81584,6 +88172,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PackageStatusEventUpdateWithoutPerformedByInput = {
@@ -81666,6 +88255,10 @@ export namespace Prisma {
     reference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     package?: PackageUpdateOneWithoutPaymentsNestedInput
@@ -81684,6 +88277,10 @@ export namespace Prisma {
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     corrections?: PaymentCorrectionUncheckedUpdateManyWithoutPaymentNestedInput
@@ -81700,6 +88297,10 @@ export namespace Prisma {
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -81713,6 +88314,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     expenseDate?: DateTimeFieldUpdateOperationsInput | Date | string
     approvalStatus?: StringFieldUpdateOperationsInput | string
     approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -81734,6 +88338,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     riderId?: NullableStringFieldUpdateOperationsInput | string | null
     vehicleId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -81755,6 +88362,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     riderId?: NullableStringFieldUpdateOperationsInput | string | null
     vehicleId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -81920,6 +88530,7 @@ export namespace Prisma {
     customer?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
     lineItems?: InvoiceLineItemUpdateManyWithoutInvoiceNestedInput
     payments?: InvoicePaymentUpdateManyWithoutInvoiceNestedInput
+    paymentProofs?: InvoicePaymentProofUpdateManyWithoutInvoiceNestedInput
   }
 
   export type InvoiceUncheckedUpdateWithoutCreatedByInput = {
@@ -81941,6 +88552,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lineItems?: InvoiceLineItemUncheckedUpdateManyWithoutInvoiceNestedInput
     payments?: InvoicePaymentUncheckedUpdateManyWithoutInvoiceNestedInput
+    paymentProofs?: InvoicePaymentProofUncheckedUpdateManyWithoutInvoiceNestedInput
   }
 
   export type InvoiceUncheckedUpdateManyWithoutCreatedByInput = {
@@ -81993,6 +88605,33 @@ export namespace Prisma {
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoicePaymentProofUpdateWithoutUploadedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileData?: BytesFieldUpdateOperationsInput | Bytes
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    invoice?: InvoiceUpdateOneRequiredWithoutPaymentProofsNestedInput
+  }
+
+  export type InvoicePaymentProofUncheckedUpdateWithoutUploadedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceId?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileData?: BytesFieldUpdateOperationsInput | Bytes
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    invoiceId?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileData?: BytesFieldUpdateOperationsInput | Bytes
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type CODRemittanceUpdateWithoutConfirmedByInput = {
@@ -82429,6 +89068,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     expenseDate?: DateTimeFieldUpdateOperationsInput | Date | string
     approvalStatus?: StringFieldUpdateOperationsInput | string
     approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -82450,6 +89092,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     riderId?: NullableStringFieldUpdateOperationsInput | string | null
     vehicleId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -82471,6 +89116,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     riderId?: NullableStringFieldUpdateOperationsInput | string | null
     vehicleId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -82530,6 +89178,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     packageId?: string | null
     vehicleId?: string | null
     recordedById: string
@@ -82649,6 +89300,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     expenseDate?: DateTimeFieldUpdateOperationsInput | Date | string
     approvalStatus?: StringFieldUpdateOperationsInput | string
     approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -82670,6 +89324,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     vehicleId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
@@ -82691,6 +89348,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     vehicleId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
@@ -82907,6 +89567,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     packageId?: string | null
     riderId?: string | null
     recordedById: string
@@ -82946,6 +89609,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     expenseDate?: DateTimeFieldUpdateOperationsInput | Date | string
     approvalStatus?: StringFieldUpdateOperationsInput | string
     approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -82967,6 +89633,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     riderId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
@@ -82988,6 +89657,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     riderId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
@@ -83094,6 +89766,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
   }
 
   export type PaymentCreateManyCustomerInput = {
@@ -83107,6 +89780,10 @@ export namespace Prisma {
     packageId?: string | null
     recordedById: string
     paymentDate: Date | string
+    paymentType?: string
+    receiptData?: Bytes | null
+    receiptMimeType?: string | null
+    receiptFileName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -83163,6 +89840,7 @@ export namespace Prisma {
     state?: string | null
     contactName?: string | null
     contactPhone?: string | null
+    instructions?: string | null
     isDefault?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -83253,6 +89931,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
     statusHistory?: PackageStatusEventUpdateManyWithoutPackageNestedInput
@@ -83310,6 +89989,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
@@ -83363,6 +90043,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PaymentUpdateWithoutCustomerInput = {
@@ -83374,6 +90055,10 @@ export namespace Prisma {
     reference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     package?: PackageUpdateOneWithoutPaymentsNestedInput
@@ -83392,6 +90077,10 @@ export namespace Prisma {
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     corrections?: PaymentCorrectionUncheckedUpdateManyWithoutPaymentNestedInput
@@ -83408,6 +90097,10 @@ export namespace Prisma {
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -83431,6 +90124,7 @@ export namespace Prisma {
     createdBy?: UserUpdateOneRequiredWithoutInvoicesCreatedNestedInput
     lineItems?: InvoiceLineItemUpdateManyWithoutInvoiceNestedInput
     payments?: InvoicePaymentUpdateManyWithoutInvoiceNestedInput
+    paymentProofs?: InvoicePaymentProofUpdateManyWithoutInvoiceNestedInput
   }
 
   export type InvoiceUncheckedUpdateWithoutCustomerInput = {
@@ -83452,6 +90146,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     lineItems?: InvoiceLineItemUncheckedUpdateManyWithoutInvoiceNestedInput
     payments?: InvoicePaymentUncheckedUpdateManyWithoutInvoiceNestedInput
+    paymentProofs?: InvoicePaymentProofUncheckedUpdateManyWithoutInvoiceNestedInput
   }
 
   export type InvoiceUncheckedUpdateManyWithoutCustomerInput = {
@@ -83558,6 +90253,7 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     contactName?: NullableStringFieldUpdateOperationsInput | string | null
     contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     isDefault?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -83572,6 +90268,7 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     contactName?: NullableStringFieldUpdateOperationsInput | string | null
     contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     isDefault?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -83586,6 +90283,7 @@ export namespace Prisma {
     state?: NullableStringFieldUpdateOperationsInput | string | null
     contactName?: NullableStringFieldUpdateOperationsInput | string | null
     contactPhone?: NullableStringFieldUpdateOperationsInput | string | null
+    instructions?: NullableStringFieldUpdateOperationsInput | string | null
     isDefault?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -83695,6 +90393,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
@@ -83734,6 +90433,7 @@ export namespace Prisma {
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
     codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
     interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
     escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
@@ -83830,6 +90530,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
   }
 
   export type PackageUpdateWithoutRecipientInput = {
@@ -83868,6 +90569,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
     statusHistory?: PackageStatusEventUpdateManyWithoutPackageNestedInput
@@ -83925,6 +90627,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
@@ -83978,6 +90681,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PackageStatusEventCreateManyPackageInput = {
@@ -84024,6 +90728,10 @@ export namespace Prisma {
     customerId?: string | null
     recordedById: string
     paymentDate: Date | string
+    paymentType?: string
+    receiptData?: Bytes | null
+    receiptMimeType?: string | null
+    receiptFileName?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -84037,6 +90745,9 @@ export namespace Prisma {
     payee?: string | null
     paymentMethod?: $Enums.PaymentMethod | null
     attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
     riderId?: string | null
     vehicleId?: string | null
     recordedById: string
@@ -84204,6 +90915,10 @@ export namespace Prisma {
     reference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     customer?: CustomerUpdateOneWithoutPaymentsNestedInput
@@ -84222,6 +90937,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     corrections?: PaymentCorrectionUncheckedUpdateManyWithoutPaymentNestedInput
@@ -84238,6 +90957,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    paymentType?: StringFieldUpdateOperationsInput | string
+    receiptData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    receiptMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    receiptFileName?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -84251,6 +90974,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     expenseDate?: DateTimeFieldUpdateOperationsInput | Date | string
     approvalStatus?: StringFieldUpdateOperationsInput | string
     approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -84272,6 +90998,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     riderId?: NullableStringFieldUpdateOperationsInput | string | null
     vehicleId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
@@ -84293,6 +91022,9 @@ export namespace Prisma {
     payee?: NullableStringFieldUpdateOperationsInput | string | null
     paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
     attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
     riderId?: NullableStringFieldUpdateOperationsInput | string | null
     vehicleId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
@@ -84482,6 +91214,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
   }
 
   export type PackageUpdateWithoutCustomerOrderInput = {
@@ -84520,6 +91253,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
@@ -84577,6 +91311,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
@@ -84630,6 +91365,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PackageStatusEventCreateManyFailureReasonCodeInput = {
@@ -84760,6 +91496,7 @@ export namespace Prisma {
     invoicedAt?: Date | string | null
     receiptReconciled?: boolean
     receiptReconciledAt?: Date | string | null
+    csFlag?: boolean
   }
 
   export type PackageUpdateWithoutManifestInput = {
@@ -84798,6 +91535,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     sender?: CustomerUpdateOneRequiredWithoutPackagesNestedInput
     recipient?: RecipientUpdateOneRequiredWithoutPackagesNestedInput
     createdBy?: UserUpdateOneRequiredWithoutPackagesCreatedNestedInput
@@ -84855,6 +91593,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
     statusHistory?: PackageStatusEventUncheckedUpdateManyWithoutPackageNestedInput
     deliveryAttempts?: DeliveryAttemptUncheckedUpdateManyWithoutPackageNestedInput
     assignments?: AssignmentUncheckedUpdateManyWithoutPackageNestedInput
@@ -84908,6 +91647,7 @@ export namespace Prisma {
     invoicedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     receiptReconciled?: BoolFieldUpdateOperationsInput | boolean
     receiptReconciledAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    csFlag?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type AssignmentCreateManyPreviousAssignmentInput = {
@@ -85218,6 +91958,15 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type InvoicePaymentProofCreateManyInvoiceInput = {
+    id: string
+    fileName: string
+    mimeType: string
+    fileData: Bytes
+    uploadedById: string
+    uploadedAt?: Date | string
+  }
+
   export type InvoiceLineItemUpdateWithoutInvoiceInput = {
     id?: StringFieldUpdateOperationsInput | string
     trackingNumber?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85282,6 +92031,33 @@ export namespace Prisma {
     recordedById?: StringFieldUpdateOperationsInput | string
     recordedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoicePaymentProofUpdateWithoutInvoiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileData?: BytesFieldUpdateOperationsInput | Bytes
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    uploadedBy?: UserUpdateOneRequiredWithoutInvoiceProofsUploadedNestedInput
+  }
+
+  export type InvoicePaymentProofUncheckedUpdateWithoutInvoiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileData?: BytesFieldUpdateOperationsInput | Bytes
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type InvoicePaymentProofUncheckedUpdateManyWithoutInvoiceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    fileName?: StringFieldUpdateOperationsInput | string
+    mimeType?: StringFieldUpdateOperationsInput | string
+    fileData?: BytesFieldUpdateOperationsInput | Bytes
+    uploadedById?: StringFieldUpdateOperationsInput | string
+    uploadedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type EscalationEventCreateManyEscalationInput = {
@@ -85390,6 +92166,90 @@ export namespace Prisma {
     officeReceivedById?: NullableStringFieldUpdateOperationsInput | string | null
     serviceDate?: DateTimeFieldUpdateOperationsInput | Date | string
     createdById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompanyPayrollRunCreateManyEmployeeInput = {
+    id: string
+    period: string
+    deliveries?: number
+    basicPay: Decimal | DecimalJsLike | number | string
+    housingAllowance: Decimal | DecimalJsLike | number | string
+    transportAllowance: Decimal | DecimalJsLike | number | string
+    bonus?: Decimal | DecimalJsLike | number | string
+    additions?: JsonNullValueInput | InputJsonValue
+    additionsTotal?: Decimal | DecimalJsLike | number | string
+    grossPay: Decimal | DecimalJsLike | number | string
+    taxPAYE: Decimal | DecimalJsLike | number | string
+    pension: Decimal | DecimalJsLike | number | string
+    nhf: Decimal | DecimalJsLike | number | string
+    netPay: Decimal | DecimalJsLike | number | string
+    status?: string
+    paidAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type CompanyPayrollRunUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    period?: StringFieldUpdateOperationsInput | string
+    deliveries?: IntFieldUpdateOperationsInput | number
+    basicPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additions?: JsonNullValueInput | InputJsonValue
+    additionsTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxPAYE?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pension?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nhf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    netPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: StringFieldUpdateOperationsInput | string
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompanyPayrollRunUncheckedUpdateWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    period?: StringFieldUpdateOperationsInput | string
+    deliveries?: IntFieldUpdateOperationsInput | number
+    basicPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additions?: JsonNullValueInput | InputJsonValue
+    additionsTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxPAYE?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pension?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nhf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    netPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: StringFieldUpdateOperationsInput | string
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompanyPayrollRunUncheckedUpdateManyWithoutEmployeeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    period?: StringFieldUpdateOperationsInput | string
+    deliveries?: IntFieldUpdateOperationsInput | number
+    basicPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    housingAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transportAllowance?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    bonus?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    additions?: JsonNullValueInput | InputJsonValue
+    additionsTotal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taxPAYE?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pension?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nhf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    netPay?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    status?: StringFieldUpdateOperationsInput | string
+    paidAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

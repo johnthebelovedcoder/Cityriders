@@ -126,4 +126,18 @@ export class PackagesController {
   reconcile(@Param('id') id: string, @Request() req: any) {
     return this.packagesService.reconcilePackage(id, req.user.id);
   }
+
+  @Post(':id/flag-cs')
+  @Roles(UserRole.ADMINISTRATOR, UserRole.MANAGER, UserRole.DISPATCHER)
+  @ApiOperation({ summary: 'Flag a package for CS follow-up' })
+  flagCs(@Param('id') id: string, @Request() req: any) {
+    return this.packagesService.setCsFlag(id, true, req.user.id);
+  }
+
+  @Delete(':id/flag-cs')
+  @Roles(UserRole.ADMINISTRATOR, UserRole.MANAGER, UserRole.DISPATCHER)
+  @ApiOperation({ summary: 'Remove CS follow-up flag from a package' })
+  unflagCs(@Param('id') id: string, @Request() req: any) {
+    return this.packagesService.setCsFlag(id, false, req.user.id);
+  }
 }

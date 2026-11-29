@@ -85,4 +85,40 @@ export class AuthService {
 
     return { message: 'Password updated successfully' };
   }
+
+  async acceptPortalInvite(token: string, password: string) {
+    let payload: { customerId?: string; email?: string; name?: string; exp?: number };
+    try {
+      payload = JSON.parse(Buffer.from(decodeURIComponent(token), 'base64').toString('utf8'));
+    } catch {
+      throw new BadRequestException('Invalid invite link');
+    }
+    if (!payload.email || !payload.customerId) throw new BadRequestException('Invalid invite link');
+    if (payload.exp && payload.exp < Date.now()) throw new BadRequestException('This invite link has expired');
+    if (!password?.trim()) throw new BadRequestException('A password is required');
+
+    const parts = (payload.name ?? 'Customer').split(' ');
+    const firstName = parts[0] ?? 'Customer';
+    const lastName = parts.slice(1).join(' ') || 'User';
+
+    let user = await this.usersService.findByEmail(payload.email);
+    if (!user) {
+      // Create a new customer portal user linked to the customer account
+      const hashed = await bcrypt.hash(password, 12);
+      user = await this.prisma.$transaction(async (tx) => {
+        const created = await tx.user.create({
+          data: { firstName, lastName, email: payload.email!, password: hashed, role: 'CUSTOMER' as any, status: 'ACTIVE' as any },
+        });
+        await tx.$executeRaw`UPDATE "users" SET "customerId" = ${payload.customerId} WHERE "id" = ${created.id}`;
+        return created;
+      });
+    } else {
+      // Portal user already exists — just update the password
+      const hashed = await bcrypt.hash(password, 12);
+      await this.prisma.user.update({ where: { id: user.id }, data: { password: hashed, status: 'ACTIVE' as any } });
+    }
+
+    const tokens = await this.login({ id: user.id, email: user.email, role: user.role });
+    return { ...tokens, firstName: user.firstName, lastName: user.lastName };
+  }
 }

@@ -548,4 +548,12 @@ export class PackagesService {
       } as any,
     });
   }
+
+  async setCsFlag(packageId: string, flag: boolean, performedById: string) {
+    const pkg = await this.prisma.package.findUnique({ where: { id: packageId }, select: { id: true, trackingNumber: true } });
+    if (!pkg) throw new NotFoundException('Package not found');
+    await this.prisma.$executeRaw`UPDATE "packages" SET "csFlag" = ${flag} WHERE "id" = ${packageId}`;
+    this.audit.log({ userId: performedById, action: 'UPDATE' as any, entity: 'Package', entityId: packageId, newValue: { csFlag: flag } }).catch(() => void 0);
+    return { id: packageId, csFlag: flag };
+  }
 }

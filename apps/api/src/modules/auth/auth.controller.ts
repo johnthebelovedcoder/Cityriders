@@ -55,4 +55,11 @@ export class AuthController {
   resetPassword(@Body('token') token: string, @Body('password') password: string) {
     return this.authService.resetPassword(token, password);
   }
+
+  @Post('accept-invite')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Accept a customer portal invite and set a password' })
+  acceptInvite(@Body('token') token: string, @Body('password') password: string) {
+    return this.authService.acceptPortalInvite(token, password);
+  }
 }

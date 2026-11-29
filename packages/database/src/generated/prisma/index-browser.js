@@ -249,7 +249,8 @@ exports.Prisma.PackageScalarFieldEnum = {
   manifestId: 'manifestId',
   invoicedAt: 'invoicedAt',
   receiptReconciled: 'receiptReconciled',
-  receiptReconciledAt: 'receiptReconciledAt'
+  receiptReconciledAt: 'receiptReconciledAt',
+  csFlag: 'csFlag'
 };
 
 exports.Prisma.CustomerOrderScalarFieldEnum = {
@@ -362,6 +363,10 @@ exports.Prisma.PaymentScalarFieldEnum = {
   customerId: 'customerId',
   recordedById: 'recordedById',
   paymentDate: 'paymentDate',
+  paymentType: 'paymentType',
+  receiptData: 'receiptData',
+  receiptMimeType: 'receiptMimeType',
+  receiptFileName: 'receiptFileName',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -385,6 +390,9 @@ exports.Prisma.ExpenseScalarFieldEnum = {
   payee: 'payee',
   paymentMethod: 'paymentMethod',
   attachmentUrl: 'attachmentUrl',
+  attachmentData: 'attachmentData',
+  attachmentMimeType: 'attachmentMimeType',
+  attachmentFileName: 'attachmentFileName',
   packageId: 'packageId',
   riderId: 'riderId',
   vehicleId: 'vehicleId',
@@ -437,6 +445,8 @@ exports.Prisma.SystemSettingsScalarFieldEnum = {
   invoicePaymentTermsDays: 'invoicePaymentTermsDays',
   invoiceFooterNote: 'invoiceFooterNote',
   smsEnabled: 'smsEnabled',
+  notificationRules: 'notificationRules',
+  communicationTemplates: 'communicationTemplates',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -518,6 +528,16 @@ exports.Prisma.InvoicePaymentScalarFieldEnum = {
   recordedById: 'recordedById',
   recordedAt: 'recordedAt',
   createdAt: 'createdAt'
+};
+
+exports.Prisma.InvoicePaymentProofScalarFieldEnum = {
+  id: 'id',
+  invoiceId: 'invoiceId',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  fileData: 'fileData',
+  uploadedById: 'uploadedById',
+  uploadedAt: 'uploadedAt'
 };
 
 exports.Prisma.CODRemittanceScalarFieldEnum = {
@@ -620,7 +640,52 @@ exports.Prisma.CustomerPickupLocationScalarFieldEnum = {
   state: 'state',
   contactName: 'contactName',
   contactPhone: 'contactPhone',
+  instructions: 'instructions',
   isDefault: 'isDefault',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.EmployeeScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  phone: 'phone',
+  role: 'role',
+  department: 'department',
+  employmentType: 'employmentType',
+  basicSalary: 'basicSalary',
+  housingAllowance: 'housingAllowance',
+  transportAllowance: 'transportAllowance',
+  ratePerDelivery: 'ratePerDelivery',
+  bankName: 'bankName',
+  accountNumber: 'accountNumber',
+  accountHolderName: 'accountHolderName',
+  pensionPin: 'pensionPin',
+  additions: 'additions',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CompanyPayrollRunScalarFieldEnum = {
+  id: 'id',
+  employeeId: 'employeeId',
+  period: 'period',
+  deliveries: 'deliveries',
+  basicPay: 'basicPay',
+  housingAllowance: 'housingAllowance',
+  transportAllowance: 'transportAllowance',
+  bonus: 'bonus',
+  additions: 'additions',
+  additionsTotal: 'additionsTotal',
+  grossPay: 'grossPay',
+  taxPAYE: 'taxPAYE',
+  pension: 'pension',
+  nhf: 'nhf',
+  netPay: 'netPay',
+  status: 'status',
+  paidAt: 'paidAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -639,6 +704,10 @@ exports.Prisma.CustomerPricingOverrideScalarFieldEnum = {
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
 };
 
 exports.Prisma.NullableJsonNullValueInput = {
@@ -867,6 +936,7 @@ exports.Prisma.ModelName = {
   Invoice: 'Invoice',
   InvoiceLineItem: 'InvoiceLineItem',
   InvoicePayment: 'InvoicePayment',
+  InvoicePaymentProof: 'InvoicePaymentProof',
   CODRemittance: 'CODRemittance',
   CustomerInteraction: 'CustomerInteraction',
   Escalation: 'Escalation',
@@ -875,6 +945,8 @@ exports.Prisma.ModelName = {
   Maintenance: 'Maintenance',
   CustomerServiceCoverage: 'CustomerServiceCoverage',
   CustomerPickupLocation: 'CustomerPickupLocation',
+  Employee: 'Employee',
+  CompanyPayrollRun: 'CompanyPayrollRun',
   CustomerPricingOverride: 'CustomerPricingOverride'
 };
 

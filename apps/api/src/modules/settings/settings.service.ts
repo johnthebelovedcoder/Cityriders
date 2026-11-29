@@ -155,4 +155,32 @@ export class SettingsService {
   deletePricingMatrix(id: string) {
     return this.prisma.pricingMatrix.delete({ where: { id } });
   }
+
+  private readonly DEFAULT_TEMPLATES = [
+    { id: 'ORDER_RECEIVED', event: 'ORDER_RECEIVED', label: 'Order Received', subject: 'Your CityRider order has been received — {{trackingNumber}}', body: 'Hi {{customerName}},\n\nWe have received your package ({{trackingNumber}}) and it is now being processed.\n\nYou can track your shipment anytime at https://cityrider.app/track/{{trackingNumber}}.\n\nThank you for choosing CityRider.' },
+    { id: 'DELIVERY_COMPLETED', event: 'DELIVERY_COMPLETED', label: 'Delivery Completed', subject: 'Package {{trackingNumber}} delivered successfully', body: 'Hi {{customerName}},\n\nGreat news! Your package ({{trackingNumber}}) was successfully delivered to {{recipientName}} on {{deliveryDate}}.\n\nThank you for choosing CityRider.' },
+    { id: 'UNSUCCESSFUL_ATTEMPT', event: 'UNSUCCESSFUL_ATTEMPT', label: 'Unsuccessful Delivery Attempt', subject: 'Delivery attempt for {{trackingNumber}} was unsuccessful', body: 'Hi {{customerName}},\n\nWe attempted to deliver your package ({{trackingNumber}}) to {{recipientName}} on {{attemptDate}} but were unable to complete the delivery.\n\nReason: {{reason}}\n\nWe will reattempt delivery shortly.' },
+    { id: 'REATTEMPT_PLANNED', event: 'REATTEMPT_PLANNED', label: 'Reattempt Planned', subject: 'Redelivery scheduled for {{trackingNumber}}', body: 'Hi {{customerName}},\n\nWe have scheduled a redelivery for your package ({{trackingNumber}}) on {{reattemptDate}}.\n\nPlease ensure someone is available to receive the package at that time.' },
+  ];
+
+  async getCommunicationTemplates() {
+    const [row] = await this.prisma.$queryRaw<Array<{ communicationTemplates: any }>>`SELECT "communicationTemplates" FROM "system_settings" WHERE "id" = 'default'`;
+    const stored = row?.communicationTemplates;
+    if (!stored) return this.DEFAULT_TEMPLATES;
+    const storedArr = Array.isArray(stored) ? stored : [];
+    // Merge: defaults fill in any missing entries, stored values override defaults
+    return this.DEFAULT_TEMPLATES.map((def) => {
+      const override = storedArr.find((t: any) => t.id === def.id);
+      return override ? { ...def, ...override } : def;
+    });
+  }
+
+  async updateCommunicationTemplate(id: string, dto: { subject?: string; body?: string }) {
+    const templates = await this.getCommunicationTemplates();
+    const idx = templates.findIndex((t) => t.id === id);
+    if (idx === -1) throw new BadRequestException('Template not found');
+    templates[idx] = { ...templates[idx], ...dto };
+    await this.prisma.$executeRaw`UPDATE "system_settings" SET "communicationTemplates" = ${JSON.stringify(templates)}::jsonb WHERE "id" = 'default'`;
+    return templates[idx];
+  }
 }
