@@ -1,6 +1,7 @@
-import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
+import { Injectable, BadRequestException, NotFoundException, Optional } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
+import { TrackingGateway } from '../tracking/tracking.gateway';
 
 const ALLOWED_TRANSITIONS: Record<string, string[]> = {
   ASSIGNED: ['PICKED_UP', 'CANCELLED'],
@@ -16,6 +17,7 @@ export class DeliveriesService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly notifications: NotificationsService,
+    @Optional() private readonly trackingGateway: TrackingGateway,
   ) {}
 
   async getMyDeliveries(userId: string) {
@@ -89,6 +91,12 @@ export class DeliveriesService {
     this.notifications
       .notifyPackageStatus(pkg.recipient?.phone ?? '', pkg.recipient?.email ?? '', pkg.trackingNumber, status, appUrl)
       .catch(() => { /* non-fatal */ });
+
+    this.trackingGateway?.broadcastPackageStatus({
+      packageId,
+      trackingNumber: pkg.trackingNumber,
+      status,
+    });
   }
 
   async submitProof(packageId: string, proof: { recipientName?: string; otpCode?: string; notes?: string }, files: { photo?: Express.Multer.File[]; signature?: Express.Multer.File[] }, submittedById: string) {
