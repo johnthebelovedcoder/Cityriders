@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { MarkerPin01, ArrowRight, Package, Scale01, CurrencyDollar, Clock, CheckCircle, AlertCircle, XClose, RefreshCcw01, Printer } from '@untitled-ui/icons-react';
+import { MarkerPin01, ArrowRight, Package, Scale01, CurrencyDollar, Clock, CheckCircle, AlertCircle, XClose, RefreshCcw01, Printer, Flag01 } from '@untitled-ui/icons-react';
 import { api } from '@/lib/api';
 import { Drawer } from '@/components/ui/Drawer';
 import { StatusUpdateModal } from '@/components/packages/StatusUpdateModal';
@@ -109,6 +109,16 @@ export function PackageDetailDrawer({ packageId, onClose }: Props) {
     onError: (error: any) => toast.error(error?.response?.data?.message ?? 'Could not correct delivery outcome'),
   });
 
+  const flagCS = useMutation({
+    mutationFn: (flag: boolean) =>
+      flag ? api.post(`/packages/${packageId}/flag-cs`, {}) : api.delete(`/packages/${packageId}/flag-cs`),
+    onSuccess: (_, flag) => {
+      toast.success(flag ? 'Flagged for CS follow-up' : 'CS flag removed');
+      qc.invalidateQueries({ queryKey: ['package', packageId] });
+    },
+    onError: () => toast.error('Could not update CS flag'),
+  });
+
   useEffect(() => {
     if (pkg?.status === 'DELIVERY_ATTEMPTED') setShowResolution(true);
   }, [pkg?.status]);
@@ -151,6 +161,23 @@ export function PackageDetailDrawer({ packageId, onClose }: Props) {
               <Printer className="h-4 w-4 shrink-0" />
               Print Waybill / Save PDF
             </a>
+
+            {/* Flag for CS follow-up (FR-DEL-10) */}
+            {!terminal && ['ADMINISTRATOR', 'MANAGER', 'DISPATCHER'].includes(user?.role ?? '') && (
+              <button
+                type="button"
+                disabled={flagCS.isPending}
+                onClick={() => flagCS.mutate(!pkg.csFlag)}
+                className={`flex w-full items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors disabled:opacity-60 ${
+                  pkg.csFlag
+                    ? 'border-orange-300 bg-orange-50 text-orange-700 hover:bg-orange-100 dark:border-orange-700 dark:bg-orange-900/20 dark:text-orange-400'
+                    : 'hover:bg-muted text-muted-foreground'
+                }`}
+              >
+                <Flag01 className="h-4 w-4 shrink-0" />
+                {pkg.csFlag ? 'Flagged for CS follow-up — click to unflag' : 'Flag for CS follow-up'}
+              </button>
+            )}
 
             {status === 'DELIVERED' && ['ADMINISTRATOR', 'MANAGER'].includes(user?.role ?? '') && (
               <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">

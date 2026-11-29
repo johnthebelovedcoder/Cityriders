@@ -1,7 +1,7 @@
 ﻿'use client';
 
 import { useState } from 'react';
-import { Building02, Users01, CurrencyDollar, MarkerPin01, Bell01, Shield01, AlertTriangle, BookOpen01, Receipt } from '@untitled-ui/icons-react';
+import { Building02, Users01, CurrencyDollar, MarkerPin01, Bell01, Shield01, AlertTriangle, BookOpen01, Receipt, MessageChatSquare } from '@untitled-ui/icons-react';
 import { TabNav } from '@/components/ui/TabNav';
 import { CompanySettings } from '@/components/settings/CompanySettings';
 import { UsersSettings } from '@/components/settings/UsersSettings';
@@ -12,6 +12,7 @@ import { PermissionsSettings } from '@/components/settings/PermissionsSettings';
 import { FailureCodesSettings } from '@/components/settings/FailureCodesSettings';
 import { GlossarySettings } from '@/components/settings/GlossarySettings';
 import { ExpenseCategoriesSettings } from '@/components/settings/ExpenseCategoriesSettings';
+import { CommunicationTemplatesSettings } from '@/components/settings/CommunicationTemplatesSettings';
 
 const TABS = [
   { id: 'company',       label: 'Company',       icon: Building02,     component: CompanySettings },
@@ -21,6 +22,7 @@ const TABS = [
   { id: 'failure-codes', label: 'Failure Codes',  icon: AlertTriangle,  component: FailureCodesSettings },
   { id: 'expense-categories', label: 'Expense Categories', icon: Receipt, component: ExpenseCategoriesSettings },
   { id: 'notifications', label: 'Notifications',  icon: Bell01,         component: NotificationsSettings },
+  { id: 'comm-templates', label: 'Comm. Templates', icon: MessageChatSquare, component: CommunicationTemplatesSettings },
   { id: 'permissions',   label: 'Permissions',    icon: Shield01,       component: PermissionsSettings },
   { id: 'glossary',     label: 'Glossary',       icon: BookOpen01,     component: GlossarySettings },
 ];

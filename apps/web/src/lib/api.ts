@@ -168,6 +168,13 @@ const MOCK_DB: Record<string, any> = {
       { id: 'z5', name: 'Yaba', basePrice: 2000 },
     ],
   },
+  'get /settings/communication-templates': [
+    { id: 'ct1', event: 'ORDER_RECEIVED', label: 'Order Received', subject: 'Your order has been received – {{trackingNumber}}', body: 'Dear {{customerName}},\n\nWe have received your order {{trackingNumber}} and it is now being processed. Our team will contact you if any further information is needed.\n\nThank you for choosing CityRider Logistics.' },
+    { id: 'ct2', event: 'DELIVERY_COMPLETED', label: 'Delivery Completed', subject: 'Your package has been delivered – {{trackingNumber}}', body: 'Dear {{customerName}},\n\nWe are pleased to confirm that package {{trackingNumber}} has been successfully delivered to {{recipientName}} on {{deliveryDate}}.\n\nThank you for using CityRider Logistics.' },
+    { id: 'ct3', event: 'UNSUCCESSFUL_ATTEMPT', label: 'Unsuccessful Delivery Attempt', subject: 'Delivery attempt for {{trackingNumber}} was unsuccessful', body: 'Dear {{customerName}},\n\nWe attempted to deliver package {{trackingNumber}} to {{recipientName}} on {{attemptDate}} but were unable to complete the delivery. Reason: {{reason}}.\n\nWe will reattempt delivery shortly. Please ensure the recipient is available or contact us to reschedule.' },
+    { id: 'ct4', event: 'REATTEMPT_PLANNED', label: 'Reattempt Planned', subject: 'Redelivery scheduled for {{trackingNumber}}', body: 'Dear {{customerName}},\n\nA redelivery has been scheduled for package {{trackingNumber}} on {{reattemptDate}}. Please ensure the recipient is available to receive the package.\n\nContact us if you need to change the date.' },
+  ],
+
   'get /users': [
     { id: 'mock-001', firstName: 'Admin', lastName: 'User', email: 'admin@cityrider.com', role: 'ADMINISTRATOR', status: 'ACTIVE', createdAt: '2026-01-01T00:00:00Z' },
     { id: 'mock-002', firstName: 'Dispatch', lastName: 'Mgr', email: 'dispatcher@cityrider.com', role: 'DISPATCHER', status: 'ACTIVE', createdAt: '2026-01-15T00:00:00Z' },
@@ -1394,6 +1401,40 @@ function mockAdapter(config: any): Promise<any> {
     const item = list.find((e: any) => e.id === escId);
     if (item) Object.assign(item, body);
     return ok(item ?? {});
+  }
+
+  // Communication templates
+  if (method === 'patch' && /^\/settings\/communication-templates\/[^/]+$/.test(path)) {
+    const tplId = path.split('/').pop();
+    const list = MOCK_DB['get /settings/communication-templates'] as any[];
+    const item = list.find((t: any) => t.id === tplId);
+    if (item) Object.assign(item, { subject: body.subject ?? item.subject, body: body.body ?? item.body });
+    return ok(item ?? {});
+  }
+
+  // CS follow-up flag
+  if (method === 'post' && /^\/packages\/[^/]+\/flag-cs$/.test(path)) {
+    const pkgId = path.split('/')[2];
+    const pkg = ((MOCK_DB['get /packages'] as any).data as any[]).find((p: any) => p.id === pkgId);
+    if (pkg) pkg.csFlag = true;
+    const detailKey = `get /packages/${pkgId}` as keyof typeof MOCK_DB;
+    if (MOCK_DB[detailKey]) (MOCK_DB[detailKey] as any).csFlag = true;
+    const fups = MOCK_DB['get /customer-service/followups'] as any[];
+    if (!fups.find((p: any) => p.id === pkgId) && pkg) {
+      fups.push({ id: pkgId, trackingNumber: pkg.trackingNumber, status: pkg.status, destCity: pkg.destCity ?? '', csFlag: true, recipient: pkg.recipient ?? {}, sender: pkg.sender ?? {} });
+    }
+    return ok({ ok: true });
+  }
+  if (method === 'delete' && /^\/packages\/[^/]+\/flag-cs$/.test(path)) {
+    const pkgId = path.split('/')[2];
+    const pkg = ((MOCK_DB['get /packages'] as any).data as any[]).find((p: any) => p.id === pkgId);
+    if (pkg) pkg.csFlag = false;
+    const detailKey = `get /packages/${pkgId}` as keyof typeof MOCK_DB;
+    if (MOCK_DB[detailKey]) (MOCK_DB[detailKey] as any).csFlag = false;
+    const fups = MOCK_DB['get /customer-service/followups'] as any[];
+    const idx = fups.findIndex((p: any) => p.id === pkgId && p.csFlag);
+    if (idx !== -1) fups.splice(idx, 1);
+    return ok({ ok: true });
   }
 
   // Reconciliation

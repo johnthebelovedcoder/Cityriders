@@ -386,11 +386,17 @@ export default function CustomerServicePage() {
               {followupPackages.map((pkg: any) => (
                 <div key={pkg.id} className="border-b last:border-0 px-4 py-3 flex items-start justify-between gap-4">
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <span className="font-mono text-xs font-semibold text-primary">{pkg.trackingNumber}</span>
-                      <span className="rounded-full bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400 px-2 py-0.5 text-[10px] font-medium uppercase">
-                        Attempted
-                      </span>
+                      {pkg.csFlag ? (
+                        <span className="rounded-full bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 px-2 py-0.5 text-[10px] font-medium uppercase">
+                          Flagged
+                        </span>
+                      ) : (
+                        <span className="rounded-full bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400 px-2 py-0.5 text-[10px] font-medium uppercase">
+                          Attempted
+                        </span>
+                      )}
                     </div>
                     <p className="text-sm font-medium mt-0.5">{pkg.sender?.name ?? pkg.customer?.name}</p>
                     <p className="text-xs text-muted-foreground">
