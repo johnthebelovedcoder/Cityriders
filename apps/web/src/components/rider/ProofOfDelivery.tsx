@@ -1,20 +1,24 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Camera01, Edit03, Trash01, Upload01, CheckCircle } from '@untitled-ui/icons-react';
+import { Camera01, Edit03, Trash01, Upload01, WifiOff } from '@untitled-ui/icons-react';
 import { useMutation } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { api } from '@/lib/api';
 
 interface Props {
   packageId: string;
+  isOffline?: boolean;
   onSuccess: () => void;
   onCancel: () => void;
+  /** Called when offline: photo + signature data URLs to queue */
+  onOfflineQueue?: (photoDataUrl?: string, signatureDataUrl?: string) => void;
 }
 
-export function ProofOfDelivery({ packageId, onSuccess, onCancel }: Props) {
+export function ProofOfDelivery({ packageId, isOffline, onSuccess, onCancel, onOfflineQueue }: Props) {
   const [photo, setPhoto] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+  const [photoDataUrl, setPhotoDataUrl] = useState<string | undefined>();
   const [signatureData, setSignatureData] = useState<string | null>(null);
   const [drawing, setDrawing] = useState(false);
   const [hasSig, setHasSig] = useState(false);
@@ -86,6 +90,10 @@ export function ProofOfDelivery({ packageId, onSuccess, onCancel }: Props) {
     if (!file) return;
     setPhoto(file);
     setPhotoPreview(URL.createObjectURL(file));
+    // Always convert to data URL so offline queue can store it
+    const reader = new FileReader();
+    reader.onload = (ev) => setPhotoDataUrl(ev.target?.result as string);
+    reader.readAsDataURL(file);
   }
 
   const submitPod = useMutation({
@@ -107,6 +115,14 @@ export function ProofOfDelivery({ packageId, onSuccess, onCancel }: Props) {
     onError: (error: any) => toast.error(error?.response?.data?.message ?? 'Proof could not be saved. Please try again.'),
   });
 
+  function handleSubmit() {
+    if (isOffline && onOfflineQueue) {
+      onOfflineQueue(photoDataUrl, signatureData ?? undefined);
+      return;
+    }
+    submitPod.mutate();
+  }
+
   const canSubmit = photo || hasSig;
 
   return (
@@ -115,6 +131,13 @@ export function ProofOfDelivery({ packageId, onSuccess, onCancel }: Props) {
         <h2 className="font-semibold">Proof of Delivery</h2>
         <button onClick={onCancel} className="text-sm text-muted-foreground hover:text-foreground">Cancel</button>
       </div>
+
+      {isOffline && (
+        <div className="flex items-center gap-2 border-b border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-900">
+          <WifiOff className="h-4 w-4 shrink-0" />
+          <span>Offline — your proof will be saved and uploaded when you reconnect.</span>
+        </div>
+      )}
 
       <div className="flex-1 space-y-5 p-4">
         {/* Photo capture */}
@@ -128,7 +151,7 @@ export function ProofOfDelivery({ packageId, onSuccess, onCancel }: Props) {
             <div className="relative">
               <img src={photoPreview} alt="Delivery" className="w-full rounded-xl object-cover max-h-56" />
               <button
-                onClick={() => { setPhoto(null); setPhotoPreview(null); }}
+                onClick={() => { setPhoto(null); setPhotoPreview(null); setPhotoDataUrl(undefined); }}
                 className="absolute right-2 top-2 rounded-full bg-black/60 p-1.5 text-white hover:bg-black/80"
               >
                 <Trash01 className="h-4 w-4" />
@@ -187,19 +210,23 @@ export function ProofOfDelivery({ packageId, onSuccess, onCancel }: Props) {
         </div>
 
         <p className="text-xs text-muted-foreground text-center">
-          At least one proof (photo or signature) is required to mark as delivered.
+          {isOffline
+            ? 'Capture at least one proof now — it will upload when you reconnect.'
+            : 'At least one proof (photo or signature) is required to mark as delivered.'}
         </p>
       </div>
 
       <div className="border-t p-4">
         <button
           disabled={!canSubmit || submitPod.isPending}
-          onClick={() => submitPod.mutate()}
+          onClick={handleSubmit}
           className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-green-600 text-sm font-semibold text-white hover:bg-green-700 disabled:opacity-50 transition-colors"
         >
           {submitPod.isPending
             ? 'Submitting…'
-            : <><Upload01 className="h-4 w-4" /> Submit & Mark Delivered</>
+            : isOffline
+              ? <><WifiOff className="h-4 w-4" /> Save for Later</>
+              : <><Upload01 className="h-4 w-4" /> Submit & Mark Delivered</>
           }
         </button>
       </div>

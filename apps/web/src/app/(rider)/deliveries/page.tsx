@@ -3,9 +3,10 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import Link from 'next/link';
-import { Package, MarkerPin01, Phone, Clock, CheckCircle, AlertCircle, ChevronRight } from '@untitled-ui/icons-react';
+import { Package, MarkerPin01, Phone, CheckCircle, AlertCircle, ChevronRight, WifiOff, RefreshCcw01 } from '@untitled-ui/icons-react';
 import { api } from '@/lib/api';
 import { useAuth } from '@/context/auth-context';
+import { useOfflineQueue } from '@/hooks/useOfflineQueue';
 
 const ACTIVE_STATUSES = ['ASSIGNED', 'PICKED_UP', 'IN_TRANSIT', 'DELIVERY_ATTEMPTED'];
 
@@ -26,6 +27,7 @@ function StatusBadge({ status }: { status: string }) {
 export default function RiderDeliveriesPage() {
   const { user } = useAuth();
   const [tab, setTab] = useState<'active' | 'history'>('active');
+  const { pendingCount, isSyncing } = useOfflineQueue();
 
   const { data: assignments = [], isLoading } = useQuery({
     queryKey: ['my-deliveries'],
@@ -46,6 +48,20 @@ export default function RiderDeliveriesPage() {
 
   return (
     <div className="space-y-5">
+      {/* Offline / syncing banner */}
+      {isSyncing && (
+        <div role="status" className="flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800">
+          <RefreshCcw01 className="h-4 w-4 shrink-0 animate-spin" />
+          <span>Syncing {pendingCount} queued update{pendingCount !== 1 ? 's' : ''}…</span>
+        </div>
+      )}
+      {!isSyncing && pendingCount > 0 && (
+        <div role="status" className="flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <WifiOff className="h-4 w-4 shrink-0" />
+          <span>{pendingCount} update{pendingCount !== 1 ? 's' : ''} waiting to sync — will upload when you reconnect.</span>
+        </div>
+      )}
+
       {/* Greeting + stats */}
       <div>
         <h1 className="text-xl font-bold">Hey, {user?.firstName} 👋</h1>

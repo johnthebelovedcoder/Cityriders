@@ -1,17 +1,16 @@
 'use client';
 
-import { useState, use, useEffect } from 'react';
+import { useState, use, useEffect, useRef } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { toast } from 'sonner';
-import { ChevronLeft, MarkerPin01, Phone, Package, File01, AlertCircle, CheckCircle } from '@untitled-ui/icons-react';
+import { ChevronLeft, MarkerPin01, Phone, Package, File01, AlertCircle, CheckCircle, WifiOff, RefreshCcw01 } from '@untitled-ui/icons-react';
 import { api } from '@/lib/api';
 import { ProofOfDelivery } from '@/components/rider/ProofOfDelivery';
 import { useAuth } from '@/context/auth-context';
+import { useOfflineQueue } from '@/hooks/useOfflineQueue';
 import { SelectField } from '@/components/ui/SelectField';
 import { DateTimePicker } from '@/components/ui/DateTimePicker';
-
-type PendingDeliveryUpdate = { status: string; note?: string; failed?: string; reattempt?: string; queuedAt?: string };
 
 const TRANSITIONS: Record<string, { label: string; nextStatus: string; className: string; requiresPod?: boolean }[]> = {
   ASSIGNED:           [{ label: 'Mark as Picked Up', nextStatus: 'PICKED_UP', className: 'bg-indigo-600 text-white hover:bg-indigo-700' }],
@@ -42,27 +41,33 @@ const STATUS_LABEL: Record<string, string> = {
 
 export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
-  const { user } = useAuth();
+  const { user: _user } = useAuth();
   const qc = useQueryClient();
   const [note, setNote] = useState('');
   const [failedReason, setFailedReason] = useState('');
   const [reattemptAt, setReattemptAt] = useState('');
   const [showPod, setShowPod] = useState(false);
   const [isOnline, setIsOnline] = useState(true);
-  const [pendingUpdate, setPendingUpdate] = useState<PendingDeliveryUpdate | null>(null);
-  const pendingKey = `cr_pending_delivery:${user?.id ?? 'unknown'}:${id}`;
+  const { queue, enqueue, removeEntry, isSyncing, sync } = useOfflineQueue();
+
+  const myQueue = queue.filter((e) => e.packageId === id);
 
   useEffect(() => {
-    const updateOnline = () => setIsOnline(navigator.onLine);
-    updateOnline();
-    window.addEventListener('online', updateOnline);
-    window.addEventListener('offline', updateOnline);
-    try {
-      const saved = localStorage.getItem(pendingKey);
-      if (saved) setPendingUpdate(JSON.parse(saved));
-    } catch { /* Ignore unavailable or malformed local queue data. */ }
-    return () => { window.removeEventListener('online', updateOnline); window.removeEventListener('offline', updateOnline); };
-  }, [pendingKey]);
+    const update = () => setIsOnline(navigator.onLine);
+    update();
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => { window.removeEventListener('online', update); window.removeEventListener('offline', update); };
+  }, []);
+
+  const wasSyncingRef = useRef(false);
+  useEffect(() => {
+    if (wasSyncingRef.current && !isSyncing) {
+      qc.invalidateQueries({ queryKey: ['delivery-detail', id] });
+      qc.invalidateQueries({ queryKey: ['my-deliveries'] });
+    }
+    wasSyncingRef.current = isSyncing;
+  }, [isSyncing, qc, id]);
 
   const { data: pkg, isLoading } = useQuery({
     queryKey: ['delivery-detail', id],
@@ -70,59 +75,45 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
   });
 
   const statusMutation = useMutation({
-    mutationFn: ({ status, note: updateNote, failed, reattempt }: PendingDeliveryUpdate) =>
-      api.post(`/deliveries/${id}/status`, { status, note: updateNote || undefined, failedReason: failed || undefined, reattemptAt: reattempt || undefined }),
+    mutationFn: ({ status, note: n, failedReason: fr, reattemptAt: ra }: { status: string; note?: string; failedReason?: string; reattemptAt?: string }) =>
+      api.post(`/deliveries/${id}/status`, { status, note: n || undefined, failedReason: fr || undefined, reattemptAt: ra || undefined }),
     onSuccess: (_, vars) => {
       toast.success(`Status updated to ${(STATUS_LABEL[vars.status] ?? vars.status).toLowerCase()}`);
       qc.invalidateQueries({ queryKey: ['delivery-detail', id] });
       qc.invalidateQueries({ queryKey: ['my-deliveries'] });
-      setNote('');
-      setFailedReason('');
-      setReattemptAt('');
-      try { localStorage.removeItem(pendingKey); } catch { /* Queue is still cleared in memory. */ }
-      setPendingUpdate(null);
+      setNote(''); setFailedReason(''); setReattemptAt('');
     },
     onError: (err: any) => toast.error(err?.response?.data?.message ?? 'Update failed'),
   });
 
-  function handleTransition(t: typeof TRANSITIONS[string][number]) {
+  function handleTransition(t: { label: string; nextStatus: string; className: string; requiresPod?: boolean }) {
     if (t.requiresPod) {
-      if (!isOnline) { toast.error('Proof of delivery requires an internet connection'); return; }
-      setShowPod(true); return;
-    }
-    const update: PendingDeliveryUpdate = {
-      status: t.nextStatus,
-      note: note || undefined,
-      failed: t.nextStatus === 'DELIVERY_ATTEMPTED' ? failedReason : undefined,
-      reattempt: t.nextStatus === 'DELIVERY_ATTEMPTED' && reattemptAt ? reattemptAt : undefined,
-      queuedAt: new Date().toISOString(),
-    };
-    if (!isOnline) {
-      if (pendingUpdate) { toast.error('Resolve the existing queued update before adding another'); return; }
-      try {
-        localStorage.setItem(pendingKey, JSON.stringify(update));
-        setPendingUpdate(update);
-        toast.info('Status update saved on this device. Submit it when you reconnect.');
-      } catch { toast.error('Could not save the offline update on this device'); }
+      setShowPod(true);
       return;
     }
-    statusMutation.mutate(update);
-  }
-
-  function submitPendingUpdate() {
-    if (!isOnline || !pendingUpdate || statusMutation.isPending || pkg?.status === pendingUpdate.status) return;
-    if (pendingUpdate.status === 'DELIVERED') { toast.error('Delivered status cannot be queued without proof of delivery'); return; }
-    statusMutation.mutate(pendingUpdate);
-  }
-
-  function discardPendingUpdate() {
-    try { localStorage.removeItem(pendingKey); } catch { /* Clear the visible queue even if storage is unavailable. */ }
-    setPendingUpdate(null);
+    const payload = {
+      status: t.nextStatus,
+      note: note || undefined,
+      failedReason: t.nextStatus === 'DELIVERY_ATTEMPTED' ? failedReason : undefined,
+      reattemptAt: t.nextStatus === 'DELIVERY_ATTEMPTED' && reattemptAt ? reattemptAt : undefined,
+    };
+    if (!isOnline) {
+      enqueue({ type: 'status', packageId: id, ...payload });
+      toast.info('Update saved — will sync automatically when you reconnect.');
+      return;
+    }
+    statusMutation.mutate(payload);
   }
 
   function handlePodSuccess() {
     setShowPod(false);
     statusMutation.mutate({ status: 'DELIVERED' });
+  }
+
+  function handlePodOfflineQueue(photoDataUrl?: string, signatureDataUrl?: string) {
+    setShowPod(false);
+    enqueue({ type: 'pod', packageId: id, photoDataUrl, signatureDataUrl });
+    toast.info('Proof of delivery saved offline — will upload and mark delivered when you reconnect.');
   }
 
   if (isLoading) return (
@@ -133,10 +124,18 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
   if (!pkg) return null;
 
   const transitions = TRANSITIONS[pkg.status] ?? [];
-  const isComplete = ['DELIVERED', 'RETURNED', 'CANCELLED'].includes(pkg.status);
+  const isComplete = ['DELIVERED', 'RETURNED', 'CANCELLED'].includes(pkg.status) && myQueue.length === 0;
 
   if (showPod) {
-    return <ProofOfDelivery packageId={id} onSuccess={handlePodSuccess} onCancel={() => setShowPod(false)} />;
+    return (
+      <ProofOfDelivery
+        packageId={id}
+        isOffline={!isOnline}
+        onSuccess={handlePodSuccess}
+        onOfflineQueue={handlePodOfflineQueue}
+        onCancel={() => setShowPod(false)}
+      />
+    );
   }
 
   return (
@@ -145,8 +144,58 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
         <ChevronLeft className="h-4 w-4" /> Back to My Deliveries
       </Link>
 
-      {!isOnline && <div role="status" className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">You are offline. Updates are saved only on this device; proof of delivery still needs a connection.</div>}
-      {pendingUpdate && <div role="status" className="space-y-2 rounded-lg border border-blue-300 bg-blue-50 px-4 py-3 text-sm text-blue-900"><p>Queued {STATUS_LABEL[pendingUpdate.status] ?? pendingUpdate.status} update{pendingUpdate.queuedAt ? ` from ${new Date(pendingUpdate.queuedAt).toLocaleString()}` : ''}. Review the package status before submitting.</p>{pkg.status === pendingUpdate.status ? <p>The package already shows this status. Discard the queued copy to avoid submitting it twice.</p> : <button onClick={submitPendingUpdate} disabled={!isOnline || statusMutation.isPending} className="rounded-md bg-blue-700 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-50">{statusMutation.isPending ? 'Submitting…' : isOnline ? 'Submit queued update' : 'Waiting for connection'}</button>}<button onClick={discardPendingUpdate} className="ml-2 rounded-md border border-blue-400 px-3 py-1.5 text-xs font-semibold">Discard queued update</button></div>}
+      {/* Offline banner */}
+      {!isOnline && (
+        <div role="status" className="flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+          <WifiOff className="h-4 w-4 shrink-0" />
+          <span>You are offline. Status updates and proof of delivery will be saved and synced automatically when you reconnect.</span>
+        </div>
+      )}
+
+      {/* Syncing banner */}
+      {isOnline && isSyncing && (
+        <div role="status" className="flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800">
+          <RefreshCcw01 className="h-4 w-4 shrink-0 animate-spin" />
+          <span>Syncing queued updates…</span>
+        </div>
+      )}
+
+      {/* Queued updates for this delivery */}
+      {myQueue.length > 0 && (
+        <div className="rounded-lg border border-blue-300 bg-blue-50 px-4 py-3 space-y-2">
+          <p className="text-xs font-semibold text-blue-800 uppercase tracking-wide">
+            {myQueue.length} update{myQueue.length > 1 ? 's' : ''} queued for sync
+          </p>
+          {myQueue.map((entry) => (
+            <div key={entry.id} className="flex items-center justify-between gap-3 text-sm text-blue-900">
+              <span>
+                {entry.type === 'pod'
+                  ? '📷 Proof of delivery + Delivered'
+                  : `→ ${STATUS_LABEL[entry.status ?? ''] ?? entry.status}`}
+                <span className="ml-1.5 text-xs text-blue-600">
+                  {new Date(entry.queuedAt).toLocaleTimeString()}
+                </span>
+              </span>
+              {!isOnline && (
+                <button
+                  onClick={() => removeEntry(entry.id)}
+                  className="shrink-0 text-xs text-blue-500 hover:text-red-600 underline"
+                >
+                  Discard
+                </button>
+              )}
+              {isOnline && !isSyncing && (
+                <button
+                  onClick={() => sync()}
+                  className="shrink-0 rounded bg-blue-700 px-2 py-0.5 text-xs font-semibold text-white hover:bg-blue-800"
+                >
+                  Sync now
+                </button>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Package info card */}
       <div className="rounded-xl border bg-white dark:bg-gray-900 shadow-sm overflow-hidden">
@@ -167,7 +216,6 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
         </div>
 
         <div className="divide-y px-5">
-          {/* Recipient */}
           <div className="py-4">
             <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Deliver To</p>
             <p className="font-semibold">{pkg.recipient?.name}</p>
@@ -186,7 +234,6 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
             )}
           </div>
 
-          {/* Package details */}
           {(pkg.description || pkg.weight) && (
             <div className="py-4">
               <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">Package</p>
@@ -195,7 +242,6 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
             </div>
           )}
 
-          {/* Special instructions */}
           {pkg.specialInstructions && (
             <div className="py-4">
               <div className="flex items-start gap-2 rounded-lg bg-amber-50 dark:bg-amber-900/20 px-3 py-2.5">
@@ -211,12 +257,12 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
       </div>
 
       {/* Status update */}
-      {transitions.length > 0 && !isComplete && (
+      {transitions.length > 0 && !isComplete && myQueue.filter((e) => e.type === 'status' || e.type === 'pod').length === 0 && (
         <div className="rounded-xl border bg-white dark:bg-gray-900 shadow-sm p-5 space-y-4">
           <h2 className="font-semibold">Update Status</h2>
 
           <div className="space-y-2">
-                <label className="text-xs text-muted-foreground">Note {failedReason === 'OTHER' ? '(required)' : '(optional)'}</label>
+            <label className="text-xs text-muted-foreground">Note {failedReason === 'OTHER' ? '(required)' : '(optional)'}</label>
             <input
               value={note}
               onChange={(e) => setNote(e.target.value)}
@@ -229,7 +275,7 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
             <>
               <div className="space-y-2">
                 <label className="text-xs text-muted-foreground">Failure reason</label>
-                <SelectField value={failedReason} onChange={setFailedReason} placeholder="Select reason…" aria-label="Failed delivery reason" options={FAILURE_REASONS.map((reason) => ({ value: reason.value, label: reason.label }))} />
+                <SelectField value={failedReason} onChange={setFailedReason} placeholder="Select reason…" aria-label="Failed delivery reason" options={FAILURE_REASONS.map((r) => ({ value: r.value, label: r.label }))} />
               </div>
               <div className="space-y-2">
                 <label className="text-xs text-muted-foreground">Schedule reattempt (optional)</label>
@@ -242,7 +288,7 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
             {transitions.map((t) => (
               <button
                 key={t.nextStatus}
-                disabled={statusMutation.isPending || !!pendingUpdate}
+                disabled={statusMutation.isPending}
                 onClick={() => handleTransition(t)}
                 className={`inline-flex h-12 items-center justify-center gap-2 rounded-xl text-sm font-semibold disabled:opacity-60 transition-colors ${t.className}`}
               >
@@ -254,9 +300,17 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
 
           {transitions.some((t) => t.requiresPod) && (
             <p className="text-center text-xs text-muted-foreground">
-              Marking as delivered requires proof of delivery (photo or signature)
+              {isOnline
+                ? 'Marking as delivered requires proof of delivery (photo or signature)'
+                : 'Offline: proof of delivery will be captured and uploaded when you reconnect'}
             </p>
           )}
+        </div>
+      )}
+
+      {myQueue.length > 0 && !isComplete && (
+        <div className="rounded-xl border border-blue-200 bg-blue-50/50 dark:bg-blue-900/10 p-5 text-center text-sm text-blue-800 dark:text-blue-300">
+          Update queued — the status panel will reappear after it syncs.
         </div>
       )}
 
