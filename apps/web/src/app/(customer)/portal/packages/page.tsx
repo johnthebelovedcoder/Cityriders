@@ -3,10 +3,11 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { ChevronDown, ChevronUp, Calendar, XClose, RefreshCcw01 } from '@untitled-ui/icons-react';
+import { ChevronDown, ChevronUp, Calendar, XClose, RefreshCcw01, Plus } from '@untitled-ui/icons-react';
 import { api } from '@/lib/api';
 import { DateTimePicker } from '@/components/ui/DateTimePicker';
 import { SelectField } from '@/components/ui/SelectField';
+import { Drawer } from '@/components/ui/Drawer';
 
 const STATUS_BADGE: Record<string, string> = {
   REGISTERED: 'bg-gray-100 text-gray-700',
@@ -25,6 +26,8 @@ const STATUSES = [
   'IN_TRANSIT', 'DELIVERY_ATTEMPTED', 'DELIVERED', 'RETURNED', 'CANCELLED',
 ];
 
+const inp = 'flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
+
 export default function PortalPackagesPage() {
   const qc = useQueryClient();
   const [status, setStatus] = useState('All');
@@ -34,6 +37,21 @@ export default function PortalPackagesPage() {
   const [page, setPage] = useState(1);
   const [rescheduleTarget, setRescheduleTarget] = useState<{ id: string; trackingNumber: string } | null>(null);
   const [rescheduleDate, setRescheduleDate] = useState('');
+  const [showNewShipment, setShowNewShipment] = useState(false);
+  const [shipmentForm, setShipmentForm] = useState({ recipientName: '', recipientPhone: '', destStreet: '', destCity: '', description: '' });
+
+  const setField = (key: string, val: string) => setShipmentForm((f) => ({ ...f, [key]: val }));
+
+  const newShipmentMutation = useMutation({
+    mutationFn: (data: typeof shipmentForm) => api.post('/portal/packages', data).then((r) => r.data),
+    onSuccess: (data: any) => {
+      toast.success(`Shipment submitted! Tracking: ${data.trackingNumber}`);
+      qc.invalidateQueries({ queryKey: ['portal-packages'] });
+      setShowNewShipment(false);
+      setShipmentForm({ recipientName: '', recipientPhone: '', destStreet: '', destCity: '', description: '' });
+    },
+    onError: (err: any) => toast.error(err?.response?.data?.message ?? 'Failed to submit shipment'),
+  });
 
   const rescheduleMutation = useMutation({
     mutationFn: ({ id, date }: { id: string; date: string }) =>
@@ -65,9 +83,17 @@ export default function PortalPackagesPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">My Packages</h1>
-        <p className="text-muted-foreground">Track all your shipments</p>
+      <div className="flex items-center justify-between gap-4 flex-wrap">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">My Packages</h1>
+          <p className="text-muted-foreground">Track all your shipments</p>
+        </div>
+        <button
+          onClick={() => setShowNewShipment(true)}
+          className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors"
+        >
+          <Plus className="h-4 w-4" /> New Shipment
+        </button>
       </div>
 
       {/* Filters */}
@@ -153,6 +179,50 @@ export default function PortalPackagesPage() {
             </div>
           </div>
         </div>
+      )}
+
+      {showNewShipment && (
+        <Drawer
+          title="New Shipment"
+          onClose={() => setShowNewShipment(false)}
+          width="md"
+          footer={
+            <div className="flex gap-3">
+              <button onClick={() => setShowNewShipment(false)} className="flex-1 rounded-lg border py-2.5 text-sm font-medium hover:bg-muted">Cancel</button>
+              <button
+                disabled={!shipmentForm.recipientName || !shipmentForm.recipientPhone || !shipmentForm.destCity || newShipmentMutation.isPending}
+                onClick={() => newShipmentMutation.mutate(shipmentForm)}
+                className="flex-1 rounded-lg bg-primary py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
+              >
+                {newShipmentMutation.isPending ? 'Submitting…' : 'Submit Shipment'}
+              </button>
+            </div>
+          }
+        >
+          <div className="space-y-5">
+            <p className="text-sm text-muted-foreground">Fill in the recipient details and delivery address. Our team will confirm pricing and schedule pickup.</p>
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold uppercase tracking-wide">Recipient Name *</label>
+              <input value={shipmentForm.recipientName} onChange={(e) => setField('recipientName', e.target.value)} className={inp} placeholder="Full name" />
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold uppercase tracking-wide">Recipient Phone *</label>
+              <input value={shipmentForm.recipientPhone} onChange={(e) => setField('recipientPhone', e.target.value)} type="tel" className={inp} placeholder="+234 800 000 0000" />
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold uppercase tracking-wide">Street Address</label>
+              <input value={shipmentForm.destStreet} onChange={(e) => setField('destStreet', e.target.value)} className={inp} placeholder="e.g. 12 Marina Street" />
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold uppercase tracking-wide">City *</label>
+              <input value={shipmentForm.destCity} onChange={(e) => setField('destCity', e.target.value)} className={inp} placeholder="e.g. Lagos" />
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold uppercase tracking-wide">Package Description</label>
+              <textarea value={shipmentForm.description} onChange={(e) => setField('description', e.target.value)} rows={3} placeholder="What are you shipping? (optional)" className="flex w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+            </div>
+          </div>
+        </Drawer>
       )}
 
       {!isLoading && packages.length > 0 && (

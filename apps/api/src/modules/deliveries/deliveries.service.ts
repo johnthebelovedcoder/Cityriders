@@ -1,5 +1,6 @@
 import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
+import { NotificationsService } from '../notifications/notifications.service';
 
 const ALLOWED_TRANSITIONS: Record<string, string[]> = {
   ASSIGNED: ['PICKED_UP', 'CANCELLED'],
@@ -12,7 +13,10 @@ const ALLOWED_TRANSITIONS: Record<string, string[]> = {
 
 @Injectable()
 export class DeliveriesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notifications: NotificationsService,
+  ) {}
 
   async getMyDeliveries(userId: string) {
     const rider = await this.prisma.rider.findUnique({ where: { userId } });
@@ -25,7 +29,10 @@ export class DeliveriesService {
   }
 
   async updateStatus(packageId: string, status: string, note: string | undefined, failedReason: string | undefined, performedById: string, reattemptAt?: string) {
-    const pkg = await this.prisma.package.findUnique({ where: { id: packageId } });
+    const pkg = await this.prisma.package.findUnique({
+      where: { id: packageId },
+      include: { recipient: { select: { phone: true, email: true } } },
+    });
     if (!pkg) throw new NotFoundException('Package not found');
 
     const rider = await this.prisma.rider.findUnique({ where: { userId: performedById } });
@@ -60,7 +67,7 @@ export class DeliveriesService {
       throw new BadRequestException('Submit a delivery photo or recipient signature before marking this package delivered');
     }
 
-    return this.prisma.$transaction(async (tx) => {
+    await this.prisma.$transaction(async (tx) => {
       await tx.package.update({ where: { id: packageId }, data: { status: status as any, ...(reattemptAt ? { reattemptAt: new Date(reattemptAt) } : {}) } });
       await tx.packageStatusEvent.create({
         data: { packageId, status: status as any, note, failedReason: failedReason as any, reattemptAt: reattemptAt ? new Date(reattemptAt) : undefined, performedById, isCustomerVisible: true },
@@ -77,6 +84,11 @@ export class DeliveriesService {
         });
       }
     });
+
+    const appUrl = process.env.APP_URL ?? 'https://cityrider.app';
+    this.notifications
+      .notifyPackageStatus(pkg.recipient?.phone ?? '', pkg.recipient?.email ?? '', pkg.trackingNumber, status, appUrl)
+      .catch(() => { /* non-fatal */ });
   }
 
   async submitProof(packageId: string, proof: { recipientName?: string; otpCode?: string; notes?: string }, files: { photo?: Express.Multer.File[]; signature?: Express.Multer.File[] }, submittedById: string) {

@@ -39,6 +39,11 @@ export class PortalController {
     return this.portalService.reschedulePackage(req.user.id, id, dto.requestedDate);
   }
 
+  @Post('packages')
+  submitPackage(@Body() dto: any, @Request() req: any) {
+    return this.portalService.createDeliveryRequest(req.user.id, dto);
+  }
+
   @Get('packages')
   getPackages(
     @Request() req: any,

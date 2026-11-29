@@ -1,23 +1,194 @@
 'use client';
 
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { File01, DownloadCloud01, CheckCircle, Clock, AlertCircle, XClose } from '@untitled-ui/icons-react';
+import { File01, DownloadCloud01, CheckCircle, Clock, AlertCircle, XClose, ChevronRight } from '@untitled-ui/icons-react';
 import { api } from '@/lib/api';
+import { Drawer } from '@/components/ui/Drawer';
 
 const DRAFT_BADGE = { cls: 'bg-gray-100 text-gray-700', label: 'Draft', icon: File01 };
 
 const STATUS_BADGE: Record<string, { cls: string; label: string; icon: typeof CheckCircle }> = {
   DRAFT:          DRAFT_BADGE,
-  SENT:           { cls: 'bg-blue-100 text-blue-700',   label: 'Sent',           icon: Clock },
-  PAID:           { cls: 'bg-green-100 text-green-700', label: 'Paid',           icon: CheckCircle },
-  PARTIALLY_PAID: { cls: 'bg-amber-100 text-amber-700', label: 'Partial',        icon: Clock },
-  OVERDUE:        { cls: 'bg-red-100 text-red-700',     label: 'Overdue',        icon: AlertCircle },
-  CANCELLED:      { cls: 'bg-gray-100 text-gray-400',   label: 'Cancelled',      icon: XClose },
+  SENT:           { cls: 'bg-blue-100 text-blue-700',   label: 'Sent',     icon: Clock },
+  PAID:           { cls: 'bg-green-100 text-green-700', label: 'Paid',     icon: CheckCircle },
+  PARTIALLY_PAID: { cls: 'bg-amber-100 text-amber-700', label: 'Partial',  icon: Clock },
+  OVERDUE:        { cls: 'bg-red-100 text-red-700',     label: 'Overdue',  icon: AlertCircle },
+  CANCELLED:      { cls: 'bg-gray-100 text-gray-400',   label: 'Cancelled', icon: XClose },
 };
 
 const fmt = (n: number | string) => `₦${Number(n).toLocaleString()}`;
 
+function InvoiceDrawer({ invId, onClose }: { invId: string; onClose: () => void }) {
+  const { data: inv, isLoading } = useQuery({
+    queryKey: ['invoice', invId],
+    queryFn: () => api.get(`/invoices/${invId}`).then((r) => r.data),
+    enabled: !!invId,
+  });
+
+  const badge = inv ? (STATUS_BADGE[inv.status] ?? DRAFT_BADGE) : DRAFT_BADGE;
+  const BadgeIcon = badge.icon;
+  const totalPaid = (inv?.payments ?? []).reduce((s: number, p: any) => s + Number(p.amount), 0);
+  const remaining = inv ? Number(inv.totalAmount) - totalPaid : 0;
+
+  return (
+    <Drawer
+      title={isLoading ? 'Loading…' : inv?.invoiceNumber ?? 'Invoice'}
+      onClose={onClose}
+      width="lg"
+    >
+      {isLoading && (
+        <div className="py-16 text-center text-muted-foreground text-sm">Loading invoice…</div>
+      )}
+
+      {!isLoading && inv && (
+        <div className="space-y-6">
+          {/* Header meta */}
+          <div className="flex items-start justify-between gap-4">
+            <div className="space-y-1">
+              <p className="text-xs text-muted-foreground">Invoice Number</p>
+              <p className="font-mono font-semibold">{inv.invoiceNumber}</p>
+            </div>
+            <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${badge.cls}`}>
+              <BadgeIcon className="h-3 w-3" />
+              {badge.label}
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4 rounded-lg border bg-muted/30 p-4 text-sm">
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Billing Period</p>
+              <p className="font-medium text-xs">
+                {new Date(inv.billingPeriodStart).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                {' – '}
+                {new Date(inv.billingPeriodEnd).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Due Date</p>
+              <p className={`font-medium text-xs ${remaining > 0 && new Date(inv.dueDate) < new Date() ? 'text-red-600' : ''}`}>
+                {new Date(inv.dueDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                {remaining > 0 && new Date(inv.dueDate) < new Date() ? ' · Overdue' : ''}
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Issue Date</p>
+              <p className="font-medium text-xs">{new Date(inv.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground mb-0.5">Items Billed</p>
+              <p className="font-medium text-xs">{(inv.lineItems ?? []).length} line items</p>
+            </div>
+          </div>
+
+          {/* Line Items */}
+          <div>
+            <h3 className="text-sm font-semibold mb-3">Deliveries Billed</h3>
+            <div className="rounded-lg border overflow-hidden">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="bg-muted/40 text-left border-b">
+                    <th className="px-3 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Description</th>
+                    <th className="px-3 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wide">Tracking #</th>
+                    <th className="px-3 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wide text-right">Qty</th>
+                    <th className="px-3 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wide text-right">Unit</th>
+                    <th className="px-3 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wide text-right">Total</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y">
+                  {(inv.lineItems ?? []).map((item: any) => (
+                    <tr key={item.id} className="hover:bg-muted/20">
+                      <td className="px-3 py-2.5 text-xs">{item.description}</td>
+                      <td className="px-3 py-2.5 font-mono text-xs text-muted-foreground">{item.trackingNumber ?? '—'}</td>
+                      <td className="px-3 py-2.5 text-xs text-right text-muted-foreground">{item.quantity}</td>
+                      <td className="px-3 py-2.5 text-xs font-mono text-right text-muted-foreground">{fmt(item.unitPrice)}</td>
+                      <td className="px-3 py-2.5 text-xs font-mono font-semibold text-right">{fmt(item.lineTotal)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Totals */}
+          <div className="flex justify-end">
+            <div className="w-56 space-y-2 text-sm">
+              <div className="flex justify-between text-muted-foreground">
+                <span>Subtotal</span><span className="font-mono">{fmt(inv.subtotal)}</span>
+              </div>
+              {Number(inv.vatAmount) > 0 && (
+                <div className="flex justify-between text-muted-foreground">
+                  <span>VAT ({(Number(inv.vatRate) * 100).toFixed(0)}%)</span>
+                  <span className="font-mono">{fmt(inv.vatAmount)}</span>
+                </div>
+              )}
+              <div className="flex justify-between font-bold text-base border-t pt-2">
+                <span>Total</span><span className="font-mono">{fmt(inv.totalAmount)}</span>
+              </div>
+              {totalPaid > 0 && (
+                <>
+                  <div className="flex justify-between text-green-600 text-sm">
+                    <span>Paid</span><span className="font-mono">− {fmt(totalPaid)}</span>
+                  </div>
+                  <div className={`flex justify-between font-semibold border-t pt-2 ${remaining <= 0 ? 'text-green-600' : 'text-amber-600'}`}>
+                    <span>Balance</span><span className="font-mono">{fmt(Math.max(remaining, 0))}</span>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+
+          {/* Payment History */}
+          {(inv.payments ?? []).length > 0 && (
+            <div>
+              <h3 className="text-sm font-semibold mb-3">Payment History</h3>
+              <div className="rounded-lg border overflow-hidden">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="bg-muted/40 border-b">
+                      {['Date', 'Amount', 'Method', 'Reference'].map((h) => (
+                        <th key={h} className="px-3 py-2.5 text-xs font-semibold text-muted-foreground uppercase tracking-wide text-left">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y">
+                    {inv.payments.map((p: any) => (
+                      <tr key={p.id}>
+                        <td className="px-3 py-2.5 text-xs text-muted-foreground">
+                          {new Date(p.recordedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
+                        </td>
+                        <td className="px-3 py-2.5 text-xs font-mono font-semibold text-green-600">{fmt(p.amount)}</td>
+                        <td className="px-3 py-2.5 text-xs">{p.method.replace('_', ' ')}</td>
+                        <td className="px-3 py-2.5 text-xs text-muted-foreground">{p.reference ?? '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {/* PDF download */}
+          <div className="flex justify-end">
+            <a
+              href={`${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001'}/invoices/${invId}/pdf`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium hover:bg-muted transition-colors"
+            >
+              <DownloadCloud01 className="h-4 w-4" />
+              Download PDF
+            </a>
+          </div>
+        </div>
+      )}
+    </Drawer>
+  );
+}
+
 export default function InvoicesPage() {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+
   const { data: invoices = [], isLoading } = useQuery({
     queryKey: ['portal-invoices'],
     queryFn: () => api.get('/portal/invoices').then((r) => r.data),
@@ -54,7 +225,11 @@ export default function InvoicesPage() {
                 const BadgeIcon = badge.icon;
                 const isOverdue = inv.status !== 'PAID' && inv.status !== 'CANCELLED' && new Date(inv.dueDate) < new Date();
                 return (
-                  <tr key={inv.id} className="hover:bg-muted/20 transition-colors">
+                  <tr
+                    key={inv.id}
+                    onClick={() => setSelectedId(inv.id)}
+                    className="hover:bg-muted/20 transition-colors cursor-pointer"
+                  >
                     <td className="px-4 py-3 font-mono text-xs font-semibold text-primary">{inv.invoiceNumber}</td>
                     <td className="px-4 py-3 text-xs text-muted-foreground">
                       {new Date(inv.billingPeriodStart).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
@@ -74,15 +249,7 @@ export default function InvoicesPage() {
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <a
-                        href={`${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001'}/invoices/${inv.id}/pdf`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-xs font-medium hover:bg-muted transition-colors"
-                      >
-                        <DownloadCloud01 className="h-3.5 w-3.5" />
-                        PDF
-                      </a>
+                      <ChevronRight className="h-4 w-4 text-muted-foreground" />
                     </td>
                   </tr>
                 );
@@ -91,6 +258,8 @@ export default function InvoicesPage() {
           </table>
         </div>
       )}
+
+      {selectedId && <InvoiceDrawer invId={selectedId} onClose={() => setSelectedId(null)} />}
     </div>
   );
 }

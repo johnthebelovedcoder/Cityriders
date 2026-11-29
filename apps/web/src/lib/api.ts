@@ -720,19 +720,78 @@ const MOCK_DB: Record<string, any> = {
     meta: { total: 5, page: 1, limit: 20 },
   },
   'get /portal/invoices': [
-    { id: 'inv1', invoiceNumber: 'INV-2026-003', billingPeriodStart: new Date('2026-09-01').toISOString(), billingPeriodEnd: new Date('2026-09-30T23:59:59').toISOString(), dueDate: new Date('2026-10-15').toISOString(), totalAmount: 58200, status: 'PAID', _count: { lineItems: 10 } },
-    { id: 'inv2', invoiceNumber: 'INV-2026-004', billingPeriodStart: new Date('2026-10-01').toISOString(), billingPeriodEnd: new Date('2026-10-31T23:59:59').toISOString(), dueDate: new Date('2026-11-15').toISOString(), totalAmount: 45000, status: 'PAID', _count: { lineItems: 8 } },
-    { id: 'inv3', invoiceNumber: 'INV-2026-005', billingPeriodStart: new Date('2026-11-01').toISOString(), billingPeriodEnd: new Date('2026-11-27T23:59:59').toISOString(), dueDate: new Date('2026-12-15').toISOString(), totalAmount: 28500, status: 'SENT', _count: { lineItems: 5 } },
+    { id: 'pinv1', invoiceNumber: 'INV-2026-C1-003', billingPeriodStart: new Date('2026-09-01').toISOString(), billingPeriodEnd: new Date('2026-09-30T23:59:59').toISOString(), dueDate: new Date('2026-10-15').toISOString(), totalAmount: 58200, status: 'PAID', _count: { lineItems: 10 } },
+    { id: 'pinv2', invoiceNumber: 'INV-2026-C1-004', billingPeriodStart: new Date('2026-10-01').toISOString(), billingPeriodEnd: new Date('2026-10-31T23:59:59').toISOString(), dueDate: new Date('2026-11-15').toISOString(), totalAmount: 45000, status: 'PAID', _count: { lineItems: 8 } },
+    { id: 'pinv3', invoiceNumber: 'INV-2026-C1-005', billingPeriodStart: new Date('2026-11-01').toISOString(), billingPeriodEnd: new Date('2026-11-27T23:59:59').toISOString(), dueDate: new Date('2026-12-15').toISOString(), totalAmount: 28500, status: 'SENT', _count: { lineItems: 5 } },
   ],
+  'get /invoices/pinv1': {
+    id: 'pinv1', invoiceNumber: 'INV-2026-C1-003', status: 'PAID',
+    customer: { id: 'c1', name: 'Alice Corp', email: 'billing@alicecorp.ng', phone: '+2348001234567', address: '15 Broad Street, Lagos Island, Lagos' },
+    createdAt: new Date('2026-10-01').toISOString(),
+    dueDate: new Date('2026-10-15').toISOString(),
+    billingPeriodStart: new Date('2026-09-01').toISOString(),
+    billingPeriodEnd: new Date('2026-09-30T23:59:59').toISOString(),
+    totalAmount: 58200, subtotal: 58200, vatRate: 0, vatAmount: 0,
+    payments: [{ id: 'pay-p1', amount: 58200, method: 'BANK_TRANSFER', reference: 'TRF/2026/09/4421', recordedAt: new Date('2026-10-14').toISOString(), recordedBy: { firstName: 'Admin', lastName: 'User' } }],
+    lineItems: [
+      { id: 'pli1',  description: 'Delivery — Ikeja to Victoria Island',       trackingNumber: 'CRD-MK0000001', quantity: 1, unitPrice: 3500,  lineTotal: 3500  },
+      { id: 'pli2',  description: 'Delivery — Surulere to Lekki Phase 1',      trackingNumber: 'CRD-MK0000008', quantity: 1, unitPrice: 4000,  lineTotal: 4000  },
+      { id: 'pli3',  description: 'Delivery — Yaba to Ajah',                   trackingNumber: 'CRD-MK0000012', quantity: 1, unitPrice: 5500,  lineTotal: 5500  },
+      { id: 'pli4',  description: 'Delivery — Mainland to Island (Express)',   trackingNumber: 'CRD-MK0000017', quantity: 1, unitPrice: 7500,  lineTotal: 7500  },
+      { id: 'pli5',  description: 'Delivery — Marina to Apapa',               trackingNumber: 'CRD-MK0000022', quantity: 1, unitPrice: 3000,  lineTotal: 3000  },
+      { id: 'pli6',  description: 'Delivery — Ikeja to Festac',               trackingNumber: 'CRD-MK0000031', quantity: 1, unitPrice: 4200,  lineTotal: 4200  },
+      { id: 'pli7',  description: 'Delivery — Ikorodu to CMS',                trackingNumber: 'CRD-MK0000035', quantity: 1, unitPrice: 6000,  lineTotal: 6000  },
+      { id: 'pli8',  description: 'Delivery — Ojota to Lekki',                trackingNumber: 'CRD-MK0000039', quantity: 1, unitPrice: 4500,  lineTotal: 4500  },
+      { id: 'pli9',  description: 'Same-day express surcharge',                trackingNumber: null,            quantity: 3, unitPrice: 2000,  lineTotal: 6000  },
+      { id: 'pli10', description: 'COD collection fee',                        trackingNumber: null,            quantity: 10, unitPrice: 1000, lineTotal: 10000 },
+    ],
+  },
+  'get /invoices/pinv2': {
+    id: 'pinv2', invoiceNumber: 'INV-2026-C1-004', status: 'PAID',
+    customer: { id: 'c1', name: 'Alice Corp', email: 'billing@alicecorp.ng', phone: '+2348001234567', address: '15 Broad Street, Lagos Island, Lagos' },
+    createdAt: new Date('2026-11-01').toISOString(),
+    dueDate: new Date('2026-11-15').toISOString(),
+    billingPeriodStart: new Date('2026-10-01').toISOString(),
+    billingPeriodEnd: new Date('2026-10-31T23:59:59').toISOString(),
+    totalAmount: 45000, subtotal: 45000, vatRate: 0, vatAmount: 0,
+    payments: [{ id: 'pay-p2', amount: 45000, method: 'BANK_TRANSFER', reference: 'TRF/2026/10/8812', recordedAt: new Date('2026-11-13').toISOString(), recordedBy: { firstName: 'Admin', lastName: 'User' } }],
+    lineItems: [
+      { id: 'pli11', description: 'Delivery — Ikeja to Victoria Island',   trackingNumber: 'CRD-MK0000041', quantity: 1, unitPrice: 3500, lineTotal: 3500 },
+      { id: 'pli12', description: 'Delivery — Surulere to Lekki',          trackingNumber: 'CRD-MK0000044', quantity: 1, unitPrice: 4000, lineTotal: 4000 },
+      { id: 'pli13', description: 'Delivery — Mainland to Island',         trackingNumber: 'CRD-MK0000048', quantity: 1, unitPrice: 7500, lineTotal: 7500 },
+      { id: 'pli14', description: 'Delivery — Yaba to Ajah',               trackingNumber: 'CRD-MK0000052', quantity: 1, unitPrice: 5500, lineTotal: 5500 },
+      { id: 'pli15', description: 'Delivery — Ikorodu to CMS',             trackingNumber: 'CRD-MK0000055', quantity: 1, unitPrice: 6000, lineTotal: 6000 },
+      { id: 'pli16', description: 'Delivery — Ojota to Lekki',             trackingNumber: 'CRD-MK0000058', quantity: 1, unitPrice: 4500, lineTotal: 4500 },
+      { id: 'pli17', description: 'Same-day express surcharge',             trackingNumber: null,            quantity: 2, unitPrice: 2000, lineTotal: 4000 },
+      { id: 'pli18', description: 'COD collection fee',                     trackingNumber: null,            quantity: 10, unitPrice: 1000, lineTotal: 10000 },
+    ],
+  },
+  'get /invoices/pinv3': {
+    id: 'pinv3', invoiceNumber: 'INV-2026-C1-005', status: 'SENT',
+    customer: { id: 'c1', name: 'Alice Corp', email: 'billing@alicecorp.ng', phone: '+2348001234567', address: '15 Broad Street, Lagos Island, Lagos' },
+    createdAt: new Date('2026-11-27').toISOString(),
+    dueDate: new Date('2026-12-15').toISOString(),
+    billingPeriodStart: new Date('2026-11-01').toISOString(),
+    billingPeriodEnd: new Date('2026-11-27T23:59:59').toISOString(),
+    totalAmount: 28500, subtotal: 28500, vatRate: 0, vatAmount: 0,
+    payments: [],
+    lineItems: [
+      { id: 'pli19', description: 'Delivery — Ikeja to Victoria Island', trackingNumber: 'CRD-MK0000061', quantity: 1, unitPrice: 3500, lineTotal: 3500 },
+      { id: 'pli20', description: 'Delivery — Surulere to Lekki',        trackingNumber: 'CRD-MK0000064', quantity: 1, unitPrice: 4000, lineTotal: 4000 },
+      { id: 'pli21', description: 'Delivery — Mainland to Island',       trackingNumber: 'CRD-MK0000067', quantity: 1, unitPrice: 7500, lineTotal: 7500 },
+      { id: 'pli22', description: 'Same-day express surcharge',           trackingNumber: null,            quantity: 2, unitPrice: 2000, lineTotal: 4000 },
+      { id: 'pli23', description: 'COD collection fee',                   trackingNumber: null,            quantity: 9, unitPrice: 1056, lineTotal: 9500 },
+    ],
+  },
   'get /portal/statement': {
     customer: { id: 'c1', name: 'Alice Corp' },
     closingBalance: 28500,
     rows: [
-      { date: new Date('2026-09-30').toISOString(), type: 'INVOICE', reference: 'INV-2026-003', description: 'Monthly billing — September 2026 (10 deliveries)', debit: 58200, credit: null, balance: 58200 },
-      { date: new Date('2026-10-14').toISOString(), type: 'PAYMENT', reference: 'PAY-2026-009', description: 'Bank transfer received', debit: null, credit: 58200, balance: 0 },
-      { date: new Date('2026-10-31').toISOString(), type: 'INVOICE', reference: 'INV-2026-004', description: 'Monthly billing — October 2026 (8 deliveries)', debit: 45000, credit: null, balance: 45000 },
-      { date: new Date('2026-11-13').toISOString(), type: 'PAYMENT', reference: 'PAY-2026-010', description: 'Bank transfer received', debit: null, credit: 45000, balance: 0 },
-      { date: new Date('2026-11-27').toISOString(), type: 'INVOICE', reference: 'INV-2026-005', description: 'Monthly billing — November 2026 (5 deliveries)', debit: 28500, credit: null, balance: 28500 },
+      { date: new Date('2026-09-30').toISOString(), type: 'INVOICE', reference: 'INV-2026-C1-003', description: 'Monthly billing — September 2026 (10 deliveries)', debit: 58200, credit: null, balance: 58200 },
+      { date: new Date('2026-10-14').toISOString(), type: 'PAYMENT', reference: 'TRF/2026/09/4421', description: 'Bank transfer received', debit: null, credit: 58200, balance: 0 },
+      { date: new Date('2026-10-31').toISOString(), type: 'INVOICE', reference: 'INV-2026-C1-004', description: 'Monthly billing — October 2026 (8 deliveries)', debit: 45000, credit: null, balance: 45000 },
+      { date: new Date('2026-11-13').toISOString(), type: 'PAYMENT', reference: 'TRF/2026/10/8812', description: 'Bank transfer received', debit: null, credit: 45000, balance: 0 },
+      { date: new Date('2026-11-27').toISOString(), type: 'INVOICE', reference: 'INV-2026-C1-005', description: 'Monthly billing — November 2026 (5 deliveries)', debit: 28500, credit: null, balance: 28500 },
     ],
   },
 
@@ -1292,6 +1351,24 @@ function mockAdapter(config: any): Promise<any> {
     (MOCK_DB['get /portal/dashboard'] as any).stats.total += 1;
     (MOCK_DB['get /portal/dashboard'] as any).stats.inProgress += 1;
     return created(req);
+  }
+
+  if (method === 'post' && path === '/portal/packages') {
+    const trackingNumber = 'CRD-MK' + String(Date.now()).slice(-7);
+    const newPkg = {
+      id: 'pp' + uid(),
+      trackingNumber,
+      status: 'REGISTERED',
+      destCity: body.destCity ?? '',
+      destStreet: body.destStreet ?? '',
+      createdAt: new Date().toISOString(),
+      recipient: { name: body.recipientName ?? '', deliveryAddress: `${body.destStreet ?? ''}, ${body.destCity ?? ''}`.replace(/^, /, '') },
+      statusHistory: [{ status: 'REGISTERED', note: 'Order submitted via portal', createdAt: new Date().toISOString() }],
+    };
+    const db = MOCK_DB['get /portal/packages'] as any;
+    db.data.unshift(newPkg);
+    db.meta.total += 1;
+    return created({ ok: true, trackingNumber, id: newPkg.id });
   }
 
   if (method === 'patch' && /^\/portal\/packages\/[^/]+\/reschedule$/.test(path)) {
