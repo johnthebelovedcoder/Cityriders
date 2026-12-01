@@ -4,6 +4,7 @@ import { Suspense, useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Eye, EyeOff, Package, Truck01, MarkerPin01, ArrowRight, Shield01, ChevronLeft } from '@untitled-ui/icons-react';
 import { useAuth } from '@/context/auth-context';
+import { isMockDemoModeEnabled } from '@/lib/deployment-mode';
 
 function LogisticsPanel() {
   return (
@@ -249,12 +250,14 @@ function LoginForm() {
             <ChevronLeft className="h-4 w-4" /> Back to sign in
           </button>
 
-          <div className="rounded-lg border bg-amber-50 px-4 py-3 dark:bg-amber-950/20">
-            <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 mb-1">Demo mode</p>
-            <p className="text-xs text-amber-600 dark:text-amber-500">
-              Enter any 6-digit code, e.g. <span className="font-mono font-bold">123456</span>
-            </p>
-          </div>
+          {isMockDemoModeEnabled && (
+            <div className="rounded-lg border bg-amber-50 px-4 py-3 dark:bg-amber-950/20">
+              <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 mb-1">Demo mode</p>
+              <p className="text-xs text-amber-600 dark:text-amber-500">
+                Enter any 6-digit code, e.g. <span className="font-mono font-bold">123456</span>
+              </p>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -335,26 +338,30 @@ function LoginForm() {
           </button>
         </form>
 
-        <div className="rounded-lg border bg-amber-50 px-4 py-3 dark:bg-amber-950/20">
-          <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 mb-2">Try Demo Mode</p>
-          <p className="text-xs text-amber-600 dark:text-amber-500 mb-3">Loads realistic sample data instantly, no backend needed.</p>
-          <button
-            type="button"
-            onClick={enterDemoMode}
-            className="inline-flex h-9 w-full items-center justify-center rounded-lg border border-amber-400 bg-amber-400/20 text-xs font-bold text-amber-700 hover:bg-amber-400/30 dark:text-amber-400"
-          >
-            Enter Demo Mode
-          </button>
-          <details className="mt-3">
-            <summary className="cursor-pointer text-xs text-amber-600 dark:text-amber-500">Real credentials</summary>
-            <div className="mt-2 space-y-0.5 text-xs text-amber-700 dark:text-amber-400">
-              <p><span className="font-medium">Admin:</span> admin@cityrider.com / admin123 <span className="opacity-70">(2FA: any 6 digits)</span></p>
-              <p><span className="font-medium">Dispatcher:</span> dispatcher@cityrider.com / dispatch123</p>
-              <p><span className="font-medium">Rider:</span> rider1@cityrider.com / rider123</p>
-              <p><span className="font-medium">Customer:</span> customer@demo.com / customer123</p>
-            </div>
-          </details>
-        </div>
+        {isMockDemoModeEnabled && (
+          <div className="rounded-lg border bg-amber-50 px-4 py-3 dark:bg-amber-950/20">
+            <p className="text-xs font-semibold text-amber-700 dark:text-amber-400 mb-2">Try Demo Mode</p>
+            <p className="text-xs text-amber-600 dark:text-amber-500 mb-3">Loads realistic sample data instantly, no backend needed.</p>
+            <button
+              type="button"
+              onClick={enterDemoMode}
+              className="inline-flex h-9 w-full items-center justify-center rounded-lg border border-amber-400 bg-amber-400/20 text-xs font-bold text-amber-700 hover:bg-amber-400/30 dark:text-amber-400"
+            >
+              Enter Demo Mode
+            </button>
+            {isMockDemoModeEnabled && (
+              <details className="mt-3">
+                <summary className="cursor-pointer text-xs text-amber-600 dark:text-amber-500">Demo credentials</summary>
+                <div className="mt-2 space-y-0.5 text-xs text-amber-700 dark:text-amber-400">
+                  <p><span className="font-medium">Admin:</span> admin@cityrider.com / admin123 <span className="opacity-70">(2FA: any 6 digits)</span></p>
+                  <p><span className="font-medium">Dispatcher:</span> dispatcher@cityrider.com / dispatch123</p>
+                  <p><span className="font-medium">Rider:</span> rider1@cityrider.com / rider123</p>
+                  <p><span className="font-medium">Customer:</span> customer@demo.com / customer123</p>
+                </div>
+              </details>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

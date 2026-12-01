@@ -1,7 +1,7 @@
 export { PrismaClient } from './generated/prisma';
 export type { Prisma } from './generated/prisma';
 export {
-  PackageStatus, UserRole, RiderStatus, ExpenseCategory, PaymentMethod, PaymentStatus,
+  PackageStatus, UserRole, UserStatus, RiderStatus, ExpenseCategory, PaymentMethod, PaymentStatus,
   BillingCycle, PaymentTerms, CustomerStatus, InvoiceStatus,
 } from './generated/prisma';
 

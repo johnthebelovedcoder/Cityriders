@@ -3,8 +3,11 @@ import { ValidationPipe, VersioningType } from '@nestjs/common';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { ConfigService } from '@nestjs/config';
 import helmet from 'helmet';
+import * as bcrypt from 'bcryptjs';
 
 import { AppModule } from './app.module';
+import { PrismaService } from './prisma/prisma.service';
+import { UserRole, UserStatus } from '@cityrider/database';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
@@ -12,8 +15,35 @@ async function bootstrap() {
   });
 
   const configService = app.get(ConfigService);
-  const port = configService.get<number>('API_PORT', 4000);
   const nodeEnv = configService.get<string>('NODE_ENV', 'development');
+  const liveAdminEmail = configService.get<string>('LIVE_ADMIN_EMAIL')?.trim();
+  const liveAdminPassword = configService.get<string>('LIVE_ADMIN_PASSWORD');
+
+  if (nodeEnv === 'production' && liveAdminEmail && liveAdminPassword) {
+    const prisma = app.get(PrismaService);
+    const passwordHash = await bcrypt.hash(liveAdminPassword, 12);
+    await prisma.user.upsert({
+      where: { email: liveAdminEmail },
+      update: {
+        password: passwordHash,
+        role: UserRole.ADMINISTRATOR,
+        status: UserStatus.ACTIVE,
+      },
+      create: {
+        firstName: configService.get<string>('LIVE_ADMIN_FIRST_NAME')?.trim() || 'Live',
+        lastName: configService.get<string>('LIVE_ADMIN_LAST_NAME')?.trim() || 'Administrator',
+        email: liveAdminEmail,
+        password: passwordHash,
+        role: UserRole.ADMINISTRATOR,
+        status: UserStatus.ACTIVE,
+      },
+    });
+  }
+  const portValue = configService.get<string>('PORT') ?? configService.get<string>('API_PORT', '4000');
+  const port = Number(portValue);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) {
+    throw new Error(`Invalid API port: ${portValue}`);
+  }
 
   // Security
   app.use(helmet());
@@ -49,7 +79,7 @@ async function bootstrap() {
     SwaggerModule.setup('api/docs', app, SwaggerModule.createDocument(app, doc));
   }
 
-  await app.listen(port);
+  await app.listen(port, '0.0.0.0');
   console.log(`🚀 API running on http://localhost:${port}/api/v1`);
   if (nodeEnv !== 'production') {
     console.log(`📄 Swagger docs: http://localhost:${port}/api/docs`);
