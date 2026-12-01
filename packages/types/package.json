@@ -10,6 +10,9 @@
       "default": "./dist/index.js"
     }
   },
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
   "devDependencies": {
     "@cityrider/config": "workspace:*",
     "typescript": "^5.7.3"
