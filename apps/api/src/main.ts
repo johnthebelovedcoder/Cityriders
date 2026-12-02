@@ -38,6 +38,11 @@ async function bootstrap() {
         status: UserStatus.ACTIVE,
       },
     });
+    console.log('[Startup] Live administrator bootstrap completed: administrator upserted.');
+  } else if (nodeEnv === 'production') {
+    console.warn('[Startup] Live administrator bootstrap skipped: required admin environment variables are missing.');
+  } else {
+    console.log('[Startup] Live administrator bootstrap skipped: NODE_ENV is not production.');
   }
   const portValue = configService.get<string>('PORT') ?? configService.get<string>('API_PORT', '4000');
   const port = Number(portValue);
