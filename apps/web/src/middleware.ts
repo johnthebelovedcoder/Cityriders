@@ -22,13 +22,19 @@ export function middleware(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  // Rider trying to access staff portal
-  if (role === 'RIDER' && pathname.startsWith('/dashboard') || role === 'RIDER' && !pathname.startsWith('/deliveries') && !pathname.startsWith('/track')) {
+  if (role === 'RIDER' && !pathname.startsWith('/deliveries')) {
     return NextResponse.redirect(new URL('/deliveries', request.url));
   }
 
-  // Staff trying to access rider portal
+  if (role === 'CUSTOMER' && !pathname.startsWith('/portal')) {
+    return NextResponse.redirect(new URL('/portal', request.url));
+  }
+
   if (role && role !== 'RIDER' && pathname.startsWith('/deliveries')) {
+    return NextResponse.redirect(new URL('/dashboard', request.url));
+  }
+
+  if (role && role !== 'CUSTOMER' && pathname.startsWith('/portal')) {
     return NextResponse.redirect(new URL('/dashboard', request.url));
   }
 

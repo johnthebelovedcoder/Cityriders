@@ -11,8 +11,10 @@ export default function RiderLayout({ children }: { children: React.ReactNode })
   const router = useRouter();
 
   useEffect(() => {
-    if (!isLoading && (!user || user.role !== 'RIDER')) {
-      router.push('/login');
+    if (isLoading) return;
+    if (!user) router.replace('/login?from=/deliveries');
+    else if (user.role !== 'RIDER') {
+      router.replace(user.role === 'CUSTOMER' ? '/portal' : '/dashboard');
     }
   }, [user, isLoading, router]);
 
@@ -29,7 +31,7 @@ export default function RiderLayout({ children }: { children: React.ReactNode })
     return () => clearInterval(id);
   }, []);
 
-  if (isLoading || !user) return null;
+  if (isLoading || !user || user.role !== 'RIDER') return null;
 
   const initials = `${user.firstName?.[0] ?? ''}${user.lastName?.[0] ?? ''}`.toUpperCase();
 

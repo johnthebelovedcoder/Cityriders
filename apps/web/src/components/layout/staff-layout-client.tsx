@@ -1,15 +1,29 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { StaffSidebar } from './staff-sidebar';
 import { StaffHeader } from './staff-header';
 import { StaffBottomNav } from './staff-bottom-nav';
 import { GlobalSearch } from './GlobalSearch';
+import { isDemoModeEnabled } from '@/lib/deployment-mode';
+import { useAuth } from '@/context/auth-context';
+
+const STAFF_ROLES = new Set([
+  'ADMINISTRATOR',
+  'MANAGER',
+  'ACCOUNTANT',
+  'DISPATCHER',
+  'CEO_EXECUTIVE',
+  'CUSTOMER_SERVICE',
+]);
 
 function DemoBanner() {
   const [demo, setDemo] = useState(false);
   useEffect(() => {
-    try { setDemo(localStorage.getItem('cr_mock_mode') === '1'); } catch {}
+    if (isDemoModeEnabled) {
+      try { setDemo(localStorage.getItem('cr_mock_mode') === '1'); } catch {}
+    }
   }, []);
   if (!demo) return null;
   return (
@@ -29,6 +43,8 @@ function DemoBanner() {
 }
 
 export function StaffLayoutClient({ children }: { children: React.ReactNode }) {
+  const { user, isLoading } = useAuth();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(() => {
@@ -44,6 +60,15 @@ export function StaffLayoutClient({ children }: { children: React.ReactNode }) {
   }
 
   useEffect(() => {
+    if (isLoading) return;
+    if (!user) {
+      router.replace('/login');
+    } else if (!STAFF_ROLES.has(user.role)) {
+      router.replace(user.role === 'RIDER' ? '/deliveries' : user.role === 'CUSTOMER' ? '/portal' : '/login');
+    }
+  }, [isLoading, router, user]);
+
+  useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
@@ -53,6 +78,8 @@ export function StaffLayoutClient({ children }: { children: React.ReactNode }) {
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, []);
+
+  if (isLoading || !user || !STAFF_ROLES.has(user.role)) return null;
 
   return (
     <div className="flex h-svh overflow-hidden">
@@ -75,7 +102,7 @@ export function StaffLayoutClient({ children }: { children: React.ReactNode }) {
 
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <StaffHeader onMenuToggle={() => setMobileOpen((o) => !o)} onSearchOpen={() => setSearchOpen(true)} />
-        <DemoBanner />
+        {isDemoModeEnabled && <DemoBanner />}
         <main className="flex-1 overflow-x-hidden overflow-y-auto p-4 pb-24 md:p-6 md:pb-6">{children}</main>
       </div>
       <StaffBottomNav />

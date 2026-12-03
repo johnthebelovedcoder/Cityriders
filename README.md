@@ -66,6 +66,12 @@ cp .env.example .env
 # Edit DATABASE_URL and JWT_SECRET
 ```
 
+For the demo web deployment, set `NEXT_PUBLIC_DEMO_MODE=true`. Live web builds must set
+`NEXT_PUBLIC_DEMO_MODE=false` and `NEXT_PUBLIC_API_URL` to the API's absolute URL ending
+in `/api/v1`; the build fails if that live API URL is missing or malformed. Demo login,
+credentials, and mock data are only enabled in demo mode. The API listens on Render's
+`PORT` when available and otherwise falls back to `API_PORT`.
+
 ### 3. Install dependencies
 
 ```bash

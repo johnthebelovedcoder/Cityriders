@@ -3,6 +3,7 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
+import { apiBaseUrl, isDemoModeEnabled } from '@/lib/deployment-mode';
 
 type MockUser = { password: string; role: string; firstName: string; lastName: string; id: string; twoFactorEnabled?: boolean };
 
@@ -70,7 +71,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     // Mock token (signature === 'mock') — restore user from payload directly
     if (token.endsWith('.mock')) {
-      setUser({ id: payload.sub, email: payload.email, role: payload.role, firstName: payload.firstName, lastName: payload.lastName });
+      if (isDemoModeEnabled) {
+        setUser({ id: payload.sub, email: payload.email, role: payload.role, firstName: payload.firstName, lastName: payload.lastName });
+      } else {
+        localStorage.removeItem('cr_access_token');
+        localStorage.removeItem('cr_refresh_token');
+        localStorage.removeItem('cr_mock_mode');
+      }
       setIsLoading(false);
       return;
     }
@@ -90,6 +97,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem('cr_refresh_token', _refreshToken);
       localStorage.removeItem('cr_mock_mode');
     } else {
+      if (!isDemoModeEnabled) throw new Error('Demo authentication is disabled in this deployment');
       const token = makeMockToken({ sub: id, email, role, firstName, lastName });
       localStorage.setItem('cr_access_token', token);
       localStorage.setItem('cr_refresh_token', token);
@@ -102,8 +110,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [pending2FAUser]);
 
   const login = useCallback(async (email: string, password: string) => {
-    // Mock login: only when API is not configured
-    if (!process.env.NEXT_PUBLIC_API_URL) {
+    if (!apiBaseUrl && isDemoModeEnabled) {
       const mockUser = MOCK_USERS[email.toLowerCase()];
       if (mockUser && mockUser.password === password) {
         if (mockUser.twoFactorEnabled) {
@@ -123,6 +130,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return authUser;
       }
       throw new Error('Invalid credentials');
+    }
+    if (!apiBaseUrl) {
+      throw new Error('The API is not configured for this deployment');
     }
 
     // Real API login
@@ -147,6 +157,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [router]);
 
   const enterDemoMode = useCallback(() => {
+    if (!isDemoModeEnabled) throw new Error('Demo mode is disabled in this deployment');
     const demoUser = { id: 'mock-001', email: 'admin@cityrider.com', role: 'ADMINISTRATOR', firstName: 'Demo', lastName: 'Admin' };
     const token = makeMockToken({ sub: demoUser.id, email: demoUser.email, role: demoUser.role, firstName: demoUser.firstName, lastName: demoUser.lastName });
     localStorage.setItem('cr_access_token', token);
@@ -158,7 +169,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [router]);
 
   const acceptInvite = useCallback(async (token: string, _password: string) => {
-    if (!process.env.NEXT_PUBLIC_API_URL) {
+    if (!apiBaseUrl && isDemoModeEnabled) {
       let tokenData: { customerId?: string; email?: string; name?: string; exp?: number } = {};
       try { tokenData = JSON.parse(atob(decodeURIComponent(token))); } catch {
         throw new Error('Invalid invite link');
@@ -177,6 +188,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser({ id: tokenData.customerId, email: tokenData.email, role: 'CUSTOMER', firstName, lastName });
       router.push('/portal');
       return;
+    }
+    if (!apiBaseUrl) {
+      throw new Error('The API is not configured for this deployment');
     }
     const { data } = await api.post('/auth/accept-invite', { token, password: _password });
     localStorage.setItem('cr_access_token', data.accessToken);

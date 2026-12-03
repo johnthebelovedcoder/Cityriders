@@ -30,12 +30,14 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
   }
 
   useEffect(() => {
-    if (!isLoading && (!user || user.role !== 'CUSTOMER')) {
-      router.replace('/login?from=/portal');
+    if (isLoading) return;
+    if (!user) router.replace('/login?from=/portal');
+    else if (user.role !== 'CUSTOMER') {
+      router.replace(user.role === 'RIDER' ? '/deliveries' : '/dashboard');
     }
   }, [user, isLoading, router]);
 
-  if (isLoading || !user) return <div className="flex h-svh items-center justify-center text-muted-foreground">Loading…</div>;
+  if (isLoading || !user || user.role !== 'CUSTOMER') return <div className="flex h-svh items-center justify-center text-muted-foreground">Loading…</div>;
 
   return (
     <div className="flex h-svh overflow-hidden">

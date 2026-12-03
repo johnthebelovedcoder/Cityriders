@@ -1,8 +1,9 @@
 import axios from 'axios';
 import { toast } from 'sonner';
+import { apiBaseUrl, isDemoModeEnabled, isMockDemoModeEnabled } from './deployment-mode';
 
 
-// --- Mock data (used when API / DB is unavailable) ---------------------------
+// --- Demo-only mock data ------------------------------------------------------
 
 const MOCK_DB: Record<string, any> = {
   'get /dashboard/stats': {
@@ -908,8 +909,8 @@ const MOCK_DB: Record<string, any> = {
 };
 
 function isMock() {
-  // Always use mock data when no real backend URL is configured at build time
-  if (!process.env.NEXT_PUBLIC_API_URL) return true;
+  if (!isDemoModeEnabled) return false;
+  if (isMockDemoModeEnabled) return true;
   return typeof window !== 'undefined' && localStorage.getItem('cr_mock_mode') === '1';
 }
 
@@ -1710,7 +1711,7 @@ function mockAdapter(config: any): Promise<any> {
 // --- Axios instance -----------------------------------------------------------
 
 export const api = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1',
+  baseURL: apiBaseUrl ?? 'http://localhost:4000/api/v1',
   headers: { 'Content-Type': 'application/json' },
 });
 
@@ -1718,6 +1719,9 @@ api.interceptors.request.use((config) => {
   if (isMock()) {
     config.adapter = mockAdapter;
     return config;
+  }
+  if (!apiBaseUrl) {
+    throw new Error('NEXT_PUBLIC_API_URL is required unless NEXT_PUBLIC_DEMO_MODE=true.');
   }
   if (typeof window !== 'undefined') {
     const token = localStorage.getItem('cr_access_token');
@@ -1752,7 +1756,7 @@ api.interceptors.response.use(
       const refreshToken = localStorage.getItem('cr_refresh_token');
       if (!refreshToken) throw new Error('No refresh token');
       const { data } = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1'}/auth/refresh`,
+        `${apiBaseUrl ?? 'http://localhost:4000/api/v1'}/auth/refresh`,
         { refreshToken },
       );
       localStorage.setItem('cr_access_token', data.accessToken);
