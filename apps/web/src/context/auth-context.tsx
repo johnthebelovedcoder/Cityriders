@@ -37,13 +37,17 @@ interface MfaSetupData {
   expiresAt: string;
 }
 
-type LoginResult = { requires2FA: true; setupRequired: boolean } | AuthUser | undefined;
+type LoginResult =
+  | { requires2FA: true; setupRequired: true; challengeToken: string }
+  | { requires2FA: true; setupRequired: false }
+  | AuthUser
+  | undefined;
 
 interface AuthContextValue {
   user: AuthUser | null;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<LoginResult>;
-  beginTotpSetup: () => Promise<MfaSetupData>;
+  beginTotpSetup: (challengeToken: string) => Promise<MfaSetupData>;
   confirmTotpSetup: (code: string) => Promise<string[]>;
   verifyTotp: (code: string) => Promise<void>;
   logout: (options?: ConfirmOptions) => Promise<void>;
@@ -162,15 +166,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return authUser;
   }, []);
 
-  const beginTotpSetup = useCallback(async () => {
-    if (!pendingMfaSession || pendingMfaSession.kind !== 'api') {
-      throw new Error('No pending authenticator setup');
-    }
+  const beginTotpSetup = useCallback(async (challengeToken: string) => {
+    if (!challengeToken) throw new Error('No pending authenticator setup');
     const { data } = await api.post('/auth/mfa/setup', {
-      challengeToken: pendingMfaSession.challengeToken,
+      challengeToken,
     });
     return data as MfaSetupData;
-  }, [pendingMfaSession]);
+  }, []);
 
   const confirmTotpSetup = useCallback(async (code: string) => {
     if (!pendingMfaSession || pendingMfaSession.kind !== 'api') {
@@ -224,7 +226,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
               lastName: mockUser.lastName,
             },
           });
-          return { requires2FA: true as const, setupRequired: false };
+          return { requires2FA: true as const, setupRequired: false as const };
         }
         const token = makeMockToken({ sub: mockUser.id, email, role: mockUser.role, firstName: mockUser.firstName, lastName: mockUser.lastName });
         localStorage.setItem('cr_access_token', token);
@@ -248,9 +250,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const { data } = await api.post('/auth/login', { email, password });
     if (data.requiresMfa) {
       setPendingMfaSession({ kind: 'api', challengeToken: data.challengeToken });
+      if (data.setupRequired) {
+        return {
+          requires2FA: true as const,
+          setupRequired: true as const,
+          challengeToken: data.challengeToken,
+        };
+      }
       return {
         requires2FA: true as const,
-        setupRequired: data.setupRequired,
+        setupRequired: false as const,
       };
     }
     return completeApiLogin(data);

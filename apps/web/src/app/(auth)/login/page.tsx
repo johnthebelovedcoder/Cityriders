@@ -176,7 +176,7 @@ function LoginForm() {
       const result = await login(email, password);
       if (result && 'requires2FA' in result) {
         if (result.setupRequired) {
-          const setup = await beginTotpSetup();
+          const setup = await beginTotpSetup(result.challengeToken);
           setSetupData(setup);
           setStep('setup');
         } else {
