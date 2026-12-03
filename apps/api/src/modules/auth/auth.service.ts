@@ -1,16 +1,42 @@
-import { Injectable, UnauthorizedException, BadRequestException } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { ConfigService } from '@nestjs/config';
-import * as bcrypt from 'bcryptjs';
 import * as crypto from 'crypto';
 
-import type { JwtPayload } from '@cityrider/types';
+import { UserRole, type JwtPayload } from '@cityrider/types';
+import {
+  Injectable,
+  UnauthorizedException,
+  BadRequestException,
+} from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { JwtService } from '@nestjs/jwt';
+import * as bcrypt from 'bcryptjs';
 
-import { UsersService } from '../users/users.service';
-import { AuditService } from '../audit/audit.service';
+
 import { PrismaService } from '../../prisma/prisma.service';
-import { verifyCustomerInvite } from './customer-invite-token';
+import { AuditService } from '../audit/audit.service';
 import { NotificationsService } from '../notifications/notifications.service';
+import { UsersService } from '../users/users.service';
+
+import { verifyCustomerInvite } from './customer-invite-token';
+import { TwoFactorService } from './two-factor.service';
+
+type MfaChallengePurpose = 'mfa_setup' | 'mfa_verify';
+
+interface MfaChallengePayload extends JwtPayload {
+  purpose: MfaChallengePurpose;
+}
+
+interface AuthUser {
+  id: string;
+  email: string;
+  role: UserRole | string;
+  status?: string;
+  firstName?: string;
+  lastName?: string;
+  mfaEnabled?: boolean;
+  mfaSecret?: string | null;
+  mfaPendingSecret?: string | null;
+  mfaPendingExpiresAt?: Date | null;
+}
 
 @Injectable()
 export class AuthService {
@@ -21,6 +47,7 @@ export class AuthService {
     private readonly audit: AuditService,
     private readonly prisma: PrismaService,
     private readonly notifications: NotificationsService,
+    private readonly twoFactor: TwoFactorService,
   ) {}
 
   async validateUser(email: string, password: string) {
@@ -30,12 +57,191 @@ export class AuthService {
     const valid = await bcrypt.compare(password, user.password);
     if (!valid) return null;
 
-    const { password: _pw, ...rest } = user;
-    return rest;
+    return {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+      status: user.status,
+      firstName: user.firstName,
+      lastName: user.lastName,
+      mfaEnabled: user.mfaEnabled,
+    };
   }
 
   async login(user: { id: string; email: string; role: string }) {
-    const payload: JwtPayload = { sub: user.id, email: user.email, role: user.role as any };
+    const currentUser = await this.usersService.findById(user.id);
+    if (!currentUser || currentUser.status !== 'ACTIVE') {
+      throw new UnauthorizedException('Account is not active');
+    }
+
+    if (this.requiresMfa(currentUser.role)) {
+      const purpose: MfaChallengePurpose = currentUser.mfaEnabled ? 'mfa_verify' : 'mfa_setup';
+      return {
+        requiresMfa: true,
+        setupRequired: purpose === 'mfa_setup',
+        challengeToken: this.jwtService.sign(
+          {
+            sub: currentUser.id,
+            email: currentUser.email,
+            role: currentUser.role,
+            purpose,
+          } satisfies MfaChallengePayload,
+          { expiresIn: '10m' },
+        ),
+      };
+    }
+
+    return this.issueTokens(currentUser);
+  }
+
+  async beginMfaSetup(challengeToken: string) {
+    const payload = this.verifyMfaChallenge(challengeToken, 'mfa_setup');
+    const user = await this.getMfaChallengeUser(payload);
+    if (!this.requiresMfa(user.role) || user.mfaEnabled) {
+      throw new UnauthorizedException('MFA setup is not available');
+    }
+
+    const setup = await this.twoFactor.createSetup(user.email);
+    const expiresAt = new Date(Date.now() + 10 * 60 * 1000);
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: {
+        mfaPendingSecret: this.twoFactor.encryptSecret(setup.secret),
+        mfaPendingExpiresAt: expiresAt,
+      },
+    });
+
+    return {
+      qrCodeDataUrl: setup.qrCodeDataUrl,
+      manualEntryKey: setup.secret,
+      expiresAt,
+    };
+  }
+
+  async confirmMfaSetup(challengeToken: string, code: string) {
+    const payload = this.verifyMfaChallenge(challengeToken, 'mfa_setup');
+    const user = await this.getMfaChallengeUser(payload);
+    const now = new Date();
+    if (
+      !this.requiresMfa(user.role) ||
+      user.mfaEnabled ||
+      !user.mfaPendingSecret ||
+      !user.mfaPendingExpiresAt ||
+      user.mfaPendingExpiresAt <= now
+    ) {
+      throw new UnauthorizedException('MFA setup has expired; sign in again');
+    }
+
+    const pendingSecret = user.mfaPendingSecret;
+    const secret = this.twoFactor.decryptSecret(pendingSecret);
+    if (!(await this.twoFactor.verifyCode(secret, code))) {
+      throw new UnauthorizedException('Invalid verification code');
+    }
+
+    const recoveryCodes = this.twoFactor.generateRecoveryCodes();
+    await this.prisma.$transaction(async (tx) => {
+      const activated = await tx.user.updateMany({
+        where: {
+          id: user.id,
+          mfaEnabled: false,
+          mfaPendingSecret: pendingSecret,
+          mfaPendingExpiresAt: { gt: now },
+        },
+        data: {
+          mfaEnabled: true,
+          mfaSecret: pendingSecret,
+          mfaPendingSecret: null,
+          mfaPendingExpiresAt: null,
+        },
+      });
+      if (activated.count !== 1) {
+        throw new UnauthorizedException('MFA setup has expired; sign in again');
+      }
+
+      await tx.mfaRecoveryCode.deleteMany({ where: { userId: user.id } });
+      await tx.mfaRecoveryCode.createMany({
+        data: recoveryCodes.map((recoveryCode) => ({
+          userId: user.id,
+          tokenHash: this.twoFactor.hashRecoveryCode(recoveryCode),
+        })),
+      });
+    });
+
+    return {
+      ...(await this.issueTokens({ ...user, mfaEnabled: true }, true)),
+      recoveryCodes,
+    };
+  }
+
+  async verifyMfa(challengeToken: string, code: string) {
+    const payload = this.verifyMfaChallenge(challengeToken, 'mfa_verify');
+    const user = await this.getMfaChallengeUser(payload);
+    if (!this.requiresMfa(user.role) || !user.mfaEnabled || !user.mfaSecret) {
+      throw new UnauthorizedException('MFA verification is not available');
+    }
+
+    const normalizedCode = code.trim();
+    if (/^\d{6}$/.test(normalizedCode)) {
+      const secret = this.twoFactor.decryptSecret(user.mfaSecret);
+      if (!(await this.twoFactor.verifyCode(secret, normalizedCode))) {
+        throw new UnauthorizedException('Invalid verification code');
+      }
+    } else {
+      const consumed = await this.prisma.mfaRecoveryCode.updateMany({
+        where: {
+          userId: user.id,
+          tokenHash: this.twoFactor.hashRecoveryCode(normalizedCode),
+          usedAt: null,
+        },
+        data: { usedAt: new Date() },
+      });
+      if (consumed.count !== 1) {
+        throw new UnauthorizedException('Invalid verification code');
+      }
+    }
+
+    return this.issueTokens(user, true);
+  }
+
+  private requiresMfa(role: string) {
+    return role === UserRole.ADMINISTRATOR || role === UserRole.DISPATCHER;
+  }
+
+  private verifyMfaChallenge(token: string, purpose: MfaChallengePurpose) {
+    let payload: MfaChallengePayload;
+    try {
+      payload = this.jwtService.verify<MfaChallengePayload>(token, {
+        secret: this.configService.get<string>('JWT_SECRET'),
+      });
+    } catch {
+      throw new UnauthorizedException('Invalid or expired MFA challenge');
+    }
+    if (payload.purpose !== purpose) {
+      throw new UnauthorizedException('Invalid or expired MFA challenge');
+    }
+    return payload;
+  }
+
+  private async getMfaChallengeUser(payload: MfaChallengePayload) {
+    const user = await this.usersService.findById(payload.sub);
+    if (
+      !user ||
+      user.status !== 'ACTIVE' ||
+      user.role !== payload.role ||
+      user.email !== payload.email
+    ) {
+      throw new UnauthorizedException('Invalid or expired MFA challenge');
+    }
+    return user;
+  }
+
+  private issueTokens(user: AuthUser, mfaVerified = false) {
+    const payload: JwtPayload = {
+      sub: user.id,
+      email: user.email,
+      role: user.role as UserRole,
+      ...(mfaVerified ? { mfaVerified: true } : {}),
+    };
     const accessToken = this.jwtService.sign(payload);
     const refreshToken = this.jwtService.sign(payload, {
       expiresIn: this.configService.get<string>('JWT_REFRESH_EXPIRES_IN', '7d'),
@@ -45,16 +251,29 @@ export class AuthService {
   }
 
   async refresh(refreshToken: string) {
+    let payload: JwtPayload & { purpose?: string };
     try {
-      const payload = this.jwtService.verify<JwtPayload>(refreshToken, {
+      payload = this.jwtService.verify<JwtPayload & { purpose?: string }>(refreshToken, {
         secret: this.configService.get<string>('JWT_SECRET'),
       });
-      const user = await this.usersService.findById(payload.sub);
-      if (!user || user.status !== 'ACTIVE') throw new UnauthorizedException();
-      return this.login(user);
     } catch {
       throw new UnauthorizedException('Invalid or expired refresh token');
     }
+    if (payload.purpose) {
+      throw new UnauthorizedException('Invalid or expired refresh token');
+    }
+
+    const user = await this.usersService.findById(payload.sub);
+    if (!user || user.status !== 'ACTIVE') {
+      throw new UnauthorizedException('Invalid or expired refresh token');
+    }
+    if (
+      this.requiresMfa(user.role) &&
+      (!user.mfaEnabled || payload.mfaVerified !== true)
+    ) {
+      throw new UnauthorizedException('MFA verification is required');
+    }
+    return this.issueTokens(user, this.requiresMfa(user.role));
   }
 
   async forgotPassword(email: string) {

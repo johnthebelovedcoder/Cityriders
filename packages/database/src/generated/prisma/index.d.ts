@@ -19,6 +19,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
+ * Model MfaRecoveryCode
+ * 
+ */
+export type MfaRecoveryCode = $Result.DefaultSelection<Prisma.$MfaRecoveryCodePayload>
+/**
  * Model PasswordResetToken
  * 
  */
@@ -673,6 +678,16 @@ export class PrismaClient<
     * ```
     */
   get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.mfaRecoveryCode`: Exposes CRUD operations for the **MfaRecoveryCode** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more MfaRecoveryCodes
+    * const mfaRecoveryCodes = await prisma.mfaRecoveryCode.findMany()
+    * ```
+    */
+  get mfaRecoveryCode(): Prisma.MfaRecoveryCodeDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.passwordResetToken`: Exposes CRUD operations for the **PasswordResetToken** model.
@@ -1495,6 +1510,7 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
+    MfaRecoveryCode: 'MfaRecoveryCode',
     PasswordResetToken: 'PasswordResetToken',
     Rider: 'Rider',
     Vehicle: 'Vehicle',
@@ -1551,7 +1567,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "passwordResetToken" | "rider" | "vehicle" | "customer" | "recipient" | "package" | "customerOrder" | "deliveryOutcomeCorrection" | "packageStatusEvent" | "deliveryAttempt" | "failureReasonCode" | "dispatchManifest" | "assignment" | "proofOfDelivery" | "payment" | "paymentCorrection" | "expense" | "expenseCategoryOption" | "customerAccountAdjustment" | "systemSettings" | "zone" | "pricingMatrix" | "auditLog" | "invoice" | "invoiceLineItem" | "invoicePayment" | "invoicePaymentProof" | "cODRemittance" | "customerInteraction" | "escalation" | "escalationEvent" | "payrollRecord" | "maintenance" | "customerServiceCoverage" | "customerPickupLocation" | "employee" | "companyPayrollRun" | "customerPricingOverride"
+      modelProps: "user" | "mfaRecoveryCode" | "passwordResetToken" | "rider" | "vehicle" | "customer" | "recipient" | "package" | "customerOrder" | "deliveryOutcomeCorrection" | "packageStatusEvent" | "deliveryAttempt" | "failureReasonCode" | "dispatchManifest" | "assignment" | "proofOfDelivery" | "payment" | "paymentCorrection" | "expense" | "expenseCategoryOption" | "customerAccountAdjustment" | "systemSettings" | "zone" | "pricingMatrix" | "auditLog" | "invoice" | "invoiceLineItem" | "invoicePayment" | "invoicePaymentProof" | "cODRemittance" | "customerInteraction" | "escalation" | "escalationEvent" | "payrollRecord" | "maintenance" | "customerServiceCoverage" | "customerPickupLocation" | "employee" | "companyPayrollRun" | "customerPricingOverride"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1626,6 +1642,80 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      MfaRecoveryCode: {
+        payload: Prisma.$MfaRecoveryCodePayload<ExtArgs>
+        fields: Prisma.MfaRecoveryCodeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.MfaRecoveryCodeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MfaRecoveryCodePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.MfaRecoveryCodeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MfaRecoveryCodePayload>
+          }
+          findFirst: {
+            args: Prisma.MfaRecoveryCodeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MfaRecoveryCodePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.MfaRecoveryCodeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MfaRecoveryCodePayload>
+          }
+          findMany: {
+            args: Prisma.MfaRecoveryCodeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MfaRecoveryCodePayload>[]
+          }
+          create: {
+            args: Prisma.MfaRecoveryCodeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MfaRecoveryCodePayload>
+          }
+          createMany: {
+            args: Prisma.MfaRecoveryCodeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.MfaRecoveryCodeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MfaRecoveryCodePayload>[]
+          }
+          delete: {
+            args: Prisma.MfaRecoveryCodeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MfaRecoveryCodePayload>
+          }
+          update: {
+            args: Prisma.MfaRecoveryCodeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MfaRecoveryCodePayload>
+          }
+          deleteMany: {
+            args: Prisma.MfaRecoveryCodeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.MfaRecoveryCodeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.MfaRecoveryCodeUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MfaRecoveryCodePayload>[]
+          }
+          upsert: {
+            args: Prisma.MfaRecoveryCodeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$MfaRecoveryCodePayload>
+          }
+          aggregate: {
+            args: Prisma.MfaRecoveryCodeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateMfaRecoveryCode>
+          }
+          groupBy: {
+            args: Prisma.MfaRecoveryCodeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<MfaRecoveryCodeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.MfaRecoveryCodeCountArgs<ExtArgs>
+            result: $Utils.Optional<MfaRecoveryCodeCountAggregateOutputType> | number
           }
         }
       }
@@ -4538,6 +4628,7 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     user?: UserOmit
+    mfaRecoveryCode?: MfaRecoveryCodeOmit
     passwordResetToken?: PasswordResetTokenOmit
     rider?: RiderOmit
     vehicle?: VehicleOmit
@@ -4664,6 +4755,7 @@ export namespace Prisma {
     auditLogs: number
     proofsSubmitted: number
     passwordResetTokens: number
+    mfaRecoveryCodes: number
     manifestsCreated: number
     invoicesCreated: number
     invoicePaymentsRecorded: number
@@ -4692,6 +4784,7 @@ export namespace Prisma {
     auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
     proofsSubmitted?: boolean | UserCountOutputTypeCountProofsSubmittedArgs
     passwordResetTokens?: boolean | UserCountOutputTypeCountPasswordResetTokensArgs
+    mfaRecoveryCodes?: boolean | UserCountOutputTypeCountMfaRecoveryCodesArgs
     manifestsCreated?: boolean | UserCountOutputTypeCountManifestsCreatedArgs
     invoicesCreated?: boolean | UserCountOutputTypeCountInvoicesCreatedArgs
     invoicePaymentsRecorded?: boolean | UserCountOutputTypeCountInvoicePaymentsRecordedArgs
@@ -4776,6 +4869,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountPasswordResetTokensArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PasswordResetTokenWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountMfaRecoveryCodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MfaRecoveryCodeWhereInput
   }
 
   /**
@@ -5679,6 +5779,10 @@ export namespace Prisma {
     customerId: string | null
     role: $Enums.UserRole | null
     status: $Enums.UserStatus | null
+    mfaEnabled: boolean | null
+    mfaSecret: string | null
+    mfaPendingSecret: string | null
+    mfaPendingExpiresAt: Date | null
     lastLoginAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -5694,6 +5798,10 @@ export namespace Prisma {
     customerId: string | null
     role: $Enums.UserRole | null
     status: $Enums.UserStatus | null
+    mfaEnabled: boolean | null
+    mfaSecret: string | null
+    mfaPendingSecret: string | null
+    mfaPendingExpiresAt: Date | null
     lastLoginAt: Date | null
     createdAt: Date | null
     updatedAt: Date | null
@@ -5709,6 +5817,10 @@ export namespace Prisma {
     customerId: number
     role: number
     status: number
+    mfaEnabled: number
+    mfaSecret: number
+    mfaPendingSecret: number
+    mfaPendingExpiresAt: number
     lastLoginAt: number
     createdAt: number
     updatedAt: number
@@ -5726,6 +5838,10 @@ export namespace Prisma {
     customerId?: true
     role?: true
     status?: true
+    mfaEnabled?: true
+    mfaSecret?: true
+    mfaPendingSecret?: true
+    mfaPendingExpiresAt?: true
     lastLoginAt?: true
     createdAt?: true
     updatedAt?: true
@@ -5741,6 +5857,10 @@ export namespace Prisma {
     customerId?: true
     role?: true
     status?: true
+    mfaEnabled?: true
+    mfaSecret?: true
+    mfaPendingSecret?: true
+    mfaPendingExpiresAt?: true
     lastLoginAt?: true
     createdAt?: true
     updatedAt?: true
@@ -5756,6 +5876,10 @@ export namespace Prisma {
     customerId?: true
     role?: true
     status?: true
+    mfaEnabled?: true
+    mfaSecret?: true
+    mfaPendingSecret?: true
+    mfaPendingExpiresAt?: true
     lastLoginAt?: true
     createdAt?: true
     updatedAt?: true
@@ -5844,6 +5968,10 @@ export namespace Prisma {
     customerId: string | null
     role: $Enums.UserRole
     status: $Enums.UserStatus
+    mfaEnabled: boolean
+    mfaSecret: string | null
+    mfaPendingSecret: string | null
+    mfaPendingExpiresAt: Date | null
     lastLoginAt: Date | null
     createdAt: Date
     updatedAt: Date
@@ -5876,6 +6004,10 @@ export namespace Prisma {
     customerId?: boolean
     role?: boolean
     status?: boolean
+    mfaEnabled?: boolean
+    mfaSecret?: boolean
+    mfaPendingSecret?: boolean
+    mfaPendingExpiresAt?: boolean
     lastLoginAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -5888,6 +6020,7 @@ export namespace Prisma {
     auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
     proofsSubmitted?: boolean | User$proofsSubmittedArgs<ExtArgs>
     passwordResetTokens?: boolean | User$passwordResetTokensArgs<ExtArgs>
+    mfaRecoveryCodes?: boolean | User$mfaRecoveryCodesArgs<ExtArgs>
     manifestsCreated?: boolean | User$manifestsCreatedArgs<ExtArgs>
     invoicesCreated?: boolean | User$invoicesCreatedArgs<ExtArgs>
     invoicePaymentsRecorded?: boolean | User$invoicePaymentsRecordedArgs<ExtArgs>
@@ -5919,6 +6052,10 @@ export namespace Prisma {
     customerId?: boolean
     role?: boolean
     status?: boolean
+    mfaEnabled?: boolean
+    mfaSecret?: boolean
+    mfaPendingSecret?: boolean
+    mfaPendingExpiresAt?: boolean
     lastLoginAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -5935,6 +6072,10 @@ export namespace Prisma {
     customerId?: boolean
     role?: boolean
     status?: boolean
+    mfaEnabled?: boolean
+    mfaSecret?: boolean
+    mfaPendingSecret?: boolean
+    mfaPendingExpiresAt?: boolean
     lastLoginAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
@@ -5951,12 +6092,16 @@ export namespace Prisma {
     customerId?: boolean
     role?: boolean
     status?: boolean
+    mfaEnabled?: boolean
+    mfaSecret?: boolean
+    mfaPendingSecret?: boolean
+    mfaPendingExpiresAt?: boolean
     lastLoginAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "firstName" | "lastName" | "email" | "password" | "phone" | "customerId" | "role" | "status" | "lastLoginAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "firstName" | "lastName" | "email" | "password" | "phone" | "customerId" | "role" | "status" | "mfaEnabled" | "mfaSecret" | "mfaPendingSecret" | "mfaPendingExpiresAt" | "lastLoginAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     rider?: boolean | User$riderArgs<ExtArgs>
     packagesCreated?: boolean | User$packagesCreatedArgs<ExtArgs>
@@ -5967,6 +6112,7 @@ export namespace Prisma {
     auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
     proofsSubmitted?: boolean | User$proofsSubmittedArgs<ExtArgs>
     passwordResetTokens?: boolean | User$passwordResetTokensArgs<ExtArgs>
+    mfaRecoveryCodes?: boolean | User$mfaRecoveryCodesArgs<ExtArgs>
     manifestsCreated?: boolean | User$manifestsCreatedArgs<ExtArgs>
     invoicesCreated?: boolean | User$invoicesCreatedArgs<ExtArgs>
     invoicePaymentsRecorded?: boolean | User$invoicePaymentsRecordedArgs<ExtArgs>
@@ -6006,6 +6152,7 @@ export namespace Prisma {
       auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
       proofsSubmitted: Prisma.$ProofOfDeliveryPayload<ExtArgs>[]
       passwordResetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
+      mfaRecoveryCodes: Prisma.$MfaRecoveryCodePayload<ExtArgs>[]
       manifestsCreated: Prisma.$DispatchManifestPayload<ExtArgs>[]
       invoicesCreated: Prisma.$InvoicePayload<ExtArgs>[]
       invoicePaymentsRecorded: Prisma.$InvoicePaymentPayload<ExtArgs>[]
@@ -6035,6 +6182,10 @@ export namespace Prisma {
       customerId: string | null
       role: $Enums.UserRole
       status: $Enums.UserStatus
+      mfaEnabled: boolean
+      mfaSecret: string | null
+      mfaPendingSecret: string | null
+      mfaPendingExpiresAt: Date | null
       lastLoginAt: Date | null
       createdAt: Date
       updatedAt: Date
@@ -6441,6 +6592,7 @@ export namespace Prisma {
     auditLogs<T extends User$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     proofsSubmitted<T extends User$proofsSubmittedArgs<ExtArgs> = {}>(args?: Subset<T, User$proofsSubmittedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProofOfDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     passwordResetTokens<T extends User$passwordResetTokensArgs<ExtArgs> = {}>(args?: Subset<T, User$passwordResetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    mfaRecoveryCodes<T extends User$mfaRecoveryCodesArgs<ExtArgs> = {}>(args?: Subset<T, User$mfaRecoveryCodesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MfaRecoveryCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     manifestsCreated<T extends User$manifestsCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$manifestsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DispatchManifestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invoicesCreated<T extends User$invoicesCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$invoicesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invoicePaymentsRecorded<T extends User$invoicePaymentsRecordedArgs<ExtArgs> = {}>(args?: Subset<T, User$invoicePaymentsRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoicePaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -6497,6 +6649,10 @@ export namespace Prisma {
     readonly customerId: FieldRef<"User", 'String'>
     readonly role: FieldRef<"User", 'UserRole'>
     readonly status: FieldRef<"User", 'UserStatus'>
+    readonly mfaEnabled: FieldRef<"User", 'Boolean'>
+    readonly mfaSecret: FieldRef<"User", 'String'>
+    readonly mfaPendingSecret: FieldRef<"User", 'String'>
+    readonly mfaPendingExpiresAt: FieldRef<"User", 'DateTime'>
     readonly lastLoginAt: FieldRef<"User", 'DateTime'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
@@ -7107,6 +7263,30 @@ export namespace Prisma {
   }
 
   /**
+   * User.mfaRecoveryCodes
+   */
+  export type User$mfaRecoveryCodesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MfaRecoveryCode
+     */
+    select?: MfaRecoveryCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MfaRecoveryCode
+     */
+    omit?: MfaRecoveryCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MfaRecoveryCodeInclude<ExtArgs> | null
+    where?: MfaRecoveryCodeWhereInput
+    orderBy?: MfaRecoveryCodeOrderByWithRelationInput | MfaRecoveryCodeOrderByWithRelationInput[]
+    cursor?: MfaRecoveryCodeWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: MfaRecoveryCodeScalarFieldEnum | MfaRecoveryCodeScalarFieldEnum[]
+  }
+
+  /**
    * User.manifestsCreated
    */
   export type User$manifestsCreatedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7549,6 +7729,1064 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model MfaRecoveryCode
+   */
+
+  export type AggregateMfaRecoveryCode = {
+    _count: MfaRecoveryCodeCountAggregateOutputType | null
+    _min: MfaRecoveryCodeMinAggregateOutputType | null
+    _max: MfaRecoveryCodeMaxAggregateOutputType | null
+  }
+
+  export type MfaRecoveryCodeMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    tokenHash: string | null
+    createdAt: Date | null
+    usedAt: Date | null
+  }
+
+  export type MfaRecoveryCodeMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    tokenHash: string | null
+    createdAt: Date | null
+    usedAt: Date | null
+  }
+
+  export type MfaRecoveryCodeCountAggregateOutputType = {
+    id: number
+    userId: number
+    tokenHash: number
+    createdAt: number
+    usedAt: number
+    _all: number
+  }
+
+
+  export type MfaRecoveryCodeMinAggregateInputType = {
+    id?: true
+    userId?: true
+    tokenHash?: true
+    createdAt?: true
+    usedAt?: true
+  }
+
+  export type MfaRecoveryCodeMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    tokenHash?: true
+    createdAt?: true
+    usedAt?: true
+  }
+
+  export type MfaRecoveryCodeCountAggregateInputType = {
+    id?: true
+    userId?: true
+    tokenHash?: true
+    createdAt?: true
+    usedAt?: true
+    _all?: true
+  }
+
+  export type MfaRecoveryCodeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MfaRecoveryCode to aggregate.
+     */
+    where?: MfaRecoveryCodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MfaRecoveryCodes to fetch.
+     */
+    orderBy?: MfaRecoveryCodeOrderByWithRelationInput | MfaRecoveryCodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: MfaRecoveryCodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MfaRecoveryCodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MfaRecoveryCodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned MfaRecoveryCodes
+    **/
+    _count?: true | MfaRecoveryCodeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: MfaRecoveryCodeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: MfaRecoveryCodeMaxAggregateInputType
+  }
+
+  export type GetMfaRecoveryCodeAggregateType<T extends MfaRecoveryCodeAggregateArgs> = {
+        [P in keyof T & keyof AggregateMfaRecoveryCode]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateMfaRecoveryCode[P]>
+      : GetScalarType<T[P], AggregateMfaRecoveryCode[P]>
+  }
+
+
+
+
+  export type MfaRecoveryCodeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: MfaRecoveryCodeWhereInput
+    orderBy?: MfaRecoveryCodeOrderByWithAggregationInput | MfaRecoveryCodeOrderByWithAggregationInput[]
+    by: MfaRecoveryCodeScalarFieldEnum[] | MfaRecoveryCodeScalarFieldEnum
+    having?: MfaRecoveryCodeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: MfaRecoveryCodeCountAggregateInputType | true
+    _min?: MfaRecoveryCodeMinAggregateInputType
+    _max?: MfaRecoveryCodeMaxAggregateInputType
+  }
+
+  export type MfaRecoveryCodeGroupByOutputType = {
+    id: string
+    userId: string
+    tokenHash: string
+    createdAt: Date
+    usedAt: Date | null
+    _count: MfaRecoveryCodeCountAggregateOutputType | null
+    _min: MfaRecoveryCodeMinAggregateOutputType | null
+    _max: MfaRecoveryCodeMaxAggregateOutputType | null
+  }
+
+  type GetMfaRecoveryCodeGroupByPayload<T extends MfaRecoveryCodeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<MfaRecoveryCodeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof MfaRecoveryCodeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], MfaRecoveryCodeGroupByOutputType[P]>
+            : GetScalarType<T[P], MfaRecoveryCodeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type MfaRecoveryCodeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    tokenHash?: boolean
+    createdAt?: boolean
+    usedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mfaRecoveryCode"]>
+
+  export type MfaRecoveryCodeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    tokenHash?: boolean
+    createdAt?: boolean
+    usedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mfaRecoveryCode"]>
+
+  export type MfaRecoveryCodeSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    tokenHash?: boolean
+    createdAt?: boolean
+    usedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["mfaRecoveryCode"]>
+
+  export type MfaRecoveryCodeSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    tokenHash?: boolean
+    createdAt?: boolean
+    usedAt?: boolean
+  }
+
+  export type MfaRecoveryCodeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "tokenHash" | "createdAt" | "usedAt", ExtArgs["result"]["mfaRecoveryCode"]>
+  export type MfaRecoveryCodeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type MfaRecoveryCodeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type MfaRecoveryCodeIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $MfaRecoveryCodePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "MfaRecoveryCode"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      tokenHash: string
+      createdAt: Date
+      usedAt: Date | null
+    }, ExtArgs["result"]["mfaRecoveryCode"]>
+    composites: {}
+  }
+
+  type MfaRecoveryCodeGetPayload<S extends boolean | null | undefined | MfaRecoveryCodeDefaultArgs> = $Result.GetResult<Prisma.$MfaRecoveryCodePayload, S>
+
+  type MfaRecoveryCodeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<MfaRecoveryCodeFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: MfaRecoveryCodeCountAggregateInputType | true
+    }
+
+  export interface MfaRecoveryCodeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['MfaRecoveryCode'], meta: { name: 'MfaRecoveryCode' } }
+    /**
+     * Find zero or one MfaRecoveryCode that matches the filter.
+     * @param {MfaRecoveryCodeFindUniqueArgs} args - Arguments to find a MfaRecoveryCode
+     * @example
+     * // Get one MfaRecoveryCode
+     * const mfaRecoveryCode = await prisma.mfaRecoveryCode.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends MfaRecoveryCodeFindUniqueArgs>(args: SelectSubset<T, MfaRecoveryCodeFindUniqueArgs<ExtArgs>>): Prisma__MfaRecoveryCodeClient<$Result.GetResult<Prisma.$MfaRecoveryCodePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one MfaRecoveryCode that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {MfaRecoveryCodeFindUniqueOrThrowArgs} args - Arguments to find a MfaRecoveryCode
+     * @example
+     * // Get one MfaRecoveryCode
+     * const mfaRecoveryCode = await prisma.mfaRecoveryCode.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends MfaRecoveryCodeFindUniqueOrThrowArgs>(args: SelectSubset<T, MfaRecoveryCodeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__MfaRecoveryCodeClient<$Result.GetResult<Prisma.$MfaRecoveryCodePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MfaRecoveryCode that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MfaRecoveryCodeFindFirstArgs} args - Arguments to find a MfaRecoveryCode
+     * @example
+     * // Get one MfaRecoveryCode
+     * const mfaRecoveryCode = await prisma.mfaRecoveryCode.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends MfaRecoveryCodeFindFirstArgs>(args?: SelectSubset<T, MfaRecoveryCodeFindFirstArgs<ExtArgs>>): Prisma__MfaRecoveryCodeClient<$Result.GetResult<Prisma.$MfaRecoveryCodePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first MfaRecoveryCode that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MfaRecoveryCodeFindFirstOrThrowArgs} args - Arguments to find a MfaRecoveryCode
+     * @example
+     * // Get one MfaRecoveryCode
+     * const mfaRecoveryCode = await prisma.mfaRecoveryCode.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends MfaRecoveryCodeFindFirstOrThrowArgs>(args?: SelectSubset<T, MfaRecoveryCodeFindFirstOrThrowArgs<ExtArgs>>): Prisma__MfaRecoveryCodeClient<$Result.GetResult<Prisma.$MfaRecoveryCodePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more MfaRecoveryCodes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MfaRecoveryCodeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all MfaRecoveryCodes
+     * const mfaRecoveryCodes = await prisma.mfaRecoveryCode.findMany()
+     * 
+     * // Get first 10 MfaRecoveryCodes
+     * const mfaRecoveryCodes = await prisma.mfaRecoveryCode.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const mfaRecoveryCodeWithIdOnly = await prisma.mfaRecoveryCode.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends MfaRecoveryCodeFindManyArgs>(args?: SelectSubset<T, MfaRecoveryCodeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MfaRecoveryCodePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a MfaRecoveryCode.
+     * @param {MfaRecoveryCodeCreateArgs} args - Arguments to create a MfaRecoveryCode.
+     * @example
+     * // Create one MfaRecoveryCode
+     * const MfaRecoveryCode = await prisma.mfaRecoveryCode.create({
+     *   data: {
+     *     // ... data to create a MfaRecoveryCode
+     *   }
+     * })
+     * 
+     */
+    create<T extends MfaRecoveryCodeCreateArgs>(args: SelectSubset<T, MfaRecoveryCodeCreateArgs<ExtArgs>>): Prisma__MfaRecoveryCodeClient<$Result.GetResult<Prisma.$MfaRecoveryCodePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many MfaRecoveryCodes.
+     * @param {MfaRecoveryCodeCreateManyArgs} args - Arguments to create many MfaRecoveryCodes.
+     * @example
+     * // Create many MfaRecoveryCodes
+     * const mfaRecoveryCode = await prisma.mfaRecoveryCode.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends MfaRecoveryCodeCreateManyArgs>(args?: SelectSubset<T, MfaRecoveryCodeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many MfaRecoveryCodes and returns the data saved in the database.
+     * @param {MfaRecoveryCodeCreateManyAndReturnArgs} args - Arguments to create many MfaRecoveryCodes.
+     * @example
+     * // Create many MfaRecoveryCodes
+     * const mfaRecoveryCode = await prisma.mfaRecoveryCode.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many MfaRecoveryCodes and only return the `id`
+     * const mfaRecoveryCodeWithIdOnly = await prisma.mfaRecoveryCode.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends MfaRecoveryCodeCreateManyAndReturnArgs>(args?: SelectSubset<T, MfaRecoveryCodeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MfaRecoveryCodePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a MfaRecoveryCode.
+     * @param {MfaRecoveryCodeDeleteArgs} args - Arguments to delete one MfaRecoveryCode.
+     * @example
+     * // Delete one MfaRecoveryCode
+     * const MfaRecoveryCode = await prisma.mfaRecoveryCode.delete({
+     *   where: {
+     *     // ... filter to delete one MfaRecoveryCode
+     *   }
+     * })
+     * 
+     */
+    delete<T extends MfaRecoveryCodeDeleteArgs>(args: SelectSubset<T, MfaRecoveryCodeDeleteArgs<ExtArgs>>): Prisma__MfaRecoveryCodeClient<$Result.GetResult<Prisma.$MfaRecoveryCodePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one MfaRecoveryCode.
+     * @param {MfaRecoveryCodeUpdateArgs} args - Arguments to update one MfaRecoveryCode.
+     * @example
+     * // Update one MfaRecoveryCode
+     * const mfaRecoveryCode = await prisma.mfaRecoveryCode.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends MfaRecoveryCodeUpdateArgs>(args: SelectSubset<T, MfaRecoveryCodeUpdateArgs<ExtArgs>>): Prisma__MfaRecoveryCodeClient<$Result.GetResult<Prisma.$MfaRecoveryCodePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more MfaRecoveryCodes.
+     * @param {MfaRecoveryCodeDeleteManyArgs} args - Arguments to filter MfaRecoveryCodes to delete.
+     * @example
+     * // Delete a few MfaRecoveryCodes
+     * const { count } = await prisma.mfaRecoveryCode.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends MfaRecoveryCodeDeleteManyArgs>(args?: SelectSubset<T, MfaRecoveryCodeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MfaRecoveryCodes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MfaRecoveryCodeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many MfaRecoveryCodes
+     * const mfaRecoveryCode = await prisma.mfaRecoveryCode.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends MfaRecoveryCodeUpdateManyArgs>(args: SelectSubset<T, MfaRecoveryCodeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more MfaRecoveryCodes and returns the data updated in the database.
+     * @param {MfaRecoveryCodeUpdateManyAndReturnArgs} args - Arguments to update many MfaRecoveryCodes.
+     * @example
+     * // Update many MfaRecoveryCodes
+     * const mfaRecoveryCode = await prisma.mfaRecoveryCode.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more MfaRecoveryCodes and only return the `id`
+     * const mfaRecoveryCodeWithIdOnly = await prisma.mfaRecoveryCode.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends MfaRecoveryCodeUpdateManyAndReturnArgs>(args: SelectSubset<T, MfaRecoveryCodeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$MfaRecoveryCodePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one MfaRecoveryCode.
+     * @param {MfaRecoveryCodeUpsertArgs} args - Arguments to update or create a MfaRecoveryCode.
+     * @example
+     * // Update or create a MfaRecoveryCode
+     * const mfaRecoveryCode = await prisma.mfaRecoveryCode.upsert({
+     *   create: {
+     *     // ... data to create a MfaRecoveryCode
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the MfaRecoveryCode we want to update
+     *   }
+     * })
+     */
+    upsert<T extends MfaRecoveryCodeUpsertArgs>(args: SelectSubset<T, MfaRecoveryCodeUpsertArgs<ExtArgs>>): Prisma__MfaRecoveryCodeClient<$Result.GetResult<Prisma.$MfaRecoveryCodePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of MfaRecoveryCodes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MfaRecoveryCodeCountArgs} args - Arguments to filter MfaRecoveryCodes to count.
+     * @example
+     * // Count the number of MfaRecoveryCodes
+     * const count = await prisma.mfaRecoveryCode.count({
+     *   where: {
+     *     // ... the filter for the MfaRecoveryCodes we want to count
+     *   }
+     * })
+    **/
+    count<T extends MfaRecoveryCodeCountArgs>(
+      args?: Subset<T, MfaRecoveryCodeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], MfaRecoveryCodeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a MfaRecoveryCode.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MfaRecoveryCodeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends MfaRecoveryCodeAggregateArgs>(args: Subset<T, MfaRecoveryCodeAggregateArgs>): Prisma.PrismaPromise<GetMfaRecoveryCodeAggregateType<T>>
+
+    /**
+     * Group by MfaRecoveryCode.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {MfaRecoveryCodeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends MfaRecoveryCodeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: MfaRecoveryCodeGroupByArgs['orderBy'] }
+        : { orderBy?: MfaRecoveryCodeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, MfaRecoveryCodeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetMfaRecoveryCodeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the MfaRecoveryCode model
+   */
+  readonly fields: MfaRecoveryCodeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for MfaRecoveryCode.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__MfaRecoveryCodeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the MfaRecoveryCode model
+   */
+  interface MfaRecoveryCodeFieldRefs {
+    readonly id: FieldRef<"MfaRecoveryCode", 'String'>
+    readonly userId: FieldRef<"MfaRecoveryCode", 'String'>
+    readonly tokenHash: FieldRef<"MfaRecoveryCode", 'String'>
+    readonly createdAt: FieldRef<"MfaRecoveryCode", 'DateTime'>
+    readonly usedAt: FieldRef<"MfaRecoveryCode", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * MfaRecoveryCode findUnique
+   */
+  export type MfaRecoveryCodeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MfaRecoveryCode
+     */
+    select?: MfaRecoveryCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MfaRecoveryCode
+     */
+    omit?: MfaRecoveryCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MfaRecoveryCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which MfaRecoveryCode to fetch.
+     */
+    where: MfaRecoveryCodeWhereUniqueInput
+  }
+
+  /**
+   * MfaRecoveryCode findUniqueOrThrow
+   */
+  export type MfaRecoveryCodeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MfaRecoveryCode
+     */
+    select?: MfaRecoveryCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MfaRecoveryCode
+     */
+    omit?: MfaRecoveryCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MfaRecoveryCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which MfaRecoveryCode to fetch.
+     */
+    where: MfaRecoveryCodeWhereUniqueInput
+  }
+
+  /**
+   * MfaRecoveryCode findFirst
+   */
+  export type MfaRecoveryCodeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MfaRecoveryCode
+     */
+    select?: MfaRecoveryCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MfaRecoveryCode
+     */
+    omit?: MfaRecoveryCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MfaRecoveryCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which MfaRecoveryCode to fetch.
+     */
+    where?: MfaRecoveryCodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MfaRecoveryCodes to fetch.
+     */
+    orderBy?: MfaRecoveryCodeOrderByWithRelationInput | MfaRecoveryCodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MfaRecoveryCodes.
+     */
+    cursor?: MfaRecoveryCodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MfaRecoveryCodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MfaRecoveryCodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MfaRecoveryCodes.
+     */
+    distinct?: MfaRecoveryCodeScalarFieldEnum | MfaRecoveryCodeScalarFieldEnum[]
+  }
+
+  /**
+   * MfaRecoveryCode findFirstOrThrow
+   */
+  export type MfaRecoveryCodeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MfaRecoveryCode
+     */
+    select?: MfaRecoveryCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MfaRecoveryCode
+     */
+    omit?: MfaRecoveryCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MfaRecoveryCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which MfaRecoveryCode to fetch.
+     */
+    where?: MfaRecoveryCodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MfaRecoveryCodes to fetch.
+     */
+    orderBy?: MfaRecoveryCodeOrderByWithRelationInput | MfaRecoveryCodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for MfaRecoveryCodes.
+     */
+    cursor?: MfaRecoveryCodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MfaRecoveryCodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MfaRecoveryCodes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of MfaRecoveryCodes.
+     */
+    distinct?: MfaRecoveryCodeScalarFieldEnum | MfaRecoveryCodeScalarFieldEnum[]
+  }
+
+  /**
+   * MfaRecoveryCode findMany
+   */
+  export type MfaRecoveryCodeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MfaRecoveryCode
+     */
+    select?: MfaRecoveryCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MfaRecoveryCode
+     */
+    omit?: MfaRecoveryCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MfaRecoveryCodeInclude<ExtArgs> | null
+    /**
+     * Filter, which MfaRecoveryCodes to fetch.
+     */
+    where?: MfaRecoveryCodeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of MfaRecoveryCodes to fetch.
+     */
+    orderBy?: MfaRecoveryCodeOrderByWithRelationInput | MfaRecoveryCodeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing MfaRecoveryCodes.
+     */
+    cursor?: MfaRecoveryCodeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` MfaRecoveryCodes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` MfaRecoveryCodes.
+     */
+    skip?: number
+    distinct?: MfaRecoveryCodeScalarFieldEnum | MfaRecoveryCodeScalarFieldEnum[]
+  }
+
+  /**
+   * MfaRecoveryCode create
+   */
+  export type MfaRecoveryCodeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MfaRecoveryCode
+     */
+    select?: MfaRecoveryCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MfaRecoveryCode
+     */
+    omit?: MfaRecoveryCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MfaRecoveryCodeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a MfaRecoveryCode.
+     */
+    data: XOR<MfaRecoveryCodeCreateInput, MfaRecoveryCodeUncheckedCreateInput>
+  }
+
+  /**
+   * MfaRecoveryCode createMany
+   */
+  export type MfaRecoveryCodeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many MfaRecoveryCodes.
+     */
+    data: MfaRecoveryCodeCreateManyInput | MfaRecoveryCodeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * MfaRecoveryCode createManyAndReturn
+   */
+  export type MfaRecoveryCodeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MfaRecoveryCode
+     */
+    select?: MfaRecoveryCodeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MfaRecoveryCode
+     */
+    omit?: MfaRecoveryCodeOmit<ExtArgs> | null
+    /**
+     * The data used to create many MfaRecoveryCodes.
+     */
+    data: MfaRecoveryCodeCreateManyInput | MfaRecoveryCodeCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MfaRecoveryCodeIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MfaRecoveryCode update
+   */
+  export type MfaRecoveryCodeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MfaRecoveryCode
+     */
+    select?: MfaRecoveryCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MfaRecoveryCode
+     */
+    omit?: MfaRecoveryCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MfaRecoveryCodeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a MfaRecoveryCode.
+     */
+    data: XOR<MfaRecoveryCodeUpdateInput, MfaRecoveryCodeUncheckedUpdateInput>
+    /**
+     * Choose, which MfaRecoveryCode to update.
+     */
+    where: MfaRecoveryCodeWhereUniqueInput
+  }
+
+  /**
+   * MfaRecoveryCode updateMany
+   */
+  export type MfaRecoveryCodeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update MfaRecoveryCodes.
+     */
+    data: XOR<MfaRecoveryCodeUpdateManyMutationInput, MfaRecoveryCodeUncheckedUpdateManyInput>
+    /**
+     * Filter which MfaRecoveryCodes to update
+     */
+    where?: MfaRecoveryCodeWhereInput
+    /**
+     * Limit how many MfaRecoveryCodes to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * MfaRecoveryCode updateManyAndReturn
+   */
+  export type MfaRecoveryCodeUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MfaRecoveryCode
+     */
+    select?: MfaRecoveryCodeSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the MfaRecoveryCode
+     */
+    omit?: MfaRecoveryCodeOmit<ExtArgs> | null
+    /**
+     * The data used to update MfaRecoveryCodes.
+     */
+    data: XOR<MfaRecoveryCodeUpdateManyMutationInput, MfaRecoveryCodeUncheckedUpdateManyInput>
+    /**
+     * Filter which MfaRecoveryCodes to update
+     */
+    where?: MfaRecoveryCodeWhereInput
+    /**
+     * Limit how many MfaRecoveryCodes to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MfaRecoveryCodeIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * MfaRecoveryCode upsert
+   */
+  export type MfaRecoveryCodeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MfaRecoveryCode
+     */
+    select?: MfaRecoveryCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MfaRecoveryCode
+     */
+    omit?: MfaRecoveryCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MfaRecoveryCodeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the MfaRecoveryCode to update in case it exists.
+     */
+    where: MfaRecoveryCodeWhereUniqueInput
+    /**
+     * In case the MfaRecoveryCode found by the `where` argument doesn't exist, create a new MfaRecoveryCode with this data.
+     */
+    create: XOR<MfaRecoveryCodeCreateInput, MfaRecoveryCodeUncheckedCreateInput>
+    /**
+     * In case the MfaRecoveryCode was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<MfaRecoveryCodeUpdateInput, MfaRecoveryCodeUncheckedUpdateInput>
+  }
+
+  /**
+   * MfaRecoveryCode delete
+   */
+  export type MfaRecoveryCodeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MfaRecoveryCode
+     */
+    select?: MfaRecoveryCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MfaRecoveryCode
+     */
+    omit?: MfaRecoveryCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MfaRecoveryCodeInclude<ExtArgs> | null
+    /**
+     * Filter which MfaRecoveryCode to delete.
+     */
+    where: MfaRecoveryCodeWhereUniqueInput
+  }
+
+  /**
+   * MfaRecoveryCode deleteMany
+   */
+  export type MfaRecoveryCodeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which MfaRecoveryCodes to delete
+     */
+    where?: MfaRecoveryCodeWhereInput
+    /**
+     * Limit how many MfaRecoveryCodes to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * MfaRecoveryCode without action
+   */
+  export type MfaRecoveryCodeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the MfaRecoveryCode
+     */
+    select?: MfaRecoveryCodeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the MfaRecoveryCode
+     */
+    omit?: MfaRecoveryCodeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: MfaRecoveryCodeInclude<ExtArgs> | null
   }
 
 
@@ -54046,12 +55284,27 @@ export namespace Prisma {
     customerId: 'customerId',
     role: 'role',
     status: 'status',
+    mfaEnabled: 'mfaEnabled',
+    mfaSecret: 'mfaSecret',
+    mfaPendingSecret: 'mfaPendingSecret',
+    mfaPendingExpiresAt: 'mfaPendingExpiresAt',
     lastLoginAt: 'lastLoginAt',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
 
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+  export const MfaRecoveryCodeScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    tokenHash: 'tokenHash',
+    createdAt: 'createdAt',
+    usedAt: 'usedAt'
+  };
+
+  export type MfaRecoveryCodeScalarFieldEnum = (typeof MfaRecoveryCodeScalarFieldEnum)[keyof typeof MfaRecoveryCodeScalarFieldEnum]
 
 
   export const PasswordResetTokenScalarFieldEnum: {
@@ -54829,6 +56082,13 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'Boolean'
+   */
+  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+  /**
    * Reference to a field of type 'DateTime'
    */
   export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
@@ -54979,13 +56239,6 @@ export namespace Prisma {
    * Reference to a field of type 'PackageStatus[]'
    */
   export type ListEnumPackageStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PackageStatus[]'>
-    
-
-
-  /**
-   * Reference to a field of type 'Boolean'
-   */
-  export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -55215,6 +56468,10 @@ export namespace Prisma {
     customerId?: StringNullableFilter<"User"> | string | null
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
+    mfaEnabled?: BoolFilter<"User"> | boolean
+    mfaSecret?: StringNullableFilter<"User"> | string | null
+    mfaPendingSecret?: StringNullableFilter<"User"> | string | null
+    mfaPendingExpiresAt?: DateTimeNullableFilter<"User"> | Date | string | null
     lastLoginAt?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -55227,6 +56484,7 @@ export namespace Prisma {
     auditLogs?: AuditLogListRelationFilter
     proofsSubmitted?: ProofOfDeliveryListRelationFilter
     passwordResetTokens?: PasswordResetTokenListRelationFilter
+    mfaRecoveryCodes?: MfaRecoveryCodeListRelationFilter
     manifestsCreated?: DispatchManifestListRelationFilter
     invoicesCreated?: InvoiceListRelationFilter
     invoicePaymentsRecorded?: InvoicePaymentListRelationFilter
@@ -55257,6 +56515,10 @@ export namespace Prisma {
     customerId?: SortOrderInput | SortOrder
     role?: SortOrder
     status?: SortOrder
+    mfaEnabled?: SortOrder
+    mfaSecret?: SortOrderInput | SortOrder
+    mfaPendingSecret?: SortOrderInput | SortOrder
+    mfaPendingExpiresAt?: SortOrderInput | SortOrder
     lastLoginAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -55269,6 +56531,7 @@ export namespace Prisma {
     auditLogs?: AuditLogOrderByRelationAggregateInput
     proofsSubmitted?: ProofOfDeliveryOrderByRelationAggregateInput
     passwordResetTokens?: PasswordResetTokenOrderByRelationAggregateInput
+    mfaRecoveryCodes?: MfaRecoveryCodeOrderByRelationAggregateInput
     manifestsCreated?: DispatchManifestOrderByRelationAggregateInput
     invoicesCreated?: InvoiceOrderByRelationAggregateInput
     invoicePaymentsRecorded?: InvoicePaymentOrderByRelationAggregateInput
@@ -55302,6 +56565,10 @@ export namespace Prisma {
     customerId?: StringNullableFilter<"User"> | string | null
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
+    mfaEnabled?: BoolFilter<"User"> | boolean
+    mfaSecret?: StringNullableFilter<"User"> | string | null
+    mfaPendingSecret?: StringNullableFilter<"User"> | string | null
+    mfaPendingExpiresAt?: DateTimeNullableFilter<"User"> | Date | string | null
     lastLoginAt?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -55314,6 +56581,7 @@ export namespace Prisma {
     auditLogs?: AuditLogListRelationFilter
     proofsSubmitted?: ProofOfDeliveryListRelationFilter
     passwordResetTokens?: PasswordResetTokenListRelationFilter
+    mfaRecoveryCodes?: MfaRecoveryCodeListRelationFilter
     manifestsCreated?: DispatchManifestListRelationFilter
     invoicesCreated?: InvoiceListRelationFilter
     invoicePaymentsRecorded?: InvoicePaymentListRelationFilter
@@ -55344,6 +56612,10 @@ export namespace Prisma {
     customerId?: SortOrderInput | SortOrder
     role?: SortOrder
     status?: SortOrder
+    mfaEnabled?: SortOrder
+    mfaSecret?: SortOrderInput | SortOrder
+    mfaPendingSecret?: SortOrderInput | SortOrder
+    mfaPendingExpiresAt?: SortOrderInput | SortOrder
     lastLoginAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -55365,9 +56637,68 @@ export namespace Prisma {
     customerId?: StringNullableWithAggregatesFilter<"User"> | string | null
     role?: EnumUserRoleWithAggregatesFilter<"User"> | $Enums.UserRole
     status?: EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
+    mfaEnabled?: BoolWithAggregatesFilter<"User"> | boolean
+    mfaSecret?: StringNullableWithAggregatesFilter<"User"> | string | null
+    mfaPendingSecret?: StringNullableWithAggregatesFilter<"User"> | string | null
+    mfaPendingExpiresAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     lastLoginAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+  }
+
+  export type MfaRecoveryCodeWhereInput = {
+    AND?: MfaRecoveryCodeWhereInput | MfaRecoveryCodeWhereInput[]
+    OR?: MfaRecoveryCodeWhereInput[]
+    NOT?: MfaRecoveryCodeWhereInput | MfaRecoveryCodeWhereInput[]
+    id?: StringFilter<"MfaRecoveryCode"> | string
+    userId?: StringFilter<"MfaRecoveryCode"> | string
+    tokenHash?: StringFilter<"MfaRecoveryCode"> | string
+    createdAt?: DateTimeFilter<"MfaRecoveryCode"> | Date | string
+    usedAt?: DateTimeNullableFilter<"MfaRecoveryCode"> | Date | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type MfaRecoveryCodeOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tokenHash?: SortOrder
+    createdAt?: SortOrder
+    usedAt?: SortOrderInput | SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type MfaRecoveryCodeWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tokenHash?: string
+    AND?: MfaRecoveryCodeWhereInput | MfaRecoveryCodeWhereInput[]
+    OR?: MfaRecoveryCodeWhereInput[]
+    NOT?: MfaRecoveryCodeWhereInput | MfaRecoveryCodeWhereInput[]
+    userId?: StringFilter<"MfaRecoveryCode"> | string
+    createdAt?: DateTimeFilter<"MfaRecoveryCode"> | Date | string
+    usedAt?: DateTimeNullableFilter<"MfaRecoveryCode"> | Date | string | null
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "tokenHash">
+
+  export type MfaRecoveryCodeOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tokenHash?: SortOrder
+    createdAt?: SortOrder
+    usedAt?: SortOrderInput | SortOrder
+    _count?: MfaRecoveryCodeCountOrderByAggregateInput
+    _max?: MfaRecoveryCodeMaxOrderByAggregateInput
+    _min?: MfaRecoveryCodeMinOrderByAggregateInput
+  }
+
+  export type MfaRecoveryCodeScalarWhereWithAggregatesInput = {
+    AND?: MfaRecoveryCodeScalarWhereWithAggregatesInput | MfaRecoveryCodeScalarWhereWithAggregatesInput[]
+    OR?: MfaRecoveryCodeScalarWhereWithAggregatesInput[]
+    NOT?: MfaRecoveryCodeScalarWhereWithAggregatesInput | MfaRecoveryCodeScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"MfaRecoveryCode"> | string
+    userId?: StringWithAggregatesFilter<"MfaRecoveryCode"> | string
+    tokenHash?: StringWithAggregatesFilter<"MfaRecoveryCode"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"MfaRecoveryCode"> | Date | string
+    usedAt?: DateTimeNullableWithAggregatesFilter<"MfaRecoveryCode"> | Date | string | null
   }
 
   export type PasswordResetTokenWhereInput = {
@@ -59072,6 +60403,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -59084,6 +60419,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -59114,6 +60450,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -59126,6 +60466,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -59154,6 +60495,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -59166,6 +60511,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -59196,6 +60542,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -59208,6 +60558,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -59237,6 +60588,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -59251,6 +60606,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -59266,9 +60625,68 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MfaRecoveryCodeCreateInput = {
+    id?: string
+    tokenHash: string
+    createdAt?: Date | string
+    usedAt?: Date | string | null
+    user: UserCreateNestedOneWithoutMfaRecoveryCodesInput
+  }
+
+  export type MfaRecoveryCodeUncheckedCreateInput = {
+    id?: string
+    userId: string
+    tokenHash: string
+    createdAt?: Date | string
+    usedAt?: Date | string | null
+  }
+
+  export type MfaRecoveryCodeUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user?: UserUpdateOneRequiredWithoutMfaRecoveryCodesNestedInput
+  }
+
+  export type MfaRecoveryCodeUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MfaRecoveryCodeCreateManyInput = {
+    id?: string
+    userId: string
+    tokenHash: string
+    createdAt?: Date | string
+    usedAt?: Date | string | null
+  }
+
+  export type MfaRecoveryCodeUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MfaRecoveryCodeUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type PasswordResetTokenCreateInput = {
@@ -63389,6 +64807,11 @@ export namespace Prisma {
     not?: NestedEnumUserStatusFilter<$PrismaModel> | $Enums.UserStatus
   }
 
+  export type BoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type DateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -63462,6 +64885,12 @@ export namespace Prisma {
     every?: PasswordResetTokenWhereInput
     some?: PasswordResetTokenWhereInput
     none?: PasswordResetTokenWhereInput
+  }
+
+  export type MfaRecoveryCodeListRelationFilter = {
+    every?: MfaRecoveryCodeWhereInput
+    some?: MfaRecoveryCodeWhereInput
+    none?: MfaRecoveryCodeWhereInput
   }
 
   export type DispatchManifestListRelationFilter = {
@@ -63584,6 +65013,10 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type MfaRecoveryCodeOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type DispatchManifestOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -63646,6 +65079,10 @@ export namespace Prisma {
     customerId?: SortOrder
     role?: SortOrder
     status?: SortOrder
+    mfaEnabled?: SortOrder
+    mfaSecret?: SortOrder
+    mfaPendingSecret?: SortOrder
+    mfaPendingExpiresAt?: SortOrder
     lastLoginAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -63661,6 +65098,10 @@ export namespace Prisma {
     customerId?: SortOrder
     role?: SortOrder
     status?: SortOrder
+    mfaEnabled?: SortOrder
+    mfaSecret?: SortOrder
+    mfaPendingSecret?: SortOrder
+    mfaPendingExpiresAt?: SortOrder
     lastLoginAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -63676,6 +65117,10 @@ export namespace Prisma {
     customerId?: SortOrder
     role?: SortOrder
     status?: SortOrder
+    mfaEnabled?: SortOrder
+    mfaSecret?: SortOrder
+    mfaPendingSecret?: SortOrder
+    mfaPendingExpiresAt?: SortOrder
     lastLoginAt?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
@@ -63737,6 +65182,14 @@ export namespace Prisma {
     _max?: NestedEnumUserStatusFilter<$PrismaModel>
   }
 
+  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
+  }
+
   export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -63763,6 +65216,35 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedDateTimeFilter<$PrismaModel>
     _max?: NestedDateTimeFilter<$PrismaModel>
+  }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type MfaRecoveryCodeCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tokenHash?: SortOrder
+    createdAt?: SortOrder
+    usedAt?: SortOrder
+  }
+
+  export type MfaRecoveryCodeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tokenHash?: SortOrder
+    createdAt?: SortOrder
+    usedAt?: SortOrder
+  }
+
+  export type MfaRecoveryCodeMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    tokenHash?: SortOrder
+    createdAt?: SortOrder
+    usedAt?: SortOrder
   }
 
   export type UserNullableScalarRelationFilter = {
@@ -63816,11 +65298,6 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
-  export type UserScalarRelationFilter = {
-    is?: UserWhereInput
-    isNot?: UserWhereInput
   }
 
   export type ZoneNullableScalarRelationFilter = {
@@ -64299,11 +65776,6 @@ export namespace Prisma {
     not?: NestedEnumPackageStatusFilter<$PrismaModel> | $Enums.PackageStatus
   }
 
-  export type BoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
   export type CustomerScalarRelationFilter = {
     is?: CustomerWhereInput
     isNot?: CustomerWhereInput
@@ -64502,14 +65974,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPackageStatusFilter<$PrismaModel>
     _max?: NestedEnumPackageStatusFilter<$PrismaModel>
-  }
-
-  export type BoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type IntNullableFilter<$PrismaModel = never> = {
@@ -66701,6 +68165,13 @@ export namespace Prisma {
     connect?: PasswordResetTokenWhereUniqueInput | PasswordResetTokenWhereUniqueInput[]
   }
 
+  export type MfaRecoveryCodeCreateNestedManyWithoutUserInput = {
+    create?: XOR<MfaRecoveryCodeCreateWithoutUserInput, MfaRecoveryCodeUncheckedCreateWithoutUserInput> | MfaRecoveryCodeCreateWithoutUserInput[] | MfaRecoveryCodeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MfaRecoveryCodeCreateOrConnectWithoutUserInput | MfaRecoveryCodeCreateOrConnectWithoutUserInput[]
+    createMany?: MfaRecoveryCodeCreateManyUserInputEnvelope
+    connect?: MfaRecoveryCodeWhereUniqueInput | MfaRecoveryCodeWhereUniqueInput[]
+  }
+
   export type DispatchManifestCreateNestedManyWithoutCreatedByInput = {
     create?: XOR<DispatchManifestCreateWithoutCreatedByInput, DispatchManifestUncheckedCreateWithoutCreatedByInput> | DispatchManifestCreateWithoutCreatedByInput[] | DispatchManifestUncheckedCreateWithoutCreatedByInput[]
     connectOrCreate?: DispatchManifestCreateOrConnectWithoutCreatedByInput | DispatchManifestCreateOrConnectWithoutCreatedByInput[]
@@ -66888,6 +68359,13 @@ export namespace Prisma {
     connect?: PasswordResetTokenWhereUniqueInput | PasswordResetTokenWhereUniqueInput[]
   }
 
+  export type MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<MfaRecoveryCodeCreateWithoutUserInput, MfaRecoveryCodeUncheckedCreateWithoutUserInput> | MfaRecoveryCodeCreateWithoutUserInput[] | MfaRecoveryCodeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MfaRecoveryCodeCreateOrConnectWithoutUserInput | MfaRecoveryCodeCreateOrConnectWithoutUserInput[]
+    createMany?: MfaRecoveryCodeCreateManyUserInputEnvelope
+    connect?: MfaRecoveryCodeWhereUniqueInput | MfaRecoveryCodeWhereUniqueInput[]
+  }
+
   export type DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput = {
     create?: XOR<DispatchManifestCreateWithoutCreatedByInput, DispatchManifestUncheckedCreateWithoutCreatedByInput> | DispatchManifestCreateWithoutCreatedByInput[] | DispatchManifestUncheckedCreateWithoutCreatedByInput[]
     connectOrCreate?: DispatchManifestCreateOrConnectWithoutCreatedByInput | DispatchManifestCreateOrConnectWithoutCreatedByInput[]
@@ -67023,6 +68501,10 @@ export namespace Prisma {
     set?: $Enums.UserStatus
   }
 
+  export type BoolFieldUpdateOperationsInput = {
+    set?: boolean
+  }
+
   export type NullableDateTimeFieldUpdateOperationsInput = {
     set?: Date | string | null
   }
@@ -67151,6 +68633,20 @@ export namespace Prisma {
     update?: PasswordResetTokenUpdateWithWhereUniqueWithoutUserInput | PasswordResetTokenUpdateWithWhereUniqueWithoutUserInput[]
     updateMany?: PasswordResetTokenUpdateManyWithWhereWithoutUserInput | PasswordResetTokenUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: PasswordResetTokenScalarWhereInput | PasswordResetTokenScalarWhereInput[]
+  }
+
+  export type MfaRecoveryCodeUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MfaRecoveryCodeCreateWithoutUserInput, MfaRecoveryCodeUncheckedCreateWithoutUserInput> | MfaRecoveryCodeCreateWithoutUserInput[] | MfaRecoveryCodeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MfaRecoveryCodeCreateOrConnectWithoutUserInput | MfaRecoveryCodeCreateOrConnectWithoutUserInput[]
+    upsert?: MfaRecoveryCodeUpsertWithWhereUniqueWithoutUserInput | MfaRecoveryCodeUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MfaRecoveryCodeCreateManyUserInputEnvelope
+    set?: MfaRecoveryCodeWhereUniqueInput | MfaRecoveryCodeWhereUniqueInput[]
+    disconnect?: MfaRecoveryCodeWhereUniqueInput | MfaRecoveryCodeWhereUniqueInput[]
+    delete?: MfaRecoveryCodeWhereUniqueInput | MfaRecoveryCodeWhereUniqueInput[]
+    connect?: MfaRecoveryCodeWhereUniqueInput | MfaRecoveryCodeWhereUniqueInput[]
+    update?: MfaRecoveryCodeUpdateWithWhereUniqueWithoutUserInput | MfaRecoveryCodeUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MfaRecoveryCodeUpdateManyWithWhereWithoutUserInput | MfaRecoveryCodeUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MfaRecoveryCodeScalarWhereInput | MfaRecoveryCodeScalarWhereInput[]
   }
 
   export type DispatchManifestUpdateManyWithoutCreatedByNestedInput = {
@@ -67523,6 +69019,20 @@ export namespace Prisma {
     deleteMany?: PasswordResetTokenScalarWhereInput | PasswordResetTokenScalarWhereInput[]
   }
 
+  export type MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<MfaRecoveryCodeCreateWithoutUserInput, MfaRecoveryCodeUncheckedCreateWithoutUserInput> | MfaRecoveryCodeCreateWithoutUserInput[] | MfaRecoveryCodeUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: MfaRecoveryCodeCreateOrConnectWithoutUserInput | MfaRecoveryCodeCreateOrConnectWithoutUserInput[]
+    upsert?: MfaRecoveryCodeUpsertWithWhereUniqueWithoutUserInput | MfaRecoveryCodeUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: MfaRecoveryCodeCreateManyUserInputEnvelope
+    set?: MfaRecoveryCodeWhereUniqueInput | MfaRecoveryCodeWhereUniqueInput[]
+    disconnect?: MfaRecoveryCodeWhereUniqueInput | MfaRecoveryCodeWhereUniqueInput[]
+    delete?: MfaRecoveryCodeWhereUniqueInput | MfaRecoveryCodeWhereUniqueInput[]
+    connect?: MfaRecoveryCodeWhereUniqueInput | MfaRecoveryCodeWhereUniqueInput[]
+    update?: MfaRecoveryCodeUpdateWithWhereUniqueWithoutUserInput | MfaRecoveryCodeUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: MfaRecoveryCodeUpdateManyWithWhereWithoutUserInput | MfaRecoveryCodeUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: MfaRecoveryCodeScalarWhereInput | MfaRecoveryCodeScalarWhereInput[]
+  }
+
   export type DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput = {
     create?: XOR<DispatchManifestCreateWithoutCreatedByInput, DispatchManifestUncheckedCreateWithoutCreatedByInput> | DispatchManifestCreateWithoutCreatedByInput[] | DispatchManifestUncheckedCreateWithoutCreatedByInput[]
     connectOrCreate?: DispatchManifestCreateOrConnectWithoutCreatedByInput | DispatchManifestCreateOrConnectWithoutCreatedByInput[]
@@ -67759,6 +69269,20 @@ export namespace Prisma {
     update?: CustomerAccountAdjustmentUpdateWithWhereUniqueWithoutRecordedByInput | CustomerAccountAdjustmentUpdateWithWhereUniqueWithoutRecordedByInput[]
     updateMany?: CustomerAccountAdjustmentUpdateManyWithWhereWithoutRecordedByInput | CustomerAccountAdjustmentUpdateManyWithWhereWithoutRecordedByInput[]
     deleteMany?: CustomerAccountAdjustmentScalarWhereInput | CustomerAccountAdjustmentScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutMfaRecoveryCodesInput = {
+    create?: XOR<UserCreateWithoutMfaRecoveryCodesInput, UserUncheckedCreateWithoutMfaRecoveryCodesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMfaRecoveryCodesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutMfaRecoveryCodesNestedInput = {
+    create?: XOR<UserCreateWithoutMfaRecoveryCodesInput, UserUncheckedCreateWithoutMfaRecoveryCodesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutMfaRecoveryCodesInput
+    upsert?: UserUpsertWithoutMfaRecoveryCodesInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutMfaRecoveryCodesInput, UserUpdateWithoutMfaRecoveryCodesInput>, UserUncheckedUpdateWithoutMfaRecoveryCodesInput>
   }
 
   export type UserCreateNestedOneWithoutPasswordResetTokensInput = {
@@ -68933,10 +70457,6 @@ export namespace Prisma {
 
   export type EnumPackageStatusFieldUpdateOperationsInput = {
     set?: $Enums.PackageStatus
-  }
-
-  export type BoolFieldUpdateOperationsInput = {
-    set?: boolean
   }
 
   export type CustomerUpdateOneRequiredWithoutPackagesNestedInput = {
@@ -71010,6 +72530,11 @@ export namespace Prisma {
     not?: NestedEnumUserStatusFilter<$PrismaModel> | $Enums.UserStatus
   }
 
+  export type NestedBoolFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolFilter<$PrismaModel> | boolean
+  }
+
   export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
     equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
     in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
@@ -71106,6 +72631,14 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumUserStatusFilter<$PrismaModel>
     _max?: NestedEnumUserStatusFilter<$PrismaModel>
+  }
+
+  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
+    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedBoolFilter<$PrismaModel>
+    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -71342,11 +72875,6 @@ export namespace Prisma {
     not?: NestedEnumPackageStatusFilter<$PrismaModel> | $Enums.PackageStatus
   }
 
-  export type NestedBoolFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolFilter<$PrismaModel> | boolean
-  }
-
   export type NestedEnumPackageStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.PackageStatus | EnumPackageStatusFieldRefInput<$PrismaModel>
     in?: $Enums.PackageStatus[] | ListEnumPackageStatusFieldRefInput<$PrismaModel>
@@ -71355,14 +72883,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPackageStatusFilter<$PrismaModel>
     _max?: NestedEnumPackageStatusFilter<$PrismaModel>
-  }
-
-  export type NestedBoolWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: boolean | BooleanFieldRefInput<$PrismaModel>
-    not?: NestedBoolWithAggregatesFilter<$PrismaModel> | boolean
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedBoolFilter<$PrismaModel>
-    _max?: NestedBoolFilter<$PrismaModel>
   }
 
   export type NestedEnumCustomerOrderStatusFilter<$PrismaModel = never> = {
@@ -72164,6 +73684,30 @@ export namespace Prisma {
 
   export type PasswordResetTokenCreateManyUserInputEnvelope = {
     data: PasswordResetTokenCreateManyUserInput | PasswordResetTokenCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type MfaRecoveryCodeCreateWithoutUserInput = {
+    id?: string
+    tokenHash: string
+    createdAt?: Date | string
+    usedAt?: Date | string | null
+  }
+
+  export type MfaRecoveryCodeUncheckedCreateWithoutUserInput = {
+    id?: string
+    tokenHash: string
+    createdAt?: Date | string
+    usedAt?: Date | string | null
+  }
+
+  export type MfaRecoveryCodeCreateOrConnectWithoutUserInput = {
+    where: MfaRecoveryCodeWhereUniqueInput
+    create: XOR<MfaRecoveryCodeCreateWithoutUserInput, MfaRecoveryCodeUncheckedCreateWithoutUserInput>
+  }
+
+  export type MfaRecoveryCodeCreateManyUserInputEnvelope = {
+    data: MfaRecoveryCodeCreateManyUserInput | MfaRecoveryCodeCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -73217,6 +74761,33 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"PasswordResetToken"> | Date | string
   }
 
+  export type MfaRecoveryCodeUpsertWithWhereUniqueWithoutUserInput = {
+    where: MfaRecoveryCodeWhereUniqueInput
+    update: XOR<MfaRecoveryCodeUpdateWithoutUserInput, MfaRecoveryCodeUncheckedUpdateWithoutUserInput>
+    create: XOR<MfaRecoveryCodeCreateWithoutUserInput, MfaRecoveryCodeUncheckedCreateWithoutUserInput>
+  }
+
+  export type MfaRecoveryCodeUpdateWithWhereUniqueWithoutUserInput = {
+    where: MfaRecoveryCodeWhereUniqueInput
+    data: XOR<MfaRecoveryCodeUpdateWithoutUserInput, MfaRecoveryCodeUncheckedUpdateWithoutUserInput>
+  }
+
+  export type MfaRecoveryCodeUpdateManyWithWhereWithoutUserInput = {
+    where: MfaRecoveryCodeScalarWhereInput
+    data: XOR<MfaRecoveryCodeUpdateManyMutationInput, MfaRecoveryCodeUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type MfaRecoveryCodeScalarWhereInput = {
+    AND?: MfaRecoveryCodeScalarWhereInput | MfaRecoveryCodeScalarWhereInput[]
+    OR?: MfaRecoveryCodeScalarWhereInput[]
+    NOT?: MfaRecoveryCodeScalarWhereInput | MfaRecoveryCodeScalarWhereInput[]
+    id?: StringFilter<"MfaRecoveryCode"> | string
+    userId?: StringFilter<"MfaRecoveryCode"> | string
+    tokenHash?: StringFilter<"MfaRecoveryCode"> | string
+    createdAt?: DateTimeFilter<"MfaRecoveryCode"> | Date | string
+    usedAt?: DateTimeNullableFilter<"MfaRecoveryCode"> | Date | string | null
+  }
+
   export type DispatchManifestUpsertWithWhereUniqueWithoutCreatedByInput = {
     where: DispatchManifestWhereUniqueInput
     update: XOR<DispatchManifestUpdateWithoutCreatedByInput, DispatchManifestUncheckedUpdateWithoutCreatedByInput>
@@ -73761,7 +75332,7 @@ export namespace Prisma {
     accountAdjustments?: CustomerAccountAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
-  export type UserCreateWithoutPasswordResetTokensInput = {
+  export type UserCreateWithoutMfaRecoveryCodesInput = {
     id?: string
     firstName: string
     lastName: string
@@ -73770,6 +75341,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -73781,6 +75356,203 @@ export namespace Prisma {
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
+    passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
+    invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
+    invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
+    codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
+    interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
+    escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
+    payrollPaid?: PayrollRecordCreateNestedManyWithoutPaidByInput
+    escalationEvents?: EscalationEventCreateNestedManyWithoutChangedByInput
+    customerServiceCoverage?: CustomerServiceCoverageCreateNestedManyWithoutStaffUserInput
+    coverageAssignmentsMade?: CustomerServiceCoverageCreateNestedManyWithoutAssignedByInput
+    customerOrdersCreated?: CustomerOrderCreateNestedManyWithoutCreatedByInput
+    customerOrdersCollected?: CustomerOrderCreateNestedManyWithoutCollectedByInput
+    customerOrdersReceived?: CustomerOrderCreateNestedManyWithoutOfficeReceivedByInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionCreateNestedManyWithoutCorrectedByInput
+    expensesApproved?: ExpenseCreateNestedManyWithoutApprovedByInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentCreateNestedManyWithoutRecordedByInput
+    portalCustomer?: CustomerCreateNestedOneWithoutPortalUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutMfaRecoveryCodesInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    password: string
+    phone?: string | null
+    customerId?: string | null
+    role?: $Enums.UserRole
+    status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    rider?: RiderUncheckedCreateNestedOneWithoutUserInput
+    packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
+    packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
+    assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
+    proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
+    passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
+    invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+    invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
+    codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
+    interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
+    escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
+    payrollPaid?: PayrollRecordUncheckedCreateNestedManyWithoutPaidByInput
+    escalationEvents?: EscalationEventUncheckedCreateNestedManyWithoutChangedByInput
+    customerServiceCoverage?: CustomerServiceCoverageUncheckedCreateNestedManyWithoutStaffUserInput
+    coverageAssignmentsMade?: CustomerServiceCoverageUncheckedCreateNestedManyWithoutAssignedByInput
+    customerOrdersCreated?: CustomerOrderUncheckedCreateNestedManyWithoutCreatedByInput
+    customerOrdersCollected?: CustomerOrderUncheckedCreateNestedManyWithoutCollectedByInput
+    customerOrdersReceived?: CustomerOrderUncheckedCreateNestedManyWithoutOfficeReceivedByInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
+    expensesApproved?: ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentUncheckedCreateNestedManyWithoutRecordedByInput
+  }
+
+  export type UserCreateOrConnectWithoutMfaRecoveryCodesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutMfaRecoveryCodesInput, UserUncheckedCreateWithoutMfaRecoveryCodesInput>
+  }
+
+  export type UserUpsertWithoutMfaRecoveryCodesInput = {
+    update: XOR<UserUpdateWithoutMfaRecoveryCodesInput, UserUncheckedUpdateWithoutMfaRecoveryCodesInput>
+    create: XOR<UserCreateWithoutMfaRecoveryCodesInput, UserUncheckedCreateWithoutMfaRecoveryCodesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutMfaRecoveryCodesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutMfaRecoveryCodesInput, UserUncheckedUpdateWithoutMfaRecoveryCodesInput>
+  }
+
+  export type UserUpdateWithoutMfaRecoveryCodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rider?: RiderUpdateOneWithoutUserNestedInput
+    packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
+    packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
+    assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
+    paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
+    expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
+    proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
+    passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
+    invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
+    invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
+    codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
+    interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
+    escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
+    payrollPaid?: PayrollRecordUpdateManyWithoutPaidByNestedInput
+    escalationEvents?: EscalationEventUpdateManyWithoutChangedByNestedInput
+    customerServiceCoverage?: CustomerServiceCoverageUpdateManyWithoutStaffUserNestedInput
+    coverageAssignmentsMade?: CustomerServiceCoverageUpdateManyWithoutAssignedByNestedInput
+    customerOrdersCreated?: CustomerOrderUpdateManyWithoutCreatedByNestedInput
+    customerOrdersCollected?: CustomerOrderUpdateManyWithoutCollectedByNestedInput
+    customerOrdersReceived?: CustomerOrderUpdateManyWithoutOfficeReceivedByNestedInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionUpdateManyWithoutCorrectedByNestedInput
+    expensesApproved?: ExpenseUpdateManyWithoutApprovedByNestedInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentUpdateManyWithoutRecordedByNestedInput
+    portalCustomer?: CustomerUpdateOneWithoutPortalUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutMfaRecoveryCodesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
+    packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
+    packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
+    assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
+    proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
+    passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
+    invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+    invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
+    codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
+    interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
+    escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
+    payrollPaid?: PayrollRecordUncheckedUpdateManyWithoutPaidByNestedInput
+    escalationEvents?: EscalationEventUncheckedUpdateManyWithoutChangedByNestedInput
+    customerServiceCoverage?: CustomerServiceCoverageUncheckedUpdateManyWithoutStaffUserNestedInput
+    coverageAssignmentsMade?: CustomerServiceCoverageUncheckedUpdateManyWithoutAssignedByNestedInput
+    customerOrdersCreated?: CustomerOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+    customerOrdersCollected?: CustomerOrderUncheckedUpdateManyWithoutCollectedByNestedInput
+    customerOrdersReceived?: CustomerOrderUncheckedUpdateManyWithoutOfficeReceivedByNestedInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
+    expensesApproved?: ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentUncheckedUpdateManyWithoutRecordedByNestedInput
+  }
+
+  export type UserCreateWithoutPasswordResetTokensInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    password: string
+    phone?: string | null
+    role?: $Enums.UserRole
+    status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    rider?: RiderCreateNestedOneWithoutUserInput
+    packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
+    packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
+    assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
+    paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
+    expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    auditLogs?: AuditLogCreateNestedManyWithoutUserInput
+    proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -73811,6 +75583,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -73822,6 +75598,7 @@ export namespace Prisma {
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -73866,6 +75643,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -73877,6 +75658,7 @@ export namespace Prisma {
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -73907,6 +75689,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -73918,6 +75704,7 @@ export namespace Prisma {
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -73946,6 +75733,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -73957,6 +75748,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -73987,6 +75779,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -73998,6 +75794,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -74347,6 +76144,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -74358,6 +76159,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -74388,6 +76190,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -74399,6 +76205,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -75309,6 +77116,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -75321,6 +77132,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -75349,6 +77161,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -75361,6 +77177,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -75624,6 +77441,10 @@ export namespace Prisma {
     customerId?: StringNullableFilter<"User"> | string | null
     role?: EnumUserRoleFilter<"User"> | $Enums.UserRole
     status?: EnumUserStatusFilter<"User"> | $Enums.UserStatus
+    mfaEnabled?: BoolFilter<"User"> | boolean
+    mfaSecret?: StringNullableFilter<"User"> | string | null
+    mfaPendingSecret?: StringNullableFilter<"User"> | string | null
+    mfaPendingExpiresAt?: DateTimeNullableFilter<"User"> | Date | string | null
     lastLoginAt?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
@@ -75876,6 +77697,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -75887,6 +77712,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -75917,6 +77743,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -75928,6 +77758,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -76540,6 +78371,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -76551,6 +78386,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -76581,6 +78417,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -76592,6 +78432,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -76994,6 +78835,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77006,6 +78851,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -77035,6 +78881,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77047,6 +78897,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -77114,6 +78965,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77126,6 +78981,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -77155,6 +79011,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77167,6 +79027,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -77199,6 +79060,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77211,6 +79076,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -77240,6 +79106,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77252,6 +79122,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -77480,6 +79351,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77492,6 +79367,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -77521,6 +79397,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77533,6 +79413,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -77612,6 +79493,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77624,6 +79509,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -77653,6 +79539,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77665,6 +79555,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -77703,6 +79594,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77715,6 +79610,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -77744,6 +79640,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -77756,6 +79656,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -77912,6 +79813,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77924,6 +79829,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -77953,6 +79859,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -77965,6 +79875,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -78127,6 +80038,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78139,6 +80054,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -78168,6 +80084,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78180,6 +80100,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -78320,6 +80241,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -78331,6 +80256,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -78361,6 +80287,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -78372,6 +80302,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -78556,6 +80487,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78567,6 +80502,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -78597,6 +80533,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -78608,6 +80548,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -79198,6 +81139,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -79210,6 +81155,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
     invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
@@ -79239,6 +81185,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -79251,6 +81201,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
     invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
@@ -79469,6 +81420,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -79481,6 +81436,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
     invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
@@ -79510,6 +81466,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -79522,6 +81482,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -79729,6 +81690,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -79740,6 +81705,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -79770,6 +81736,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -79781,6 +81751,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -80064,6 +82035,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -80075,6 +82050,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -80105,6 +82081,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -80116,6 +82096,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -80308,6 +82289,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -80319,6 +82304,7 @@ export namespace Prisma {
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -80349,6 +82335,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -80360,6 +82350,7 @@ export namespace Prisma {
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -80523,6 +82514,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -80534,6 +82529,7 @@ export namespace Prisma {
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -80564,6 +82560,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -80575,6 +82575,7 @@ export namespace Prisma {
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -80777,6 +82778,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -80788,6 +82793,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -80818,6 +82824,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -80829,6 +82839,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -81087,6 +83098,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -81098,6 +83113,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -81128,6 +83144,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -81139,6 +83159,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -81497,6 +83518,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -81508,6 +83533,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -81538,6 +83564,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -81549,6 +83579,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -81582,6 +83613,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -81594,6 +83629,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -81623,6 +83659,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -81635,6 +83675,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -81901,6 +83942,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -81912,6 +83957,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -81942,6 +83988,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -81953,6 +84003,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -81992,6 +84043,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -82004,6 +84059,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -82033,6 +84089,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -82045,6 +84105,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -82133,6 +84194,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -82145,6 +84210,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -82174,6 +84240,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -82186,6 +84256,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -82296,6 +84367,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -82308,6 +84383,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -82337,6 +84413,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -82349,6 +84429,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -82900,6 +84981,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -82911,6 +84996,7 @@ export namespace Prisma {
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -82941,6 +85027,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -82952,6 +85042,7 @@ export namespace Prisma {
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -82996,6 +85087,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -83007,6 +85102,7 @@ export namespace Prisma {
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -83037,6 +85133,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -83048,6 +85148,7 @@ export namespace Prisma {
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -83137,6 +85238,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -83149,6 +85254,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
     invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
@@ -83178,6 +85284,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -83190,6 +85300,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
     invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
@@ -83392,6 +85503,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -83404,6 +85519,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
     invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
@@ -83433,6 +85549,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -83445,6 +85565,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -83905,6 +86026,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -83917,6 +86042,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
@@ -83946,6 +86072,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -83958,6 +86088,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
@@ -84056,6 +86187,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -84068,6 +86203,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
@@ -84097,6 +86233,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -84109,6 +86249,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
@@ -84185,6 +86326,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -84197,6 +86342,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -84226,6 +86372,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -84238,6 +86388,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -84336,6 +86487,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -84348,6 +86503,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -84377,6 +86533,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -84389,6 +86549,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -84580,6 +86741,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -84592,6 +86757,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -84621,6 +86787,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -84633,6 +86803,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -84852,6 +87023,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -84864,6 +87039,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -84893,6 +87069,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -84905,6 +87085,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -85106,6 +87287,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -85118,6 +87303,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -85147,6 +87333,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -85159,6 +87349,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -85388,6 +87579,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -85400,6 +87595,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -85429,6 +87625,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -85441,6 +87641,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -85668,6 +87869,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -85680,6 +87885,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -85709,6 +87915,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -85721,6 +87931,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -85966,6 +88177,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -85978,6 +88193,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -86007,6 +88223,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -86019,6 +88239,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -86081,6 +88302,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -86093,6 +88318,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -86122,6 +88348,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -86134,6 +88364,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -86218,6 +88449,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -86230,6 +88465,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -86259,6 +88495,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -86271,6 +88511,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -86349,6 +88590,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -86361,6 +88606,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -86390,6 +88636,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -86402,6 +88652,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -86502,6 +88753,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -86514,6 +88769,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -86543,6 +88799,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -86555,6 +88815,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -86670,6 +88931,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -86682,6 +88947,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -86711,6 +88977,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -86723,6 +88993,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -86816,6 +89087,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -86828,6 +89103,7 @@ export namespace Prisma {
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
@@ -86857,6 +89133,10 @@ export namespace Prisma {
     customerId?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -86869,6 +89149,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
     manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
     invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
@@ -86912,6 +89193,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -86924,6 +89209,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -86953,6 +89239,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -86965,6 +89255,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -87070,6 +89361,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -87082,6 +89377,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -87111,6 +89407,10 @@ export namespace Prisma {
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -87123,6 +89423,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -87802,6 +90103,13 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type MfaRecoveryCodeCreateManyUserInput = {
+    id?: string
+    tokenHash: string
+    createdAt?: Date | string
+    usedAt?: Date | string | null
+  }
+
   export type DispatchManifestCreateManyCreatedByInput = {
     id?: string
     riderId: string
@@ -88474,6 +90782,27 @@ export namespace Prisma {
     expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
     usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type MfaRecoveryCodeUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MfaRecoveryCodeUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type MfaRecoveryCodeUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tokenHash?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    usedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type DispatchManifestUpdateWithoutCreatedByInput = {
@@ -89881,6 +92210,10 @@ export namespace Prisma {
     phone?: string | null
     role?: $Enums.UserRole
     status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -90378,6 +92711,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -90390,6 +92727,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
@@ -90418,6 +92756,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -90430,6 +92772,7 @@ export namespace Prisma {
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
     manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
     invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
@@ -90458,6 +92801,10 @@ export namespace Prisma {
     phone?: NullableStringFieldUpdateOperationsInput | string | null
     role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
     status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string

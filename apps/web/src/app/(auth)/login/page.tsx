@@ -2,6 +2,8 @@
 
 import { Suspense, useState, useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import Image from 'next/image';
+import { isAxiosError } from 'axios';
 import { Eye, EyeOff, Package, Truck01, MarkerPin01, ArrowRight, Shield01, ChevronLeft } from '@untitled-ui/icons-react';
 import { useAuth } from '@/context/auth-context';
 import { isMockDemoModeEnabled } from '@/lib/deployment-mode';
@@ -108,8 +110,17 @@ function LogisticsPanel() {
 const MAX_ATTEMPTS = 5;
 const LOCKOUT_SECONDS = 600; // 10 minutes
 
+function getErrorMessage(error: unknown, fallback: string) {
+  if (isAxiosError<{ message?: string | string[] }>(error)) {
+    const message = error.response?.data?.message;
+    if (Array.isArray(message)) return message.join(', ');
+    if (message) return message;
+  }
+  return error instanceof Error ? error.message : fallback;
+}
+
 function LoginForm() {
-  const { login, verifyTotp, enterDemoMode } = useAuth();
+  const { login, beginTotpSetup, confirmTotpSetup, verifyTotp, enterDemoMode } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState('');
@@ -120,8 +131,10 @@ function LoginForm() {
   const [failCount, setFailCount] = useState(0);
   const [lockedUntil, setLockedUntil] = useState<Date | null>(null);
   const [countdown, setCountdown] = useState(0);
-  const [step, setStep] = useState<'password' | 'totp'>('password');
+  const [step, setStep] = useState<'password' | 'totp' | 'setup' | 'recovery'>('password');
   const [totpCode, setTotpCode] = useState('');
+  const [setupData, setSetupData] = useState<{ qrCodeDataUrl: string; manualEntryKey: string } | null>(null);
+  const [recoveryCodes, setRecoveryCodes] = useState<string[]>([]);
 
   const redirect = searchParams.get('redirect') || '/dashboard';
   const isLocked = lockedUntil !== null && countdown > 0;
@@ -162,16 +175,23 @@ function LoginForm() {
     try {
       const result = await login(email, password);
       if (result && 'requires2FA' in result) {
-        setStep('totp');
+        if (result.setupRequired) {
+          const setup = await beginTotpSetup();
+          setSetupData(setup);
+          setStep('setup');
+        } else {
+          setStep('totp');
+        }
       } else if (result && 'role' in result) {
         const dest = result.role === 'RIDER' ? '/deliveries' : result.role === 'CUSTOMER' ? '/portal' : redirect;
         router.push(dest);
       } else {
         router.push(redirect);
       }
-    } catch (err: any) {
-      const msg = err?.response?.data?.message ?? err?.message ?? 'Invalid email or password';
-      const isRateLimited = err?.response?.status === 429 || msg.toLowerCase().includes('too many');
+    } catch (err: unknown) {
+      const msg = getErrorMessage(err, 'Invalid email or password');
+      const isRateLimited = (isAxiosError(err) && err.response?.status === 429) ||
+        msg.toLowerCase().includes('too many');
       const newCount = failCount + 1;
       if (isRateLimited || newCount >= MAX_ATTEMPTS) {
         const until = new Date(Date.now() + LOCKOUT_SECONDS * 1000);
@@ -195,11 +215,149 @@ function LoginForm() {
     try {
       await verifyTotp(totpCode);
       router.push(redirect !== '/dashboard' ? redirect : '/dashboard');
-    } catch (err: any) {
-      setError(err?.message ?? 'Invalid code');
+    } catch (err: unknown) {
+      setError(getErrorMessage(err, 'Invalid code'));
     } finally {
       setLoading(false);
     }
+  }
+
+  async function handleSetupSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError('');
+    setLoading(true);
+    try {
+      const codes = await confirmTotpSetup(totpCode);
+      setRecoveryCodes(codes);
+      setTotpCode('');
+      setStep('recovery');
+    } catch (err: unknown) {
+      setError(getErrorMessage(err, 'Could not verify the authenticator code'));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  if (step === 'setup' && setupData) {
+    return (
+      <div className="flex flex-1 items-center justify-center bg-background p-8">
+        <div className="w-full max-w-sm space-y-6">
+          <div className="flex justify-center">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10">
+              <Shield01 className="h-8 w-8 text-primary" />
+            </div>
+          </div>
+          <div className="space-y-1 text-center">
+            <h1 className="text-2xl font-bold tracking-tight">Set up your authenticator</h1>
+            <p className="text-sm text-muted-foreground">
+              Scan this QR code with an authenticator app, then enter the code it generates.
+            </p>
+          </div>
+
+          {error && (
+            <div className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+              {error}
+            </div>
+          )}
+
+          <div className="flex justify-center rounded-lg border bg-white p-4">
+            <Image
+              src={setupData.qrCodeDataUrl}
+              alt="Authenticator setup QR code"
+              width={192}
+              height={192}
+              unoptimized
+              className="h-48 w-48"
+            />
+          </div>
+
+          <div className="space-y-1 rounded-lg border px-4 py-3">
+            <p className="text-xs font-medium text-muted-foreground">Can’t scan the code? Enter this key manually:</p>
+            <p className="break-all font-mono text-sm font-semibold tracking-wider">{setupData.manualEntryKey}</p>
+          </div>
+
+          <form onSubmit={handleSetupSubmit} className="space-y-4">
+            <div className="space-y-1.5">
+              <label className="text-sm font-medium">Authenticator code</label>
+              <input
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={6}
+                required
+                autoFocus
+                value={totpCode}
+                onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                placeholder="000000"
+                className="flex h-14 w-full rounded-lg border border-input bg-background px-4 text-center text-2xl font-mono tracking-[0.4em] placeholder:text-muted-foreground/40 placeholder:tracking-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={loading || totpCode.length !== 6}
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
+            >
+              {loading ? 'Verifying…' : 'Enable authenticator'}
+            </button>
+          </form>
+
+          <button
+            type="button"
+            onClick={() => { setStep('password'); setTotpCode(''); setError(''); setSetupData(null); }}
+            className="flex w-full items-center justify-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+          >
+            <ChevronLeft className="h-4 w-4" /> Back to sign in
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (step === 'recovery') {
+    return (
+      <div className="flex flex-1 items-center justify-center bg-background p-8">
+        <div className="w-full max-w-sm space-y-6">
+          <div className="flex justify-center">
+            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10">
+              <Shield01 className="h-8 w-8 text-primary" />
+            </div>
+          </div>
+          <div className="space-y-1 text-center">
+            <h1 className="text-2xl font-bold tracking-tight">Save your recovery codes</h1>
+            <p className="text-sm text-muted-foreground">
+              Each code works once if you lose access to your authenticator. These codes are shown only now.
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-2 rounded-lg border p-4">
+            {recoveryCodes.map((code) => (
+              <code key={code} className="text-center font-mono text-sm">{code}</code>
+            ))}
+          </div>
+          <button
+            type="button"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(recoveryCodes.join('\n'));
+                setError('Recovery codes copied.');
+              } catch {
+                setError('Could not copy the codes. Please save them manually.');
+              }
+            }}
+            className="inline-flex h-10 w-full items-center justify-center rounded-lg border text-sm font-semibold hover:bg-muted"
+          >
+            Copy recovery codes
+          </button>
+          {error && <p className="text-center text-xs text-muted-foreground">{error}</p>}
+          <button
+            type="button"
+            onClick={() => router.push(redirect)}
+            className="inline-flex h-11 w-full items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground hover:bg-primary/90"
+          >
+            Continue to CityRider
+          </button>
+        </div>
+      </div>
+    );
   }
 
   if (step === 'totp') {
@@ -214,7 +372,7 @@ function LoginForm() {
 
           <div className="space-y-1 text-center">
             <h1 className="text-2xl font-bold tracking-tight">Two-Factor Authentication</h1>
-            <p className="text-sm text-muted-foreground">Open your authenticator app and enter the 6-digit code</p>
+            <p className="text-sm text-muted-foreground">Enter an authenticator code or one of your recovery codes</p>
           </div>
 
           {error && (
@@ -228,20 +386,21 @@ function LoginForm() {
               <label className="text-sm font-medium">Verification code</label>
               <input
                 type="text"
-                inputMode="numeric"
-                maxLength={6}
+                inputMode="text"
+                autoComplete="one-time-code"
+                maxLength={19}
                 required
                 autoFocus
                 value={totpCode}
-                onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                placeholder="000000"
-                className="flex h-14 w-full rounded-lg border border-input bg-background px-4 text-center text-2xl font-mono tracking-[0.4em] placeholder:text-muted-foreground/40 placeholder:tracking-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                onChange={(e) => setTotpCode(e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 19))}
+                placeholder="000000 or recovery code"
+                className="flex h-14 w-full rounded-lg border border-input bg-background px-4 text-center text-lg font-mono tracking-wider placeholder:text-muted-foreground/40 placeholder:tracking-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </div>
 
             <button
               type="submit"
-              disabled={loading || totpCode.length !== 6}
+              disabled={loading || totpCode.length < 6}
               className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-bold text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
             >
               {loading ? 'Verifying…' : 'Verify Code'}

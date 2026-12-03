@@ -131,9 +131,21 @@ exports.Prisma.UserScalarFieldEnum = {
   customerId: 'customerId',
   role: 'role',
   status: 'status',
+  mfaEnabled: 'mfaEnabled',
+  mfaSecret: 'mfaSecret',
+  mfaPendingSecret: 'mfaPendingSecret',
+  mfaPendingExpiresAt: 'mfaPendingExpiresAt',
   lastLoginAt: 'lastLoginAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.MfaRecoveryCodeScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  createdAt: 'createdAt',
+  usedAt: 'usedAt'
 };
 
 exports.Prisma.PasswordResetTokenScalarFieldEnum = {
@@ -910,6 +922,7 @@ exports.MaintenanceStatus = exports.$Enums.MaintenanceStatus = {
 
 exports.Prisma.ModelName = {
   User: 'User',
+  MfaRecoveryCode: 'MfaRecoveryCode',
   PasswordResetToken: 'PasswordResetToken',
   Rider: 'Rider',
   Vehicle: 'Vehicle',

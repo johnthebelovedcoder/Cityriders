@@ -12,6 +12,7 @@ import { AuditModule } from '../audit/audit.module';
 import { PrismaModule } from '../../prisma/prisma.module';
 import { RolesGuard } from './guards/roles.guard';
 import { NotificationsModule } from '../notifications/notifications.module';
+import { TwoFactorService } from './two-factor.service';
 
 @Global()
 @Module({
@@ -31,7 +32,7 @@ import { NotificationsModule } from '../notifications/notifications.module';
     NotificationsModule,
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy, LocalStrategy, RolesGuard],
+  providers: [AuthService, JwtStrategy, LocalStrategy, RolesGuard, TwoFactorService],
   exports: [AuthService, RolesGuard],
 })
 export class AuthModule {}

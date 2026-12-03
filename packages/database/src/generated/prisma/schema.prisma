@@ -184,18 +184,22 @@ enum EscalationStatus {
 // ─── Users & Auth ────────────────────────────────────────────────────────────
 
 model User {
-  id          String     @id @default(cuid())
-  firstName   String
-  lastName    String
-  email       String     @unique
-  password    String
-  phone       String?
-  customerId  String?
-  role        UserRole   @default(DISPATCHER)
-  status      UserStatus @default(ACTIVE)
-  lastLoginAt DateTime?
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  id                  String     @id @default(cuid())
+  firstName           String
+  lastName            String
+  email               String     @unique
+  password            String
+  phone               String?
+  customerId          String?
+  role                UserRole   @default(DISPATCHER)
+  status              UserStatus @default(ACTIVE)
+  mfaEnabled          Boolean    @default(false)
+  mfaSecret           String?
+  mfaPendingSecret    String?
+  mfaPendingExpiresAt DateTime?
+  lastLoginAt         DateTime?
+  createdAt           DateTime   @default(now())
+  updatedAt           DateTime   @updatedAt
 
   // Relations
   rider                              Rider?
@@ -207,6 +211,7 @@ model User {
   auditLogs                          AuditLog[]
   proofsSubmitted                    ProofOfDelivery[]
   passwordResetTokens                PasswordResetToken[]
+  mfaRecoveryCodes                   MfaRecoveryCode[]
   manifestsCreated                   DispatchManifest[]          @relation("ManifestCreatedBy")
   invoicesCreated                    Invoice[]                   @relation("InvoiceCreatedBy")
   invoicePaymentsRecorded            InvoicePayment[]            @relation("InvoicePaymentRecordedBy")
@@ -227,6 +232,18 @@ model User {
   portalCustomer                     Customer?                   @relation("CustomerPortalUsers", fields: [customerId], references: [id])
 
   @@map("users")
+}
+
+model MfaRecoveryCode {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  createdAt DateTime  @default(now())
+  usedAt    DateTime?
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, usedAt])
+  @@map("mfa_recovery_codes")
 }
 
 model PasswordResetToken {

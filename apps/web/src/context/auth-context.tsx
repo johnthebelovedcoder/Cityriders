@@ -31,10 +31,20 @@ interface AuthUser {
   lastName: string;
 }
 
+interface MfaSetupData {
+  qrCodeDataUrl: string;
+  manualEntryKey: string;
+  expiresAt: string;
+}
+
+type LoginResult = { requires2FA: true; setupRequired: boolean } | AuthUser | undefined;
+
 interface AuthContextValue {
   user: AuthUser | null;
   isLoading: boolean;
-  login: (email: string, password: string) => Promise<{ requires2FA: true } | AuthUser | undefined>;
+  login: (email: string, password: string) => Promise<LoginResult>;
+  beginTotpSetup: () => Promise<MfaSetupData>;
+  confirmTotpSetup: (code: string) => Promise<string[]>;
   verifyTotp: (code: string) => Promise<void>;
   logout: (options?: ConfirmOptions) => Promise<void>;
   enterDemoMode: () => void;
@@ -43,9 +53,29 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-function decodeJwt(token: string): any {
+function decodeJwt(token: string): DecodedJwt | null {
   try {
-    return JSON.parse(atob((token.split('.')[1] ?? '').replace(/-/g, '+').replace(/_/g, '/')));
+    const parsed: unknown = JSON.parse(
+      atob((token.split('.')[1] ?? '').replace(/-/g, '+').replace(/_/g, '/')),
+    );
+    if (typeof parsed !== 'object' || parsed === null) return null;
+    const claims = parsed as Record<string, unknown>;
+    if (
+      typeof claims.sub !== 'string' ||
+      typeof claims.email !== 'string' ||
+      typeof claims.role !== 'string' ||
+      typeof claims.exp !== 'number'
+    ) {
+      return null;
+    }
+    return {
+      sub: claims.sub,
+      email: claims.email,
+      role: claims.role,
+      exp: claims.exp,
+      ...(typeof claims.firstName === 'string' ? { firstName: claims.firstName } : {}),
+      ...(typeof claims.lastName === 'string' ? { lastName: claims.lastName } : {}),
+    };
   } catch {
     return null;
   }
@@ -55,12 +85,23 @@ function setCookie(name: string, value: string, days = 7) {
   document.cookie = `${name}=${value}; path=/; max-age=${days * 86400}; samesite=lax`;
 }
 
-type PendingUser = AuthUser & { password?: string; _accessToken?: string; _refreshToken?: string };
+type PendingMfaSession =
+  | { kind: 'api'; challengeToken: string }
+  | { kind: 'mock'; user: AuthUser };
+
+interface DecodedJwt {
+  sub: string;
+  email: string;
+  role: string;
+  exp: number;
+  firstName?: string;
+  lastName?: string;
+}
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [pending2FAUser, setPending2FAUser] = useState<PendingUser | null>(null);
+  const [pendingMfaSession, setPendingMfaSession] = useState<PendingMfaSession | null>(null);
   const router = useRouter();
   const confirm = useConfirm();
 
@@ -74,7 +115,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Mock token (signature === 'mock') — restore user from payload directly
     if (token.endsWith('.mock')) {
       if (isDemoModeEnabled) {
-        setUser({ id: payload.sub, email: payload.email, role: payload.role, firstName: payload.firstName, lastName: payload.lastName });
+        setUser({
+          id: payload.sub,
+          email: payload.email,
+          role: payload.role,
+          firstName: payload.firstName ?? '',
+          lastName: payload.lastName ?? '',
+        });
       } else {
         localStorage.removeItem('cr_access_token');
         localStorage.removeItem('cr_refresh_token');
@@ -90,34 +137,94 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .finally(() => setIsLoading(false));
   }, []);
 
+  const completeApiLogin = useCallback(async (tokens: { accessToken: string; refreshToken: string }) => {
+    const payload = decodeJwt(tokens.accessToken);
+    if (!payload?.sub || !payload?.email || !payload?.role) {
+      throw new Error('The API returned an invalid sign-in response');
+    }
+    const { data: me } = await api.get('/users/me', {
+      headers: { Authorization: `Bearer ${tokens.accessToken}` },
+    });
+    const authUser = {
+      id: payload.sub,
+      email: payload.email,
+      role: payload.role,
+      firstName: me.firstName,
+      lastName: me.lastName,
+    };
+    localStorage.setItem('cr_access_token', tokens.accessToken);
+    localStorage.setItem('cr_refresh_token', tokens.refreshToken);
+    localStorage.removeItem('cr_mock_mode');
+    setCookie('cr_session', '1');
+    setCookie('cr_role', payload.role);
+    setUser(authUser);
+    setPendingMfaSession(null);
+    return authUser;
+  }, []);
+
+  const beginTotpSetup = useCallback(async () => {
+    if (!pendingMfaSession || pendingMfaSession.kind !== 'api') {
+      throw new Error('No pending authenticator setup');
+    }
+    const { data } = await api.post('/auth/mfa/setup', {
+      challengeToken: pendingMfaSession.challengeToken,
+    });
+    return data as MfaSetupData;
+  }, [pendingMfaSession]);
+
+  const confirmTotpSetup = useCallback(async (code: string) => {
+    if (!pendingMfaSession || pendingMfaSession.kind !== 'api') {
+      throw new Error('No pending authenticator setup');
+    }
+    const { data } = await api.post('/auth/mfa/confirm', {
+      challengeToken: pendingMfaSession.challengeToken,
+      code,
+    });
+    await completeApiLogin(data);
+    return data.recoveryCodes as string[];
+  }, [completeApiLogin, pendingMfaSession]);
+
   const verifyTotp = useCallback(async (code: string) => {
-    if (!pending2FAUser) throw new Error('No pending 2FA session');
-    if (!/^\d{6}$/.test(code)) throw new Error('Invalid code — enter the 6-digit code from your authenticator app');
-    const { id, email, role, firstName, lastName, _accessToken, _refreshToken } = pending2FAUser;
-    if (_accessToken && _refreshToken) {
-      localStorage.setItem('cr_access_token', _accessToken);
-      localStorage.setItem('cr_refresh_token', _refreshToken);
-      localStorage.removeItem('cr_mock_mode');
-    } else {
+    if (!pendingMfaSession) throw new Error('No pending 2FA session');
+    if (pendingMfaSession.kind === 'mock') {
       if (!isDemoModeEnabled) throw new Error('Demo authentication is disabled in this deployment');
+      if (!/^\d{6}$/.test(code)) throw new Error('Enter a 6-digit demo code');
+      const { id, email, role, firstName, lastName } = pendingMfaSession.user;
       const token = makeMockToken({ sub: id, email, role, firstName, lastName });
       localStorage.setItem('cr_access_token', token);
       localStorage.setItem('cr_refresh_token', token);
       localStorage.setItem('cr_mock_mode', '1');
+      setCookie('cr_session', '1');
+      setCookie('cr_role', role);
+      setUser(pendingMfaSession.user);
+      setPendingMfaSession(null);
+      return;
     }
-    setCookie('cr_session', '1');
-    setCookie('cr_role', role);
-    setUser({ id, email, role, firstName, lastName });
-    setPending2FAUser(null);
-  }, [pending2FAUser]);
+
+    const { data } = await api.post('/auth/mfa/verify', {
+      challengeToken: pendingMfaSession.challengeToken,
+      code,
+    });
+    await completeApiLogin(data);
+  }, [completeApiLogin, pendingMfaSession]);
 
   const login = useCallback(async (email: string, password: string) => {
+    setPendingMfaSession(null);
     if (!apiBaseUrl && isDemoModeEnabled) {
       const mockUser = MOCK_USERS[email.toLowerCase()];
       if (mockUser && mockUser.password === password) {
         if (mockUser.twoFactorEnabled) {
-          setPending2FAUser({ id: mockUser.id, email, role: mockUser.role, firstName: mockUser.firstName, lastName: mockUser.lastName, password });
-          return { requires2FA: true as const };
+          setPendingMfaSession({
+            kind: 'mock',
+            user: {
+              id: mockUser.id,
+              email,
+              role: mockUser.role,
+              firstName: mockUser.firstName,
+              lastName: mockUser.lastName,
+            },
+          });
+          return { requires2FA: true as const, setupRequired: false };
         }
         const token = makeMockToken({ sub: mockUser.id, email, role: mockUser.role, firstName: mockUser.firstName, lastName: mockUser.lastName });
         localStorage.setItem('cr_access_token', token);
@@ -139,24 +246,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     // Real API login
     const { data } = await api.post('/auth/login', { email, password });
-    const payload = decodeJwt(data.accessToken);
-    const { data: me } = await api.get('/users/me', { headers: { Authorization: `Bearer ${data.accessToken}` } });
-
-    // 2FA required for ADMINISTRATOR role
-    if (payload.role === 'ADMINISTRATOR') {
-      setPending2FAUser({ id: payload.sub, email: payload.email, role: payload.role, firstName: me.firstName, lastName: me.lastName, _accessToken: data.accessToken, _refreshToken: data.refreshToken });
-      return { requires2FA: true as const };
+    if (data.requiresMfa) {
+      setPendingMfaSession({ kind: 'api', challengeToken: data.challengeToken });
+      return {
+        requires2FA: true as const,
+        setupRequired: data.setupRequired,
+      };
     }
-
-    localStorage.setItem('cr_access_token', data.accessToken);
-    localStorage.setItem('cr_refresh_token', data.refreshToken);
-    localStorage.removeItem('cr_mock_mode');
-    setCookie('cr_session', '1');
-    setCookie('cr_role', payload.role);
-    const authUser = { id: payload.sub, email: payload.email, role: payload.role, firstName: me.firstName, lastName: me.lastName };
-    setUser(authUser);
-    return authUser;
-  }, [router]);
+    return completeApiLogin(data);
+  }, [completeApiLogin, router]);
 
   const enterDemoMode = useCallback(() => {
     if (!isDemoModeEnabled) throw new Error('Demo mode is disabled in this deployment');
@@ -167,6 +265,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setCookie('cr_session', '1');
     setCookie('cr_role', 'ADMINISTRATOR');
     setUser(demoUser);
+    setPendingMfaSession(null);
     router.push('/dashboard');
   }, [router]);
 
@@ -199,12 +298,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       throw new Error('The API is not configured for this deployment');
     }
     const { data } = await api.post('/auth/accept-invite', { token, password: _password });
+    const payload = decodeJwt(data.accessToken);
+    if (!payload) throw new Error('The API returned an invalid sign-in response');
     localStorage.setItem('cr_access_token', data.accessToken);
     localStorage.setItem('cr_refresh_token', data.refreshToken);
     localStorage.removeItem('cr_mock_mode');
     setCookie('cr_session', '1');
     setCookie('cr_role', 'CUSTOMER');
-    const payload = decodeJwt(data.accessToken);
     setUser({ id: payload.sub, email: payload.email, role: 'CUSTOMER', firstName: data.firstName, lastName: data.lastName });
     router.push('/portal');
   }, [router]);
@@ -225,10 +325,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     document.cookie = 'cr_session=; max-age=0; path=/';
     document.cookie = 'cr_role=; max-age=0; path=/';
     setUser(null);
+    setPendingMfaSession(null);
     window.location.href = '/login';
   }, [confirm]);
 
-  return <AuthContext.Provider value={{ user, isLoading, login, verifyTotp, logout, enterDemoMode, acceptInvite }}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={{ user, isLoading, login, beginTotpSetup, confirmTotpSetup, verifyTotp, logout, enterDemoMode, acceptInvite }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

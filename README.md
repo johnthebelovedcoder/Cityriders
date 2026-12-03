@@ -73,6 +73,17 @@ credentials, and mock data are only enabled in demo mode. The API listens on Ren
 `PORT` when available and otherwise falls back to `API_PORT`. API CORS allows the live
 frontend origin by default in production and `http://localhost:3000` in development;
 set `CORS_ORIGINS` to a comma-separated origin list when deploying other frontends.
+Administrator and dispatcher accounts must enroll an authenticator after password sign-in.
+The API issues session tokens only after a valid authenticator or single-use recovery code.
+TOTP secrets are encrypted using a key derived from `JWT_SECRET`; keep that secret strong
+and persistent, because changing it makes existing authenticator secrets unreadable.
+For the Render API service, run pending migrations before building the API:
+
+```bash
+pnpm install --frozen-lockfile && pnpm --filter @cityrider/database db:generate && pnpm --filter @cityrider/database db:migrate:deploy && pnpm --filter @cityrider/api build
+```
+
+This applies schema migrations only; it does not seed accounts or data.
 
 ### 3. Install dependencies
 

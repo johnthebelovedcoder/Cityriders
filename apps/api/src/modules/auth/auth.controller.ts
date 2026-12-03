@@ -8,10 +8,12 @@ import {
   HttpStatus,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
+import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 
 import { AuthService } from './auth.service';
-import { LocalAuthGuard } from './guards/local-auth.guard';
+import { MfaChallengeDto, MfaCodeDto } from './dto/mfa.dto';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
+import { LocalAuthGuard } from './guards/local-auth.guard';
 
 @ApiTags('Auth')
 @Controller('auth')
@@ -19,11 +21,39 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Post('login')
-  @UseGuards(LocalAuthGuard)
+  @UseGuards(ThrottlerGuard, LocalAuthGuard)
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Sign in with email and password' })
-  async login(@Request() req: any) {
+  async login(@Request() req: { user: { id: string; email: string; role: string } }) {
     return this.authService.login(req.user);
+  }
+
+  @Post('mfa/setup')
+  @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { limit: 5, ttl: 5 * 60_000 } })
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Create a time-limited authenticator setup' })
+  beginMfaSetup(@Body() body: MfaChallengeDto) {
+    return this.authService.beginMfaSetup(body.challengeToken);
+  }
+
+  @Post('mfa/confirm')
+  @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { limit: 5, ttl: 5 * 60_000 } })
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Confirm authenticator setup and issue recovery codes' })
+  confirmMfaSetup(@Body() body: MfaCodeDto) {
+    return this.authService.confirmMfaSetup(body.challengeToken, body.code);
+  }
+
+  @Post('mfa/verify')
+  @UseGuards(ThrottlerGuard)
+  @Throttle({ default: { limit: 5, ttl: 5 * 60_000 } })
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Verify an authenticator or single-use recovery code' })
+  verifyMfa(@Body() body: MfaCodeDto) {
+    return this.authService.verifyMfa(body.challengeToken, body.code);
   }
 
   @Post('refresh')
