@@ -126,6 +126,12 @@ function LoginForm() {
   const redirect = searchParams.get('redirect') || '/dashboard';
   const isLocked = lockedUntil !== null && countdown > 0;
 
+  useEffect(() => {
+    if (searchParams.get('reason') === 'session-expired') {
+      setError('Your session expired. Please sign in again.');
+    }
+  }, [searchParams]);
+
   // Countdown timer
   useEffect(() => {
     if (!lockedUntil) return;

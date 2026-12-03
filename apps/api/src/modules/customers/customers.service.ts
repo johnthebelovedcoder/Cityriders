@@ -1,12 +1,25 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
+import { signCustomerInvite } from '../auth/customer-invite-token';
+
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  })[character] ?? character);
+}
 
 @Injectable()
 export class CustomersService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly notifications: NotificationsService,
+    private readonly configService: ConfigService,
   ) {}
 
   async findAll(search?: string, paymentTerms?: string) {
@@ -107,21 +120,23 @@ export class CustomersService {
     return this.prisma.customer.update({ where: { id }, data: { status: 'SUSPENDED' } });
   }
 
-  async sendPortalInvite(id: string, host?: string) {
+  async sendPortalInvite(id: string) {
     const customer = await this.prisma.customer.findUnique({ where: { id } });
     if (!customer) throw new NotFoundException('Customer not found');
     if (!customer.email) throw new BadRequestException('Customer has no email address on file');
 
-    const tokenPayload = Buffer.from(JSON.stringify({
+    const tokenPayload = signCustomerInvite({
       customerId: id,
       email: customer.email,
       name: customer.name,
       exp: Date.now() + 48 * 3600 * 1000,
-    })).toString('base64');
+    }, this.configService.getOrThrow<string>('JWT_SECRET'));
 
-    const protocol = process.env.NODE_ENV === 'production' ? 'https' : 'http';
-    const appUrl = process.env.APP_URL ?? (host ? `${protocol}://${host.replace('/api/v1', '')}` : 'http://localhost:3000');
+    const appUrl = this.configService.get<string>('APP_URL')
+      ?? this.configService.get<string>('NEXT_PUBLIC_APP_URL', 'http://localhost:3000');
     const inviteUrl = `${appUrl}/accept-invite?token=${encodeURIComponent(tokenPayload)}`;
+    const safeCustomerName = escapeHtml(customer.name);
+    const safeInviteUrl = escapeHtml(inviteUrl);
 
     if (this.notifications.isEmailConfigured) {
       await this.notifications.sendEmail(
@@ -129,9 +144,9 @@ export class CustomersService {
         'Your CityRider customer portal invitation',
         `<div style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px">
           <h2 style="color:#AE1805">CityRider Portal Invitation</h2>
-          <p>Hi <strong>${customer.name}</strong>,</p>
+          <p>Hi <strong>${safeCustomerName}</strong>,</p>
           <p>You've been invited to access the CityRider customer portal where you can track shipments and manage your account.</p>
-          <p><a href="${inviteUrl}" style="display:inline-block;background:#FFB217;color:#000;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600">Create your account</a></p>
+          <p><a href="${safeInviteUrl}" style="display:inline-block;background:#FFB217;color:#000;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600">Create your account</a></p>
           <p style="color:#666;font-size:13px">This link expires in 48 hours.</p>
         </div>`,
       );

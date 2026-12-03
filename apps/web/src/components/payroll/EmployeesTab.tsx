@@ -8,6 +8,7 @@ import { api } from '@/lib/api';
 import { Drawer } from '@/components/ui/Drawer';
 import { MoneyInput } from '@/components/ui/MoneyInput';
 import { SelectField } from '@/components/ui/SelectField';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 const ROLES = ['MANAGER', 'ACCOUNTANT', 'DISPATCHER', 'CUSTOMER_SERVICE', 'RIDER'];
 const ROLE_LABELS: Record<string, string> = { MANAGER: 'Manager', ACCOUNTANT: 'Accountant', DISPATCHER: 'Dispatcher', CUSTOMER_SERVICE: 'Customer Service', RIDER: 'Rider' };
@@ -171,6 +172,7 @@ function EmployeeForm({ form, set }: { form: FormState; set: (k: keyof FormState
 
 export function EmployeesTab() {
   const qc = useQueryClient();
+  const confirm = useConfirm();
   const [showCreate, setShowCreate] = useState(false);
   const [editEmp, setEditEmp] = useState<(FormState & { id: string }) | null>(null);
   const [form, setForm] = useState<FormState>({ ...EMPTY });
@@ -296,7 +298,14 @@ export function EmployeesTab() {
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1">
                         <button onClick={() => openEdit(e)} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground"><Edit02 className="h-4 w-4" /></button>
-                        <button onClick={() => { if (window.confirm(`Remove ${displayName}?`)) remove.mutate(e.id); }} className="rounded-md p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"><Trash01 className="h-4 w-4" /></button>
+                        <button onClick={async () => {
+                          if (await confirm({
+                            title: 'Remove employee?',
+                            description: `Permanently remove ${displayName} from the employee records?`,
+                            confirmLabel: 'Remove employee',
+                            destructive: true,
+                          })) remove.mutate(e.id);
+                        }} className="rounded-md p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"><Trash01 className="h-4 w-4" /></button>
                       </div>
                     </td>
                   </tr>

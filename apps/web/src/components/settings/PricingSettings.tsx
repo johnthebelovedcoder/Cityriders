@@ -6,12 +6,14 @@ import { toast } from 'sonner';
 import { Edit01, Trash01, XClose, Check } from '@untitled-ui/icons-react';
 import { api } from '@/lib/api';
 import { PricingMatrixTable } from './PricingMatrixTable';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 type Zone = { id: string; name: string; basePrice: number };
 type EditingZone = { id: string; name: string; basePrice: string };
 
 export function PricingSettings() {
   const qc = useQueryClient();
+  const confirm = useConfirm();
   const { data: settings } = useQuery({ queryKey: ['settings'], queryFn: () => api.get('/settings').then((r) => r.data) });
   const [flatFee, setFlatFee] = useState('');
   const [surcharge, setSurcharge] = useState('');
@@ -124,7 +126,14 @@ export function PricingSettings() {
                       <Edit01 className="h-3 w-3" />
                     </button>
                     <button
-                      onClick={() => deleteZone.mutate(z.id)}
+                      onClick={async () => {
+                        if (await confirm({
+                          title: 'Remove pricing zone?',
+                          description: `This will permanently remove the "${z.name}" zone.`,
+                          confirmLabel: 'Remove zone',
+                          destructive: true,
+                        })) deleteZone.mutate(z.id);
+                      }}
                       disabled={deleteZone.isPending}
                       className="rounded-md p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
                     >

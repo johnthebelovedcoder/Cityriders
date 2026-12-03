@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { UserPlus01, Edit01 } from '@untitled-ui/icons-react';
 import { api } from '@/lib/api';
 import { SelectField } from '@/components/ui/SelectField';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 const ROLE_BADGE: Record<string, string> = {
   ADMINISTRATOR: 'bg-purple-100 text-purple-700',
@@ -33,6 +34,7 @@ const ROLE_LABELS: Record<string, string> = {
 
 export function UsersSettings() {
   const qc = useQueryClient();
+  const confirm = useConfirm();
   const [showCreate, setShowCreate] = useState(false);
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '', password: '', role: 'DISPATCHER', customerId: '' });
 
@@ -99,7 +101,14 @@ export function UsersSettings() {
           {coverage.length === 0 && <p className="p-3 text-sm text-muted-foreground">No customer coverage assignments yet.</p>}
           {coverage.map((item: any) => <div key={item.id} className="flex items-center justify-between gap-3 p-3 text-sm">
             <span><strong>{item.staffUser.firstName} {item.staffUser.lastName}</strong><span className="text-muted-foreground"> · {item.customer.name}</span></span>
-            <button onClick={() => removeCoverage.mutate({ staffUserId: item.staffUser.id, customerId: item.customer.id })} className="text-xs font-medium text-destructive hover:underline">Remove</button>
+            <button onClick={async () => {
+              if (await confirm({
+                title: 'Remove customer assignment?',
+                description: `Remove ${item.customer.name} from ${item.staffUser.firstName} ${item.staffUser.lastName}'s coverage?`,
+                confirmLabel: 'Remove assignment',
+                destructive: true,
+              })) removeCoverage.mutate({ staffUserId: item.staffUser.id, customerId: item.customer.id });
+            }} className="text-xs font-medium text-destructive hover:underline">Remove</button>
           </div>)}
         </div>
       </section>
@@ -119,7 +128,14 @@ export function UsersSettings() {
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
                     <button onClick={() => setEditUser({ id: u.id, firstName: u.firstName, lastName: u.lastName, role: u.role, customerId: u.customerId ?? null })} className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"><Edit01 className="h-3 w-3" /> Edit</button>
-                    {u.status === 'ACTIVE' && <button onClick={() => deactivate.mutate(u.id)} className="text-xs text-destructive hover:underline">Deactivate</button>}
+                    {u.status === 'ACTIVE' && <button onClick={async () => {
+                      if (await confirm({
+                        title: 'Deactivate user?',
+                        description: `${u.firstName} ${u.lastName} will no longer be able to sign in.`,
+                        confirmLabel: 'Deactivate',
+                        destructive: true,
+                      })) deactivate.mutate(u.id);
+                    }} className="text-xs text-destructive hover:underline">Deactivate</button>}
                     {u.status === 'PENDING' && <span className="text-xs text-muted-foreground" title="Email delivery is not configured">Invite email unavailable</span>}
                   </div>
                 </td>

@@ -13,6 +13,7 @@ import { RiderDetailDrawer } from '@/components/riders/RiderDetailDrawer';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { DateTimePicker } from '@/components/ui/DateTimePicker';
 import { SelectField } from '@/components/ui/SelectField';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 const VEHICLE_TYPES = ['Motorcycle', 'Tricycle', 'Car', 'Van', 'Truck', 'Bicycle', 'Other'];
 
@@ -20,6 +21,7 @@ const inp = 'flex h-11 w-full rounded-lg border border-input bg-background px-4 
 
 export default function RidersPage() {
   const qc = useQueryClient();
+  const confirm = useConfirm();
   const [search, setSearch] = useState('');
   const [showCreate, setShowCreate] = useState(false);
   const [handoverRider, setHandoverRider] = useState<{ id: string; name: string } | null>(null);
@@ -28,7 +30,6 @@ export default function RidersPage() {
   const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '', password: '', vehicleType: '', vehiclePlate: '', emergencyContact: '', dateJoined: new Date().toISOString() });
 
   const [editRider, setEditRider] = useState<any | null>(null);
-  const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [editFirstName, setEditFirstName] = useState('');
   const [editLastName, setEditLastName] = useState('');
   const [editEmail, setEditEmail] = useState('');
@@ -85,7 +86,6 @@ export default function RidersPage() {
     onSuccess: () => {
       toast.success('Rider deactivated');
       qc.invalidateQueries({ queryKey: ['riders'] });
-      setDeleteConfirmId(null);
     },
     onError: (err: any) => toast.error(err?.response?.data?.message ?? 'Failed to deactivate rider'),
   });
@@ -215,17 +215,17 @@ export default function RidersPage() {
                     <button onClick={(e) => openEdit(r, e)} className="inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground" title="Edit">
                       <Edit02 className="h-3.5 w-3.5" />
                     </button>
-                    {deleteConfirmId === r.id ? (
-                      <div className="flex items-center gap-1">
-                        <button onClick={() => deleteMutation.mutate(r.id)} disabled={deleteMutation.isPending}
-                          className="rounded px-2 py-0.5 text-xs font-semibold bg-red-500 text-white hover:bg-red-600 disabled:opacity-60">Confirm</button>
-                        <button onClick={() => setDeleteConfirmId(null)} className="rounded px-2 py-0.5 text-xs text-muted-foreground hover:bg-muted">Cancel</button>
-                      </div>
-                    ) : (
-                      <button onClick={() => setDeleteConfirmId(r.id)} className="inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-red-50 hover:text-red-600" title="Deactivate rider">
-                        <Trash01 className="h-3.5 w-3.5" />
-                      </button>
-                    )}
+                    <button onClick={async () => {
+                      if (await confirm({
+                        title: 'Deactivate rider?',
+                        description: `${r.user.firstName} ${r.user.lastName} will be marked inactive and will no longer receive deliveries.`,
+                        confirmLabel: 'Deactivate rider',
+                        destructive: true,
+                      })) deleteMutation.mutate(r.id);
+                    }} disabled={deleteMutation.isPending}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-red-50 hover:text-red-600 disabled:opacity-50" title="Deactivate rider">
+                      <Trash01 className="h-3.5 w-3.5" />
+                    </button>
                   </div>
                 </td>
               </tr>

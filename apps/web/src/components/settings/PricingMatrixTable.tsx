@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { Trash01, Plus } from '@untitled-ui/icons-react';
 import { api } from '@/lib/api';
 import { SelectField } from '@/components/ui/SelectField';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 type Zone = { id: string; name: string };
 type MatrixEntry = { id: string; fromZoneId: string; toZoneId: string; baseRate: number; perKgRate: number; fromZone: Zone; toZone: Zone };
@@ -16,6 +17,7 @@ const EMPTY = { fromZoneId: '', toZoneId: '', baseRate: '', perKgRate: '0' };
 
 export function PricingMatrixTable({ zones }: { zones: Zone[] }) {
   const qc = useQueryClient();
+  const confirm = useConfirm();
   const [form, setForm] = useState(EMPTY);
   const [showAdd, setShowAdd] = useState(false);
 
@@ -114,7 +116,14 @@ export function PricingMatrixTable({ zones }: { zones: Zone[] }) {
                   <td className="px-3 py-2 font-mono">₦{Number(e.baseRate).toLocaleString()}</td>
                   <td className="px-3 py-2 font-mono text-muted-foreground">₦{Number(e.perKgRate).toLocaleString()}/kg</td>
                   <td className="px-3 py-2">
-                    <button onClick={() => remove.mutate(e.id)} disabled={remove.isPending}
+                    <button onClick={async () => {
+                      if (await confirm({
+                        title: 'Remove zone pricing?',
+                        description: `Remove the rate from ${e.fromZone.name} to ${e.toZone.name}?`,
+                        confirmLabel: 'Remove rate',
+                        destructive: true,
+                      })) remove.mutate(e.id);
+                    }} disabled={remove.isPending}
                       className="rounded-md p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive disabled:opacity-50">
                       <Trash01 className="h-3 w-3" />
                     </button>

@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import { Drawer } from '@/components/ui/Drawer';
 import { useAuth } from '@/context/auth-context';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 interface Props {
   customerId: string;
@@ -40,6 +41,7 @@ const EMPTY_LOC = { label: '', address: '', city: '', state: '', instructions: '
 
 export function CustomerDetailDrawer({ customerId, onClose }: Props) {
   const qc = useQueryClient();
+  const confirm = useConfirm();
   const { user } = useAuth();
   const canViewStatement = ['ADMINISTRATOR', 'MANAGER', 'ACCOUNTANT', 'CEO_EXECUTIVE'].includes(user?.role ?? '');
   const canAdjustAccount = ['ADMINISTRATOR', 'MANAGER', 'ACCOUNTANT'].includes(user?.role ?? '');
@@ -277,7 +279,14 @@ export function CustomerDetailDrawer({ customerId, onClose }: Props) {
                           <Edit02 className="h-3.5 w-3.5" />
                         </button>
                         <button
-                          onClick={() => deleteMut.mutate(loc.id)}
+                          onClick={async () => {
+                            if (await confirm({
+                              title: 'Delete pickup location?',
+                              description: `Remove "${loc.label}" from this customer's saved pickup locations?`,
+                              confirmLabel: 'Delete location',
+                              destructive: true,
+                            })) deleteMut.mutate(loc.id);
+                          }}
                           disabled={deleteMut.isPending}
                           className="rounded p-1 hover:bg-red-50 text-muted-foreground hover:text-red-600 disabled:opacity-50"
                           title="Delete"

@@ -59,7 +59,7 @@ export default function RiderLayout({ children }: { children: React.ReactNode })
               </div>
             </div>
             <button
-              onClick={logout}
+              onClick={() => { void logout(); }}
               className="flex items-center gap-1 rounded-md px-2 py-1.5 text-xs text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
               aria-label="Sign out"
             >

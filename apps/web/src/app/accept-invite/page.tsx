@@ -10,7 +10,11 @@ function AcceptInviteForm() {
   const rawToken = params.get('token') ?? '';
 
   let tokenData: { customerId?: string; email?: string; name?: string; exp?: number } = {};
-  try { tokenData = JSON.parse(atob(decodeURIComponent(rawToken))); } catch {}
+  try {
+    const encodedPayload = rawToken.split('.')[0] ?? '';
+    const base64 = encodedPayload.replace(/-/g, '+').replace(/_/g, '/');
+    tokenData = JSON.parse(atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '=')));
+  } catch {}
 
   const isExpired = tokenData.exp ? tokenData.exp < Date.now() : false;
   const [password, setPassword] = useState('');

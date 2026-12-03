@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Put, Patch, Delete, Param, Body, Query, UseGuards, HttpCode, HttpStatus, Request } from '@nestjs/common';
+import { Controller, Get, Post, Put, Patch, Delete, Param, Body, Query, UseGuards, HttpCode, HttpStatus } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { CustomersService } from './customers.service';
 import { CustomerPricingService } from './customer-pricing.service';
@@ -36,5 +36,5 @@ export class CustomersController {
 
   @Post(':id/portal-invite')
   @Roles(UserRole.ADMINISTRATOR, UserRole.MANAGER, UserRole.DISPATCHER)
-  sendPortalInvite(@Param('id') id: string, @Request() req: any) { return this.customersService.sendPortalInvite(id, req.headers?.host); }
+  sendPortalInvite(@Param('id') id: string) { return this.customersService.sendPortalInvite(id); }
 }

@@ -9,6 +9,7 @@ import { Drawer } from '@/components/ui/Drawer';
 import { DateTimePicker } from '@/components/ui/DateTimePicker';
 import { SelectField } from '@/components/ui/SelectField';
 import { MoneyInput } from '@/components/ui/MoneyInput';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 const MAINTENANCE_TYPES = ['Oil Change', 'Tire Replacement', 'Brake Service', 'Battery Replacement', 'Engine Repair', 'Transmission', 'Air Filter', 'Inspection', 'Insurance Renewal', 'Other'];
 const STATUS_OPTIONS = ['SCHEDULED', 'IN_PROGRESS', 'COMPLETED', 'CANCELLED'];
@@ -34,6 +35,7 @@ type MaintenanceRecord = {
 
 export default function MaintenancePage() {
   const qc = useQueryClient();
+  const confirm = useConfirm();
   const [vehicleFilter, setVehicleFilter] = useState('');
   const [showCreate, setShowCreate] = useState(false);
   const [editRecord, setEditRecord] = useState<MaintenanceRecord | null>(null);
@@ -264,7 +266,14 @@ export default function MaintenancePage() {
                           <button onClick={() => openEdit(r)} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
                             <Edit02 className="h-4 w-4" />
                           </button>
-                          <button onClick={() => { if (window.confirm(`Delete this maintenance record?`)) remove.mutate(r.id); }} className="rounded-md p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive">
+                          <button onClick={async () => {
+                            if (await confirm({
+                              title: 'Delete maintenance record?',
+                              description: 'This will permanently remove this maintenance record.',
+                              confirmLabel: 'Delete record',
+                              destructive: true,
+                            })) remove.mutate(r.id);
+                          }} disabled={remove.isPending} className="rounded-md p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive disabled:opacity-50">
                             <Trash01 className="h-4 w-4" />
                           </button>
                         </div>

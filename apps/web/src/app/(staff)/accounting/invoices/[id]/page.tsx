@@ -3,9 +3,11 @@
 import { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import { ArrowLeft, DownloadCloud01, ChevronDown, ChevronUp, Plus } from '@untitled-ui/icons-react';
 import { api } from '@/lib/api';
 import { SelectField } from '@/components/ui/SelectField';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 const fmt = (n: number | string) => `₦${Number(n).toLocaleString()}`;
 
@@ -70,6 +72,7 @@ export default function InvoiceDetailPage() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const qc = useQueryClient();
+  const confirm = useConfirm();
   const [showItems, setShowItems] = useState(true);
   const [showPayModal, setShowPayModal] = useState(false);
 
@@ -85,7 +88,12 @@ export default function InvoiceDetailPage() {
 
   const updateStatus = useMutation({
     mutationFn: (status: string) => api.patch(`/invoices/${id}/status`, { status }).then(r => r.data),
-    onSuccess: () => { qc.invalidateQueries({ queryKey: ['invoice', id] }); qc.invalidateQueries({ queryKey: ['invoices'] }); },
+    onSuccess: (_, status) => {
+      toast.success(status === 'VOID' ? 'Invoice voided' : status === 'DISPUTED' ? 'Invoice marked as disputed' : 'Invoice status updated');
+      qc.invalidateQueries({ queryKey: ['invoice', id] });
+      qc.invalidateQueries({ queryKey: ['invoices'] });
+    },
+    onError: (error: any) => toast.error(error?.response?.data?.message ?? 'Could not update invoice status'),
   });
 
   if (isLoading) return <div className="py-20 text-center text-muted-foreground">Loading…</div>;
@@ -115,7 +123,13 @@ export default function InvoiceDetailPage() {
           )}
           {!['PAID', 'VOID', 'DISPUTED'].includes(inv.status) && (
             <button
-              onClick={() => { if (window.confirm('Mark this invoice as DISPUTED? This flags it for review.')) updateStatus.mutate('DISPUTED'); }}
+              onClick={async () => {
+                if (await confirm({
+                  title: 'Mark invoice as disputed?',
+                  description: 'This flags the invoice for review and may pause payment processing.',
+                  confirmLabel: 'Mark disputed',
+                })) updateStatus.mutate('DISPUTED');
+              }}
               disabled={updateStatus.isPending}
               className="rounded-lg border border-orange-300 px-3 py-1.5 text-sm font-medium text-orange-700 hover:bg-orange-50"
             >
@@ -124,7 +138,14 @@ export default function InvoiceDetailPage() {
           )}
           {inv.status !== 'VOID' && (
             <button
-              onClick={() => { if (window.confirm('VOID this invoice? This cannot be undone.')) updateStatus.mutate('VOID'); }}
+              onClick={async () => {
+                if (await confirm({
+                  title: 'Void invoice?',
+                  description: 'Voiding this invoice cannot be undone.',
+                  confirmLabel: 'Void invoice',
+                  destructive: true,
+                })) updateStatus.mutate('VOID');
+              }}
               disabled={updateStatus.isPending}
               className="rounded-lg border border-red-300 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50"
             >

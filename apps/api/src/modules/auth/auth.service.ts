@@ -9,6 +9,8 @@ import type { JwtPayload } from '@cityrider/types';
 import { UsersService } from '../users/users.service';
 import { AuditService } from '../audit/audit.service';
 import { PrismaService } from '../../prisma/prisma.service';
+import { verifyCustomerInvite } from './customer-invite-token';
+import { NotificationsService } from '../notifications/notifications.service';
 
 @Injectable()
 export class AuthService {
@@ -18,6 +20,7 @@ export class AuthService {
     private readonly configService: ConfigService,
     private readonly audit: AuditService,
     private readonly prisma: PrismaService,
+    private readonly notifications: NotificationsService,
   ) {}
 
   async validateUser(email: string, password: string) {
@@ -60,19 +63,30 @@ export class AuthService {
     if (!user) return { message: 'If that email exists, a reset link has been sent.' };
 
     const token = crypto.randomBytes(32).toString('hex');
+    const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
     const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
 
-    await this.prisma.passwordResetToken.create({ data: { email, token, expiresAt } });
+    await this.prisma.passwordResetToken.create({ data: { email, token: tokenHash, expiresAt } });
 
-    // In production this would send an email; for now log it so dev can test
-    console.log(`[Auth] Password reset token for ${email}: ${token}`);
+    if (this.notifications.isEmailConfigured) {
+      const appUrl = this.configService.get<string>('APP_URL', 'http://localhost:3000');
+      const resetUrl = `${appUrl}/reset-password?token=${encodeURIComponent(token)}`;
+      await this.notifications.sendEmail(
+        email,
+        'Reset your CityRider password',
+        `<p>A password reset was requested for your CityRider account.</p><p><a href="${resetUrl}">Reset password</a></p><p>This link expires in one hour. If you did not request this, you can ignore this email.</p>`,
+      );
+    } else if (this.configService.get<string>('NODE_ENV') === 'production') {
+      console.warn('[Auth] Password reset requested but email delivery is not configured.');
+    }
 
     return { message: 'If that email exists, a reset link has been sent.' };
   }
 
   async resetPassword(token: string, newPassword: string) {
+    const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
     const record = await this.prisma.passwordResetToken.findFirst({
-      where: { token, usedAt: null, expiresAt: { gt: new Date() } },
+      where: { token: tokenHash, usedAt: null, expiresAt: { gt: new Date() } },
     });
     if (!record) throw new BadRequestException('Invalid or expired reset token');
 
@@ -80,22 +94,32 @@ export class AuthService {
     if (!user) throw new BadRequestException('User not found');
 
     const hashed = await bcrypt.hash(newPassword, 10);
-    await this.prisma.user.update({ where: { id: user.id }, data: { password: hashed } });
-    await this.prisma.passwordResetToken.update({ where: { id: record.id }, data: { usedAt: new Date() } });
+    await this.prisma.$transaction(async (tx) => {
+      const claimed = await tx.passwordResetToken.updateMany({
+        where: { id: record.id, usedAt: null, expiresAt: { gt: new Date() } },
+        data: { usedAt: new Date() },
+      });
+      if (claimed.count !== 1) throw new BadRequestException('Invalid or expired reset token');
+      await tx.user.update({ where: { id: user.id }, data: { password: hashed } });
+    });
 
     return { message: 'Password updated successfully' };
   }
 
   async acceptPortalInvite(token: string, password: string) {
-    let payload: { customerId?: string; email?: string; name?: string; exp?: number };
-    try {
-      payload = JSON.parse(Buffer.from(decodeURIComponent(token), 'base64').toString('utf8'));
-    } catch {
-      throw new BadRequestException('Invalid invite link');
-    }
-    if (!payload.email || !payload.customerId) throw new BadRequestException('Invalid invite link');
-    if (payload.exp && payload.exp < Date.now()) throw new BadRequestException('This invite link has expired');
+    const payload = verifyCustomerInvite(
+      token,
+      this.configService.getOrThrow<string>('JWT_SECRET'),
+    );
+    if (!payload) throw new BadRequestException('Invalid or expired invite link');
     if (!password?.trim()) throw new BadRequestException('A password is required');
+    const customer = await this.prisma.customer.findUnique({
+      where: { id: payload.customerId },
+      select: { email: true, status: true },
+    });
+    if (!customer || customer.status !== 'ACTIVE' || customer.email !== payload.email) {
+      throw new BadRequestException('This invitation is no longer valid');
+    }
 
     const parts = (payload.name ?? 'Customer').split(' ');
     const firstName = parts[0] ?? 'Customer';
@@ -113,6 +137,9 @@ export class AuthService {
         return created;
       });
     } else {
+      if (user.role !== 'CUSTOMER' || user.customerId !== payload.customerId) {
+        throw new BadRequestException('This invitation does not match the existing account');
+      }
       // Portal user already exists — just update the password
       const hashed = await bcrypt.hash(password, 12);
       await this.prisma.user.update({ where: { id: user.id }, data: { password: hashed, status: 'ACTIVE' as any } });

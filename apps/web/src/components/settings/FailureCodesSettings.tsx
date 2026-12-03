@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { Plus, Edit01, CheckCircle, XCircle } from '@untitled-ui/icons-react';
 import { api } from '@/lib/api';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 type FailureCode = { id: string; code: string; label: string; description?: string; isActive: boolean };
 
@@ -14,6 +15,7 @@ const EMPTY = { code: '', label: '', description: '' };
 
 export function FailureCodesSettings() {
   const qc = useQueryClient();
+  const confirm = useConfirm();
   const [showAdd, setShowAdd] = useState(false);
   const [form, setForm] = useState(EMPTY);
   const [editId, setEditId] = useState<string | null>(null);
@@ -158,7 +160,15 @@ export function FailureCodesSettings() {
                   <Edit01 className="h-3.5 w-3.5" />
                 </button>
                 <button
-                  onClick={() => toggle.mutate({ id: code.id, isActive: !code.isActive })}
+                  onClick={async () => {
+                    if (code.isActive && !await confirm({
+                      title: 'Deactivate failure code?',
+                      description: `${code.label} will no longer be available for new delivery attempts.`,
+                      confirmLabel: 'Deactivate code',
+                      destructive: true,
+                    })) return;
+                    toggle.mutate({ id: code.id, isActive: !code.isActive });
+                  }}
                   className={`rounded-md p-1.5 ${code.isActive ? 'text-muted-foreground hover:text-destructive hover:bg-destructive/10' : 'text-emerald-600 hover:bg-emerald-50'}`}
                   title={code.isActive ? 'Deactivate' : 'Activate'}
                 >

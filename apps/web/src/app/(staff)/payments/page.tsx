@@ -10,6 +10,7 @@ import { MetricCard } from '@/components/ui/MetricCard';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { SelectField } from '@/components/ui/SelectField';
 import { api } from '@/lib/api';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 const TYPE_BADGE: Record<string, string> = {
   DeliveryFee: 'bg-blue-100 text-blue-700',
@@ -28,6 +29,7 @@ function fmt(n: number) { return `${n.toLocaleString()}`; }
 
 
 export default function PaymentsPage() {
+  const confirm = useConfirm();
   const [showCreate, setShowCreate] = useState(false);
   const [detailPayment, setDetailPayment] = useState<any | null>(null);
   const [search, setSearch] = useState('');
@@ -51,7 +53,14 @@ export default function PaymentsPage() {
         </div>
         <div className="flex gap-2">
           <button
-            onClick={() => { if (window.confirm('Mark all pending payments as completed?')) settlement.mutate(); }}
+            onClick={async () => {
+              if (await confirm({
+                title: 'Run payment settlement?',
+                description: 'This will mark all pending payments as completed.',
+                confirmLabel: 'Run settlement',
+                destructive: true,
+              })) settlement.mutate();
+            }}
             disabled={settlement.isPending}
             className="inline-flex h-10 items-center rounded-md border px-4 text-sm font-medium hover:bg-muted disabled:opacity-60">
             {settlement.isPending ? 'Running...' : 'Run Settlement'}

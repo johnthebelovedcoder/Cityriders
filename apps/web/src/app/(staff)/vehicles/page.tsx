@@ -9,6 +9,7 @@ import { api } from '@/lib/api';
 import { Drawer } from '@/components/ui/Drawer';
 import { DateTimePicker } from '@/components/ui/DateTimePicker';
 import { SelectField } from '@/components/ui/SelectField';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 const VEHICLE_TYPES = ['Motorcycle', 'Tricycle', 'Car', 'Van', 'Truck', 'Bicycle', 'Other'];
 const STATUS_OPTIONS = ['ACTIVE', 'INACTIVE', 'MAINTENANCE'];
@@ -26,6 +27,7 @@ type Vehicle = { id: string; plateNumber: string; make: string; model: string; y
 
 export default function VehiclesPage() {
   const qc = useQueryClient();
+  const confirm = useConfirm();
   const [search, setSearch] = useState('');
   const [showCreate, setShowCreate] = useState(false);
   const [editVehicle, setEditVehicle] = useState<Vehicle | null>(null);
@@ -225,7 +227,14 @@ export default function VehiclesPage() {
                           <button onClick={() => openEdit(v)} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
                             <Edit02 className="h-4 w-4" />
                           </button>
-                          <button onClick={() => { if (window.confirm(`Remove vehicle ${v.plateNumber}?`)) remove.mutate(v.id); }} className="rounded-md p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive">
+                          <button onClick={async () => {
+                            if (await confirm({
+                              title: 'Remove vehicle?',
+                              description: `Permanently remove vehicle ${v.plateNumber}?`,
+                              confirmLabel: 'Remove vehicle',
+                              destructive: true,
+                            })) remove.mutate(v.id);
+                          }} disabled={remove.isPending} className="rounded-md p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive disabled:opacity-50">
                             <Trash01 className="h-4 w-4" />
                           </button>
                         </div>

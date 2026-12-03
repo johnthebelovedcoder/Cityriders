@@ -10,6 +10,7 @@ import { MetricCard } from '@/components/ui/MetricCard';
 import { PaymentProofModal } from './PaymentProofModal';
 import { DateTimePicker } from '@/components/ui/DateTimePicker';
 import { SelectField } from '@/components/ui/SelectField';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 const fmt = (n: number | string) => `₦${Number(n).toLocaleString()}`;
 
@@ -101,6 +102,7 @@ const CAN_DISPUTE = new Set(['SENT', 'OVERDUE', 'PARTIALLY_PAID']);
 
 export function InvoicesTab() {
   const qc = useQueryClient();
+  const confirm = useConfirm();
   const [showGenerate, setShowGenerate] = useState(false);
   const [proofInvoice, setProofInvoice] = useState<{ id: string; number: string } | null>(null);
   const [search, setSearch] = useState('');
@@ -122,9 +124,24 @@ export function InvoicesTab() {
     onError: () => toast.error('Action failed'),
   });
 
-  function confirmVoid(inv: any) {
-    if (confirm(`Void invoice ${inv.invoiceNumber}? This cannot be undone.`)) {
+  async function confirmVoid(inv: any) {
+    if (await confirm({
+      title: 'Void invoice?',
+      description: `Void invoice ${inv.invoiceNumber}? This action cannot be undone.`,
+      confirmLabel: 'Void invoice',
+      destructive: true,
+    })) {
       statusMut.mutate({ id: inv.id, status: 'VOID' });
+    }
+  }
+
+  async function confirmDispute(inv: any) {
+    if (await confirm({
+      title: 'Mark invoice as disputed?',
+      description: `Flag invoice ${inv.invoiceNumber} for review?`,
+      confirmLabel: 'Mark disputed',
+    })) {
+      statusMut.mutate({ id: inv.id, status: 'DISPUTED' });
     }
   }
 
@@ -261,7 +278,7 @@ export function InvoicesTab() {
                       </button>
                       {CAN_DISPUTE.has(inv.status) && (
                         <button
-                          onClick={(e) => { e.stopPropagation(); statusMut.mutate({ id: inv.id, status: 'DISPUTED' }); }}
+                          onClick={(e) => { e.stopPropagation(); void confirmDispute(inv); }}
                           disabled={statusMut.isPending}
                           title="Mark as disputed"
                           className="rounded p-1 hover:bg-orange-50 text-muted-foreground hover:text-orange-600 disabled:opacity-50"

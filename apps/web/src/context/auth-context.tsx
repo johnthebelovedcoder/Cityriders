@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState, useCallback } from 'rea
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
 import { apiBaseUrl, isDemoModeEnabled } from '@/lib/deployment-mode';
+import { useConfirm, type ConfirmOptions } from '@/components/ui/ConfirmProvider';
 
 type MockUser = { password: string; role: string; firstName: string; lastName: string; id: string; twoFactorEnabled?: boolean };
 
@@ -35,7 +36,7 @@ interface AuthContextValue {
   isLoading: boolean;
   login: (email: string, password: string) => Promise<{ requires2FA: true } | AuthUser | undefined>;
   verifyTotp: (code: string) => Promise<void>;
-  logout: () => void;
+  logout: (options?: ConfirmOptions) => Promise<void>;
   enterDemoMode: () => void;
   acceptInvite: (token: string, password: string) => Promise<void>;
 }
@@ -61,6 +62,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const [pending2FAUser, setPending2FAUser] = useState<PendingUser | null>(null);
   const router = useRouter();
+  const confirm = useConfirm();
 
   useEffect(() => {
     const token = localStorage.getItem('cr_access_token');
@@ -171,7 +173,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const acceptInvite = useCallback(async (token: string, _password: string) => {
     if (!apiBaseUrl && isDemoModeEnabled) {
       let tokenData: { customerId?: string; email?: string; name?: string; exp?: number } = {};
-      try { tokenData = JSON.parse(atob(decodeURIComponent(token))); } catch {
+      try {
+        const encodedPayload = token.split('.')[0] ?? '';
+        const base64 = encodedPayload.replace(/-/g, '+').replace(/_/g, '/');
+        tokenData = JSON.parse(atob(base64.padEnd(Math.ceil(base64.length / 4) * 4, '=')));
+      } catch {
         throw new Error('Invalid invite link');
       }
       if (!tokenData.email || !tokenData.customerId) throw new Error('Invalid invite link');
@@ -203,7 +209,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     router.push('/portal');
   }, [router]);
 
-  const logout = useCallback(() => {
+  const logout = useCallback(async (options?: ConfirmOptions) => {
+    const shouldLogout = await confirm({
+      title: options?.title ?? 'Sign out?',
+      description: options?.description ?? 'You will need to sign in again to access your account.',
+      confirmLabel: options?.confirmLabel ?? 'Sign out',
+      cancelLabel: options?.cancelLabel,
+      destructive: options?.destructive ?? true,
+    });
+    if (!shouldLogout) return;
+
     localStorage.removeItem('cr_access_token');
     localStorage.removeItem('cr_refresh_token');
     localStorage.removeItem('cr_mock_mode');
@@ -211,7 +226,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     document.cookie = 'cr_role=; max-age=0; path=/';
     setUser(null);
     window.location.href = '/login';
-  }, []);
+  }, [confirm]);
 
   return <AuthContext.Provider value={{ user, isLoading, login, verifyTotp, logout, enterDemoMode, acceptInvite }}>{children}</AuthContext.Provider>;
 }

@@ -11,6 +11,7 @@ import { useAuth } from '@/context/auth-context';
 import { useOfflineQueue } from '@/hooks/useOfflineQueue';
 import { SelectField } from '@/components/ui/SelectField';
 import { DateTimePicker } from '@/components/ui/DateTimePicker';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 const TRANSITIONS: Record<string, { label: string; nextStatus: string; className: string; requiresPod?: boolean }[]> = {
   ASSIGNED:           [{ label: 'Mark as Picked Up', nextStatus: 'PICKED_UP', className: 'bg-indigo-600 text-white hover:bg-indigo-700' }],
@@ -41,6 +42,7 @@ const STATUS_LABEL: Record<string, string> = {
 
 export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const confirm = useConfirm();
   const { user: _user } = useAuth();
   const qc = useQueryClient();
   const [note, setNote] = useState('');
@@ -178,7 +180,14 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
               </span>
               {!isOnline && (
                 <button
-                  onClick={() => removeEntry(entry.id)}
+                  onClick={async () => {
+                    if (await confirm({
+                      title: 'Discard queued update?',
+                      description: 'This will permanently remove the unsynced delivery update from this device.',
+                      confirmLabel: 'Discard update',
+                      destructive: true,
+                    })) removeEntry(entry.id);
+                  }}
                   className="shrink-0 text-xs text-blue-500 hover:text-red-600 underline"
                 >
                   Discard

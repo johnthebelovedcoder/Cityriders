@@ -1,5 +1,4 @@
 import axios from 'axios';
-import { toast } from 'sonner';
 import { apiBaseUrl, isDemoModeEnabled, isMockDemoModeEnabled } from './deployment-mode';
 
 
@@ -1731,7 +1730,7 @@ api.interceptors.request.use((config) => {
 });
 
 let isRefreshing = false;
-let queue: Array<(token: string) => void> = [];
+let queue: Array<{ resolve: (token: string) => void; reject: (error: unknown) => void }> = [];
 
 api.interceptors.response.use(
   (res) => res,
@@ -1743,10 +1742,13 @@ api.interceptors.response.use(
     original._retry = true;
 
     if (isRefreshing) {
-      return new Promise((resolve) => {
-        queue.push((token) => {
-          original.headers.Authorization = `Bearer ${token}`;
-          resolve(api(original));
+      return new Promise((resolve, reject) => {
+        queue.push({
+          resolve: (token) => {
+            original.headers.Authorization = `Bearer ${token}`;
+            resolve(api(original));
+          },
+          reject,
         });
       });
     }
@@ -1761,16 +1763,20 @@ api.interceptors.response.use(
       );
       localStorage.setItem('cr_access_token', data.accessToken);
       localStorage.setItem('cr_refresh_token', data.refreshToken);
-      queue.forEach((cb) => cb(data.accessToken));
+      const pendingRequests = queue;
       queue = [];
+      pendingRequests.forEach(({ resolve }) => resolve(data.accessToken));
       original.headers.Authorization = `Bearer ${data.accessToken}`;
       return api(original);
-    } catch {
+    } catch (refreshError) {
+      const pendingRequests = queue;
+      queue = [];
+      pendingRequests.forEach(({ reject }) => reject(refreshError));
       localStorage.removeItem('cr_access_token');
       localStorage.removeItem('cr_refresh_token');
       document.cookie = 'cr_session=; max-age=0; path=/';
       document.cookie = 'cr_role=; max-age=0; path=/';
-      window.location.href = '/login';
+      window.location.href = '/login?reason=session-expired';
       return Promise.reject(error);
     } finally {
       isRefreshing = false;

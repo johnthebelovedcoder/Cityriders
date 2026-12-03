@@ -157,7 +157,7 @@ export function StaffSidebar({ onClose, collapsed, onCollapse }: { onClose?: () 
                 <p className="truncate text-[11px] text-sidebar-foreground/50">{roleLabel}</p>
               </div>
               <button
-                onClick={logout}
+                onClick={() => { void logout(); }}
                 title="Sign out"
                 className="shrink-0 rounded p-1 text-sidebar-foreground/40 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground"
               >
@@ -167,7 +167,7 @@ export function StaffSidebar({ onClose, collapsed, onCollapse }: { onClose?: () 
           )}
           {collapsed && (
             <button
-              onClick={logout}
+              onClick={() => { void logout(); }}
               title="Sign out"
               className="absolute bottom-14 left-0 right-0 mx-2 flex justify-center rounded py-1.5 text-sidebar-foreground/40 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground"
             >

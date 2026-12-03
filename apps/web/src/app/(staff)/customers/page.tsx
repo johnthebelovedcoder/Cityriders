@@ -11,16 +11,17 @@ import { Drawer } from '@/components/ui/Drawer';
 import { CustomerDetailDrawer } from '@/components/customers/CustomerDetailDrawer';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { SelectField } from '@/components/ui/SelectField';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 const inp = 'flex h-11 w-full rounded-lg border border-input bg-background px-4 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
 export default function CustomersPage() {
   const qc = useQueryClient();
+  const confirm = useConfirm();
   const [search, setSearch] = useState('');
   const [showCreate, setShowCreate] = useState(false);
   const [detailCustomerId, setDetailCustomerId] = useState<string | null>(null);
   const [editCustomer, setEditCustomer] = useState<any | null>(null);
-  const [deleteConfirmId, setDeleteConfirmId] = useState<string | null>(null);
   const [pricingCustomer, setPricingCustomer] = useState<any | null>(null);
   const [inviteModal, setInviteModal] = useState<{ customer: any; inviteUrl: string } | null>(null);
   const [pricingForm, setPricingForm] = useState({ baseRateFlat: '', baseRatePerKg: '', discountPercent: '', notes: '' });
@@ -138,7 +139,6 @@ export default function CustomersPage() {
     onSuccess: () => {
       toast.success('Customer archived');
       qc.invalidateQueries({ queryKey: ['customers'] });
-      setDeleteConfirmId(null);
     },
     onError: (err: any) => toast.error(err?.response?.data?.message ?? 'Failed to delete customer'),
   });
@@ -239,28 +239,21 @@ export default function CustomersPage() {
                     >
                       <Mail01 className="h-3.5 w-3.5" />
                     </button>
-                    {deleteConfirmId === c.id ? (
-                      <div className="flex items-center gap-1">
-                        <button
-                          onClick={() => deleteMutation.mutate(c.id)}
-                          disabled={deleteMutation.isPending}
-                          className="rounded px-2 py-0.5 text-xs font-semibold bg-red-500 text-white hover:bg-red-600 disabled:opacity-60"
-                        >
-                          Confirm
-                        </button>
-                        <button onClick={() => setDeleteConfirmId(null)} className="rounded px-2 py-0.5 text-xs text-muted-foreground hover:bg-muted">
-                          Cancel
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        onClick={() => setDeleteConfirmId(c.id)}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-red-50 hover:text-red-600"
-                        title="Archive customer"
-                      >
-                        <Trash01 className="h-3.5 w-3.5" />
-                      </button>
-                    )}
+                    <button
+                      onClick={async () => {
+                        if (await confirm({
+                          title: 'Archive customer?',
+                          description: `Archive ${c.name}? They will no longer be available for new operations.`,
+                          confirmLabel: 'Archive customer',
+                          destructive: true,
+                        })) deleteMutation.mutate(c.id);
+                      }}
+                      disabled={deleteMutation.isPending}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-md text-muted-foreground hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+                      title="Archive customer"
+                    >
+                      <Trash01 className="h-3.5 w-3.5" />
+                    </button>
                   </div>
                 </td>
               </tr>
@@ -408,7 +401,14 @@ export default function CustomersPage() {
             <div className="flex gap-3">
               {existingPricing && (
                 <button
-                  onClick={() => { if (window.confirm('Remove pricing override?')) deletePricing.mutate(); }}
+                  onClick={async () => {
+                    if (await confirm({
+                      title: 'Remove pricing override?',
+                      description: `Remove the custom pricing for ${pricingCustomer.name}?`,
+                      confirmLabel: 'Remove override',
+                      destructive: true,
+                    })) deletePricing.mutate();
+                  }}
                   disabled={deletePricing.isPending}
                   className="rounded-lg border border-red-200 px-4 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 disabled:opacity-60"
                 >

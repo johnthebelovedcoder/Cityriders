@@ -19,6 +19,7 @@ const STAFF_ROLES = new Set([
 ]);
 
 function DemoBanner() {
+  const { logout } = useAuth();
   const [demo, setDemo] = useState(false);
   useEffect(() => {
     if (isDemoModeEnabled) {
@@ -30,10 +31,12 @@ function DemoBanner() {
     <div className="shrink-0 flex items-center justify-between bg-amber-400 px-4 py-1.5 text-xs font-semibold text-amber-900">
       <span>Demo Mode - data shown is not real</span>
       <button
-        onClick={() => {
-          try { localStorage.removeItem('cr_mock_mode'); localStorage.removeItem('cr_access_token'); } catch {}
-          window.location.href = '/login';
-        }}
+        onClick={() => { void logout({
+          title: 'Exit demo mode?',
+          description: 'You will be signed out and returned to the login page.',
+          confirmLabel: 'Exit demo',
+          destructive: true,
+        }); }}
         className="rounded px-2 py-0.5 hover:bg-amber-500"
       >
         Exit Demo

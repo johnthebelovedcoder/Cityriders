@@ -7,6 +7,7 @@ import { api } from '@/lib/api';
 import { Drawer } from '@/components/ui/Drawer';
 import { RiderCodSection } from '@/components/riders/RiderCodSection';
 import { RiderExpenseSummary } from '@/components/riders/RiderExpenseSummary';
+import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 interface Props {
   riderId: string;
@@ -27,6 +28,7 @@ const STATUS_BADGE: Record<string, string> = {
 
 export function RiderDetailDrawer({ riderId, onClose }: Props) {
   const qc = useQueryClient();
+  const confirm = useConfirm();
 
   const { data: rider, isLoading } = useQuery({
     queryKey: ['rider', riderId],
@@ -80,7 +82,15 @@ export function RiderDetailDrawer({ riderId, onClose }: Props) {
                 </div>
               </div>
               <button
-                onClick={() => toggleStatus.mutate(isActive ? 'INACTIVE' : 'ACTIVE')}
+                onClick={async () => {
+                  if (isActive && !await confirm({
+                    title: 'Deactivate rider?',
+                    description: 'This rider will no longer be able to receive deliveries.',
+                    confirmLabel: 'Deactivate rider',
+                    destructive: true,
+                  })) return;
+                  toggleStatus.mutate(isActive ? 'INACTIVE' : 'ACTIVE');
+                }}
                 disabled={toggleStatus.isPending}
                 className={`flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold transition-colors disabled:opacity-60 ${isActive ? 'bg-green-100 text-green-800 hover:bg-green-200' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
               >

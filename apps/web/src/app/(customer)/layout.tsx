@@ -85,7 +85,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
             </div>
           )}
           <button
-            onClick={logout}
+            onClick={() => { void logout(); }}
             title="Sign out"
             className={`flex w-full items-center rounded-lg py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors ${collapsed ? 'justify-center px-2' : 'gap-2 px-3'}`}
           >
