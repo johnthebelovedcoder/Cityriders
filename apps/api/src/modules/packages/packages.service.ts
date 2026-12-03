@@ -1,13 +1,13 @@
-import { Injectable, NotFoundException, Optional, BadRequestException } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
 import { randomUUID } from 'node:crypto';
 
-import { generateTrackingNumber } from '@cityrider/utils';
 import { PackageStatus } from '@cityrider/types';
+import { generateTrackingNumber } from '@cityrider/utils';
+import { Injectable, NotFoundException, Optional, BadRequestException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 
 import { PrismaService } from '../../prisma/prisma.service';
-import { NotificationsService } from '../notifications/notifications.service';
 import { AuditService } from '../audit/audit.service';
+import { NotificationsService } from '../notifications/notifications.service';
 import { TrackingGateway } from '../tracking/tracking.gateway';
 
 // Keep this table as strings so stale compiled @cityrider/types declarations
@@ -40,9 +40,14 @@ export class PackagesService {
     @Optional() private readonly trackingGateway?: TrackingGateway,
   ) {}
 
-  async findAll(query: { status?: string; search?: string; customerId?: string; from?: string; to?: string; page?: number; limit?: number } = {}) {
-    const { status, search, customerId, from, to, page = 1, limit = 20 } = query;
+  async findAll(query: { status?: string; search?: string; customerId?: string; from?: string; to?: string; page?: number | string; limit?: number | string } = {}) {
+    const { status, search, customerId, from, to } = query;
+    const page = this.parsePositiveInteger(query.page, 'page', 1);
+    const limit = this.parsePositiveInteger(query.limit, 'limit', 20, 100);
     const skip = (page - 1) * limit;
+    if (!Number.isSafeInteger(skip)) {
+      throw new BadRequestException('page is too large');
+    }
 
     const where: any = {};
     if (status) where.status = status;
@@ -69,6 +74,21 @@ export class PackagesService {
     ]);
 
     return { data, meta: { total, page, limit, totalPages: Math.ceil(total / limit) } };
+  }
+
+  private parsePositiveInteger(
+    value: number | string | undefined,
+    field: string,
+    defaultValue: number,
+    maximum = Number.MAX_SAFE_INTEGER,
+  ) {
+    const parsed = Number(value ?? defaultValue);
+    if (!Number.isSafeInteger(parsed) || parsed < 1 || parsed > maximum) {
+      throw new BadRequestException(
+        `${field} must be an integer between 1 and ${maximum}`,
+      );
+    }
+    return parsed;
   }
 
   async getStats(from?: string, to?: string) {
