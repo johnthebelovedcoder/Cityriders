@@ -16,8 +16,18 @@ async function bootstrap() {
 
   const configService = app.get(ConfigService);
   const nodeEnv = configService.get<string>('NODE_ENV', 'development');
+  const defaultCorsOrigins =
+    nodeEnv === 'production' ? 'https://cityriders.onrender.com' : 'http://localhost:3000';
+  const corsOrigins = (configService.get<string>('CORS_ORIGINS')?.trim() || defaultCorsOrigins)
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
   const liveAdminEmail = configService.get<string>('LIVE_ADMIN_EMAIL')?.trim();
   const liveAdminPassword = configService.get<string>('LIVE_ADMIN_PASSWORD');
+
+  if (corsOrigins.length === 0) {
+    throw new Error('CORS_ORIGINS must contain at least one origin.');
+  }
 
   if (nodeEnv === 'production' && liveAdminEmail && liveAdminPassword) {
     const prisma = app.get(PrismaService);
@@ -55,7 +65,7 @@ async function bootstrap() {
 
   // CORS
   app.enableCors({
-    origin: configService.get<string>('NEXT_PUBLIC_APP_URL', 'http://localhost:3000'),
+    origin: corsOrigins,
     credentials: true,
   });
 

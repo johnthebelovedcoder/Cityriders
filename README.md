@@ -70,7 +70,9 @@ For the demo web deployment, set `NEXT_PUBLIC_DEMO_MODE=true`. Live web builds m
 `NEXT_PUBLIC_DEMO_MODE=false` and `NEXT_PUBLIC_API_URL` to the API's absolute URL ending
 in `/api/v1`; the build fails if that live API URL is missing or malformed. Demo login,
 credentials, and mock data are only enabled in demo mode. The API listens on Render's
-`PORT` when available and otherwise falls back to `API_PORT`.
+`PORT` when available and otherwise falls back to `API_PORT`. API CORS allows the live
+frontend origin by default in production and `http://localhost:3000` in development;
+set `CORS_ORIGINS` to a comma-separated origin list when deploying other frontends.
 
 ### 3. Install dependencies
 
