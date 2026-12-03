@@ -126,7 +126,7 @@ function NotificationBell() {
 
           <div className="border-t px-4 py-2.5">
             <Link href="/packages" onClick={() => setOpen(false)} className="block text-center text-xs text-primary hover:underline">
-              View all packages &rarr;
+              View all packages →
             </Link>
           </div>
         </div>

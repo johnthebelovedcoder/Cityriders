@@ -1,7 +1,7 @@
 {
   "extends": "@cityrider/config/tsconfig/nestjs.json",
   "compilerOptions": {
-    "baseUrl": ".",
+    "rootDir": "../..",
     "outDir": "dist",
     "paths": {
       "@cityrider/database": ["../../packages/database/src/index.ts"],

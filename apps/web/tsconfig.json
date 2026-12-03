@@ -1,7 +1,6 @@
 {
   "extends": "@cityrider/config/tsconfig/nextjs.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"],
       "@cityrider/ui": ["../../packages/ui/src/index.ts"],
