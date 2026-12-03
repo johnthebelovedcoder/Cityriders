@@ -1,4 +1,5 @@
 import { Injectable, BadRequestException, NotFoundException, Optional } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { TrackingGateway } from '../tracking/tracking.gateway';
@@ -17,6 +18,7 @@ export class DeliveriesService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly notifications: NotificationsService,
+    private readonly config: ConfigService,
     @Optional() private readonly trackingGateway: TrackingGateway,
   ) {}
 
@@ -87,7 +89,9 @@ export class DeliveriesService {
       }
     });
 
-    const appUrl = process.env.APP_URL ?? 'https://cityrider.app';
+    const appUrl =
+      this.config.get<string>('APP_URL') ??
+      this.config.get<string>('NEXT_PUBLIC_APP_URL', 'http://localhost:3000');
     this.notifications
       .notifyPackageStatus(pkg.recipient?.phone ?? '', pkg.recipient?.email ?? '', pkg.trackingNumber, status, appUrl)
       .catch(() => { /* non-fatal */ });

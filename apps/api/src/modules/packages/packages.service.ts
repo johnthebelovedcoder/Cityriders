@@ -2,13 +2,20 @@ import { randomUUID } from 'node:crypto';
 
 import { PackageStatus } from '@cityrider/types';
 import { generateTrackingNumber } from '@cityrider/utils';
-import { Injectable, NotFoundException, Optional, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  Optional,
+  BadRequestException,
+  ConflictException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
 import { PrismaService } from '../../prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { TrackingGateway } from '../tracking/tracking.gateway';
+import { TERMINAL_PACKAGE_STATUSES } from './package-status';
 
 // Keep this table as strings so stale compiled @cityrider/types declarations
 // cannot reject phase-two statuses that are already present in the database.
@@ -302,6 +309,11 @@ export class PackagesService {
     if (!PACKAGE_TRANSITIONS[previous]?.includes(status)) {
       throw new BadRequestException(`Cannot transition from ${previous} to ${status}`);
     }
+    if (status === PackageStatus.DELIVERED && !pkg.proofOfDelivery) {
+      throw new BadRequestException(
+        'Submit a delivery photo or recipient signature before marking this package delivered',
+      );
+    }
     if (status === PackageStatus.DELIVERY_ATTEMPTED || status === PackageStatus.FAILED) {
       if (!opts?.failureReasonCodeId) throw new BadRequestException('A failure reason is required for an unsuccessful delivery');
       const reason = await this.prisma.failureReasonCode.findFirst({
@@ -478,27 +490,82 @@ export class PackagesService {
   }
 
   async bulkUpdateStatus(packageIds: string[], status: string, performedById: string) {
-    const updated = await this.prisma.$transaction(
-      packageIds.map((id) =>
-        this.prisma.package.update({
-          where: { id },
+    if (
+      !Array.isArray(packageIds) ||
+      packageIds.length === 0 ||
+      packageIds.some((id) => typeof id !== 'string' || !id.trim()) ||
+      new Set(packageIds).size !== packageIds.length
+    ) {
+      throw new BadRequestException('Select one or more unique package IDs');
+    }
+    if (
+      [PackageStatus.DELIVERY_ATTEMPTED, PackageStatus.FAILED, PackageStatus.DELIVERED].includes(
+        status as PackageStatus,
+      )
+    ) {
+      throw new BadRequestException(
+        'Delivery outcome statuses must be updated individually with their required proof or reason',
+      );
+    }
+
+    return this.prisma.$transaction(async (tx) => {
+      const packages = await tx.package.findMany({
+        where: { id: { in: packageIds } },
+        select: { id: true, status: true },
+      });
+      if (packages.length !== packageIds.length) {
+        throw new NotFoundException('One or more packages were not found');
+      }
+
+      for (const pkg of packages) {
+        if (!PACKAGE_TRANSITIONS[pkg.status]?.includes(status)) {
+          throw new BadRequestException(
+            `Cannot transition package ${pkg.id} from ${pkg.status} to ${status}`,
+          );
+        }
+      }
+
+      for (const pkg of packages) {
+        const updated = await tx.package.updateMany({
+          where: { id: pkg.id, status: pkg.status },
+          data: { status: status as PackageStatus },
+        });
+        if (updated.count !== 1) {
+          throw new ConflictException(
+            `Package ${pkg.id} changed during the bulk update; refresh and try again`,
+          );
+        }
+        await tx.packageStatusEvent.create({
           data: {
-            status: status as any,
-            statusHistory: {
-              create: { status: status as any, performedById, isCustomerVisible: false },
-            },
+            packageId: pkg.id,
+            status: status as PackageStatus,
+            performedById,
+            isCustomerVisible: false,
           },
-        }),
-      ),
-    );
-    return { ok: true, updated: updated.length };
+        });
+      }
+
+      return { ok: true, updated: packages.length };
+    });
   }
 
   async assignRider(packageId: string, riderId: string, assignedById: string, reason?: string) {
     const rider = await this.prisma.rider.findUnique({ where: { id: riderId } });
-    if (!rider) throw new Error('Rider not found');
+    if (!rider) throw new NotFoundException('Rider not found');
+    if (rider.status !== 'ACTIVE') {
+      throw new BadRequestException('Cannot assign to an inactive rider');
+    }
 
     return this.prisma.$transaction(async (tx) => {
+      const pkg = await tx.package.findUnique({
+        where: { id: packageId },
+        select: { id: true, status: true },
+      });
+      if (!pkg) throw new NotFoundException(`Package ${packageId} not found`);
+      if (TERMINAL_PACKAGE_STATUSES.has(pkg.status)) {
+        throw new BadRequestException('Cannot assign a rider to a completed package');
+      }
+
       const previous = await tx.assignment.findFirst({ where: { packageId, isActive: true } });
       if (previous) {
         await tx.assignment.update({ where: { id: previous.id }, data: { isActive: false, unassignedAt: new Date() } });
@@ -507,9 +574,17 @@ export class PackagesService {
         data: { packageId, riderId, assignedById, reassignmentReason: reason, previousAssignmentId: previous?.id },
         include: { rider: { include: { user: true } } },
       });
-      await tx.package.update({ where: { id: packageId }, data: { status: 'ASSIGNED' as any } });
+      const updatedPackage = await tx.package.updateMany({
+        where: { id: packageId, status: pkg.status },
+        data: { status: PackageStatus.ASSIGNED },
+      });
+      if (updatedPackage.count !== 1) {
+        throw new ConflictException(
+          `Package ${packageId} changed during assignment; refresh and try again`,
+        );
+      }
       await tx.packageStatusEvent.create({
-        data: { packageId, status: 'ASSIGNED' as any, note: reason, performedById: assignedById, isCustomerVisible: false },
+        data: { packageId, status: PackageStatus.ASSIGNED, note: reason, performedById: assignedById, isCustomerVisible: false },
       });
       return assignment;
     });

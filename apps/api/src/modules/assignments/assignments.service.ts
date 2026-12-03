@@ -1,5 +1,11 @@
-import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  BadRequestException,
+  NotFoundException,
+  ConflictException,
+} from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
+import { TERMINAL_PACKAGE_STATUSES } from '../packages/package-status';
 
 @Injectable()
 export class AssignmentsService {
@@ -31,6 +37,15 @@ export class AssignmentsService {
     if (rider.status !== 'ACTIVE') throw new BadRequestException('Cannot assign to an inactive rider');
 
     return this.prisma.$transaction(async (tx) => {
+      const pkg = await tx.package.findUnique({
+        where: { id: packageId },
+        select: { id: true, status: true },
+      });
+      if (!pkg) throw new NotFoundException(`Package ${packageId} not found`);
+      if (TERMINAL_PACKAGE_STATUSES.has(pkg.status)) {
+        throw new BadRequestException('Cannot assign a rider to a completed package');
+      }
+
       // Deactivate current assignment if exists
       const previous = await tx.assignment.findFirst({ where: { packageId, isActive: true } });
       if (previous) {
@@ -48,7 +63,15 @@ export class AssignmentsService {
       });
 
       // Update package status
-      await tx.package.update({ where: { id: packageId }, data: { status: 'ASSIGNED' } });
+      const updatedPackage = await tx.package.updateMany({
+        where: { id: packageId, status: pkg.status },
+        data: { status: 'ASSIGNED' },
+      });
+      if (updatedPackage.count !== 1) {
+        throw new ConflictException(
+          `Package ${packageId} changed during assignment; refresh and try again`,
+        );
+      }
       await tx.packageStatusEvent.create({
         data: { packageId, status: 'ASSIGNED', note: reason, performedById: assignedById, isCustomerVisible: false },
       });

@@ -1,4 +1,5 @@
-import { BadRequestException } from '@nestjs/common';
+import { BadRequestException, NotFoundException } from '@nestjs/common';
+import { PackageStatus } from '@cityrider/types';
 
 import { PackagesService } from './packages.service';
 
@@ -46,5 +47,162 @@ describe('PackagesService.findAll', () => {
     const { service } = setup();
 
     await expect(service.findAll(query)).rejects.toThrow(BadRequestException);
+  });
+});
+
+describe('PackagesService.bulkUpdateStatus', () => {
+  const setup = (packages: Array<{ id: string; status: string }>) => {
+    const tx = {
+      package: {
+        findMany: jest.fn().mockResolvedValue(packages),
+        updateMany: jest.fn().mockResolvedValue({ count: 1 }),
+      },
+      packageStatusEvent: {
+        create: jest.fn().mockResolvedValue({}),
+      },
+    };
+    const prisma = {
+      $transaction: jest.fn((callback: (transaction: typeof tx) => Promise<unknown>) =>
+        callback(tx),
+      ),
+    } as unknown as PrismaService;
+    const service = new PackagesService(
+      prisma,
+      {} as NotificationsService,
+      {} as AuditService,
+      {} as ConfigService,
+    );
+    return { service, tx };
+  };
+
+  it('rejects transitions that are not allowed for every selected package', async () => {
+    const { service, tx } = setup([{ id: 'package-1', status: 'REGISTERED' }]);
+
+    await expect(
+      service.bulkUpdateStatus(['package-1'], 'DISPATCHED', 'staff-1'),
+    ).rejects.toThrow(BadRequestException);
+    expect(tx.package.updateMany).not.toHaveBeenCalled();
+    expect(tx.packageStatusEvent.create).not.toHaveBeenCalled();
+  });
+
+  it.each(['DELIVERY_ATTEMPTED', 'FAILED', 'DELIVERED'])(
+    'does not bulk apply %s without required evidence',
+    async (status) => {
+      const { service, tx } = setup([{ id: 'package-1', status: 'OUT_FOR_DELIVERY' }]);
+
+      await expect(
+        service.bulkUpdateStatus(['package-1'], status, 'staff-1'),
+      ).rejects.toThrow(BadRequestException);
+      expect(tx.package.findMany).not.toHaveBeenCalled();
+      expect(tx.package.updateMany).not.toHaveBeenCalled();
+    },
+  );
+
+  it('updates valid packages conditionally and records internal status history', async () => {
+    const { service, tx } = setup([{ id: 'package-1', status: 'ASSIGNED' }]);
+
+    await expect(
+      service.bulkUpdateStatus(['package-1'], 'ON_HOLD', 'staff-1'),
+    ).resolves.toEqual({ ok: true, updated: 1 });
+    expect(tx.package.updateMany).toHaveBeenCalledWith({
+      where: { id: 'package-1', status: 'ASSIGNED' },
+      data: { status: 'ON_HOLD' },
+    });
+    expect(tx.packageStatusEvent.create).toHaveBeenCalledWith({
+      data: {
+        packageId: 'package-1',
+        status: 'ON_HOLD',
+        performedById: 'staff-1',
+        isCustomerVisible: false,
+      },
+    });
+  });
+});
+
+describe('PackagesService.assignRider', () => {
+  const setup = (rider: { status: string } | null) => {
+    const prisma = {
+      rider: { findUnique: jest.fn().mockResolvedValue(rider) },
+      $transaction: jest.fn(),
+    } as unknown as PrismaService;
+    const service = new PackagesService(
+      prisma,
+      {} as NotificationsService,
+      {} as AuditService,
+      {} as ConfigService,
+    );
+    return { service, prisma };
+  };
+
+  it('returns not found when the rider does not exist', async () => {
+    const { service, prisma } = setup(null);
+
+    await expect(service.assignRider('package-1', 'rider-1', 'staff-1')).rejects.toThrow(
+      NotFoundException,
+    );
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
+
+  it('rejects an inactive rider before changing the assignment', async () => {
+    const { service, prisma } = setup({ status: 'INACTIVE' });
+
+    await expect(service.assignRider('package-1', 'rider-1', 'staff-1')).rejects.toThrow(
+      BadRequestException,
+    );
+    expect(prisma.$transaction).not.toHaveBeenCalled();
+  });
+
+  it('does not reassign a terminal package', async () => {
+    const tx = {
+      package: {
+        findUnique: jest.fn().mockResolvedValue({ id: 'package-1', status: 'DELIVERED' }),
+        updateMany: jest.fn(),
+      },
+      assignment: { findFirst: jest.fn() },
+    };
+    const prisma = {
+      rider: { findUnique: jest.fn().mockResolvedValue({ status: 'ACTIVE' }) },
+      $transaction: jest.fn((callback: (transaction: typeof tx) => Promise<unknown>) =>
+        callback(tx),
+      ),
+    } as unknown as PrismaService;
+    const service = new PackagesService(
+      prisma,
+      {} as NotificationsService,
+      {} as AuditService,
+      {} as ConfigService,
+    );
+
+    await expect(service.assignRider('package-1', 'rider-1', 'staff-1')).rejects.toThrow(
+      BadRequestException,
+    );
+    expect(tx.assignment.findFirst).not.toHaveBeenCalled();
+    expect(tx.package.updateMany).not.toHaveBeenCalled();
+  });
+});
+
+describe('PackagesService.updateStatus', () => {
+  it('requires proof before staff can mark a package delivered', async () => {
+    const prisma = {
+      package: {
+        findUnique: jest.fn().mockResolvedValue({
+          id: 'package-1',
+          status: 'OUT_FOR_DELIVERY',
+          proofOfDelivery: null,
+        }),
+      },
+      $transaction: jest.fn(),
+    } as unknown as PrismaService;
+    const service = new PackagesService(
+      prisma,
+      {} as NotificationsService,
+      {} as AuditService,
+      {} as ConfigService,
+    );
+
+    await expect(
+      service.updateStatus('package-1', PackageStatus.DELIVERED, undefined, 'staff-1'),
+    ).rejects.toThrow('Submit a delivery photo or recipient signature');
+    expect(prisma.$transaction).not.toHaveBeenCalled();
   });
 });

@@ -77,6 +77,8 @@ Administrator and dispatcher accounts must enroll an authenticator after passwor
 The API issues session tokens only after a valid authenticator or single-use recovery code.
 TOTP secrets are encrypted using a key derived from `JWT_SECRET`; keep that secret strong
 and persistent, because changing it makes existing authenticator secrets unreadable.
+The live administrator bootstrap variables create the configured account if it is missing;
+they do not reset an existing account's password, role, or status during API restarts.
 For the Render API service, run pending migrations before building the API:
 
 ```bash

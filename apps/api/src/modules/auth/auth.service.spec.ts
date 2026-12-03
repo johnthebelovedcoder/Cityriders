@@ -1,7 +1,8 @@
 import { UserRole } from '@cityrider/types';
-
+import { BadRequestException } from '@nestjs/common';
 
 import { AuthService } from './auth.service';
+import { signCustomerInvite } from './customer-invite-token';
 
 import type { TwoFactorService } from './two-factor.service';
 import type { PrismaService } from '../../prisma/prisma.service';
@@ -134,6 +135,45 @@ describe('AuthService MFA login', () => {
           usedAt: null,
         }),
       }),
+    );
+  });
+});
+
+describe('AuthService password flows', () => {
+  const inviteSecret = 'test-invite-secret';
+  const makeService = () =>
+    new AuthService(
+      {} as UsersService,
+      {} as JwtService,
+      { getOrThrow: jest.fn().mockReturnValue(inviteSecret) } as unknown as ConfigService,
+      {} as AuditService,
+      {} as PrismaService,
+      {} as NotificationsService,
+      {} as TwoFactorService,
+    );
+
+  it.each(['', 'short'])('rejects reset passwords shorter than eight characters', async (password) => {
+    const service = makeService();
+
+    await expect(service.resetPassword('reset-token', password)).rejects.toThrow(
+      BadRequestException,
+    );
+  });
+
+  it.each(['', 'short'])('rejects invite passwords shorter than six characters', async (password) => {
+    const service = makeService();
+    const token = signCustomerInvite(
+      {
+        customerId: 'customer-1',
+        email: 'customer@example.com',
+        name: 'Example Customer',
+        exp: Date.now() + 60_000,
+      },
+      inviteSecret,
+    );
+
+    await expect(service.acceptPortalInvite(token, password)).rejects.toThrow(
+      BadRequestException,
     );
   });
 });

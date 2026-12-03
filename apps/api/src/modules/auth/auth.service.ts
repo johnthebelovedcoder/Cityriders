@@ -303,6 +303,13 @@ export class AuthService {
   }
 
   async resetPassword(token: string, newPassword: string) {
+    if (typeof token !== 'string' || !token.trim()) {
+      throw new BadRequestException('A reset token is required');
+    }
+    if (typeof newPassword !== 'string' || newPassword.length < 8) {
+      throw new BadRequestException('Password must be at least 8 characters');
+    }
+
     const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
     const record = await this.prisma.passwordResetToken.findFirst({
       where: { token: tokenHash, usedAt: null, expiresAt: { gt: new Date() } },
@@ -331,7 +338,9 @@ export class AuthService {
       this.configService.getOrThrow<string>('JWT_SECRET'),
     );
     if (!payload) throw new BadRequestException('Invalid or expired invite link');
-    if (!password?.trim()) throw new BadRequestException('A password is required');
+    if (typeof password !== 'string' || password.length < 6 || !password.trim()) {
+      throw new BadRequestException('Password must be at least 6 characters');
+    }
     const customer = await this.prisma.customer.findUnique({
       where: { id: payload.customerId },
       select: { email: true, status: true },
