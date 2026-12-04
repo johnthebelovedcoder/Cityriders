@@ -120,7 +120,7 @@ export default function PaymentsPage() {
           className="h-10 flex-1 min-w-48 rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
         {([['Type', type, setType, ['DeliveryFee', 'Credit', 'RiderRemittance', 'Refund']], ['Status', status, setStatus, ['Paid', 'Pending', 'Failed', 'Refunded']], ['Method', method, setMethod, ['Cash', 'BankTransfer', 'Card', 'Credit']]] as const).map(([label, val, setter, opts]) => (
-          <SelectField key={label} className="min-w-36" value={val} onChange={(value) => (setter as any)(value)} aria-label={`Filter by payment ${label.toLowerCase()}`} options={[{ value: '', label: `All ${label}s` }, ...opts.map((option: string) => ({ value: option, label: option }))]} />
+          <SelectField key={label} className="min-w-36" value={val} onChange={(value) => (setter as any)(value)} aria-label={`Filter by payment ${label.toLowerCase()}`} options={[{ value: '', label: label === 'Status' ? 'All Statuses' : `All ${label}s` }, ...opts.map((option: string) => ({ value: option, label: option }))]} />
         ))}
       </div>
 

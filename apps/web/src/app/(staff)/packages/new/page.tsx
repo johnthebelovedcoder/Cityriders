@@ -1,6 +1,6 @@
 ﻿import { redirect } from 'next/navigation';
 
 export default function NewPackagePage() {
-  redirect('/packages');
+  redirect('/packages?new=1');
 }
 
