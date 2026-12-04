@@ -48,13 +48,15 @@ export class VehiclesService {
     odometerKm?: number;
     notes?: string;
   }) {
+    const { assignedRiderId, insuranceExpiry, inspectionExpiry, year, odometerKm, ...rest } = dto;
     return this.prisma.vehicle.create({
       data: {
-        ...dto,
-        year: Number(dto.year),
-        odometerKm: dto.odometerKm ? Number(dto.odometerKm) : 0,
-        insuranceExpiry: dto.insuranceExpiry ? new Date(dto.insuranceExpiry) : undefined,
-        inspectionExpiry: dto.inspectionExpiry ? new Date(dto.inspectionExpiry) : undefined,
+        ...rest,
+        year: Number(year),
+        odometerKm: odometerKm ? Number(odometerKm) : 0,
+        ...(assignedRiderId ? { assignedRider: { connect: { id: assignedRiderId } } } : {}),
+        insuranceExpiry: insuranceExpiry ? new Date(insuranceExpiry) : undefined,
+        inspectionExpiry: inspectionExpiry ? new Date(inspectionExpiry) : undefined,
       },
     });
   }
