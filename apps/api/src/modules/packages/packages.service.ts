@@ -99,7 +99,7 @@ export class PackagesService {
   }
 
   async getStats(from?: string, to?: string) {
-    const dateFilter = from || to ? { createdAt: { ...(from ? { gte: new Date(from) } : {}), ...(to ? { lte: new Date(to) } : {}) } } : {};
+    const dateFilter = from || to ? { createdAt: { ...(from ? { gte: new Date(from) } : {}), ...(to ? { lte: new Date(`${to}T23:59:59.999`) } : {}) } } : {};
     const [total, delivered, inTransit] = await Promise.all([
       this.prisma.package.count({ where: dateFilter }),
       this.prisma.package.count({ where: { ...dateFilter, status: 'DELIVERED' } }),

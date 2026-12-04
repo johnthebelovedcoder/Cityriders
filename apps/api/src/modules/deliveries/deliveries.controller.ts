@@ -20,6 +20,11 @@ export class DeliveriesController {
     return this.deliveriesService.getMyDeliveries(req.user.id);
   }
 
+  @Get(':packageId')
+  getPackage(@Param('packageId') packageId: string, @Request() req: any) {
+    return this.deliveriesService.getPackageForRider(packageId, req.user.id);
+  }
+
   @Post(':packageId/status')
   updateStatus(@Param('packageId') packageId: string, @Body() body: any, @Request() req: any) {
     return this.deliveriesService.updateStatus(packageId, body.status, body.note, body.failedReason, req.user.id, body.reattemptAt);

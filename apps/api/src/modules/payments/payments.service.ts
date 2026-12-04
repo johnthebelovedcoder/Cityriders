@@ -13,8 +13,9 @@ export class PaymentsService {
     const to = query.to ?? query.dateTo;
     const fromDate = from ? new Date(from) : null;
     const toDate = to ? new Date(`${to}T23:59:59.999`) : null;
-    const statusCode = ({ Paid: 'COMPLETED', Pending: 'PENDING', Refunded: 'REFUNDED', Failed: 'CANCELLED' } as Record<string, string>)[query.status ?? ''] ?? query.status ?? null;
-    const methodCode = ({ Cash: 'CASH', BankTransfer: 'BANK_TRANSFER', Card: 'ONLINE', Credit: 'OTHER' } as Record<string, string>)[query.method ?? ''] ?? query.method ?? null;
+    const typeFilter = query.type?.trim() || null;
+    const statusCode = ({ Paid: 'COMPLETED', Pending: 'PENDING', Refunded: 'REFUNDED', Failed: 'CANCELLED' } as Record<string, string>)[query.status ?? ''] ?? (query.status?.trim() || null);
+    const methodCode = ({ Cash: 'CASH', BankTransfer: 'BANK_TRANSFER', Card: 'ONLINE', Credit: 'OTHER' } as Record<string, string>)[query.method ?? ''] ?? (query.method?.trim() || null);
     const search = query.search?.trim() || null;
     const [rows, aggregates] = await Promise.all([
       this.prisma.$queryRaw<any[]>`
@@ -24,7 +25,7 @@ export class PaymentsService {
         FROM "payments" p LEFT JOIN "packages" pkg ON pkg."id" = p."packageId" LEFT JOIN "customers" c ON c."id" = p."customerId"
         WHERE (${fromDate}::timestamp IS NULL OR p."paymentDate" >= ${fromDate}::timestamp)
           AND (${toDate}::timestamp IS NULL OR p."paymentDate" <= ${toDate}::timestamp)
-          AND (${query.type ?? null}::text IS NULL OR p."paymentType" = ${query.type ?? null})
+          AND (${typeFilter}::text IS NULL OR p."paymentType" = ${typeFilter})
           AND (${statusCode}::text IS NULL OR p."status"::text = ${statusCode})
           AND (${methodCode}::text IS NULL OR p."method"::text = ${methodCode})
           AND (${search}::text IS NULL OR p."reference" ILIKE '%' || ${search} || '%' OR pkg."trackingNumber" ILIKE '%' || ${search} || '%' OR c."name" ILIKE '%' || ${search} || '%')
@@ -37,7 +38,7 @@ export class PaymentsService {
         FROM "payments" p LEFT JOIN "packages" pkg ON pkg."id" = p."packageId" LEFT JOIN "customers" c ON c."id" = p."customerId"
         WHERE (${fromDate}::timestamp IS NULL OR p."paymentDate" >= ${fromDate}::timestamp)
           AND (${toDate}::timestamp IS NULL OR p."paymentDate" <= ${toDate}::timestamp)
-          AND (${query.type ?? null}::text IS NULL OR p."paymentType" = ${query.type ?? null})
+          AND (${typeFilter}::text IS NULL OR p."paymentType" = ${typeFilter})
           AND (${statusCode}::text IS NULL OR p."status"::text = ${statusCode})
           AND (${methodCode}::text IS NULL OR p."method"::text = ${methodCode})
           AND (${search}::text IS NULL OR p."reference" ILIKE '%' || ${search} || '%' OR pkg."trackingNumber" ILIKE '%' || ${search} || '%' OR c."name" ILIKE '%' || ${search} || '%')`,

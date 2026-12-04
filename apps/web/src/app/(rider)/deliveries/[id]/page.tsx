@@ -73,7 +73,7 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
 
   const { data: pkg, isLoading } = useQuery({
     queryKey: ['delivery-detail', id],
-    queryFn: () => api.get(`/packages/${id}`).then((r) => r.data),
+    queryFn: () => api.get(`/deliveries/${id}`).then((r) => r.data),
   });
 
   const statusMutation = useMutation({

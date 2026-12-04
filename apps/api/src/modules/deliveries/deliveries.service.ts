@@ -32,6 +32,26 @@ export class DeliveriesService {
     });
   }
 
+  async getPackageForRider(packageId: string, userId: string) {
+    const rider = await this.prisma.rider.findUnique({ where: { userId } });
+    if (!rider) throw new NotFoundException('Rider not found');
+    const assignment = await this.prisma.assignment.findFirst({
+      where: { riderId: rider.id, packageId, isActive: true },
+      include: {
+        package: {
+          include: {
+            sender: true,
+            recipient: true,
+            statusHistory: { orderBy: { createdAt: 'asc' } },
+            proofOfDelivery: true,
+          },
+        },
+      },
+    });
+    if (!assignment) throw new NotFoundException('Delivery not found or not assigned to you');
+    return assignment.package;
+  }
+
   async updateStatus(packageId: string, status: string, note: string | undefined, failedReason: string | undefined, performedById: string, reattemptAt?: string) {
     const pkg = await this.prisma.package.findUnique({
       where: { id: packageId },
