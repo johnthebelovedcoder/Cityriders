@@ -76,6 +76,7 @@ export default function PortalPackagesPage() {
           page,
         },
       }).then((r) => r.data),
+    refetchInterval: 30_000,
   });
 
   const packages: any[] = data?.data ?? [];

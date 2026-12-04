@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import axios from 'axios';
 import * as nodemailer from 'nodemailer';
 import type { Transporter } from 'nodemailer';
+import { PrismaService } from '../../prisma/prisma.service';
 
 @Injectable()
 export class NotificationsService {
@@ -11,7 +12,10 @@ export class NotificationsService {
   private readonly smsUsername: string;
   private emailTransporter: Transporter | null = null;
 
-  constructor(private readonly config: ConfigService) {
+  constructor(
+    private readonly config: ConfigService,
+    private readonly prisma: PrismaService,
+  ) {
     this.smsApiKey = config.get<string>('AFRICASTALKING_API_KEY', '');
     this.smsUsername = config.get<string>('AFRICASTALKING_USERNAME', 'sandbox');
 
@@ -78,29 +82,102 @@ export class NotificationsService {
     }
   }
 
-  async notifyPackageIntake(recipientPhone: string, recipientEmail: string | null | undefined, trackingNumber: string, appUrl: string) {
-    const trackingUrl = `${appUrl}/track/${trackingNumber}`;
-    const smsMessage = `Your package ${trackingNumber} has been booked with CityRider. Track it live: ${trackingUrl}`;
+  private async getTemplate(eventId: string): Promise<{ subject: string; body: string } | null> {
+    try {
+      const [row] = await this.prisma.$queryRaw<Array<{ communicationTemplates: any }>>`SELECT "communicationTemplates" FROM "system_settings" WHERE "id" = 'default'`;
+      const templates: Array<{ id: string; subject: string; body: string }> = Array.isArray(row?.communicationTemplates) ? row.communicationTemplates : [];
+      return templates.find((t) => t.id === eventId) ?? null;
+    } catch {
+      return null;
+    }
+  }
 
-    await this.sendSms(recipientPhone, smsMessage);
+  private renderTemplate(text: string, vars: Record<string, string>): string {
+    return text.replace(/\{\{(\w+)\}\}/g, (_, key) => vars[key] ?? `{{${key}}}`);
+  }
+
+  async notifyPackageIntake(recipientPhone: string, recipientEmail: string | null | undefined, trackingNumber: string, appUrl: string, recipientName?: string) {
+    const trackingUrl = `${appUrl}/track/${trackingNumber}`;
+    const tpl = await this.getTemplate('ORDER_RECEIVED');
+    const vars = { trackingNumber, recipientName: recipientName ?? 'Customer', trackingUrl };
+
+    const smsText = tpl
+      ? this.renderTemplate(tpl.body, vars).replace(/<[^>]+>/g, '').substring(0, 160)
+      : `Your package ${trackingNumber} has been booked with CityRider. Track it live: ${trackingUrl}`;
+
+    await this.sendSms(recipientPhone, smsText);
 
     if (recipientEmail) {
+      const subject = tpl ? this.renderTemplate(tpl.subject, vars) : `Booking confirmed — ${trackingNumber}`;
+      const body = tpl ? this.renderTemplate(tpl.body, vars) : `Your package has been received and is being processed. We'll notify you as it moves through each stage.`;
       await this.sendEmail(
         recipientEmail,
-        `Booking confirmed — ${trackingNumber}`,
-        this.emailHtml({
-          heading: 'Booking Confirmed',
-          body: `Your package has been received and is being processed. We'll notify you as it moves through each stage.`,
-          trackingNumber,
-          trackingUrl,
-          cta: 'Track your package',
-        }),
+        subject,
+        this.emailHtml({ heading: 'Booking Confirmed', body, trackingNumber, trackingUrl, cta: 'Track your package' }),
       );
     }
   }
 
-  async notifyPackageStatus(phone: string, email: string | null | undefined, trackingNumber: string, status: string, appUrl?: string) {
+  async notifyPackageStatus(
+    phone: string,
+    email: string | null | undefined,
+    trackingNumber: string,
+    status: string,
+    appUrl?: string,
+    extras?: { recipientName?: string; reason?: string; reattemptAt?: string },
+  ) {
     const trackingUrl = appUrl ? `${appUrl}/track/${trackingNumber}` : null;
+
+    // For template-driven statuses, attempt to use stored communication templates
+    const templateEventMap: Record<string, string> = {
+      DELIVERED: 'DELIVERY_COMPLETED',
+      DELIVERY_ATTEMPTED: 'UNSUCCESSFUL_ATTEMPT',
+    };
+    const templateEventId = templateEventMap[status];
+    if (templateEventId) {
+      const tpl = await this.getTemplate(templateEventId);
+      if (tpl) {
+        const vars: Record<string, string> = {
+          trackingNumber,
+          recipientName: extras?.recipientName ?? 'Customer',
+          reason: extras?.reason ?? '',
+          deliveryDate: new Date().toLocaleDateString(),
+          attemptDate: new Date().toLocaleDateString(),
+          reattemptDate: extras?.reattemptAt ? new Date(extras.reattemptAt).toLocaleDateString() : '',
+          trackingUrl: trackingUrl ?? '',
+        };
+        const smsText = this.renderTemplate(tpl.body, vars).replace(/<[^>]+>/g, '').substring(0, 160);
+        await this.sendSms(phone, smsText);
+        if (email) {
+          const subject = this.renderTemplate(tpl.subject, vars);
+          const body = this.renderTemplate(tpl.body, vars);
+          await this.sendEmail(email, subject, this.emailHtml({ heading: subject, body, trackingNumber, trackingUrl: trackingUrl ?? undefined, cta: 'Track your package' }));
+        }
+        return;
+      }
+    }
+
+    // If reattempt was scheduled, send REATTEMPT_PLANNED template
+    if (status === 'DELIVERY_ATTEMPTED' && extras?.reattemptAt) {
+      const tpl = await this.getTemplate('REATTEMPT_PLANNED');
+      if (tpl) {
+        const vars: Record<string, string> = {
+          trackingNumber,
+          recipientName: extras?.recipientName ?? 'Customer',
+          reattemptDate: new Date(extras.reattemptAt).toLocaleDateString(),
+        };
+        const smsText = this.renderTemplate(tpl.body, vars).replace(/<[^>]+>/g, '').substring(0, 160);
+        await this.sendSms(phone, smsText);
+        if (email) {
+          const subject = this.renderTemplate(tpl.subject, vars);
+          const body = this.renderTemplate(tpl.body, vars);
+          await this.sendEmail(email, subject, this.emailHtml({ heading: subject, body, trackingNumber, cta: 'View your delivery' }));
+        }
+        return;
+      }
+    }
+
+
 
     const statusConfig: Record<string, { sms: string; subject: string; heading: string; body: string }> = {
       ASSIGNED: {

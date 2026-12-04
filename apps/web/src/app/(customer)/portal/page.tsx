@@ -42,6 +42,7 @@ export default function PortalDashboard() {
   const { data, isLoading } = useQuery({
     queryKey: ['portal-dashboard'],
     queryFn: () => api.get('/portal/dashboard').then((r) => r.data),
+    refetchInterval: 30_000,
   });
 
   const submit = useMutation({

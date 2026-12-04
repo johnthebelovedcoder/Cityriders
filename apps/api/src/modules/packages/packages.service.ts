@@ -279,7 +279,7 @@ export class PackagesService {
         data: { packageId: created.id, status: PackageStatus.REGISTERED, performedById: createdById, isCustomerVisible: true },
       });
 
-      const rcpt = await tx.recipient.findUnique({ where: { id: dto.recipientId }, select: { phone: true, email: true } });
+      const rcpt = await tx.recipient.findUnique({ where: { id: dto.recipientId }, select: { phone: true, email: true, name: true } });
 
       return { pkg: created, recipient: rcpt };
     });
@@ -288,7 +288,7 @@ export class PackagesService {
     if (recipient) {
       const appUrl = this.config.get<string>('NEXT_PUBLIC_APP_URL', 'http://localhost:3000');
       this.notifications
-        .notifyPackageIntake(recipient.phone, recipient.email, pkg.trackingNumber, appUrl)
+        .notifyPackageIntake(recipient.phone, recipient.email, pkg.trackingNumber, appUrl, recipient.name ?? undefined)
         .catch(() => void 0);
     }
 

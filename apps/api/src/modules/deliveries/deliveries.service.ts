@@ -35,7 +35,7 @@ export class DeliveriesService {
   async updateStatus(packageId: string, status: string, note: string | undefined, failedReason: string | undefined, performedById: string, reattemptAt?: string) {
     const pkg = await this.prisma.package.findUnique({
       where: { id: packageId },
-      include: { recipient: { select: { phone: true, email: true } } },
+      include: { recipient: { select: { phone: true, email: true, name: true } } },
     });
     if (!pkg) throw new NotFoundException('Package not found');
 
@@ -93,7 +93,11 @@ export class DeliveriesService {
       this.config.get<string>('APP_URL') ??
       this.config.get<string>('NEXT_PUBLIC_APP_URL', 'http://localhost:3000');
     this.notifications
-      .notifyPackageStatus(pkg.recipient?.phone ?? '', pkg.recipient?.email ?? '', pkg.trackingNumber, status, appUrl)
+      .notifyPackageStatus(pkg.recipient?.phone ?? '', pkg.recipient?.email ?? '', pkg.trackingNumber, status, appUrl, {
+        recipientName: pkg.recipient?.name ?? undefined,
+        reason: failedReason,
+        reattemptAt,
+      })
       .catch(() => { /* non-fatal */ });
 
     this.trackingGateway?.broadcastPackageStatus({
