@@ -11,12 +11,21 @@ const STATUS_ORDER = ['REGISTERED', 'AWAITING_ASSIGNMENT', 'ASSIGNED', 'PICKED_U
 
 const STEP_LABELS: Record<string, string> = {
   REGISTERED: 'Registered',
+  PENDING: 'Pending',
   AWAITING_ASSIGNMENT: 'Awaiting Pickup',
-  ASSIGNED: 'Rider Assigned',
+  COLLECTED: 'Collected',
   PICKED_UP: 'Picked Up',
-  IN_TRANSIT: 'Out for Delivery',
-  DELIVERED: 'Delivered',
+  RECEIVED_AT_OFFICE: 'Received at Office',
+  SORTED: 'Sorted',
+  ASSIGNED: 'Rider Assigned',
+  DISPATCHED: 'Dispatched',
+  IN_TRANSIT: 'In Transit',
+  OUT_FOR_DELIVERY: 'Out for Delivery',
   DELIVERY_ATTEMPTED: 'Delivery Attempted',
+  FAILED: 'Delivery Failed',
+  RESCHEDULED: 'Rescheduled',
+  ON_HOLD: 'On Hold',
+  DELIVERED: 'Delivered',
   RETURNED: 'Returned',
   CANCELLED: 'Cancelled',
 };
@@ -222,7 +231,7 @@ export default function TrackNumberPage({ params }: { params: Promise<{ number: 
                           {isFirst ? <span className="h-2 w-2 rounded-full bg-primary-foreground" /> : <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground/40" />}
                         </span>
                         <div className="pt-0.5">
-                          <p className={`text-sm font-medium ${isFirst ? '' : 'text-muted-foreground'}`}>{STEP_LABELS[ev.status] ?? ev.status.replace(/_/g, ' ')}</p>
+                          <p className={`text-sm font-medium ${isFirst ? '' : 'text-muted-foreground'}`}>{STEP_LABELS[ev.status] ?? ev.status.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}</p>
                           {ev.note && <p className="text-xs text-muted-foreground">{ev.note}</p>}
                           <p className="text-xs text-muted-foreground/70">{new Date(ev.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</p>
                         </div>
