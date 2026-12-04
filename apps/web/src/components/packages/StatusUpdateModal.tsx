@@ -8,20 +8,42 @@ import { Drawer } from '@/components/ui/Drawer';
 import { DateTimePicker } from '@/components/ui/DateTimePicker';
 import { SelectField } from '@/components/ui/SelectField';
 
-const STATUS_FLOW = [
-  { value: 'PENDING',           label: 'Pending' },
-  { value: 'COLLECTED',         label: 'Collected' },
-  { value: 'RECEIVED_AT_OFFICE', label: 'Received at Office' },
-  { value: 'SORTED',            label: 'Sorted' },
-  { value: 'DISPATCHED',        label: 'Dispatched' },
-  { value: 'OUT_FOR_DELIVERY',  label: 'Out for Delivery' },
-  { value: 'DELIVERED',         label: 'Delivered' },
-  { value: 'FAILED',            label: 'Failed' },
-  { value: 'RESCHEDULED',       label: 'Rescheduled' },
-  { value: 'ON_HOLD',           label: 'On Hold' },
-  { value: 'RETURNED',          label: 'Returned' },
-  { value: 'CANCELLED',         label: 'Cancelled' },
-];
+const STATUS_LABELS: Record<string, string> = {
+  PENDING:            'Pending',
+  COLLECTED:          'Collected',
+  PICKED_UP:          'Picked Up',
+  RECEIVED_AT_OFFICE: 'Received at Office',
+  SORTED:             'Sorted',
+  ASSIGNED:           'Assigned',
+  DISPATCHED:         'Dispatched',
+  IN_TRANSIT:         'In Transit',
+  OUT_FOR_DELIVERY:   'Out for Delivery',
+  DELIVERY_ATTEMPTED: 'Delivery Attempted',
+  DELIVERED:          'Delivered',
+  FAILED:             'Failed',
+  RESCHEDULED:        'Rescheduled',
+  ON_HOLD:            'On Hold',
+  RETURNED:           'Returned',
+  CANCELLED:          'Cancelled',
+};
+
+const PACKAGE_TRANSITIONS: Record<string, string[]> = {
+  REGISTERED:          ['COLLECTED', 'RECEIVED_AT_OFFICE', 'ON_HOLD', 'CANCELLED'],
+  PENDING:             ['COLLECTED', 'RECEIVED_AT_OFFICE', 'ON_HOLD', 'CANCELLED'],
+  AWAITING_ASSIGNMENT: ['COLLECTED', 'RECEIVED_AT_OFFICE', 'ON_HOLD', 'CANCELLED'],
+  COLLECTED:           ['RECEIVED_AT_OFFICE', 'ON_HOLD', 'CANCELLED'],
+  PICKED_UP:           ['RECEIVED_AT_OFFICE', 'IN_TRANSIT', 'ON_HOLD', 'CANCELLED'],
+  RECEIVED_AT_OFFICE:  ['SORTED', 'ON_HOLD', 'CANCELLED'],
+  SORTED:              ['ASSIGNED', 'ON_HOLD', 'CANCELLED'],
+  ASSIGNED:            ['DISPATCHED', 'PICKED_UP', 'ON_HOLD', 'CANCELLED'],
+  DISPATCHED:          ['OUT_FOR_DELIVERY', 'IN_TRANSIT', 'ON_HOLD'],
+  IN_TRANSIT:          ['OUT_FOR_DELIVERY', 'DELIVERY_ATTEMPTED', 'FAILED', 'DELIVERED'],
+  OUT_FOR_DELIVERY:    ['DELIVERY_ATTEMPTED', 'FAILED', 'DELIVERED'],
+  DELIVERY_ATTEMPTED:  ['RESCHEDULED', 'RETURNED', 'CANCELLED', 'OUT_FOR_DELIVERY', 'IN_TRANSIT'],
+  FAILED:              ['RESCHEDULED', 'RETURNED', 'CANCELLED', 'OUT_FOR_DELIVERY', 'IN_TRANSIT'],
+  RESCHEDULED:         ['ASSIGNED', 'DISPATCHED', 'OUT_FOR_DELIVERY', 'CANCELLED'],
+  ON_HOLD:             ['COLLECTED', 'RECEIVED_AT_OFFICE', 'SORTED', 'ASSIGNED', 'DISPATCHED', 'CANCELLED'],
+};
 
 const inputCls = 'flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
@@ -29,7 +51,8 @@ type Props = { packageId: string; currentStatus: string; onClose: () => void };
 
 export function StatusUpdateModal({ packageId, currentStatus, onClose }: Props) {
   const qc = useQueryClient();
-  const [status, setStatus] = useState(currentStatus);
+  const allowedNext = PACKAGE_TRANSITIONS[currentStatus] ?? [];
+  const [status, setStatus] = useState(allowedNext[0] ?? currentStatus);
   const [note, setNote] = useState('');
   const [reasonCodeId, setReasonCodeId] = useState('');
   const [reattemptAt, setReattemptAt] = useState('');
@@ -56,7 +79,7 @@ export function StatusUpdateModal({ packageId, currentStatus, onClose }: Props) 
     onError: (err: any) => toast.error(err?.response?.data?.message ?? 'Update failed'),
   });
 
-  const canSubmit = status !== currentStatus && (status !== 'FAILED' || reasonCodeId);
+  const canSubmit = allowedNext.includes(status) && (status !== 'FAILED' || reasonCodeId);
 
   return (
     <Drawer
@@ -75,7 +98,7 @@ export function StatusUpdateModal({ packageId, currentStatus, onClose }: Props) 
       <div className="space-y-4">
         <div className="space-y-1">
           <label className="text-sm font-medium">New Status</label>
-          <SelectField value={status} onChange={(value) => { setStatus(value); setReasonCodeId(''); setReattemptAt(''); }} options={STATUS_FLOW.map((item) => ({ value: item.value, label: item.label }))} aria-label="New status" />
+          <SelectField value={status} onChange={(value) => { setStatus(value); setReasonCodeId(''); setReattemptAt(''); }} options={allowedNext.map((s) => ({ value: s, label: STATUS_LABELS[s] ?? s }))} aria-label="New status" />
         </div>
 
         {status === 'FAILED' && (
