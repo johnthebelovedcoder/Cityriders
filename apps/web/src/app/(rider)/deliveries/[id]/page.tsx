@@ -16,7 +16,15 @@ import { useConfirm } from '@/components/ui/ConfirmProvider';
 const TRANSITIONS: Record<string, { label: string; nextStatus: string; className: string; requiresPod?: boolean }[]> = {
   ASSIGNED:           [{ label: 'Mark as Picked Up', nextStatus: 'PICKED_UP', className: 'bg-indigo-600 text-white hover:bg-indigo-700' }],
   PICKED_UP:          [{ label: 'Mark as In Transit', nextStatus: 'IN_TRANSIT', className: 'bg-amber-600 text-white hover:bg-amber-700' }],
+  DISPATCHED: [
+    { label: 'Confirm Delivered', nextStatus: 'DELIVERED', className: 'bg-green-600 text-white hover:bg-green-700', requiresPod: true },
+    { label: 'Record Failed Attempt', nextStatus: 'DELIVERY_ATTEMPTED', className: 'border border-orange-300 bg-orange-50 text-orange-800 hover:bg-orange-100' },
+  ],
   IN_TRANSIT: [
+    { label: 'Confirm Delivered', nextStatus: 'DELIVERED', className: 'bg-green-600 text-white hover:bg-green-700', requiresPod: true },
+    { label: 'Record Failed Attempt', nextStatus: 'DELIVERY_ATTEMPTED', className: 'border border-orange-300 bg-orange-50 text-orange-800 hover:bg-orange-100' },
+  ],
+  OUT_FOR_DELIVERY: [
     { label: 'Confirm Delivered', nextStatus: 'DELIVERED', className: 'bg-green-600 text-white hover:bg-green-700', requiresPod: true },
     { label: 'Record Failed Attempt', nextStatus: 'DELIVERY_ATTEMPTED', className: 'border border-orange-300 bg-orange-50 text-orange-800 hover:bg-orange-100' },
   ],
@@ -36,7 +44,8 @@ const FAILURE_REASONS = [
 ];
 
 const STATUS_LABEL: Record<string, string> = {
-  ASSIGNED: 'Assigned', PICKED_UP: 'Picked Up', IN_TRANSIT: 'In Transit',
+  ASSIGNED: 'Assigned', PICKED_UP: 'Picked Up', DISPATCHED: 'Dispatched',
+  IN_TRANSIT: 'In Transit', OUT_FOR_DELIVERY: 'Out for Delivery',
   DELIVERY_ATTEMPTED: 'Attempted', DELIVERED: 'Delivered', RETURNED: 'Returned',
 };
 

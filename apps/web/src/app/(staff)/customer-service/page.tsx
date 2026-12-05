@@ -176,7 +176,7 @@ export default function CustomerServicePage() {
                     </span>
                   </div>
                   <p className="mt-1 text-sm truncate">{pkg.sender?.name}</p>
-                  <p className="text-xs text-muted-foreground truncate">â†’ {pkg.recipient?.name} Â· {pkg.destCity}</p>
+                  <p className="text-xs text-muted-foreground truncate">→ {pkg.recipient?.name} · {pkg.destCity}</p>
                 </button>
               ))}
             </div>
@@ -206,7 +206,7 @@ export default function CustomerServicePage() {
                       </span>
                     </div>
                     <p className="mt-1 text-sm text-muted-foreground">
-                      {detail.sender?.name} â†’ {detail.recipient?.name} Â· {detail.destCity}
+                      {detail.sender?.name} → {detail.recipient?.name} · {detail.destCity}
                     </p>
                   </div>
                   <div className="flex gap-2">
@@ -458,9 +458,9 @@ export default function CustomerServicePage() {
                       </div>
                       <p className="text-sm font-medium">{esc.reason}</p>
                       <p className="text-xs text-muted-foreground">Requested: {esc.requestedAction}</p>
-                      {esc.customer && <p className="text-xs text-muted-foreground">Customer: {esc.customer.name} Â· {esc.customer.phone}</p>}
+                      {esc.customer && <p className="text-xs text-muted-foreground">Customer: {esc.customer.name} · {esc.customer.phone}</p>}
                       <p className="text-xs text-muted-foreground">
-                        Raised by {esc.raisedBy?.firstName} {esc.raisedBy?.lastName} Â· {new Date(esc.createdAt).toLocaleString('en-GB')}
+                        Raised by {esc.raisedBy?.firstName} {esc.raisedBy?.lastName} · {new Date(esc.createdAt).toLocaleString('en-GB')}
                       </p>
                     </div>
                     {esc.status === 'OPEN' || esc.status === 'IN_PROGRESS' ? (
