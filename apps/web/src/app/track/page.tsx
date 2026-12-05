@@ -10,7 +10,7 @@ function StepIcon({ done, current }: { done: boolean; current: boolean }) {
   if (done || current) {
     return (
       <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white ${done ? 'bg-green-500' : 'bg-primary'}`}>
-        {done ? 'âœ“' : 'â—'}
+        {done ? '✓' : '●'}
       </span>
     );
   }

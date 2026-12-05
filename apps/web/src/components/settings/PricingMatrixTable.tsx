@@ -56,7 +56,7 @@ export function PricingMatrixTable({ zones }: { zones: Zone[] }) {
       <div className="flex items-center justify-between">
         <div>
           <h3 className="font-medium">Zone-to-Zone Pricing Matrix</h3>
-          <p className="text-xs text-muted-foreground mt-0.5">Override flat fee for specific origin â†’ destination zone pairs</p>
+          <p className="text-xs text-muted-foreground mt-0.5">Override flat fee for specific origin → destination zone pairs</p>
         </div>
         <button
           onClick={() => setShowAdd((v) => !v)}

@@ -30,7 +30,7 @@ function ConfirmModal({ remittance, onClose }: { remittance: any; onClose: () =>
       <div className="w-full max-w-sm rounded-xl bg-card shadow-xl">
         <div className="border-b px-5 py-4 flex items-center justify-between">
           <h2 className="font-semibold">Confirm Remittance</h2>
-          <button onClick={onClose} className="text-muted-foreground hover:text-foreground">âœ•</button>
+          <button onClick={onClose} className="text-muted-foreground hover:text-foreground">✕</button>
         </div>
         <div className="p-5 space-y-4">
           <div>

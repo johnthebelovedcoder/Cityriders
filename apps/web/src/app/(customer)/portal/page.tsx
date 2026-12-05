@@ -124,7 +124,9 @@ export default function PortalDashboard() {
             <tbody className="divide-y">
               {recent.map((pkg: any) => (
                 <tr key={pkg.id} className="hover:bg-muted/20 transition-colors">
-                  <td className="px-4 py-3 font-mono text-xs font-semibold text-primary">{pkg.trackingNumber}</td>
+                  <td className="px-4 py-3 font-mono text-xs font-semibold text-primary">
+                    <Link href="/portal/packages" className="hover:underline">{pkg.trackingNumber}</Link>
+                  </td>
                   <td className="px-4 py-3">{pkg.recipient?.name ?? '—'}</td>
                   <td className="px-4 py-3 text-muted-foreground">{pkg.destCity ?? '—'}</td>
                   <td className="px-4 py-3">
