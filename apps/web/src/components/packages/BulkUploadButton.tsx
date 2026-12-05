@@ -7,8 +7,8 @@ import { UploadCloud01, DownloadCloud01 } from '@untitled-ui/icons-react';
 import { api } from '@/lib/api';
 
 const TEMPLATE = [
-  'recipientName,recipientPhone,recipientEmail,destStreet,destCity,destState,senderPhone,description,weightKg,fromZoneId,toZoneId',
-  'John Doe,08012345678,,123 Main St,Lagos,Lagos,,,,,',
+  'recipientName,recipientPhone,recipientEmail,recipientAddress,destCity,destState,senderName,senderPhone,description,weight,orderReference',
+  'John Doe,08012345678,,123 Main St Lagos Island,Lagos,Lagos,Acme Corp,07011112222,Electronics,1.5,',
 ].join('\n');
 
 function downloadTemplate() {
