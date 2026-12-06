@@ -83,7 +83,7 @@ function OverviewTab({ data }: { data: any }) {
   const kpis = [
     { label: 'Total Revenue (MTD)', value: fmt(data.revenue.total), sub: 'This month', icon: TrendUp01, colorCls: 'text-emerald-600 bg-emerald-50' },
     { label: 'Total Expenses (MTD)', value: fmt(data.expenses.total), sub: 'This month', icon: TrendDown01, colorCls: 'text-rose-600 bg-rose-50' },
-    { label: 'Net Profit', value: fmt(data.profit), sub: 'Revenue minus expenses', icon: CurrencyDollar, colorCls: 'text-blue-600 bg-blue-50' },
+    { label: 'Net Profit', value: data.profit < 0 ? `-${fmt(Math.abs(data.profit))}` : fmt(data.profit), sub: 'Revenue minus expenses', icon: CurrencyDollar, colorCls: 'text-blue-600 bg-blue-50' },
   ];
   const incomeBreakdown = [
     { name: 'Delivery Fees', value: data.revenue.deliveryFees },
@@ -254,7 +254,7 @@ function StatementsTab({ data }: { data: any }) {
               <div key={i} className={`flex items-center justify-between ${r.isSub ? 'border-t border-border pt-2 mt-1 font-semibold' : 'py-1'} ${r.isTotal ? 'border-t-2 border-b-2 border-border py-3 mt-2 font-bold text-base' : 'text-sm'}`}>
                 <span className={r.isTotal ? 'text-foreground' : r.isSub ? 'text-foreground' : 'pl-4 text-muted-foreground'}>{r.label}</span>
                 <span className={`tabular-nums ${r.isTotal ? (isProfit ? 'text-emerald-600 font-bold' : 'text-red-600 font-bold') : r.isSub ? 'font-semibold' : ''}`}>
-                  {r.value !== undefined ? fmt(Math.abs(r.value!)) : ''}
+                  {r.value !== undefined ? (r.isTotal && r.value < 0 ? `-${fmt(Math.abs(r.value!))}` : fmt(Math.abs(r.value!))) : ''}
                 </span>
               </div>
             );
@@ -275,7 +275,7 @@ function StatementsTab({ data }: { data: any }) {
 function CodReconciliationTab() {
   const { data: rows = [], isLoading } = useQuery<any[]>({
     queryKey: ['accounting-cod'],
-    queryFn: () => api.get('/accounting/cod-reconciliation').then((r) => r.data),
+    queryFn: () => api.get('/accounting/cod-reconciliation').then((r) => Array.isArray(r.data) ? r.data : (r.data?.data ?? [])),
   });
 
   const totalCollected = rows.reduce((s, r) => s + (r.collectedAmount ?? 0), 0);

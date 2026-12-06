@@ -52,7 +52,8 @@ export default function VehiclesPage() {
   });
 
   const update = useMutation({
-    mutationFn: ({ id, data }: { id: string; data: Partial<typeof form> }) => api.patch(`/vehicles/${id}`, data),
+    mutationFn: ({ id, data }: { id: string; data: Partial<typeof form> }) =>
+      api.patch(`/vehicles/${id}`, { ...data, assignedRiderId: data.assignedRiderId || null }),
     onSuccess: () => { toast.success('Vehicle updated'); qc.invalidateQueries({ queryKey: ['vehicles'] }); setEditVehicle(null); },
     onError: () => toast.error('Failed to update vehicle'),
   });
@@ -224,7 +225,7 @@ export default function VehiclesPage() {
                           <button onClick={() => setViewVehicle(v)} title="View details" className="rounded-md p-1.5 text-primary hover:bg-muted">
                             <Eye className="h-4 w-4" />
                           </button>
-                          <button onClick={() => openEdit(v)} className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
+                          <button onClick={() => openEdit(v)} title="Edit vehicle" className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground">
                             <Edit02 className="h-4 w-4" />
                           </button>
                           <button onClick={async () => {
@@ -234,7 +235,7 @@ export default function VehiclesPage() {
                               confirmLabel: 'Remove vehicle',
                               destructive: true,
                             })) remove.mutate(v.id);
-                          }} disabled={remove.isPending} className="rounded-md p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive disabled:opacity-50">
+                          }} disabled={remove.isPending} title="Remove vehicle" className="rounded-md p-1.5 text-muted-foreground hover:bg-destructive/10 hover:text-destructive disabled:opacity-50">
                             <Trash01 className="h-4 w-4" />
                           </button>
                         </div>

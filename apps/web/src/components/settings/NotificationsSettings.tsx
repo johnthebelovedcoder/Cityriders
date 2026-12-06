@@ -84,7 +84,10 @@ export function NotificationsSettings() {
     setSmsEnabled(settings.smsEnabled ?? false);
     setExpenseThreshold(String(settings.expenseApprovalThreshold ?? ''));
     setCreditThreshold(String(settings.lowCreditThreshold ?? ''));
-    if (settings.notificationRules) setRules(settings.notificationRules);
+    if (settings.notificationRules) setRules({
+      recipient: { ...DEFAULT_RULES.recipient, ...(settings.notificationRules.recipient ?? {}) },
+      staff: { ...DEFAULT_RULES.staff, ...(settings.notificationRules.staff ?? {}) },
+    });
   }, [settings]);
 
   const save = useMutation({
@@ -162,7 +165,7 @@ export function NotificationsSettings() {
                   {CHANNELS.map(({ key: ch }) => (
                     <td key={ch} className="px-4 py-3 text-center">
                       <Checkbox
-                        checked={(rules.recipient as any)[key]?.[ch] ?? false}
+                        checked={(rules.recipient as any)?.[key]?.[ch] ?? false}
                         onToggle={() => toggleRecipient(key, ch)}
                         label={`${label} via ${ch}`}
                       />
@@ -201,7 +204,7 @@ export function NotificationsSettings() {
                   {STAFF_ROLES.map(({ key: role }) => (
                     <td key={role} className="px-4 py-3 text-center">
                       <Checkbox
-                        checked={(rules.staff as any)[key]?.[role] ?? false}
+                        checked={(rules.staff as any)?.[key]?.[role] ?? false}
                         onToggle={() => toggleStaff(key, role)}
                         label={`${label} for ${role}`}
                       />

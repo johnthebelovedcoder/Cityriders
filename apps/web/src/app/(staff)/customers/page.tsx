@@ -34,6 +34,7 @@ export default function CustomersPage() {
   const [contactPerson, setContactPerson] = useState('');
   const [billingAddress, setBillingAddress] = useState('');
   const [billingCycle, setBillingCycle] = useState('MONTHLY');
+  const [paymentTerms, setPaymentTerms] = useState('PREPAY');
 
   const [editName, setEditName] = useState('');
   const [editPhone, setEditPhone] = useState('');
@@ -42,6 +43,7 @@ export default function CustomersPage() {
   const [editContactPerson, setEditContactPerson] = useState('');
   const [editBillingAddress, setEditBillingAddress] = useState('');
   const [editBillingCycle, setEditBillingCycle] = useState('MONTHLY');
+  const [editPaymentTerms, setEditPaymentTerms] = useState('PREPAY');
 
   const { data: stats } = useQuery({
     queryKey: ['customers-stats', range.from, range.to],
@@ -55,12 +57,12 @@ export default function CustomersPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: () => api.post('/customers', { name, phone, email: email || undefined, address: address || undefined, contactPerson: contactPerson || undefined, billingAddress: billingAddress || undefined, billingCycle }),
+    mutationFn: () => api.post('/customers', { name, phone, email: email || undefined, address: address || undefined, contactPerson: contactPerson || undefined, billingAddress: billingAddress || undefined, billingCycle, paymentTerms }),
     onSuccess: () => {
       toast.success('Customer created');
       qc.invalidateQueries({ queryKey: ['customers'] });
       setShowCreate(false);
-      setName(''); setPhone(''); setEmail(''); setAddress(''); setContactPerson(''); setBillingAddress(''); setBillingCycle('MONTHLY');
+      setName(''); setPhone(''); setEmail(''); setAddress(''); setContactPerson(''); setBillingAddress(''); setBillingCycle('MONTHLY'); setPaymentTerms('PREPAY');
     },
     onError: (err: any) => toast.error(err?.response?.data?.message ?? 'Failed to create customer'),
   });
@@ -74,6 +76,7 @@ export default function CustomersPage() {
       contactPerson: editContactPerson || undefined,
       billingAddress: editBillingAddress || undefined,
       billingCycle: editBillingCycle || undefined,
+      paymentTerms: editPaymentTerms || undefined,
     }),
     onSuccess: () => {
       toast.success('Customer updated');
@@ -153,6 +156,7 @@ export default function CustomersPage() {
     setEditContactPerson(c.contactPerson ?? '');
     setEditBillingAddress(c.billingAddress ?? '');
     setEditBillingCycle(c.billingCycle ?? 'MONTHLY');
+    setEditPaymentTerms(c.paymentTerms ?? 'PREPAY');
   }
 
   return (
@@ -291,6 +295,10 @@ export default function CustomersPage() {
               <label className="text-xs font-semibold uppercase tracking-wide">Billing Cycle</label>
               <SelectField value={billingCycle} onChange={setBillingCycle} options={[{ value: 'DAILY', label: 'Daily' }, { value: 'WEEKLY', label: 'Weekly' }, { value: 'BI_WEEKLY', label: 'Bi-Weekly' }, { value: 'MONTHLY', label: 'Monthly' }]} aria-label="Billing cycle" />
             </div>
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold uppercase tracking-wide">Payment Terms</label>
+              <SelectField value={paymentTerms} onChange={setPaymentTerms} options={[{ value: 'PREPAY', label: 'Pre-pay' }, { value: 'INVOICE', label: 'Invoice (monthly billing)' }, { value: 'COD', label: 'Cash on Delivery' }]} aria-label="Payment terms" />
+            </div>
           </div>
         </Drawer>
       )}
@@ -323,6 +331,10 @@ export default function CustomersPage() {
             <div className="space-y-1.5">
               <label className="text-xs font-semibold uppercase tracking-wide">Billing Cycle</label>
               <SelectField value={editBillingCycle} onChange={setEditBillingCycle} options={[{ value: 'DAILY', label: 'Daily' }, { value: 'WEEKLY', label: 'Weekly' }, { value: 'BI_WEEKLY', label: 'Bi-Weekly' }, { value: 'MONTHLY', label: 'Monthly' }]} aria-label="Billing cycle" />
+            </div>
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold uppercase tracking-wide">Payment Terms</label>
+              <SelectField value={editPaymentTerms} onChange={setEditPaymentTerms} options={[{ value: 'PREPAY', label: 'Pre-pay' }, { value: 'INVOICE', label: 'Invoice (monthly billing)' }, { value: 'COD', label: 'Cash on Delivery' }]} aria-label="Payment terms" />
             </div>
           </div>
         </Drawer>

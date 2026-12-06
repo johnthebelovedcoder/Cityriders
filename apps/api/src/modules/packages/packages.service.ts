@@ -615,7 +615,6 @@ export class PackagesService {
           sender: { select: { name: true } },
           recipient: { select: { name: true } },
           assignments: {
-            where: { isActive: false },
             orderBy: { assignedAt: 'desc' },
             take: 1,
             include: { rider: { include: { user: { select: { firstName: true, lastName: true } } } } },

@@ -51,6 +51,7 @@ export class PortalService {
     recipientName: string;
     recipientPhone: string;
     pickupAddress?: string;
+    destStreet?: string;
     destAddress?: string;
     destCity: string;
     description?: string;
@@ -65,13 +66,12 @@ export class PortalService {
       this.findUserById(userId),
     ]);
 
+    const street = dto.destStreet ?? dto.destAddress ?? '';
+
     return this.prisma.$transaction(async (tx) => {
-      let recipient = await tx.recipient.findFirst({ where: { phone: dto.recipientPhone } });
-      if (!recipient) {
-        recipient = await tx.recipient.create({
-          data: { name: dto.recipientName, phone: dto.recipientPhone, deliveryAddress: dto.destAddress ?? '' },
-        });
-      }
+      const recipient = await tx.recipient.create({
+        data: { name: dto.recipientName, phone: dto.recipientPhone, deliveryAddress: street },
+      });
 
       let trackingNumber: string;
       for (let i = 0; i < 10; i++) {
@@ -86,7 +86,7 @@ export class PortalService {
           trackingNumber,
           description: dto.description,
           weight: dto.weight,
-          destStreet: dto.destAddress ?? '',
+          destStreet: street,
           destCity: dto.destCity,
           destState: '',
           destCountry: 'NG',
@@ -176,7 +176,6 @@ export class PortalService {
       where: { id: packageId },
       data: {
         status: 'RESCHEDULED' as any,
-        ...(requestedDate ? { promisedDelivery: new Date(requestedDate) } : {}),
         statusHistory: {
           create: { status: 'RESCHEDULED' as any, note, performedById: user.id, isCustomerVisible: true },
         },

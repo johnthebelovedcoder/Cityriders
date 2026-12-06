@@ -258,18 +258,22 @@ export default function PortalPackagesPage() {
 
               {expanded === pkg.id && (
                 <div className="border-t bg-muted/20 px-5 py-4 space-y-4">
-                  {pkg.status === 'DELIVERY_ATTEMPTED' && (
+                  {['DELIVERY_ATTEMPTED', 'RESCHEDULED'].includes(pkg.status) && (
                     <div className="flex items-start gap-3 rounded-lg border border-orange-200 bg-orange-50 dark:border-orange-800 dark:bg-orange-950/30 px-4 py-3">
                       <RefreshCcw01 className="mt-0.5 h-4 w-4 shrink-0 text-orange-600 dark:text-orange-400" />
                       <div className="flex-1 min-w-0">
-                        <p className="text-sm font-medium text-orange-900 dark:text-orange-200">Delivery was attempted but unsuccessful</p>
-                        <p className="mt-0.5 text-xs text-orange-700 dark:text-orange-400">Request a new delivery date and our team will contact you to confirm.</p>
+                        <p className="text-sm font-medium text-orange-900 dark:text-orange-200">
+                          {pkg.status === 'RESCHEDULED' ? 'Reschedule pending' : 'Delivery was attempted but unsuccessful'}
+                        </p>
+                        <p className="mt-0.5 text-xs text-orange-700 dark:text-orange-400">
+                          {pkg.status === 'RESCHEDULED' ? 'Your reschedule request is being processed. You may update your preferred date.' : 'Request a new delivery date and our team will contact you to confirm.'}
+                        </p>
                       </div>
                       <button
                         onClick={() => setRescheduleTarget({ id: pkg.id, trackingNumber: pkg.trackingNumber })}
                         className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-orange-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-700 transition-colors"
                       >
-                        <Calendar className="h-3.5 w-3.5" /> Reschedule
+                        <Calendar className="h-3.5 w-3.5" /> {pkg.status === 'RESCHEDULED' ? 'Update Date' : 'Reschedule'}
                       </button>
                     </div>
                   )}

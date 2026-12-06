@@ -156,7 +156,7 @@ body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;color:#2A2522;backg
                 <RowItem label="PAYE (Income Tax)" value={`−${fmt(entry.taxPAYE)}`} valueColor="#AE1805" />
                 <RowItem label="Pension — Employee 8%" value={`−${fmt(entry.pension)}`} valueColor="#AE1805" />
                 <RowItem label="NHF — 2.5% of Basic" value={`−${fmt(entry.nhf)}`} valueColor="#AE1805" />
-                <RowItem label="Total Deductions" value={`−${fmt(entry.taxPAYE + entry.pension + entry.nhf)}`} bold valueColor="#AE1805" />
+                <RowItem label="Total Deductions" value={`−${fmt(Number(entry.taxPAYE) + Number(entry.pension) + Number(entry.nhf))}`} bold valueColor="#AE1805" />
               </div>
 
               {/* Net Pay band */}

@@ -442,8 +442,8 @@ export default function AssignmentsPage() {
                           <Route className="h-3 w-3" /> Optimize
                         </button>
                       )}
-                      {p.status !== 'DELIVERED' && (
-                        <SelectField value="" onChange={(status) => movePackage.mutate({ id: p.id, status })} placeholder="Move to…" options={COLUMNS.filter((column) => column.id !== p.status).map((column) => ({ value: column.id, label: column.title }))} aria-label={`Move ${p.trackingNumber} to status`} className="w-32" buttonClassName="h-8 rounded-lg px-2 text-xs" />
+                      {p.status !== 'DELIVERED' && p.status !== 'AWAITING_ASSIGNMENT' && (
+                        <SelectField value="" onChange={(status) => movePackage.mutate({ id: p.id, status })} placeholder="Move to…" options={COLUMNS.filter((column) => column.id !== p.status && column.id !== 'AWAITING_ASSIGNMENT').map((column) => ({ value: column.id, label: column.title }))} aria-label={`Move ${p.trackingNumber} to status`} className="w-32" buttonClassName="h-8 rounded-lg px-2 text-xs" />
                       )}
                     </div>
                   </td>
