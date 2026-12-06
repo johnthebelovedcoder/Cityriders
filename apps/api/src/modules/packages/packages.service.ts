@@ -608,7 +608,7 @@ export class PackagesService {
         { sender: { name: { contains: search, mode: 'insensitive' } } },
       ];
     }
-    const [data, total] = await Promise.all([
+    const [data, total, reconciled, totalDelivered] = await Promise.all([
       this.prisma.package.findMany({
         where,
         include: {
@@ -624,8 +624,16 @@ export class PackagesService {
         take: 100,
       }),
       this.prisma.package.count({ where }),
+      this.prisma.package.count({
+        where: { status: 'DELIVERED', receiptReconciled: true },
+      }),
+      this.prisma.package.count({ where: { status: 'DELIVERED' } }),
     ]);
-    return { data, meta: { total } };
+    return {
+      data,
+      meta: { total },
+      summary: { pending: total, reconciled, totalDelivered },
+    };
   }
 
   async reconcilePackage(packageId: string, performedById: string) {

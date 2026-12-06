@@ -50,6 +50,38 @@ describe('PackagesService.findAll', () => {
   });
 });
 
+describe('PackagesService.getReconciliationPending', () => {
+  it('returns counts for pending, reconciled, and all delivered packages', async () => {
+    const packageFindMany = jest.fn().mockResolvedValue([{ id: 'package-1' }]);
+    const packageCount = jest
+      .fn()
+      .mockResolvedValueOnce(1)
+      .mockResolvedValueOnce(2)
+      .mockResolvedValueOnce(3);
+    const prisma = {
+      package: { findMany: packageFindMany, count: packageCount },
+    } as unknown as PrismaService;
+    const service = new PackagesService(
+      prisma,
+      {} as NotificationsService,
+      {} as AuditService,
+      {} as ConfigService,
+    );
+
+    await expect(service.getReconciliationPending()).resolves.toEqual({
+      data: [{ id: 'package-1' }],
+      meta: { total: 1 },
+      summary: { pending: 1, reconciled: 2, totalDelivered: 3 },
+    });
+    expect(packageCount).toHaveBeenNthCalledWith(2, {
+      where: { status: 'DELIVERED', receiptReconciled: true },
+    });
+    expect(packageCount).toHaveBeenNthCalledWith(3, {
+      where: { status: 'DELIVERED' },
+    });
+  });
+});
+
 describe('PackagesService.bulkUpdateStatus', () => {
   const setup = (packages: Array<{ id: string; status: string }>) => {
     const tx = {

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { CheckDone01, CheckCircle, AlertOctagon } from '@untitled-ui/icons-react';
+import { CheckDone01, CheckCircle, AlertOctagon, Package } from '@untitled-ui/icons-react';
 import { api } from '@/lib/api';
 import { MetricCard } from '@/components/ui/MetricCard';
 
@@ -40,6 +40,7 @@ export default function ReconciliationPage() {
 
   const packages: any[] = data?.data ?? [];
   const total: number = allData?.meta?.total ?? 0;
+  const summary = allData?.summary;
 
   return (
     <div className="space-y-6">
@@ -56,6 +57,21 @@ export default function ReconciliationPage() {
           icon={AlertOctagon}
           iconCls="text-orange-500 bg-orange-50"
           valueColor={total > 0 ? 'text-orange-600' : undefined}
+        />
+        <MetricCard
+          label="Reconciled"
+          value={summary?.reconciled ?? '-'}
+          sub="receipts verified"
+          icon={CheckCircle}
+          iconCls="text-green-500 bg-green-50"
+          valueColor="text-green-600"
+        />
+        <MetricCard
+          label="Total Delivered"
+          value={summary?.totalDelivered ?? '-'}
+          sub="all delivered packages"
+          icon={Package}
+          iconCls="text-violet-500 bg-violet-50"
         />
         <MetricCard
           label="Showing"

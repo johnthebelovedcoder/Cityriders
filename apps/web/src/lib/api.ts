@@ -860,6 +860,7 @@ const MOCK_DB: Record<string, any> = {
       { id: 'p3', trackingNumber: 'CRD-MK0000003', updatedAt: new Date(Date.now() - 86400000 * 2).toISOString(), sender: { name: 'Demo Sender' }, recipient: { name: 'Test User', address: '1 Aba Road, Port Harcourt' }, assignments: [{ rider: { user: { firstName: 'Fatima', lastName: 'Musa' } } }] },
     ],
     meta: { total: 1 },
+    summary: { pending: 1, reconciled: 2, totalDelivered: 3 },
   },
 
   // -- Pickup Locations (keyed by customerId) ------------------------------------
@@ -918,8 +919,20 @@ if (typeof window !== 'undefined') {
   try {
     const saved = JSON.parse(localStorage.getItem('cr_mock_db') ?? 'null');
     if (saved && typeof saved === 'object') {
+      const reconciliationKey = 'get /packages/reconciliation/pending';
+      const defaultTotalDelivered = (MOCK_DB[reconciliationKey] as any).summary.totalDelivered;
       for (const k of Object.keys(saved)) {
         MOCK_DB[k] = saved[k];
+      }
+      const reconciliation = MOCK_DB[reconciliationKey] as any;
+      if (reconciliation && !reconciliation.summary) {
+        const pending = reconciliation.meta?.total ?? reconciliation.data?.length ?? 0;
+        const totalDelivered = Math.max(defaultTotalDelivered, pending);
+        reconciliation.summary = {
+          pending,
+          reconciled: totalDelivered - pending,
+          totalDelivered,
+        };
       }
     }
   } catch {}
@@ -1443,7 +1456,12 @@ function mockAdapter(config: any): Promise<any> {
     const rec = MOCK_DB['get /packages/reconciliation/pending'] as any;
     if (rec?.data) {
       const idx = rec.data.findIndex((p: any) => p.id === pkgId);
-      if (idx !== -1) { rec.data.splice(idx, 1); rec.meta.total = Math.max(0, rec.meta.total - 1); }
+      if (idx !== -1) {
+        rec.data.splice(idx, 1);
+        rec.meta.total = Math.max(0, rec.meta.total - 1);
+        rec.summary.pending = Math.max(0, rec.summary.pending - 1);
+        rec.summary.reconciled += 1;
+      }
     }
     return ok({ ok: true });
   }
