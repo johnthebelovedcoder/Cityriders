@@ -74,6 +74,7 @@ export default function ExpensesPage() {
   const [showCreate, setShowCreate] = useState(false);
   const [rejectTarget, setRejectTarget] = useState<{ id: string; description: string } | null>(null);
   const [expenseTarget, setExpenseTarget] = useState<any | null>(null);
+  const [editExpense, setEditExpense] = useState<any | null>(null);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
@@ -100,7 +101,7 @@ export default function ExpensesPage() {
               {pendingCount} pending approval
             </span>
           )}
-          <button onClick={() => setShowCreate(true)}
+          <button onClick={() => { setEditExpense(null); setShowCreate(true); }}
             className="inline-flex h-10 items-center rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90">
             + Add Expense
           </button>
@@ -215,8 +216,8 @@ export default function ExpensesPage() {
         </table>
       </div>
 
-      {showCreate && <ExpenseCreateDrawer onClose={() => setShowCreate(false)} />}
-      {expenseTarget && <ExpenseDetailDrawer expense={expenseTarget} onClose={() => setExpenseTarget(null)} />}
+      {showCreate && <ExpenseCreateDrawer onClose={() => { setShowCreate(false); setEditExpense(null); }} expense={editExpense ?? undefined} />}
+      {expenseTarget && <ExpenseDetailDrawer expense={expenseTarget} onClose={() => setExpenseTarget(null)} onEdit={() => { setEditExpense(expenseTarget); setExpenseTarget(null); setShowCreate(true); }} />}
       {rejectTarget && (
         <RejectDialog
           expenseId={rejectTarget.id}

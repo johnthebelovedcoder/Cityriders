@@ -8,6 +8,16 @@ import { Drawer } from '@/components/ui/Drawer';
 import { SelectField } from '@/components/ui/SelectField';
 
 const CHANNELS = ['PHONE', 'EMAIL', 'WHATSAPP', 'IN_PERSON', 'CHAT', 'OTHER'];
+const ENQUIRY_TYPES = [
+  { value: 'DELIVERY_STATUS', label: 'Delivery status' },
+  { value: 'DELIVERY_ISSUE', label: 'Delivery issue' },
+  { value: 'RESCHEDULE', label: 'Reschedule or delivery instructions' },
+  { value: 'ADDRESS_CHANGE', label: 'Address change' },
+  { value: 'PAYMENT_COD', label: 'Payment or cash on delivery' },
+  { value: 'DAMAGE_LOSS', label: 'Damage or loss' },
+  { value: 'PRICING', label: 'Pricing or invoice' },
+  { value: 'OTHER', label: 'Other' },
+];
 
 const TEMPLATES = [
   {
@@ -70,6 +80,7 @@ interface Props {
 export default function LogInteractionDrawer({ open, onClose, packageId, customerId }: Props) {
   const qc = useQueryClient();
   const [channel, setChannel] = useState('PHONE');
+  const [enquiryType, setEnquiryType] = useState('DELIVERY_STATUS');
   const [summary, setSummary] = useState('');
   const [actionTaken, setActionTaken] = useState('');
   const [outcome, setOutcome] = useState('');
@@ -94,7 +105,7 @@ export default function LogInteractionDrawer({ open, onClose, packageId, custome
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    mutate({ packageId, customerId, channel, summary, actionTaken, outcome });
+    mutate({ packageId, customerId, channel, enquiryType, summary, actionTaken, outcome });
   }
 
   if (!open) return null;
@@ -149,6 +160,10 @@ export default function LogInteractionDrawer({ open, onClose, packageId, custome
         <div className="space-y-1.5">
           <label className="text-xs font-semibold uppercase tracking-wide">Channel</label>
           <SelectField value={channel} onChange={setChannel} options={CHANNELS.map((c) => ({ value: c, label: c.replace('_', ' ') }))} aria-label="Interaction channel" />
+        </div>
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold uppercase tracking-wide">Enquiry Type <span className="text-destructive normal-case font-normal">*</span></label>
+          <SelectField value={enquiryType} onChange={setEnquiryType} options={ENQUIRY_TYPES} aria-label="Enquiry type" />
         </div>
         <div className="space-y-1.5">
           <label className="text-xs font-semibold uppercase tracking-wide">Summary <span className="text-destructive normal-case font-normal">*</span></label>

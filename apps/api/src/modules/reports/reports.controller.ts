@@ -28,6 +28,7 @@ export class ReportsController {
   @Get('invoice-aging') invoiceAging() { return this.reportsService.getInvoiceAging(); }
   @Get('customer-service-activity') customerServiceActivity(@Query('from') from?: string, @Query('to') to?: string) { return this.reportsService.getCustomerServiceActivity(from, to); }
   @Get('maintenance-history') maintenanceHistory(@Query('from') from?: string, @Query('to') to?: string) { return this.reportsService.getMaintenanceHistory(from, to); }
+  @Get('expense-summary') expenseSummary(@Query('from') from?: string, @Query('to') to?: string) { return this.reportsService.getExpenseSummary(from, to); }
 
   // Legacy endpoints (dateFrom/dateTo)
   @Get('packages') packageSummary(@Query('dateFrom') df?: string, @Query('dateTo') dt?: string) { return this.reportsService.getPackageSummary(df, dt); }

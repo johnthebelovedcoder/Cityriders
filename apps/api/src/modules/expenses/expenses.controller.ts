@@ -19,6 +19,7 @@ export class ExpensesController {
   @Get() findAll(@Query() query: any) { return this.expensesService.findAll(query); }
   @Get('categories') getCategories() { return this.expensesService.getCategories(); }
   @Post() @Roles(UserRole.ADMINISTRATOR, UserRole.MANAGER, UserRole.ACCOUNTANT) @UseInterceptors(FileInterceptor('receipt', { limits: { fileSize: 10 * 1024 * 1024 } })) create(@Body() dto: any, @UploadedFile() receipt: Express.Multer.File, @Request() req: any) { return this.expensesService.create(dto, req.user.id, receipt); }
+  @Patch(':id') @Roles(UserRole.ADMINISTRATOR, UserRole.MANAGER, UserRole.ACCOUNTANT) @UseInterceptors(FileInterceptor('receipt', { limits: { fileSize: 10 * 1024 * 1024 } })) update(@Param('id') id: string, @Body() dto: any, @UploadedFile() receipt: Express.Multer.File, @Request() req: any) { return this.expensesService.update(id, dto, req.user.id, receipt); }
   @Get(':id/receipt') async getReceipt(@Param('id') id: string, @Res() response: Response) {
     const receipt = await this.expensesService.getReceipt(id);
     response.set({ 'Content-Type': receipt.mimeType, 'Content-Disposition': `inline; filename="${receipt.filename.replace(/["\\\r\n]/g, '_')}"`, 'Content-Length': receipt.data.length, 'Cache-Control': 'private, no-store', 'X-Content-Type-Options': 'nosniff' });

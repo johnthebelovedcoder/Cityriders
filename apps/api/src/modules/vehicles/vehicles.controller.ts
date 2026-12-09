@@ -7,7 +7,7 @@ import { UserRole } from '@cityrider/types';
 
 @Controller('vehicles')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles(UserRole.ADMINISTRATOR, UserRole.MANAGER, UserRole.DISPATCHER, UserRole.CEO_EXECUTIVE)
+@Roles(UserRole.ADMINISTRATOR, UserRole.MANAGER, UserRole.DISPATCHER, UserRole.ACCOUNTANT, UserRole.CEO_EXECUTIVE)
 export class VehiclesController {
   constructor(private readonly service: VehiclesService) {}
 

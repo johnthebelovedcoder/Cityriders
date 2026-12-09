@@ -17,6 +17,7 @@ const STATUS_COLORS: Record<string, string> = {
   IN_TRANSIT: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
   OUT_FOR_DELIVERY: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
   DELIVERY_ATTEMPTED: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400',
+  RESCHEDULED: 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400',
   RETURNED: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
   CANCELLED: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400',
 };
@@ -39,6 +40,8 @@ export default function CustomerServicePage() {
   const qc = useQueryClient();
   const [tab, setTab] = useState<Tab>('search');
   const [q, setQ] = useState('');
+  const [dateFrom, setDateFrom] = useState('');
+  const [dateTo, setDateTo] = useState('');
   const [summaryDate, setSummaryDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [submittedQ, setSubmittedQ] = useState('');
   const [selectedPkg, setSelectedPkg] = useState<any>(null);
@@ -49,9 +52,13 @@ export default function CustomerServicePage() {
   const [resolutionText, setResolutionText] = useState('');
 
   const { data: searchResults, isFetching } = useQuery({
-    queryKey: ['cs-search', submittedQ],
-    queryFn: () => api.get(`/customer-service/packages/search?q=${encodeURIComponent(submittedQ)}`).then((r) => r.data),
-    enabled: submittedQ.length >= 2,
+    queryKey: ['cs-search', submittedQ, dateFrom, dateTo],
+    queryFn: () => api.get('/customer-service/packages/search', { params: {
+      ...(submittedQ.trim() ? { q: submittedQ.trim() } : {}),
+      ...(dateFrom ? { dateFrom } : {}),
+      ...(dateTo ? { dateTo } : {}),
+    } }).then((r) => r.data),
+    enabled: submittedQ.trim().length >= 2 || !!dateFrom || !!dateTo,
   });
 
   const { data: pkgDetail } = useQuery({
@@ -147,20 +154,26 @@ export default function CustomerServicePage() {
         <div className="flex flex-1 overflow-hidden">
           {/* Left panel: search + results */}
           <div className="flex w-80 flex-col border-r">
-            <form onSubmit={handleSearch} className="flex gap-2 p-3 border-b">
-              <input
-                value={q}
-                onChange={(e) => setQ(e.target.value)}
-                placeholder="Tracking #, customer, phone…"
-                className="flex-1 h-10 rounded-lg border border-input bg-background px-3 text-sm"
-              />
-              <button type="submit" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
-                Search
-              </button>
+            <form onSubmit={handleSearch} className="space-y-2 border-b p-3">
+              <div className="flex gap-2">
+                <input
+                  value={q}
+                  onChange={(e) => setQ(e.target.value)}
+                  placeholder="Tracking #, customer, recipient, phone, order ref"
+                  className="h-10 min-w-0 flex-1 rounded-lg border border-input bg-background px-3 text-sm"
+                />
+                <button type="submit" className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">
+                  Search
+                </button>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <DateTimePicker mode="date" value={dateFrom} onChange={setDateFrom} aria-label="Search packages from date" />
+                <DateTimePicker mode="date" value={dateTo} onChange={setDateTo} aria-label="Search packages to date" />
+              </div>
             </form>
             <div className="flex-1 overflow-y-auto">
               {isFetching && <p className="p-4 text-center text-sm text-muted-foreground">Searching…</p>}
-              {!isFetching && submittedQ.length >= 2 && results.length === 0 && (
+              {!isFetching && (submittedQ.trim().length >= 2 || dateFrom || dateTo) && results.length === 0 && (
                 <p className="p-4 text-center text-sm text-muted-foreground">No packages found</p>
               )}
               {results.map((pkg: any) => (
@@ -328,7 +341,7 @@ export default function CustomerServicePage() {
                       {detail.interactions?.map((intr: any) => (
                         <div key={intr.id} className="rounded-md border p-3 space-y-1">
                           <div className="flex items-center justify-between">
-                            <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium">{intr.channel}</span>
+                            <span className="rounded-full bg-muted px-2 py-0.5 text-xs font-medium">{intr.enquiryType?.replace(/_/g, ' ') ?? 'Interaction'} · {intr.channel?.replace(/_/g, ' ')}</span>
                             <span className="text-xs text-muted-foreground">
                               {new Date(intr.createdAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
                             </span>
@@ -372,7 +385,7 @@ export default function CustomerServicePage() {
           <div>
             <h2 className="text-sm font-semibold">Follow-up Queue</h2>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Packages with a failed delivery attempt that need a follow-up call or action.
+              Unsuccessful deliveries and scheduled reattempts that need follow-up.
             </p>
           </div>
           {!followupPackages && <p className="text-sm text-muted-foreground">Loading…</p>}
@@ -394,7 +407,7 @@ export default function CustomerServicePage() {
                         </span>
                       ) : (
                         <span className="rounded-full bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400 px-2 py-0.5 text-[10px] font-medium uppercase">
-                          Attempted
+                          {pkg.status === 'RESCHEDULED' ? 'Reattempt planned' : 'Attempted'}
                         </span>
                       )}
                     </div>

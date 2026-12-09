@@ -34,8 +34,8 @@ export class PortalService {
       stats: {
         total,
         delivered: count('DELIVERED'),
-        inProgress: byStatus.filter((b) => !['DELIVERED', 'RETURNED', 'CANCELLED'].includes(b.status)).reduce((s, b) => s + b._count._all, 0),
-        failed: count('DELIVERY_ATTEMPTED') + count('RETURNED'),
+        inProgress: byStatus.filter((b) => !['DELIVERED', 'DELIVERY_ATTEMPTED', 'FAILED', 'RETURNED', 'CANCELLED'].includes(b.status)).reduce((s, b) => s + b._count._all, 0),
+        failed: count('DELIVERY_ATTEMPTED') + count('FAILED') + count('RETURNED'),
       },
       recent,
     };
@@ -202,7 +202,11 @@ export class PortalService {
         where,
         include: {
           recipient: { select: { name: true, deliveryAddress: true } },
-          statusHistory: { orderBy: { createdAt: 'desc' }, take: 3, select: { status: true, note: true, createdAt: true } },
+          statusHistory: {
+            where: { isCustomerVisible: true },
+            orderBy: { createdAt: 'desc' }, take: 3,
+            select: { status: true, note: true, failedReason: true, failureReasonCode: { select: { label: true } }, createdAt: true },
+          },
         },
         skip: (page - 1) * limit,
         take: limit,

@@ -23,6 +23,7 @@ const REPORT_TYPES = [
   { id: 'invoice-aging', label: 'Receivables Aging' },
   { id: 'customer-service-activity', label: 'Customer Service Activity' },
   { id: 'maintenance-history', label: 'Maintenance History' },
+  { id: 'expense-summary', label: 'Expense Summary' },
 ];
 
 const PIE_COLORS = ['#22c55e', '#f59e0b', '#3b82f6', '#ef4444', '#8b5cf6'];
@@ -182,14 +183,16 @@ function RiderPerformanceReport({ data }: { data: any[] }) {
           </ResponsiveContainer>
         </div>
         <div className="rounded-lg border bg-card p-4">
-          <p className="mb-3 text-sm font-medium">On-Time Rate (%)</p>
+          <p className="mb-3 text-sm font-medium">Assigned and Delivered</p>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={data} layout="vertical">
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-              <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 11 }} tickFormatter={(v) => `${v}%`} />
+              <XAxis type="number" tick={{ fontSize: 11 }} />
               <YAxis type="category" dataKey="riderName" tick={{ fontSize: 11 }} width={120} />
-              <Tooltip formatter={(v: any) => `${v}%`} />
-              <Bar dataKey="onTimeRate" name="On-Time %" fill="#FFB217" />
+              <Tooltip />
+              <Legend iconSize={8} iconType="circle" wrapperStyle={{ fontSize: 11 }} />
+              <Bar dataKey="assigned" name="Assigned" fill="#D8CFC4" />
+              <Bar dataKey="delivered" name="Delivered" fill="#FFB217" />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -198,7 +201,7 @@ function RiderPerformanceReport({ data }: { data: any[] }) {
         <table className="w-full text-sm">
           <thead>
             <tr className="border-b bg-muted/40 text-left">
-              {['Rider', 'Zone', 'Deliveries', 'Success Rate', 'On-Time %', 'Avg Hours', 'Earnings'].map((h) => (
+              {['Rider', 'Zone', 'Assigned', 'Delivered', 'Unsuccessful', 'Pending', 'Success Rate', 'Earnings'].map((h) => (
                 <th key={h} className="px-4 py-3 font-medium">{h}</th>
               ))}
             </tr>
@@ -208,14 +211,13 @@ function RiderPerformanceReport({ data }: { data: any[] }) {
               <tr key={r.riderName} className="border-b last:border-0 hover:bg-muted/30">
                 <td className="px-4 py-3 font-medium">{r.riderName}</td>
                 <td className="px-4 py-3 text-muted-foreground">{r.zone ?? '—'}</td>
-                <td className="px-4 py-3">{r.deliveries}</td>
+                <td className="px-4 py-3">{r.assigned}</td>
+                <td className="px-4 py-3">{r.delivered}</td>
+                <td className="px-4 py-3">{r.unsuccessful}</td>
+                <td className="px-4 py-3">{r.pending}</td>
                 <td className="px-4 py-3">
                   <span className={`font-medium ${r.successRate >= 90 ? 'text-green-600' : r.successRate >= 80 ? 'text-amber-600' : 'text-red-600'}`}>{r.successRate}%</span>
                 </td>
-                <td className="px-4 py-3">
-                  <span className={`font-medium ${r.onTimeRate >= 90 ? 'text-green-600' : r.onTimeRate >= 75 ? 'text-amber-600' : 'text-red-600'}`}>{r.onTimeRate ?? '—'}%</span>
-                </td>
-                <td className="px-4 py-3 text-muted-foreground">{r.avgDeliveryHours != null ? `${r.avgDeliveryHours}h` : '—'}</td>
                 <td className="px-4 py-3 font-mono">{fmt(r.earnings)}</td>
               </tr>
             ))}
@@ -580,7 +582,7 @@ function exportToCsv(reportId: string, data: any, reportLabel: string, from?: st
   } else if (reportId === 'revenue' && data.byDay) {
     rows = [['Date', 'Amount'], ...data.byDay.map((r: any) => [r.date, r.amount])];
   } else if (reportId === 'rider-performance') {
-    rows = [['Rider', 'Deliveries', 'Success Rate', 'Earnings'], ...(data as any[]).map((r) => [r.riderName, r.deliveries, `${r.successRate}%`, r.earnings])];
+    rows = [['Rider', 'Zone', 'Assigned', 'Delivered', 'Unsuccessful', 'Pending', 'Success Rate', 'Earnings'], ...(data as any[]).map((r) => [r.riderName, r.zone, r.assigned, r.delivered, r.unsuccessful, r.pending, `${r.successRate}%`, r.earnings])];
   } else if (reportId === 'profit-loss' && data.byMonth) {
     rows = [['Month', 'Revenue', 'Expenses'], ...data.byMonth.map((r: any) => [r.month, r.revenue, r.expenses])];
   } else if (reportId === 'customer-activity') {
@@ -596,7 +598,7 @@ function exportToCsv(reportId: string, data: any, reportLabel: string, from?: st
       ['Deliveries', data.thisYear.deliveries, data.lastYear.deliveries],
       ['Success rate', `${data.thisYear.successRate}%`, `${data.lastYear.successRate}%`]];
   } else if (reportId === 'route-performance') {
-    rows = [['Route ID', 'Route', 'Packages', 'Delivered', 'Unsuccessful', 'Pending', 'Completion rate'], ...(data as any[]).map((r) => [r.routeId, r.route, r.packages, r.delivered, r.unsuccessful, r.pending, `${r.completionRate}%`])];
+    rows = [['Route ID', 'Route', 'Riders', 'Rider count', 'Packages', 'Delivered', 'Unsuccessful', 'Pending', 'Completion rate'], ...(data as any[]).map((r) => [r.routeId, r.route, r.riders, r.riderCount, r.packages, r.delivered, r.unsuccessful, r.pending, `${r.completionRate}%`])];
   } else if (reportId === 'delivery-exceptions' || reportId === 'invoice-aging' || reportId === 'maintenance-history') {
     const records = (data as any[]).map((r) => ({
       ...(r.trackingNumber ? { trackingNumber: r.trackingNumber, customer: r.sender?.name, recipient: r.recipient?.name, status: r.status, reason: r.statusHistory?.[0]?.failureReasonCode?.label ?? r.statusHistory?.[0]?.failedReason, updatedAt: r.statusHistory?.[0]?.createdAt, reattemptAt: r.reattemptAt } : {}),
@@ -605,6 +607,8 @@ function exportToCsv(reportId: string, data: any, reportLabel: string, from?: st
     }));
     const columns = [...new Set(records.flatMap((r) => Object.keys(r)))];
     rows = [columns, ...records.map((record) => columns.map((column) => (record as any)[column] ?? ''))];
+  } else if (reportId === 'expense-summary') {
+    rows = [['Expense ID', 'Date', 'Category', 'Amount', 'Description', 'Payee', 'Rider', 'Vehicle', 'Approval status'], ...(data as any[]).map((r) => [r.id, r.date, r.category, r.amount, r.description, r.payee, r.rider, r.vehicle, r.status])];
   } else if (reportId === 'customer-service-activity') {
     const interactions = Array.isArray(data?.interactions) ? data.interactions : [];
     const escalations = Array.isArray(data?.escalations) ? data.escalations : [];
@@ -685,10 +689,11 @@ export default function ReportsPage() {
         {!isLoading && data && activeReport === 'profit-loss'       && <ProfitLossReport data={data} />}
         {!isLoading && data && activeReport === 'customer-activity' && <CustomerActivityReport data={data} />}
         {!isLoading && data && activeReport === 'year-on-year'       && <YearOnYearReport data={data} />}
-        {!isLoading && data && activeReport === 'route-performance' && <GenericReportTable data={data} />}
+        {!isLoading && data && activeReport === 'route-performance' && <GenericReportTable data={Array.isArray(data) ? data.map(({ createdAt: _createdAt, ...row }: any) => row) : data} />}
         {!isLoading && data && activeReport === 'delivery-exceptions' && <GenericReportTable data={data} />}
         {!isLoading && data && activeReport === 'invoice-aging' && <GenericReportTable data={data} />}
         {!isLoading && data && activeReport === 'maintenance-history' && <GenericReportTable data={data} />}
+        {!isLoading && data && activeReport === 'expense-summary' && <GenericReportTable data={data} />}
         {!isLoading && data && activeReport === 'customer-service-activity' && <GenericReportTable data={[
           ...(Array.isArray(data.interactions) ? data.interactions : []).map((r: any) => ({ type: 'Interaction', ...r })),
           ...(Array.isArray(data.escalations) ? data.escalations : []).map((r: any) => ({ type: 'Escalation', ...r })),

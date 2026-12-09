@@ -570,6 +570,7 @@ exports.Prisma.CustomerInteractionScalarFieldEnum = {
   customerId: 'customerId',
   staffId: 'staffId',
   channel: 'channel',
+  enquiryType: 'enquiryType',
   summary: 'summary',
   actionTaken: 'actionTaken',
   outcome: 'outcome',

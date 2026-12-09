@@ -43345,6 +43345,7 @@ export namespace Prisma {
     customerId: string | null
     staffId: string | null
     channel: $Enums.InteractionChannel | null
+    enquiryType: string | null
     summary: string | null
     actionTaken: string | null
     outcome: string | null
@@ -43357,6 +43358,7 @@ export namespace Prisma {
     customerId: string | null
     staffId: string | null
     channel: $Enums.InteractionChannel | null
+    enquiryType: string | null
     summary: string | null
     actionTaken: string | null
     outcome: string | null
@@ -43369,6 +43371,7 @@ export namespace Prisma {
     customerId: number
     staffId: number
     channel: number
+    enquiryType: number
     summary: number
     actionTaken: number
     outcome: number
@@ -43383,6 +43386,7 @@ export namespace Prisma {
     customerId?: true
     staffId?: true
     channel?: true
+    enquiryType?: true
     summary?: true
     actionTaken?: true
     outcome?: true
@@ -43395,6 +43399,7 @@ export namespace Prisma {
     customerId?: true
     staffId?: true
     channel?: true
+    enquiryType?: true
     summary?: true
     actionTaken?: true
     outcome?: true
@@ -43407,6 +43412,7 @@ export namespace Prisma {
     customerId?: true
     staffId?: true
     channel?: true
+    enquiryType?: true
     summary?: true
     actionTaken?: true
     outcome?: true
@@ -43492,6 +43498,7 @@ export namespace Prisma {
     customerId: string
     staffId: string
     channel: $Enums.InteractionChannel
+    enquiryType: string | null
     summary: string
     actionTaken: string | null
     outcome: string | null
@@ -43521,6 +43528,7 @@ export namespace Prisma {
     customerId?: boolean
     staffId?: boolean
     channel?: boolean
+    enquiryType?: boolean
     summary?: boolean
     actionTaken?: boolean
     outcome?: boolean
@@ -43536,6 +43544,7 @@ export namespace Prisma {
     customerId?: boolean
     staffId?: boolean
     channel?: boolean
+    enquiryType?: boolean
     summary?: boolean
     actionTaken?: boolean
     outcome?: boolean
@@ -43551,6 +43560,7 @@ export namespace Prisma {
     customerId?: boolean
     staffId?: boolean
     channel?: boolean
+    enquiryType?: boolean
     summary?: boolean
     actionTaken?: boolean
     outcome?: boolean
@@ -43566,13 +43576,14 @@ export namespace Prisma {
     customerId?: boolean
     staffId?: boolean
     channel?: boolean
+    enquiryType?: boolean
     summary?: boolean
     actionTaken?: boolean
     outcome?: boolean
     createdAt?: boolean
   }
 
-  export type CustomerInteractionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "packageId" | "customerId" | "staffId" | "channel" | "summary" | "actionTaken" | "outcome" | "createdAt", ExtArgs["result"]["customerInteraction"]>
+  export type CustomerInteractionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "packageId" | "customerId" | "staffId" | "channel" | "enquiryType" | "summary" | "actionTaken" | "outcome" | "createdAt", ExtArgs["result"]["customerInteraction"]>
   export type CustomerInteractionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     package?: boolean | CustomerInteraction$packageArgs<ExtArgs>
     customer?: boolean | CustomerDefaultArgs<ExtArgs>
@@ -43602,6 +43613,7 @@ export namespace Prisma {
       customerId: string
       staffId: string
       channel: $Enums.InteractionChannel
+      enquiryType: string | null
       summary: string
       actionTaken: string | null
       outcome: string | null
@@ -44037,6 +44049,7 @@ export namespace Prisma {
     readonly customerId: FieldRef<"CustomerInteraction", 'String'>
     readonly staffId: FieldRef<"CustomerInteraction", 'String'>
     readonly channel: FieldRef<"CustomerInteraction", 'InteractionChannel'>
+    readonly enquiryType: FieldRef<"CustomerInteraction", 'String'>
     readonly summary: FieldRef<"CustomerInteraction", 'String'>
     readonly actionTaken: FieldRef<"CustomerInteraction", 'String'>
     readonly outcome: FieldRef<"CustomerInteraction", 'String'>
@@ -55813,6 +55826,7 @@ export namespace Prisma {
     customerId: 'customerId',
     staffId: 'staffId',
     channel: 'channel',
+    enquiryType: 'enquiryType',
     summary: 'summary',
     actionTaken: 'actionTaken',
     outcome: 'outcome',
@@ -59465,6 +59479,7 @@ export namespace Prisma {
     customerId?: StringFilter<"CustomerInteraction"> | string
     staffId?: StringFilter<"CustomerInteraction"> | string
     channel?: EnumInteractionChannelFilter<"CustomerInteraction"> | $Enums.InteractionChannel
+    enquiryType?: StringNullableFilter<"CustomerInteraction"> | string | null
     summary?: StringFilter<"CustomerInteraction"> | string
     actionTaken?: StringNullableFilter<"CustomerInteraction"> | string | null
     outcome?: StringNullableFilter<"CustomerInteraction"> | string | null
@@ -59480,6 +59495,7 @@ export namespace Prisma {
     customerId?: SortOrder
     staffId?: SortOrder
     channel?: SortOrder
+    enquiryType?: SortOrderInput | SortOrder
     summary?: SortOrder
     actionTaken?: SortOrderInput | SortOrder
     outcome?: SortOrderInput | SortOrder
@@ -59498,6 +59514,7 @@ export namespace Prisma {
     customerId?: StringFilter<"CustomerInteraction"> | string
     staffId?: StringFilter<"CustomerInteraction"> | string
     channel?: EnumInteractionChannelFilter<"CustomerInteraction"> | $Enums.InteractionChannel
+    enquiryType?: StringNullableFilter<"CustomerInteraction"> | string | null
     summary?: StringFilter<"CustomerInteraction"> | string
     actionTaken?: StringNullableFilter<"CustomerInteraction"> | string | null
     outcome?: StringNullableFilter<"CustomerInteraction"> | string | null
@@ -59513,6 +59530,7 @@ export namespace Prisma {
     customerId?: SortOrder
     staffId?: SortOrder
     channel?: SortOrder
+    enquiryType?: SortOrderInput | SortOrder
     summary?: SortOrder
     actionTaken?: SortOrderInput | SortOrder
     outcome?: SortOrderInput | SortOrder
@@ -59531,6 +59549,7 @@ export namespace Prisma {
     customerId?: StringWithAggregatesFilter<"CustomerInteraction"> | string
     staffId?: StringWithAggregatesFilter<"CustomerInteraction"> | string
     channel?: EnumInteractionChannelWithAggregatesFilter<"CustomerInteraction"> | $Enums.InteractionChannel
+    enquiryType?: StringNullableWithAggregatesFilter<"CustomerInteraction"> | string | null
     summary?: StringWithAggregatesFilter<"CustomerInteraction"> | string
     actionTaken?: StringNullableWithAggregatesFilter<"CustomerInteraction"> | string | null
     outcome?: StringNullableWithAggregatesFilter<"CustomerInteraction"> | string | null
@@ -63728,6 +63747,7 @@ export namespace Prisma {
   export type CustomerInteractionCreateInput = {
     id?: string
     channel: $Enums.InteractionChannel
+    enquiryType?: string | null
     summary: string
     actionTaken?: string | null
     outcome?: string | null
@@ -63743,6 +63763,7 @@ export namespace Prisma {
     customerId: string
     staffId: string
     channel: $Enums.InteractionChannel
+    enquiryType?: string | null
     summary: string
     actionTaken?: string | null
     outcome?: string | null
@@ -63752,6 +63773,7 @@ export namespace Prisma {
   export type CustomerInteractionUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     channel?: EnumInteractionChannelFieldUpdateOperationsInput | $Enums.InteractionChannel
+    enquiryType?: NullableStringFieldUpdateOperationsInput | string | null
     summary?: StringFieldUpdateOperationsInput | string
     actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
@@ -63767,6 +63789,7 @@ export namespace Prisma {
     customerId?: StringFieldUpdateOperationsInput | string
     staffId?: StringFieldUpdateOperationsInput | string
     channel?: EnumInteractionChannelFieldUpdateOperationsInput | $Enums.InteractionChannel
+    enquiryType?: NullableStringFieldUpdateOperationsInput | string | null
     summary?: StringFieldUpdateOperationsInput | string
     actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
@@ -63779,6 +63802,7 @@ export namespace Prisma {
     customerId: string
     staffId: string
     channel: $Enums.InteractionChannel
+    enquiryType?: string | null
     summary: string
     actionTaken?: string | null
     outcome?: string | null
@@ -63788,6 +63812,7 @@ export namespace Prisma {
   export type CustomerInteractionUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     channel?: EnumInteractionChannelFieldUpdateOperationsInput | $Enums.InteractionChannel
+    enquiryType?: NullableStringFieldUpdateOperationsInput | string | null
     summary?: StringFieldUpdateOperationsInput | string
     actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
@@ -63800,6 +63825,7 @@ export namespace Prisma {
     customerId?: StringFieldUpdateOperationsInput | string
     staffId?: StringFieldUpdateOperationsInput | string
     channel?: EnumInteractionChannelFieldUpdateOperationsInput | $Enums.InteractionChannel
+    enquiryType?: NullableStringFieldUpdateOperationsInput | string | null
     summary?: StringFieldUpdateOperationsInput | string
     actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
@@ -67468,6 +67494,7 @@ export namespace Prisma {
     customerId?: SortOrder
     staffId?: SortOrder
     channel?: SortOrder
+    enquiryType?: SortOrder
     summary?: SortOrder
     actionTaken?: SortOrder
     outcome?: SortOrder
@@ -67480,6 +67507,7 @@ export namespace Prisma {
     customerId?: SortOrder
     staffId?: SortOrder
     channel?: SortOrder
+    enquiryType?: SortOrder
     summary?: SortOrder
     actionTaken?: SortOrder
     outcome?: SortOrder
@@ -67492,6 +67520,7 @@ export namespace Prisma {
     customerId?: SortOrder
     staffId?: SortOrder
     channel?: SortOrder
+    enquiryType?: SortOrder
     summary?: SortOrder
     actionTaken?: SortOrder
     outcome?: SortOrder
@@ -73894,6 +73923,7 @@ export namespace Prisma {
   export type CustomerInteractionCreateWithoutStaffInput = {
     id?: string
     channel: $Enums.InteractionChannel
+    enquiryType?: string | null
     summary: string
     actionTaken?: string | null
     outcome?: string | null
@@ -73907,6 +73937,7 @@ export namespace Prisma {
     packageId?: string | null
     customerId: string
     channel: $Enums.InteractionChannel
+    enquiryType?: string | null
     summary: string
     actionTaken?: string | null
     outcome?: string | null
@@ -74974,6 +75005,7 @@ export namespace Prisma {
     customerId?: StringFilter<"CustomerInteraction"> | string
     staffId?: StringFilter<"CustomerInteraction"> | string
     channel?: EnumInteractionChannelFilter<"CustomerInteraction"> | $Enums.InteractionChannel
+    enquiryType?: StringNullableFilter<"CustomerInteraction"> | string | null
     summary?: StringFilter<"CustomerInteraction"> | string
     actionTaken?: StringNullableFilter<"CustomerInteraction"> | string | null
     outcome?: StringNullableFilter<"CustomerInteraction"> | string | null
@@ -76899,6 +76931,7 @@ export namespace Prisma {
   export type CustomerInteractionCreateWithoutCustomerInput = {
     id?: string
     channel: $Enums.InteractionChannel
+    enquiryType?: string | null
     summary: string
     actionTaken?: string | null
     outcome?: string | null
@@ -76912,6 +76945,7 @@ export namespace Prisma {
     packageId?: string | null
     staffId: string
     channel: $Enums.InteractionChannel
+    enquiryType?: string | null
     summary: string
     actionTaken?: string | null
     outcome?: string | null
@@ -78109,6 +78143,7 @@ export namespace Prisma {
   export type CustomerInteractionCreateWithoutPackageInput = {
     id?: string
     channel: $Enums.InteractionChannel
+    enquiryType?: string | null
     summary: string
     actionTaken?: string | null
     outcome?: string | null
@@ -78122,6 +78157,7 @@ export namespace Prisma {
     customerId: string
     staffId: string
     channel: $Enums.InteractionChannel
+    enquiryType?: string | null
     summary: string
     actionTaken?: string | null
     outcome?: string | null
@@ -90176,6 +90212,7 @@ export namespace Prisma {
     packageId?: string | null
     customerId: string
     channel: $Enums.InteractionChannel
+    enquiryType?: string | null
     summary: string
     actionTaken?: string | null
     outcome?: string | null
@@ -90999,6 +91036,7 @@ export namespace Prisma {
   export type CustomerInteractionUpdateWithoutStaffInput = {
     id?: StringFieldUpdateOperationsInput | string
     channel?: EnumInteractionChannelFieldUpdateOperationsInput | $Enums.InteractionChannel
+    enquiryType?: NullableStringFieldUpdateOperationsInput | string | null
     summary?: StringFieldUpdateOperationsInput | string
     actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
@@ -91012,6 +91050,7 @@ export namespace Prisma {
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: StringFieldUpdateOperationsInput | string
     channel?: EnumInteractionChannelFieldUpdateOperationsInput | $Enums.InteractionChannel
+    enquiryType?: NullableStringFieldUpdateOperationsInput | string | null
     summary?: StringFieldUpdateOperationsInput | string
     actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
@@ -91023,6 +91062,7 @@ export namespace Prisma {
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: StringFieldUpdateOperationsInput | string
     channel?: EnumInteractionChannelFieldUpdateOperationsInput | $Enums.InteractionChannel
+    enquiryType?: NullableStringFieldUpdateOperationsInput | string | null
     summary?: StringFieldUpdateOperationsInput | string
     actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
@@ -92141,6 +92181,7 @@ export namespace Prisma {
     packageId?: string | null
     staffId: string
     channel: $Enums.InteractionChannel
+    enquiryType?: string | null
     summary: string
     actionTaken?: string | null
     outcome?: string | null
@@ -92504,6 +92545,7 @@ export namespace Prisma {
   export type CustomerInteractionUpdateWithoutCustomerInput = {
     id?: StringFieldUpdateOperationsInput | string
     channel?: EnumInteractionChannelFieldUpdateOperationsInput | $Enums.InteractionChannel
+    enquiryType?: NullableStringFieldUpdateOperationsInput | string | null
     summary?: StringFieldUpdateOperationsInput | string
     actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
@@ -92517,6 +92559,7 @@ export namespace Prisma {
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     staffId?: StringFieldUpdateOperationsInput | string
     channel?: EnumInteractionChannelFieldUpdateOperationsInput | $Enums.InteractionChannel
+    enquiryType?: NullableStringFieldUpdateOperationsInput | string | null
     summary?: StringFieldUpdateOperationsInput | string
     actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
@@ -92528,6 +92571,7 @@ export namespace Prisma {
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     staffId?: StringFieldUpdateOperationsInput | string
     channel?: EnumInteractionChannelFieldUpdateOperationsInput | $Enums.InteractionChannel
+    enquiryType?: NullableStringFieldUpdateOperationsInput | string | null
     summary?: StringFieldUpdateOperationsInput | string
     actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93123,6 +93167,7 @@ export namespace Prisma {
     customerId: string
     staffId: string
     channel: $Enums.InteractionChannel
+    enquiryType?: string | null
     summary: string
     actionTaken?: string | null
     outcome?: string | null
@@ -93420,6 +93465,7 @@ export namespace Prisma {
   export type CustomerInteractionUpdateWithoutPackageInput = {
     id?: StringFieldUpdateOperationsInput | string
     channel?: EnumInteractionChannelFieldUpdateOperationsInput | $Enums.InteractionChannel
+    enquiryType?: NullableStringFieldUpdateOperationsInput | string | null
     summary?: StringFieldUpdateOperationsInput | string
     actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93433,6 +93479,7 @@ export namespace Prisma {
     customerId?: StringFieldUpdateOperationsInput | string
     staffId?: StringFieldUpdateOperationsInput | string
     channel?: EnumInteractionChannelFieldUpdateOperationsInput | $Enums.InteractionChannel
+    enquiryType?: NullableStringFieldUpdateOperationsInput | string | null
     summary?: StringFieldUpdateOperationsInput | string
     actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
     outcome?: NullableStringFieldUpdateOperationsInput | string | null
@@ -93444,6 +93491,7 @@ export namespace Prisma {
     customerId?: StringFieldUpdateOperationsInput | string
     staffId?: StringFieldUpdateOperationsInput | string
     channel?: EnumInteractionChannelFieldUpdateOperationsInput | $Enums.InteractionChannel
+    enquiryType?: NullableStringFieldUpdateOperationsInput | string | null
     summary?: StringFieldUpdateOperationsInput | string
     actionTaken?: NullableStringFieldUpdateOperationsInput | string | null
     outcome?: NullableStringFieldUpdateOperationsInput | string | null

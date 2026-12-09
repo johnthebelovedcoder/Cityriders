@@ -77,30 +77,36 @@ export class ReportsService {
 
   async getRiderPerformance(from?: string, to?: string) {
     const dateRange = this.range(from, to);
-    const where = dateRange ? { assignedAt: dateRange } : {};
+    const where = { ...(dateRange ? { assignedAt: dateRange } : {}), isActive: true };
 
     const assignments = await this.prisma.assignment.findMany({
       where,
       include: {
-        rider: { include: { user: { select: { firstName: true, lastName: true } } } },
+        rider: { include: { user: { select: { firstName: true, lastName: true } }, zone: { select: { name: true } } } },
         package: { select: { status: true, deliveryFee: true } },
       },
     });
 
-    const riderMap: Record<string, { name: string; total: number; delivered: number; earnings: number }> = {};
+    const riderMap: Record<string, { name: string; zone: string | null; total: number; delivered: number; unsuccessful: number; pending: number; earnings: number }> = {};
     for (const a of assignments) {
       const name = `${a.rider.user.firstName} ${a.rider.user.lastName}`;
-      if (!riderMap[a.riderId]) riderMap[a.riderId] = { name, total: 0, delivered: 0, earnings: 0 };
+      if (!riderMap[a.riderId]) riderMap[a.riderId] = { name, zone: a.rider.zone?.name ?? null, total: 0, delivered: 0, unsuccessful: 0, pending: 0, earnings: 0 };
       riderMap[a.riderId]!.total++;
       if (a.package?.status === 'DELIVERED') {
         riderMap[a.riderId]!.delivered++;
         riderMap[a.riderId]!.earnings += Number(a.package.deliveryFee ?? 0);
-      }
+      } else if (['DELIVERY_ATTEMPTED', 'FAILED', 'RETURNED', 'CANCELLED'].includes(a.package?.status ?? '')) riderMap[a.riderId]!.unsuccessful++;
+      else riderMap[a.riderId]!.pending++;
     }
 
     return Object.values(riderMap).map((r) => ({
       riderName: r.name,
-      deliveries: r.total,
+      zone: r.zone,
+      assigned: r.total,
+      deliveries: r.delivered,
+      delivered: r.delivered,
+      unsuccessful: r.unsuccessful,
+      pending: r.pending,
       successRate: r.total > 0 ? Math.round((r.delivered / r.total) * 100) : 0,
       earnings: r.earnings,
     }));
@@ -339,22 +345,26 @@ export class ReportsService {
     const dateRange = this.range(from, to);
     const packages = await this.prisma.package.findMany({
       where: dateRange ? { createdAt: dateRange } : undefined,
-      select: { toZoneId: true, destCity: true, status: true },
+      select: {
+        toZoneId: true, destCity: true, status: true,
+        assignments: { where: { isActive: true }, select: { rider: { select: { user: { select: { firstName: true, lastName: true } } } } } },
+      },
     });
     const zones = await this.prisma.zone.findMany({ select: { id: true, name: true } });
     const names = new Map(zones.map((z) => [z.id, z.name]));
-    const grouped = new Map<string, { route: string; packages: number; delivered: number; unsuccessful: number; pending: number }>();
+    const grouped = new Map<string, { route: string; packages: number; delivered: number; unsuccessful: number; pending: number; riders: Set<string> }>();
     for (const pkg of packages) {
       const key = pkg.toZoneId ?? `city:${pkg.destCity}`;
       const route = pkg.toZoneId ? names.get(pkg.toZoneId) ?? 'Unknown route' : pkg.destCity || 'Unassigned route';
-      const row = grouped.get(key) ?? { route, packages: 0, delivered: 0, unsuccessful: 0, pending: 0 };
+      const row = grouped.get(key) ?? { route, packages: 0, delivered: 0, unsuccessful: 0, pending: 0, riders: new Set<string>() };
       row.packages++;
+      for (const assignment of pkg.assignments) row.riders.add(`${assignment.rider.user.firstName} ${assignment.rider.user.lastName}`);
       if (pkg.status === 'DELIVERED') row.delivered++;
       else if (['FAILED', 'DELIVERY_ATTEMPTED', 'RETURNED', 'CANCELLED'].includes(pkg.status)) row.unsuccessful++;
       else row.pending++;
       grouped.set(key, row);
     }
-    return [...grouped.entries()].map(([routeId, r]) => ({ routeId, ...r, completionRate: r.packages ? Math.round(r.delivered / r.packages * 100) : 0 }));
+    return [...grouped.entries()].map(([routeId, r]) => ({ routeId, ...r, riders: [...r.riders].join(', '), riderCount: r.riders.size, completionRate: r.packages ? Math.round(r.delivered / r.packages * 100) : 0 }));
   }
 
   async getDeliveryExceptions(from?: string, to?: string) {
@@ -405,6 +415,29 @@ export class ReportsService {
       orderBy: { serviceDate: 'desc' },
       take: 1000,
     });
+  }
+
+  async getExpenseSummary(from?: string, to?: string) {
+    const dateRange = this.range(from, to);
+    const expenses = await this.prisma.expense.findMany({
+      where: dateRange ? { expenseDate: dateRange } : undefined,
+      include: {
+        rider: { include: { user: { select: { firstName: true, lastName: true } } } },
+        vehicle: { select: { plateNumber: true } },
+      },
+      orderBy: { expenseDate: 'desc' },
+    });
+    return expenses.map((expense) => ({
+      id: expense.id,
+      date: expense.expenseDate,
+      category: String(expense.category).replace(/_/g, ' '),
+      amount: Number(expense.amount),
+      description: expense.description,
+      payee: expense.payee,
+      rider: expense.rider ? `${expense.rider.user.firstName} ${expense.rider.user.lastName}` : null,
+      vehicle: expense.vehicle?.plateNumber ?? null,
+      status: expense.approvalStatus,
+    }));
   }
 
   // Legacy endpoints kept for backward compat

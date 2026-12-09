@@ -14,6 +14,7 @@ const fmt = (n: number | string) => `₦${Number(n).toLocaleString()}`;
 export function ExpensesTab() {
   const [showAdd, setShowAdd] = useState(false);
   const [expenseTarget, setExpenseTarget] = useState<any | null>(null);
+  const [editExpense, setEditExpense] = useState<any | null>(null);
   const [riderId, setRiderId] = useState('');
   const [category, setCategory] = useState('');
 
@@ -127,8 +128,8 @@ export function ExpensesTab() {
         )}
       </div>
 
-      {showAdd && <ExpenseCreateDrawer onClose={() => setShowAdd(false)} />}
-      {expenseTarget && <ExpenseDetailDrawer expense={expenseTarget} onClose={() => setExpenseTarget(null)} />}
+      {showAdd && <ExpenseCreateDrawer onClose={() => { setShowAdd(false); setEditExpense(null); }} expense={editExpense ?? undefined} />}
+      {expenseTarget && <ExpenseDetailDrawer expense={expenseTarget} onClose={() => setExpenseTarget(null)} onEdit={() => { setEditExpense(expenseTarget); setExpenseTarget(null); setShowAdd(true); }} />}
     </div>
   );
 }

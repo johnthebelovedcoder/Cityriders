@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
 
@@ -103,12 +103,10 @@ export class CustomerServiceService {
 
   async getFollowups(userId: string, role: string) {
     const coveredIds = await this.coveredCustomerIds(userId, role);
-    const now = new Date();
     return this.prisma.package.findMany({
       where: {
-        status: 'DELIVERY_ATTEMPTED',
+        status: { in: ['DELIVERY_ATTEMPTED', 'RESCHEDULED'] },
         ...(coveredIds ? { senderId: { in: coveredIds } } : {}),
-        OR: [{ reattemptAt: null }, { reattemptAt: { lte: now } }],
       },
       orderBy: { updatedAt: 'asc' },
       take: 100,
@@ -142,10 +140,14 @@ export class CustomerServiceService {
     customerId: string;
     staffId: string;
     channel: string;
+    enquiryType: string;
     summary: string;
     actionTaken?: string;
     outcome?: string;
   }, role: string) {
+    const enquiryType = dto.enquiryType?.trim();
+    const enquiryTypes = ['DELIVERY_STATUS', 'DELIVERY_ISSUE', 'RESCHEDULE', 'ADDRESS_CHANGE', 'PAYMENT_COD', 'DAMAGE_LOSS', 'PRICING', 'OTHER'];
+    if (!enquiryType || !enquiryTypes.includes(enquiryType)) throw new BadRequestException('Select a valid enquiry type');
     await this.assertCustomerCoverage(dto.customerId, dto.staffId, role);
     if (dto.packageId) {
       const pkg = await this.prisma.package.findUnique({ where: { id: dto.packageId }, select: { senderId: true } });
@@ -157,6 +159,7 @@ export class CustomerServiceService {
         customerId: dto.customerId,
         staffId: dto.staffId,
         channel: dto.channel as any,
+        enquiryType,
         summary: dto.summary,
         actionTaken: dto.actionTaken,
         outcome: dto.outcome,

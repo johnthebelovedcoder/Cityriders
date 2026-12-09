@@ -1,12 +1,16 @@
 import { Controller, Get, Post, Param, Body, UseGuards } from '@nestjs/common';
 import { ApiTags, ApiOperation } from '@nestjs/swagger';
+import { Throttle, ThrottlerGuard } from '@nestjs/throttler';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { TrackingService } from './tracking.service';
 import { Roles } from '../auth/decorators/roles.decorator';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { UserRole } from '@cityrider/types';
+import { RescheduleRequestDto, TrackingDisputeDto } from './dto/tracking-requests.dto';
 
 @ApiTags('Tracking')
+@UseGuards(ThrottlerGuard)
+@Throttle({ default: { limit: 120, ttl: 60_000 } })
 @Controller('track')
 export class TrackingController {
   constructor(private readonly trackingService: TrackingService) {}
@@ -26,14 +30,16 @@ export class TrackingController {
   }
 
   @Post(':trackingNumber/reschedule')
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @ApiOperation({ summary: 'Public reschedule request — no auth required' })
-  reschedule(@Param('trackingNumber') trackingNumber: string, @Body() body: { preferredDate: string; notes?: string }) {
+  reschedule(@Param('trackingNumber') trackingNumber: string, @Body() body: RescheduleRequestDto) {
     return this.trackingService.requestReschedule(trackingNumber, body);
   }
 
   @Post(':trackingNumber/dispute')
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @ApiOperation({ summary: 'Public dispute submission — no auth required' })
-  dispute(@Param('trackingNumber') trackingNumber: string, @Body() body: { reason: string; description: string; contact?: string }) {
+  dispute(@Param('trackingNumber') trackingNumber: string, @Body() body: TrackingDisputeDto) {
     return this.trackingService.submitDispute(trackingNumber, body);
   }
 }

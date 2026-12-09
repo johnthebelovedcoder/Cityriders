@@ -1,6 +1,14 @@
 import axios from 'axios';
 import { apiBaseUrl, isDemoModeEnabled, isMockDemoModeEnabled } from './deployment-mode';
 
+const reportDayLabel = (daysAgo: number) => new Date(Date.now() - daysAgo * 86_400_000).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+const reportMonthLabel = (monthsAgo: number) => {
+  const date = new Date();
+  date.setDate(1);
+  date.setMonth(date.getMonth() - monthsAgo);
+  return date.toLocaleDateString('en-GB', { month: 'short', year: '2-digit' });
+};
+
 
 // --- Demo-only mock data ------------------------------------------------------
 
@@ -225,12 +233,12 @@ const MOCK_DB: Record<string, any> = {
     profit: 135000,
     margin: 49.6,
     byMonth: [
-      { month: 'Jun 26', revenue: 198000, expenses: 104000 },
-      { month: 'Jul 26', revenue: 220000, expenses: 112000 },
-      { month: 'Aug 26', revenue: 234000, expenses: 119000 },
-      { month: 'Sep 26', revenue: 210000, expenses: 110000 },
-      { month: 'Oct 26', revenue: 245000, expenses: 125000 },
-      { month: 'Nov 26', revenue: 272000, expenses: 137000 },
+      { month: reportMonthLabel(5), revenue: 198000, expenses: 104000 },
+      { month: reportMonthLabel(4), revenue: 220000, expenses: 112000 },
+      { month: reportMonthLabel(3), revenue: 234000, expenses: 119000 },
+      { month: reportMonthLabel(2), revenue: 210000, expenses: 110000 },
+      { month: reportMonthLabel(1), revenue: 245000, expenses: 125000 },
+      { month: reportMonthLabel(0), revenue: 272000, expenses: 137000 },
     ],
     expenseBreakdown: [
       { category: 'Fuel', amount: 45000 },
@@ -562,13 +570,13 @@ const MOCK_DB: Record<string, any> = {
   // -- Phase 2: Reports ---------------------------------------------------------
   'get /reports/delivery-summary': {
     byDay: [
-      { date: '11/13', delivered: 8, failed: 1 },
-      { date: '11/14', delivered: 12, failed: 2 },
-      { date: '11/15', delivered: 10, failed: 1 },
-      { date: '11/16', delivered: 15, failed: 3 },
-      { date: '11/17', delivered: 7, failed: 0 },
-      { date: '11/18', delivered: 11, failed: 2 },
-      { date: '11/19', delivered: 5, failed: 1 },
+      { date: reportDayLabel(6), delivered: 8, failed: 1 },
+      { date: reportDayLabel(5), delivered: 12, failed: 2 },
+      { date: reportDayLabel(4), delivered: 10, failed: 1 },
+      { date: reportDayLabel(3), delivered: 15, failed: 3 },
+      { date: reportDayLabel(2), delivered: 7, failed: 0 },
+      { date: reportDayLabel(1), delivered: 11, failed: 2 },
+      { date: reportDayLabel(0), delivered: 5, failed: 1 },
     ],
     byStatus: [
       { name: 'Delivered', value: 68 },
@@ -581,13 +589,13 @@ const MOCK_DB: Record<string, any> = {
   },
   'get /reports/revenue': {
     byDay: [
-      { date: '11/13', amount: 32000 },
-      { date: '11/14', amount: 48000 },
-      { date: '11/15', amount: 40000 },
-      { date: '11/16', amount: 60000 },
-      { date: '11/17', amount: 28000 },
-      { date: '11/18', amount: 44000 },
-      { date: '11/19', amount: 20000 },
+      { date: reportDayLabel(6), amount: 32000 },
+      { date: reportDayLabel(5), amount: 48000 },
+      { date: reportDayLabel(4), amount: 40000 },
+      { date: reportDayLabel(3), amount: 60000 },
+      { date: reportDayLabel(2), amount: 28000 },
+      { date: reportDayLabel(1), amount: 44000 },
+      { date: reportDayLabel(0), amount: 20000 },
     ],
     byMethod: [
       { method: 'Cash', amount: 142000 },
@@ -596,12 +604,13 @@ const MOCK_DB: Record<string, any> = {
       { method: 'Credit', amount: 10000 },
     ],
     total: 272000,
+    transactionCount: 64,
   },
   'get /reports/rider-performance': [
-    { riderName: 'Emeka Obi',   deliveries: 32, successRate: 94, earnings: 32000 },
-    { riderName: 'Fatima Musa', deliveries: 28, successRate: 89, earnings: 28000 },
-    { riderName: 'Chidi Nkem',  deliveries: 15, successRate: 80, earnings: 15000 },
-    { riderName: 'Amaka Eze',   deliveries: 12, successRate: 75, earnings: 12000 },
+    { riderName: 'Emeka Obi', zone: 'Lagos Island', assigned: 32, deliveries: 30, delivered: 30, unsuccessful: 1, pending: 1, successRate: 94, earnings: 32000 },
+    { riderName: 'Fatima Musa', zone: 'Victoria Island', assigned: 28, deliveries: 25, delivered: 25, unsuccessful: 2, pending: 1, successRate: 89, earnings: 28000 },
+    { riderName: 'Chidi Nkem', zone: 'Lekki', assigned: 15, deliveries: 12, delivered: 12, unsuccessful: 3, pending: 0, successRate: 80, earnings: 15000 },
+    { riderName: 'Amaka Eze', zone: 'Ikeja', assigned: 12, deliveries: 9, delivered: 9, unsuccessful: 3, pending: 0, successRate: 75, earnings: 12000 },
   ],
   'get /reports/sla-breach': {
     breachRate: 23,
@@ -617,13 +626,13 @@ const MOCK_DB: Record<string, any> = {
       { zone: 'Yaba',           total: 15, breached: 2,  breachRate: 13 },
     ],
     byDay: [
-      { date: '11/15', delivered: 10, breached: 2 },
-      { date: '11/16', delivered: 15, breached: 4 },
-      { date: '11/17', delivered: 14, breached: 3 },
-      { date: '11/18', delivered: 13, breached: 2 },
-      { date: '11/19', delivered: 12, breached: 1 },
-      { date: '11/20', delivered: 15, breached: 4 },
-      { date: '11/21', delivered: 15, breached: 6 },
+      { date: reportDayLabel(6), delivered: 10, breached: 2 },
+      { date: reportDayLabel(5), delivered: 15, breached: 4 },
+      { date: reportDayLabel(4), delivered: 14, breached: 3 },
+      { date: reportDayLabel(3), delivered: 13, breached: 2 },
+      { date: reportDayLabel(2), delivered: 12, breached: 1 },
+      { date: reportDayLabel(1), delivered: 15, breached: 4 },
+      { date: reportDayLabel(0), delivered: 15, breached: 6 },
     ],
     topBreached: [
       { trackingNumber: 'CRD-MK0000005', zone: 'Lekki',          deliveryHours: 7.5, slaHours: 4 },
@@ -644,10 +653,10 @@ const MOCK_DB: Record<string, any> = {
     ],
   },
   'get /reports/route-performance': [
-    { routeId: 'z1', route: 'Lagos Island', packages: 34, delivered: 29, unsuccessful: 3, pending: 2, completionRate: 85 },
-    { routeId: 'z2', route: 'Victoria Island', packages: 26, delivered: 22, unsuccessful: 2, pending: 2, completionRate: 85 },
-    { routeId: 'z3', route: 'Lekki', packages: 21, delivered: 16, unsuccessful: 3, pending: 2, completionRate: 76 },
-    { routeId: 'z4', route: 'Ikeja', packages: 18, delivered: 15, unsuccessful: 1, pending: 2, completionRate: 83 },
+    { routeId: 'z1', route: 'Lagos Island', packages: 34, delivered: 29, unsuccessful: 3, pending: 2, completionRate: 85, riders: 'Emeka Obi, Chidi Nkem', riderCount: 2, createdAt: new Date().toISOString() },
+    { routeId: 'z2', route: 'Victoria Island', packages: 26, delivered: 22, unsuccessful: 2, pending: 2, completionRate: 85, riders: 'Fatima Musa', riderCount: 1, createdAt: new Date().toISOString() },
+    { routeId: 'z3', route: 'Lekki', packages: 21, delivered: 16, unsuccessful: 3, pending: 2, completionRate: 76, riders: 'Chidi Nkem', riderCount: 1, createdAt: new Date().toISOString() },
+    { routeId: 'z4', route: 'Ikeja', packages: 18, delivered: 15, unsuccessful: 1, pending: 2, completionRate: 83, riders: 'Amaka Eze', riderCount: 1, createdAt: new Date().toISOString() },
   ],
   'get /reports/delivery-exceptions': [
     {
@@ -681,6 +690,11 @@ const MOCK_DB: Record<string, any> = {
     { id: 'maint-demo-1', vehicle: { plateNumber: 'LAG-482-KD', make: 'Toyota', model: 'Hiace' }, type: 'SCHEDULED_SERVICE', description: 'Routine engine service and oil change', serviceDate: new Date(Date.now() - 3 * 86400000).toISOString(), cost: 85000, status: 'COMPLETED', performedBy: 'City Mechanics' },
     { id: 'maint-demo-2', vehicle: { plateNumber: 'LAG-219-TR', make: 'Honda', model: 'Ace' }, type: 'REPAIR', description: 'Replaced rear brake pads', serviceDate: new Date(Date.now() - 9 * 86400000).toISOString(), cost: 32000, status: 'COMPLETED', performedBy: 'Ikeja Auto Works' },
     { id: 'maint-demo-3', vehicle: { plateNumber: 'LAG-771-MN', make: 'Suzuki', model: 'APV' }, type: 'INSPECTION', description: 'Quarterly safety inspection', serviceDate: new Date(Date.now() - 16 * 86400000).toISOString(), cost: 12000, status: 'COMPLETED', performedBy: 'Fleet Workshop' },
+  ],
+  'get /reports/expense-summary': [
+    { id: 'exp-demo-1', date: new Date(Date.now() - 2 * 3600000).toISOString(), category: 'FUEL', amount: 18500, description: 'Fuel for afternoon dispatch run', payee: 'Marina Service Station', rider: 'Emeka Obi', vehicle: 'LAG-482-KD', status: 'Approved' },
+    { id: 'exp-demo-2', date: new Date(Date.now() - 26 * 3600000).toISOString(), category: 'MAINTENANCE', amount: 32000, description: 'Rear brake pad replacement', payee: 'Ikeja Auto Works', rider: 'Fatima Musa', vehicle: 'LAG-219-TR', status: 'Approved' },
+    { id: 'exp-demo-3', date: new Date(Date.now() - 3 * 86400000).toISOString(), category: 'TOLL PARKING', amount: 2500, description: 'Route toll and parking charges', payee: 'Operations float', rider: 'Chidi Nkem', vehicle: 'LAG-771-MN', status: 'PendingApproval' },
   ],
   'get /assignments/conflicts': [
     {
@@ -720,7 +734,7 @@ const MOCK_DB: Record<string, any> = {
     data: [
       { id: 'p1', trackingNumber: 'CRD-MK0000001', status: 'IN_TRANSIT', destCity: 'Lagos', createdAt: new Date(Date.now() - 86400000).toISOString(), recipient: { name: 'Bob Smith', deliveryAddress: '12 Marina Street, Lagos' }, statusHistory: [{ status: 'IN_TRANSIT', note: 'Out for delivery', createdAt: new Date(Date.now() - 3600000).toISOString() }, { status: 'PICKED_UP', note: null, createdAt: new Date(Date.now() - 7200000).toISOString() }] },
       { id: 'p2', trackingNumber: 'CRD-MK0000002', status: 'DELIVERED', destCity: 'Abuja', createdAt: new Date(Date.now() - 86400000 * 2).toISOString(), recipient: { name: 'Jane Doe', deliveryAddress: '8 Wuse Zone 5, Abuja' }, statusHistory: [{ status: 'DELIVERED', note: 'Delivered to recipient', createdAt: new Date(Date.now() - 86400000).toISOString() }] },
-      { id: 'p3', trackingNumber: 'CRD-MK0000003', status: 'DELIVERY_ATTEMPTED', destCity: 'Port Harcourt', createdAt: new Date(Date.now() - 86400000 * 3).toISOString(), recipient: { name: 'Test User', deliveryAddress: '15 Ada George Rd, Port Harcourt' }, statusHistory: [{ status: 'DELIVERY_ATTEMPTED', note: 'Recipient did not answer call', createdAt: new Date(Date.now() - 86400000 * 2).toISOString() }] },
+      { id: 'p3', trackingNumber: 'CRD-MK0000003', status: 'DELIVERY_ATTEMPTED', destCity: 'Port Harcourt', createdAt: new Date(Date.now() - 86400000 * 3).toISOString(), recipient: { name: 'Test User', deliveryAddress: '15 Ada George Rd, Port Harcourt' }, statusHistory: [{ status: 'DELIVERY_ATTEMPTED', note: 'Recipient did not answer call', failedReason: 'RECIPIENT_NOT_AVAILABLE', failureReasonCode: { label: 'Recipient not available' }, createdAt: new Date(Date.now() - 86400000 * 2).toISOString() }] },
       { id: 'p4', trackingNumber: 'CRD-MK0000004', status: 'ASSIGNED', destCity: 'Ibadan', createdAt: new Date(Date.now() - 86400000 * 4).toISOString(), recipient: { name: 'Chidi Okafor', deliveryAddress: '45 Ring Road, Ibadan' }, statusHistory: [{ status: 'ASSIGNED', note: 'Rider assigned', createdAt: new Date(Date.now() - 86400000 * 3).toISOString() }, { status: 'AWAITING_ASSIGNMENT', note: null, createdAt: new Date(Date.now() - 86400000 * 4).toISOString() }] },
       { id: 'p5', trackingNumber: 'CRD-MK0000005', status: 'DELIVERED', destCity: 'Kano', createdAt: new Date(Date.now() - 86400000 * 10).toISOString(), recipient: { name: 'Aisha Bello', deliveryAddress: '3 Bompai Road, Kano' }, statusHistory: [{ status: 'DELIVERED', note: 'Signed by security', createdAt: new Date(Date.now() - 86400000 * 8).toISOString() }, { status: 'IN_TRANSIT', note: null, createdAt: new Date(Date.now() - 86400000 * 9).toISOString() }] },
     ],
@@ -804,9 +818,9 @@ const MOCK_DB: Record<string, any> = {
 
   // -- Customer Service ----------------------------------------------------------
   'get /customer-service/packages/search': [
-    { id: 'p1', trackingNumber: 'CRD-MK0000001', status: 'IN_TRANSIT', destCity: 'Lagos', senderId: 'c1', sender: { id: 'c1', name: 'Alice Corp', phone: '+2348001234567', email: 'alice@example.com' }, recipient: { name: 'Bob Smith', phone: '+2348009876543', deliveryAddress: '12 Marina Street, Lagos' }, statusHistory: [{ status: 'IN_TRANSIT', note: 'Out for delivery', createdAt: new Date(Date.now() - 3600000).toISOString() }] },
-    { id: 'p2', trackingNumber: 'CRD-MK0000002', status: 'DELIVERED', destCity: 'Abuja', senderId: 'c1', sender: { id: 'c1', name: 'Alice Corp', phone: '+2348001234567', email: 'alice@example.com' }, recipient: { name: 'Jane Doe', phone: '+2348007654321', deliveryAddress: '8 Wuse Zone 5, Abuja' }, statusHistory: [{ status: 'DELIVERED', createdAt: new Date(Date.now() - 86400000).toISOString() }] },
-    { id: 'p3', trackingNumber: 'CRD-MK0000003', status: 'DELIVERY_ATTEMPTED', destCity: 'Port Harcourt', senderId: 'c2', sender: { id: 'c2', name: 'Beta Ltd', phone: '+2348012345678', email: 'beta@example.com' }, recipient: { name: 'Test User', phone: '+2348005551234', deliveryAddress: '1 Aba Road, Port Harcourt' }, statusHistory: [{ status: 'DELIVERY_ATTEMPTED', note: 'Recipient not available', createdAt: new Date(Date.now() - 7200000).toISOString() }] },
+    { id: 'p1', trackingNumber: 'CRD-MK0000001', orderReference: 'ALICE-1001', status: 'IN_TRANSIT', destCity: 'Lagos', senderId: 'c1', createdAt: new Date().toISOString(), sender: { id: 'c1', name: 'Alice Corp', phone: '+2348001234567', email: 'alice@example.com' }, recipient: { name: 'Bob Smith', phone: '+2348009876543', deliveryAddress: '12 Marina Street, Lagos' }, statusHistory: [{ status: 'IN_TRANSIT', note: 'Out for delivery', createdAt: new Date(Date.now() - 3600000).toISOString() }] },
+    { id: 'p2', trackingNumber: 'CRD-MK0000002', orderReference: 'ALICE-1002', status: 'DELIVERED', destCity: 'Abuja', senderId: 'c1', createdAt: new Date(Date.now() - 86400000).toISOString(), sender: { id: 'c1', name: 'Alice Corp', phone: '+2348001234567', email: 'alice@example.com' }, recipient: { name: 'Jane Doe', phone: '+2348007654321', deliveryAddress: '8 Wuse Zone 5, Abuja' }, statusHistory: [{ status: 'DELIVERED', createdAt: new Date(Date.now() - 86400000).toISOString() }] },
+    { id: 'p3', trackingNumber: 'CRD-MK0000003', orderReference: 'BETA-1044', status: 'DELIVERY_ATTEMPTED', destCity: 'Port Harcourt', senderId: 'c2', createdAt: new Date(Date.now() - 7200000).toISOString(), sender: { id: 'c2', name: 'Beta Ltd', phone: '+2348012345678', email: 'beta@example.com' }, recipient: { name: 'Test User', phone: '+2348005551234', deliveryAddress: '1 Aba Road, Port Harcourt' }, statusHistory: [{ status: 'DELIVERY_ATTEMPTED', note: 'Recipient not available', createdAt: new Date(Date.now() - 7200000).toISOString() }] },
   ],
   'get /customer-service/packages/p1': {
     id: 'p1', trackingNumber: 'CRD-MK0000001', status: 'IN_TRANSIT', destCity: 'Lagos', senderId: 'c1',
@@ -834,11 +848,11 @@ const MOCK_DB: Record<string, any> = {
     escalations: [],
   },
   'get /customer-service/packages/p3': {
-    id: 'p3', trackingNumber: 'CRD-MK0000003', status: 'DELIVERY_ATTEMPTED', destCity: 'Port Harcourt', senderId: 'c2',
+    id: 'p3', trackingNumber: 'CRD-MK0000003', orderReference: 'BETA-1044', status: 'DELIVERY_ATTEMPTED', destCity: 'Port Harcourt', senderId: 'c2',
     sender: { id: 'c2', name: 'Beta Ltd', phone: '+2348012345678', email: 'beta@example.com' },
     recipient: { name: 'Test User', phone: '+2348005551234', deliveryAddress: '1 Aba Road, Port Harcourt' },
     statusHistory: [
-      { status: 'DELIVERY_ATTEMPTED', note: 'Recipient not available', createdAt: new Date(Date.now() - 7200000).toISOString(), performedBy: { firstName: 'Fatima', lastName: 'Musa' } },
+      { status: 'DELIVERY_ATTEMPTED', note: 'Recipient not available', failedReason: 'RECIPIENT_NOT_AVAILABLE', createdAt: new Date(Date.now() - 7200000).toISOString(), performedBy: { firstName: 'Fatima', lastName: 'Musa' } },
       { status: 'IN_TRANSIT', note: null, createdAt: new Date(Date.now() - 86400000 * 2).toISOString(), performedBy: { firstName: 'Admin', lastName: 'User' } },
     ],
     assignments: [{ rider: { user: { firstName: 'Fatima', lastName: 'Musa', phone: '+2348032222222' } } }],
@@ -847,7 +861,8 @@ const MOCK_DB: Record<string, any> = {
   },
   'get /customer-service/interactions': [],
   'get /customer-service/followups': [
-    { id: 'p1', trackingNumber: 'CRD-MK0000001', status: 'DELIVERY_ATTEMPTED', destCity: 'Lagos', followupDue: new Date(Date.now() + 3600000 * 2).toISOString(), recipient: { name: 'Bob Smith', phone: '+2348009876543' }, lastInteraction: 'Promised re-delivery tomorrow' },
+    { id: 'p1', trackingNumber: 'CRD-MK0000001', status: 'DELIVERY_ATTEMPTED', updatedAt: new Date(Date.now() - 3600000 * 4).toISOString(), reattemptAt: null, csFlag: false, destCity: 'Lagos', sender: { name: 'Alice Corp' }, recipient: { name: 'Bob Smith', phone: '+2348009876543' } },
+    { id: 'p3', trackingNumber: 'CRD-MK0000003', status: 'RESCHEDULED', updatedAt: new Date(Date.now() - 3600000 * 2).toISOString(), reattemptAt: new Date(Date.now() + 86400000).toISOString(), csFlag: true, destCity: 'Port Harcourt', sender: { name: 'Beta Ltd' }, recipient: { name: 'Test User', phone: '+2348005551234' } },
   ],
   'get /customer-service/escalations': [
     { id: 'e1', priority: 'HIGH', status: 'OPEN', reason: 'Package stuck in transit for 3 days', requestedAction: 'Contact rider and investigate', createdAt: new Date(Date.now() - 86400000).toISOString(), raisedBy: { firstName: 'Jane', lastName: 'Staff' }, package: { trackingNumber: 'CRD-MK0000001', status: 'IN_TRANSIT', destCity: 'Lagos' }, customer: { name: 'Alice Corp', phone: '+2348001234567' } },
@@ -975,7 +990,15 @@ function mockAdapter(config: any): Promise<any> {
   const method = (config.method ?? 'get').toLowerCase();
   const path = (config.url ?? '').split('?')[0];
   const key = `${method} ${path}`;
-  const body = (() => { try { return typeof config.data === 'string' ? JSON.parse(config.data) : (config.data ?? {}); } catch { return {}; } })();
+  const body = (() => {
+    try {
+      if (typeof config.data === 'string') return JSON.parse(config.data);
+      if (typeof FormData !== 'undefined' && config.data instanceof FormData) {
+        return Object.fromEntries([...config.data.entries()].filter(([key]) => key !== 'receipt'));
+      }
+      return config.data ?? {};
+    } catch { return {}; }
+  })();
   const ok = (data: any = { ok: true }) => { if (method !== 'get') saveMockDb(); return Promise.resolve({ data, status: 200, statusText: 'OK', headers: {}, config, request: {} }); };
   const created = (data: any) => { saveMockDb(); return Promise.resolve({ data, status: 201, statusText: 'Created', headers: {}, config, request: {} }); };
 
@@ -1148,7 +1171,8 @@ function mockAdapter(config: any): Promise<any> {
 
   // Expenses
   if (method === 'post' && path === '/expenses') {
-    const e = { id: 'exp' + uid(), createdAt: new Date().toISOString(), status: 'PendingApproval', currency: 'NGN', ...body };
+    const settings = MOCK_DB['get /settings'] as any;
+    const e = { id: 'exp' + uid(), createdAt: new Date().toISOString(), status: Number(body.amount) > Number(settings?.expenseApprovalThreshold ?? 0) ? 'PendingApproval' : 'Approved', currency: 'NGN', ...body, expenseDate: body.date };
     (MOCK_DB['get /expenses'] as any).data.push(e);
     return created(e);
   }
@@ -1169,7 +1193,7 @@ function mockAdapter(config: any): Promise<any> {
   if (method === 'patch' && /^\/expenses\/[^/]+$/.test(path)) {
     const list = (MOCK_DB['get /expenses'] as any).data as any[];
     const item = list.find((e: any) => e.id === path.split('/')[2]);
-    if (item) Object.assign(item, body);
+    if (item) Object.assign(item, body, { expenseDate: body.date ?? item.expenseDate ?? item.date, status: 'PendingApproval' });
     return ok(item ?? {});
   }
   if (method === 'delete' && /^\/expenses\/[^/]+$/.test(path)) {
@@ -1652,6 +1676,24 @@ function mockAdapter(config: any): Promise<any> {
     return ok({ packages: matchPackages, customers: matchCustomers, riders: matchRiders });
   }
 
+  if (method === 'get' && path === '/customer-service/packages/search') {
+    const params = config.params ?? {};
+    const q = String(params.q ?? '').trim().toLowerCase();
+    const results = (MOCK_DB['get /customer-service/packages/search'] as any[]).filter((pkg: any) => {
+      if (q && ![
+        pkg.trackingNumber, pkg.orderReference, pkg.sender?.name, pkg.recipient?.name,
+        pkg.recipient?.phone, pkg.destCity,
+      ].some((value) => String(value ?? '').toLowerCase().includes(q))) return false;
+      if (params.customerId && pkg.senderId !== params.customerId) return false;
+      if (params.recipientPhone && !String(pkg.recipient?.phone ?? '').includes(String(params.recipientPhone))) return false;
+      const createdAt = new Date(pkg.createdAt).getTime();
+      if (params.dateFrom && createdAt < new Date(params.dateFrom).getTime()) return false;
+      if (params.dateTo && createdAt > new Date(`${params.dateTo}T23:59:59`).getTime()) return false;
+      return true;
+    });
+    return ok(results);
+  }
+
   // Dynamic individual GET for packages (falls back to packages list when no MOCK_DB entry)
   const STATIC_PKG_PATHS = new Set(['stats', 'kanban', 'sla-alerts', 'reconciliation', 'bulk-status', 'orders']);
   if (method === 'get' && /^\/packages\/[^/]+$/.test(path)) {
@@ -1688,13 +1730,14 @@ function mockAdapter(config: any): Promise<any> {
     });
   }
 
-  function applyFilters(arr: any[], params: any): any[] {
+  function applyFilters(arr: any[], params: any, dateField = 'createdAt'): any[] {
     let out = arr;
     const from = params.from ? new Date(params.from).getTime() : null;
     const to = params.to ? new Date(params.to + 'T23:59:59').getTime() : null;
     if (from || to) {
       out = out.filter((item: any) => {
-        const ts = item.createdAt ? new Date(item.createdAt).getTime() : null;
+        const value = item[dateField] ?? item.createdAt;
+        const ts = value ? new Date(value).getTime() : null;
         if (!ts) return true;
         if (from && ts < from) return false;
         if (to && ts > to) return false;
@@ -1714,8 +1757,19 @@ function mockAdapter(config: any): Promise<any> {
 
   if (method === 'get') {
     const params = config.params ?? {};
+    if (path === '/reports/customer-service-activity' && result && typeof result === 'object') {
+      result = {
+        ...result,
+        interactions: applyFilters(result.interactions ?? [], params),
+        escalations: applyFilters(result.escalations ?? [], params),
+      };
+    }
+    const reportDateField = path === '/reports/delivery-exceptions'
+      ? 'updatedAt'
+      : path === '/reports/maintenance-history' ? 'serviceDate'
+      : path === '/reports/expense-summary' ? 'date' : 'createdAt';
     if (Array.isArray(result)) {
-      result = applyFilters(result, params);
+      result = applyFilters(result, params, reportDateField);
     } else if (result && typeof result === 'object' && Array.isArray(result.data)) {
       const filtered = applyFilters(result.data, params);
       result = { ...result, data: filtered, meta: result.meta ? { ...result.meta, total: filtered.length } : undefined };

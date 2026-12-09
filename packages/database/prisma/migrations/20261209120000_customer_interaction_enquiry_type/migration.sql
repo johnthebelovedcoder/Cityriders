@@ -1,0 +1,1 @@
+ALTER TABLE "customer_interactions" ADD COLUMN "enquiryType" TEXT;

@@ -32,6 +32,19 @@ export function useCreateExpense(onSuccess?: () => void) {
   });
 }
 
+export function useUpdateExpense(onSuccess?: () => void) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: FormData }) => api.patch(`/expenses/${id}`, data, { headers: { 'Content-Type': 'multipart/form-data' } }),
+    onSuccess: () => {
+      toast.success('Expense updated and queued for approval');
+      qc.invalidateQueries({ queryKey: ['expenses'] });
+      onSuccess?.();
+    },
+    onError: (err: any) => toast.error(err?.response?.data?.message ?? 'Failed to update expense'),
+  });
+}
+
 export function useApproveExpense() {
   const qc = useQueryClient();
   return useMutation({

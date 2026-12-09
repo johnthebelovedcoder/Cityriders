@@ -79,6 +79,57 @@ export class ExpensesService {
     return expense;
   }
 
+  async update(id: string, dto: any, updatedById: string, receipt?: Express.Multer.File) {
+    const existing = await this.prisma.expense.findUnique({ where: { id } });
+    if (!existing) throw new NotFoundException('Expense not found');
+    if (existing.approvalStatus === 'Approved') {
+      throw new BadRequestException('Approved expenses are locked for audit. Use your organisation’s authorised financial correction process.');
+    }
+
+    const amount = dto.amount == null ? Number(existing.amount) : Number(dto.amount);
+    if (!Number.isFinite(amount) || amount <= 0) throw new BadRequestException('Expense amount must be greater than zero');
+    const category = dto.category == null ? String(existing.category) : this.categoryCode(dto.category);
+    const [enabled] = await this.prisma.$queryRaw<Array<{ code: string }>>`SELECT "code"::text AS "code" FROM "expense_category_options" WHERE "code"::text = ${category} AND "isActive" = TRUE`;
+    if (!enabled) throw new BadRequestException('Select an active expense category');
+
+    let attachment: { attachmentUrl?: string; attachmentData?: Uint8Array<ArrayBuffer>; attachmentMimeType?: string; attachmentFileName?: string } = {};
+    if (receipt) {
+      if (receipt.size > 10 * 1024 * 1024) throw new BadRequestException('Receipt must be 10 MB or smaller');
+      const mimeType = this.detectReceiptMimeType(receipt.buffer);
+      if (!mimeType) throw new BadRequestException('Receipt must be a valid PDF, JPEG, PNG, or WebP file');
+      const attachmentData: Uint8Array<ArrayBuffer> = new Uint8Array(new ArrayBuffer(receipt.buffer.byteLength));
+      attachmentData.set(receipt.buffer);
+      attachment = {
+        attachmentUrl: `/expenses/${id}/receipt`,
+        attachmentData,
+        attachmentMimeType: mimeType,
+        attachmentFileName: (receipt.originalname || 'receipt').replace(/[^a-zA-Z0-9._ -]/g, '_').slice(0, 180),
+      };
+    }
+
+    const updated = await this.prisma.expense.update({
+      where: { id },
+      data: {
+        amount,
+        category: category as any,
+        description: dto.description ?? existing.description,
+        payee: dto.payee ?? dto.paidTo ?? existing.payee,
+        paymentMethod: dto.paymentMethod === '' ? null : (dto.paymentMethod ?? existing.paymentMethod) as any,
+        expenseDate: dto.date ? new Date(dto.date) : dto.expenseDate ? new Date(dto.expenseDate) : existing.expenseDate,
+        riderId: dto.riderId === '' ? null : dto.riderId ?? existing.riderId,
+        vehicleId: dto.vehicleId === '' ? null : dto.vehicleId ?? existing.vehicleId,
+        recordedById: updatedById,
+        ...attachment,
+        approvalStatus: 'PendingApproval',
+        approvedById: null,
+        approvedAt: null,
+        approvalNote: null,
+      },
+    });
+    this.audit.log({ userId: updatedById, action: 'UPDATE', entity: 'Expense', entityId: id, previousValue: { amount: existing.amount, category: existing.category, description: existing.description, payee: existing.payee, paymentMethod: existing.paymentMethod, expenseDate: existing.expenseDate, riderId: existing.riderId, vehicleId: existing.vehicleId, approvalStatus: existing.approvalStatus }, newValue: { amount, category, description: updated.description, payee: updated.payee, paymentMethod: updated.paymentMethod, expenseDate: updated.expenseDate, riderId: updated.riderId, vehicleId: updated.vehicleId, approvalStatus: updated.approvalStatus } }).catch(() => void 0);
+    return updated;
+  }
+
   async getReceipt(id: string) {
     const [receipt] = await this.prisma.$queryRaw<Array<{ attachmentData: Buffer | null; attachmentMimeType: string | null; attachmentFileName: string | null }>>`
       SELECT "attachmentData", "attachmentMimeType", "attachmentFileName" FROM "expenses" WHERE "id" = ${id}

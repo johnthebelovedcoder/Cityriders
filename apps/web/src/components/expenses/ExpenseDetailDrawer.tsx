@@ -5,13 +5,14 @@ import { Eye, FileCheck01 } from '@untitled-ui/icons-react';
 import { Drawer } from '@/components/ui/Drawer';
 import { ExpenseReceiptViewer } from './ExpenseReceiptViewer';
 
-interface Props { expense: any; onClose: () => void }
+interface Props { expense: any; onClose: () => void; onEdit?: () => void }
 
-export function ExpenseDetailDrawer({ expense, onClose }: Props) {
+export function ExpenseDetailDrawer({ expense, onClose, onEdit }: Props) {
   const [showReceipt, setShowReceipt] = useState(false);
   const value = (text: unknown) => text == null || text === '' ? '—' : String(text);
+  const canEdit = ['PendingApproval', 'Rejected'].includes(expense.approvalStatus ?? expense.status);
   return <>
-    <Drawer title="Expense details" onClose={onClose} width="lg">
+    <Drawer title="Expense details" onClose={onClose} width="lg" footer={canEdit && onEdit ? <button onClick={onEdit} className="w-full rounded-lg bg-primary py-2.5 text-sm font-semibold text-primary-foreground">Edit Expense</button> : undefined}>
       <div className="space-y-5">
         <div className="rounded-xl border bg-muted/20 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Amount</p><p className="mt-1 text-2xl font-bold">₦{Number(expense.amount).toLocaleString('en-NG', { minimumFractionDigits: 2 })}</p></div>
         <dl className="grid gap-4 sm:grid-cols-2">
@@ -19,6 +20,8 @@ export function ExpenseDetailDrawer({ expense, onClose }: Props) {
             ['Category', String(expense.category ?? '').replaceAll('_', ' ')],
             ['Payment method', String(expense.paymentMethod ?? '—').replaceAll('_', ' ')],
             ['Payee / Vendor', expense.payee ?? expense.paidTo],
+            ['Rider', expense.rider ? `${expense.rider.user?.firstName ?? ''} ${expense.rider.user?.lastName ?? ''}`.trim() : '—'],
+            ['Vehicle', expense.vehicle?.plateNumber],
             ['Expense date and time', (expense.expenseDate ?? expense.date) ? new Date(expense.expenseDate ?? expense.date).toLocaleString() : '—'],
             ['Approval status', expense.approvalStatus ?? expense.status],
             ['Recorded by', expense.recordedBy ? `${expense.recordedBy.firstName} ${expense.recordedBy.lastName}` : '—'],

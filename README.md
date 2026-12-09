@@ -63,8 +63,13 @@ Cityrider/
 
 ```bash
 cp .env.example .env
-# Edit DATABASE_URL and JWT_SECRET
+# Edit DATABASE_URL, DATABASE_URL_UNPOOLED, and JWT_SECRET
 ```
+
+For Neon, use its pooled connection string for `DATABASE_URL` and direct
+connection string for `DATABASE_URL_UNPOOLED`. Prisma uses the pooled URL for
+application queries and the direct URL for migrations. `neon deploy` pulls both
+variables into `.env`; keep this file out of version control.
 
 For the demo web deployment, set `NEXT_PUBLIC_DEMO_MODE=true`. Live web builds must set
 `NEXT_PUBLIC_DEMO_MODE=false` and `NEXT_PUBLIC_API_URL` to the API's absolute URL ending

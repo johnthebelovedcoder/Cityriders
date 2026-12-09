@@ -11,19 +11,29 @@ import { Drawer } from '@/components/ui/Drawer';
 
 const STATUS_BADGE: Record<string, string> = {
   REGISTERED: 'bg-gray-100 text-gray-700',
+  PENDING: 'bg-yellow-100 text-yellow-700',
   AWAITING_ASSIGNMENT: 'bg-yellow-100 text-yellow-700',
   ASSIGNED: 'bg-blue-100 text-blue-700',
+  COLLECTED: 'bg-indigo-100 text-indigo-700',
   PICKED_UP: 'bg-indigo-100 text-indigo-700',
+  RECEIVED_AT_OFFICE: 'bg-violet-100 text-violet-700',
+  SORTED: 'bg-violet-100 text-violet-700',
+  DISPATCHED: 'bg-blue-100 text-blue-700',
   IN_TRANSIT: 'bg-amber-100 text-amber-700',
+  OUT_FOR_DELIVERY: 'bg-amber-100 text-amber-700',
   DELIVERY_ATTEMPTED: 'bg-orange-100 text-orange-700',
+  FAILED: 'bg-red-100 text-red-700',
+  RESCHEDULED: 'bg-purple-100 text-purple-700',
+  ON_HOLD: 'bg-gray-100 text-gray-700',
   DELIVERED: 'bg-green-100 text-green-700',
   RETURNED: 'bg-red-100 text-red-700',
   CANCELLED: 'bg-gray-100 text-gray-400',
 };
 
 const STATUSES = [
-  'All', 'REGISTERED', 'AWAITING_ASSIGNMENT', 'ASSIGNED', 'PICKED_UP',
-  'IN_TRANSIT', 'DELIVERY_ATTEMPTED', 'DELIVERED', 'RETURNED', 'CANCELLED',
+  'All', 'REGISTERED', 'PENDING', 'AWAITING_ASSIGNMENT', 'COLLECTED', 'RECEIVED_AT_OFFICE',
+  'SORTED', 'ASSIGNED', 'PICKED_UP', 'DISPATCHED', 'IN_TRANSIT', 'OUT_FOR_DELIVERY',
+  'DELIVERY_ATTEMPTED', 'FAILED', 'RESCHEDULED', 'DELIVERED', 'RETURNED', 'CANCELLED', 'ON_HOLD',
 ];
 
 const inp = 'flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
@@ -297,6 +307,7 @@ export default function PortalPackagesPage() {
                               {h.status.replace(/_/g, ' ')}
                             </span>
                             {h.note && <span className="text-muted-foreground">{h.note}</span>}
+                            {(h.failureReasonCode?.label || h.failedReason) && <span className="font-medium text-orange-700 dark:text-orange-400">Reason: {h.failureReasonCode?.label ?? h.failedReason.replaceAll('_', ' ')}</span>}
                             <span className="ml-auto text-muted-foreground shrink-0">{new Date(h.createdAt).toLocaleString()}</span>
                           </div>
                         ))}
