@@ -44,8 +44,8 @@ export class CustomerServiceController {
   }
 
   @Get('interactions')
-  listInteractions(@Query('packageId') packageId: string | undefined, @Query('customerId') customerId: string | undefined, @Request() req: any) {
-    return this.svc.listInteractions(packageId, customerId, req.user.id, req.user.role);
+  listInteractions(@Query('packageId') packageId: string | undefined, @Query('customerId') customerId: string | undefined, @Query('page') page: string | undefined, @Query('limit') limit: string | undefined, @Request() req: any) {
+    return this.svc.listInteractions(packageId, customerId, req.user.id, req.user.role, Number(page) || 1, Number(limit) || 50);
   }
 
   @Post('interactions')
@@ -55,8 +55,8 @@ export class CustomerServiceController {
   }
 
   @Get('escalations')
-  listEscalations(@Query('status') status: string | undefined, @Request() req: any) {
-    return this.svc.listEscalations(status, req.user.id, req.user.role);
+  listEscalations(@Query('status') status: string | undefined, @Query('page') page: string | undefined, @Query('limit') limit: string | undefined, @Request() req: any) {
+    return this.svc.listEscalations(status, req.user.id, req.user.role, Number(page) || 1, Number(limit) || 50);
   }
 
   @Post('escalations')

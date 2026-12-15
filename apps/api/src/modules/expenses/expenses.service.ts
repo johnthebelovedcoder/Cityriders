@@ -21,6 +21,7 @@ export class ExpensesService {
         rider: { include: { user: { select: { firstName: true, lastName: true } } } },
         vehicle: { select: { id: true, plateNumber: true } },
         recordedBy: { select: { firstName: true, lastName: true } },
+        corrections: { include: { correctedBy: { select: { firstName: true, lastName: true } } }, orderBy: { createdAt: 'desc' } },
       },
       orderBy: { expenseDate: 'desc' },
     });
@@ -128,6 +129,28 @@ export class ExpensesService {
     });
     this.audit.log({ userId: updatedById, action: 'UPDATE', entity: 'Expense', entityId: id, previousValue: { amount: existing.amount, category: existing.category, description: existing.description, payee: existing.payee, paymentMethod: existing.paymentMethod, expenseDate: existing.expenseDate, riderId: existing.riderId, vehicleId: existing.vehicleId, approvalStatus: existing.approvalStatus }, newValue: { amount, category, description: updated.description, payee: updated.payee, paymentMethod: updated.paymentMethod, expenseDate: updated.expenseDate, riderId: updated.riderId, vehicleId: updated.vehicleId, approvalStatus: updated.approvalStatus } }).catch(() => void 0);
     return updated;
+  }
+
+  async correctApproved(id: string, input: { newAmount: number; reason: string }, correctedById: string) {
+    const newAmount = Number(input.newAmount);
+    const reason = input.reason?.trim();
+    if (!Number.isFinite(newAmount) || newAmount <= 0) throw new BadRequestException('Corrected amount must be greater than zero');
+    if (!reason || reason.length < 5) throw new BadRequestException('Enter a correction reason of at least 5 characters');
+    const existing = await this.prisma.expense.findUnique({ where: { id } });
+    if (!existing) throw new NotFoundException('Expense not found');
+    if (existing.approvalStatus !== 'Approved') throw new BadRequestException('Only approved expenses can be corrected through this process');
+    const previousAmount = Number(existing.amount);
+    if (newAmount === previousAmount) throw new BadRequestException('Corrected amount must differ from the current amount');
+    const result = await this.prisma.$transaction(async (tx) => {
+      const correction = await tx.expenseCorrection.create({
+        data: { expenseId: id, previousAmount, newAmount, reason, correctedById },
+        include: { correctedBy: { select: { firstName: true, lastName: true } } },
+      });
+      const expense = await tx.expense.update({ where: { id }, data: { amount: newAmount } });
+      return { correction, expense };
+    });
+    this.audit.log({ userId: correctedById, action: 'UPDATE', entity: 'Expense', entityId: id, previousValue: { amount: previousAmount, approvalStatus: existing.approvalStatus }, newValue: { amount: newAmount, correctionId: result.correction.id, correctionReason: reason } }).catch(() => void 0);
+    return result;
   }
 
   async getReceipt(id: string) {

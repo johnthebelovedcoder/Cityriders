@@ -27,4 +27,5 @@ export class ExpensesController {
   }
   @Patch(':id/approve') @Roles(UserRole.ADMINISTRATOR, UserRole.MANAGER) approve(@Param('id') id: string, @Request() req: any) { return this.expensesService.approve(id, req.user.id); }
   @Patch(':id/reject') @Roles(UserRole.ADMINISTRATOR, UserRole.MANAGER) reject(@Param('id') id: string, @Body('reason') reason: string, @Request() req: any) { return this.expensesService.reject(id, req.user.id, reason); }
+  @Post(':id/corrections') @Roles(UserRole.ADMINISTRATOR, UserRole.MANAGER) correctApproved(@Param('id') id: string, @Body() body: { newAmount: number; reason: string }, @Request() req: any) { return this.expensesService.correctApproved(id, body, req.user.id); }
 }

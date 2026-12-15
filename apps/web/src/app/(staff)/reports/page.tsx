@@ -337,10 +337,10 @@ function SlaBreachReport({ data }: { data: any }) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <MetricCard label="Breach Rate" value={`${data.breachRate}%`} sub="Packages exceeding SLA" icon={AlertOctagon} iconCls="text-red-600 bg-red-50" valueColor={data.breachRate >= 25 ? 'text-red-600' : 'text-amber-600'} />
-        <MetricCard label="Breached" value={data.breachedPackages} sub={`of ${data.totalPackages} packages`} icon={Package} iconCls="text-orange-600 bg-orange-50" valueColor="text-orange-600" />
-        <MetricCard label="Avg Delivery" value={`${data.avgDeliveryHours}h`} sub={`SLA target: ${data.slaHours}h`} icon={TrendUp01} iconCls="text-blue-600 bg-blue-50" valueColor={data.avgDeliveryHours > data.slaHours ? 'text-red-600' : 'text-green-600'} />
-        <MetricCard label="SLA Target" value={`${data.slaHours}h`} sub="Max delivery window" icon={CheckCircle} iconCls="text-muted-foreground bg-muted" />
+        <MetricCard label="Promise Breach Rate" value={`${data.breachRate}%`} sub="Delivered after promised time" icon={AlertOctagon} iconCls="text-red-600 bg-red-50" valueColor={data.breachRate >= 25 ? 'text-red-600' : 'text-amber-600'} />
+        <MetricCard label="Tracked Promises" value={data.trackedPackages} sub={`${data.untrackedDeliveredPackages} delivered packages had no promise`} icon={Package} iconCls="text-orange-600 bg-orange-50" valueColor="text-orange-600" />
+        <MetricCard label="Avg Delivery" value={`${data.avgDeliveryHours}h`} sub="From package registration" icon={TrendUp01} iconCls="text-blue-600 bg-blue-50" valueColor="text-blue-600" />
+        <MetricCard label="Avg Promised Window" value={`${data.avgPromisedHours}h`} sub="From registration to promise" icon={CheckCircle} iconCls="text-muted-foreground bg-muted" />
       </div>
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-lg border bg-card p-4">
@@ -352,7 +352,7 @@ function SlaBreachReport({ data }: { data: any }) {
               <YAxis tick={{ fontSize: 11 }} />
               <Tooltip />
               <Legend iconSize={8} iconType="circle" wrapperStyle={{ fontSize: 11 }} />
-              <Bar dataKey="delivered" name="On Time" fill="#FFB217" stackId="a" />
+              <Bar dataKey="onTime" name="On Time" fill="#FFB217" stackId="a" />
               <Bar dataKey="breached" name="Breached" fill="#AE1805" stackId="a" />
             </BarChart>
           </ResponsiveContainer>
@@ -381,7 +381,7 @@ function SlaBreachReport({ data }: { data: any }) {
                 <td className="px-4 py-3">{p.zone}</td>
                 <td className="px-4 py-3 font-medium text-red-600">{p.deliveryHours}h</td>
                 <td className="px-4 py-3 text-muted-foreground">{p.slaHours}h</td>
-                <td className="px-4 py-3 font-semibold text-red-600">+{(p.deliveryHours - p.slaHours).toFixed(1)}h</td>
+                <td className="px-4 py-3 font-semibold text-red-600">+{p.overdueHours.toFixed(1)}h</td>
               </tr>
             ))}
           </tbody>
@@ -610,8 +610,8 @@ function exportToCsv(reportId: string, data: any, reportLabel: string, from?: st
   } else if (reportId === 'expense-summary') {
     rows = [['Expense ID', 'Date', 'Category', 'Amount', 'Description', 'Payee', 'Rider', 'Vehicle', 'Approval status'], ...(data as any[]).map((r) => [r.id, r.date, r.category, r.amount, r.description, r.payee, r.rider, r.vehicle, r.status])];
   } else if (reportId === 'customer-service-activity') {
-    const interactions = Array.isArray(data?.interactions) ? data.interactions : [];
-    const escalations = Array.isArray(data?.escalations) ? data.escalations : [];
+    const interactions = Array.isArray(data?.interactions?.data) ? data.interactions.data : [];
+    const escalations = Array.isArray(data?.escalations?.data) ? data.escalations.data : [];
     const records = [...interactions.map((r: any) => ({ id: r.id, type: 'Interaction', date: r.createdAt, customer: r.customer?.name, package: r.package?.trackingNumber, channel: r.channel, summary: r.summary, action: r.actionTaken, outcome: r.outcome, staff: `${r.staff?.firstName ?? ''} ${r.staff?.lastName ?? ''}`.trim() })), ...escalations.map((r: any) => ({ id: r.id, type: 'Escalation', date: r.createdAt, customer: r.customer?.name, package: r.package?.trackingNumber, priority: r.priority, status: r.status, reason: r.reason, requestedAction: r.requestedAction }))];
     const columns = [...new Set(records.flatMap((r) => Object.keys(r)))];
     rows = [columns, ...records.map((record) => columns.map((column) => (record as any)[column] ?? ''))];
@@ -649,11 +649,12 @@ function GenericReportTable({ data }: { data: any }) {
 
 export default function ReportsPage() {
   const [activeReport, setActiveReport] = useState('delivery-summary');
+  const [customerServicePage, setCustomerServicePage] = useState(1);
   const { range, setRange } = usePeriodFilter('this-month');
 
   const { data, isLoading } = useQuery({
-    queryKey: ['report', activeReport, range.from, range.to],
-    queryFn: () => api.get(`/reports/${activeReport}`, { params: { from: range.from, to: range.to } }).then((r) => r.data),
+    queryKey: ['report', activeReport, range.from, range.to, customerServicePage],
+    queryFn: () => api.get(`/reports/${activeReport}`, { params: { from: range.from, to: range.to, ...(activeReport === 'customer-service-activity' ? { page: customerServicePage, limit: 50 } : {}) } }).then((r) => r.data),
   });
 
   return (
@@ -694,10 +695,21 @@ export default function ReportsPage() {
         {!isLoading && data && activeReport === 'invoice-aging' && <GenericReportTable data={data} />}
         {!isLoading && data && activeReport === 'maintenance-history' && <GenericReportTable data={data} />}
         {!isLoading && data && activeReport === 'expense-summary' && <GenericReportTable data={data} />}
-        {!isLoading && data && activeReport === 'customer-service-activity' && <GenericReportTable data={[
-          ...(Array.isArray(data.interactions) ? data.interactions : []).map((r: any) => ({ type: 'Interaction', ...r })),
-          ...(Array.isArray(data.escalations) ? data.escalations : []).map((r: any) => ({ type: 'Escalation', ...r })),
-        ]} />}
+        {!isLoading && data && activeReport === 'customer-service-activity' && (
+          <>
+            <GenericReportTable data={[
+              ...(Array.isArray(data.interactions?.data) ? data.interactions.data : []).map((r: any) => ({ type: 'Interaction', ...r })),
+              ...(Array.isArray(data.escalations?.data) ? data.escalations.data : []).map((r: any) => ({ type: 'Escalation', ...r })),
+            ]} />
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-muted-foreground">Page {customerServicePage}. Showing up to 50 interactions and 50 escalations; export includes this page.</span>
+              <div className="flex gap-2">
+                <button className="rounded-md border px-3 py-1.5 disabled:opacity-50" disabled={customerServicePage <= 1} onClick={() => setCustomerServicePage((page) => page - 1)}>Previous</button>
+                <button className="rounded-md border px-3 py-1.5 disabled:opacity-50" disabled={customerServicePage >= Math.max(data.interactions?.meta?.pageCount ?? 1, data.escalations?.meta?.pageCount ?? 1)} onClick={() => setCustomerServicePage((page) => page + 1)}>Next</button>
+              </div>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

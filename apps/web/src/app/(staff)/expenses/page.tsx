@@ -12,6 +12,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { api } from '@/lib/api';
 import { SelectField } from '@/components/ui/SelectField';
 import { ExpenseDetailDrawer } from '@/components/expenses/ExpenseDetailDrawer';
+import { useAuth } from '@/context/auth-context';
 
 const CAT_BADGE: Record<string, string> = {
   FUEL: 'bg-orange-100 text-orange-700', MAINTENANCE: 'bg-blue-100 text-blue-700',
@@ -71,6 +72,7 @@ function RejectDialog({ expenseId, description, onClose }: { expenseId: string; 
 }
 
 export default function ExpensesPage() {
+  const { user } = useAuth();
   const [showCreate, setShowCreate] = useState(false);
   const [rejectTarget, setRejectTarget] = useState<{ id: string; description: string } | null>(null);
   const [expenseTarget, setExpenseTarget] = useState<any | null>(null);
@@ -217,7 +219,7 @@ export default function ExpensesPage() {
       </div>
 
       {showCreate && <ExpenseCreateDrawer onClose={() => { setShowCreate(false); setEditExpense(null); }} expense={editExpense ?? undefined} />}
-      {expenseTarget && <ExpenseDetailDrawer expense={expenseTarget} onClose={() => setExpenseTarget(null)} onEdit={() => { setEditExpense(expenseTarget); setExpenseTarget(null); setShowCreate(true); }} />}
+      {expenseTarget && <ExpenseDetailDrawer expense={expenseTarget} onClose={() => setExpenseTarget(null)} canCorrect={['ADMINISTRATOR', 'MANAGER'].includes(user?.role ?? '')} onEdit={() => { setEditExpense(expenseTarget); setExpenseTarget(null); setShowCreate(true); }} />}
       {rejectTarget && (
         <RejectDialog
           expenseId={rejectTarget.id}

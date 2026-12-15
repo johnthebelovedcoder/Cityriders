@@ -237,6 +237,7 @@ exports.Prisma.PackageScalarFieldEnum = {
   currency: 'currency',
   specialInstructions: 'specialInstructions',
   internalNotes: 'internalNotes',
+  promisedDelivery: 'promisedDelivery',
   status: 'status',
   originStreet: 'originStreet',
   originCity: 'originCity',
@@ -416,6 +417,16 @@ exports.Prisma.ExpenseScalarFieldEnum = {
   approvalNote: 'approvalNote',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ExpenseCorrectionScalarFieldEnum = {
+  id: 'id',
+  expenseId: 'expenseId',
+  previousAmount: 'previousAmount',
+  newAmount: 'newAmount',
+  reason: 'reason',
+  correctedById: 'correctedById',
+  createdAt: 'createdAt'
 };
 
 exports.Prisma.ExpenseCategoryOptionScalarFieldEnum = {
@@ -941,6 +952,7 @@ exports.Prisma.ModelName = {
   Payment: 'Payment',
   PaymentCorrection: 'PaymentCorrection',
   Expense: 'Expense',
+  ExpenseCorrection: 'ExpenseCorrection',
   ExpenseCategoryOption: 'ExpenseCategoryOption',
   CustomerAccountAdjustment: 'CustomerAccountAdjustment',
   SystemSettings: 'SystemSettings',

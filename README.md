@@ -76,8 +76,12 @@ For the demo web deployment, set `NEXT_PUBLIC_DEMO_MODE=true`. Live web builds m
 in `/api/v1`; the build fails if that live API URL is missing or malformed. Demo login,
 credentials, and mock data are only enabled in demo mode. The API listens on Render's
 `PORT` when available and otherwise falls back to `API_PORT`. API CORS allows the live
-frontend origin by default in production and `http://localhost:3000` in development;
-set `CORS_ORIGINS` to a comma-separated origin list when deploying other frontends.
+and demo Render frontend origins by default in production and `http://localhost:3000` in
+development; set `CORS_ORIGINS` to a comma-separated origin list when deploying other
+frontends. For a demo web service, set `NEXT_PUBLIC_DEMO_MODE=true` and leave
+`NEXT_PUBLIC_API_URL` empty to use demo data. For a live web service, set
+`NEXT_PUBLIC_DEMO_MODE=false` and set
+`NEXT_PUBLIC_API_URL=https://cityriders-live-api.onrender.com/api/v1`.
 Administrator and dispatcher accounts must enroll an authenticator after password sign-in.
 The API issues session tokens only after a valid authenticator or single-use recovery code.
 TOTP secrets are encrypted using a key derived from `JWT_SECRET`; keep that secret strong

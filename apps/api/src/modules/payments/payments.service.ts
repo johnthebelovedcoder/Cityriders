@@ -1,10 +1,11 @@
 import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
+import { AuditService } from '../audit/audit.service';
 import { randomUUID } from 'node:crypto';
 
 @Injectable()
 export class PaymentsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService) {}
 
   async findAll(query: { dateFrom?: string; dateTo?: string; from?: string; to?: string; page?: number; limit?: number; search?: string; type?: string; status?: string; method?: string } = {}) {
     const page = Math.max(1, Number(query.page) || 1);
@@ -71,6 +72,7 @@ export class PaymentsService {
     const [payment] = await this.prisma.$queryRaw<any[]>`
       INSERT INTO "payments" ("id", "amount", "currency", "method", "status", "reference", "notes", "packageId", "customerId", "recordedById", "paymentDate", "paymentType", "receiptData", "receiptMimeType", "receiptFileName", "createdAt", "updatedAt")
       VALUES (${id}, ${amount}, ${dto.currency ?? 'NGN'}, ${method}::"PaymentMethod", 'COMPLETED'::"PaymentStatus", ${dto.reference || null}, ${dto.notes || null}, ${dto.packageId || null}, ${dto.customerId || null}, ${recordedById}, ${paymentDate}, ${paymentType}, ${receipt?.buffer ?? null}, ${mimeType}, ${fileName}, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP) RETURNING *`;
+    this.audit.log({ userId: recordedById, action: 'CREATE', entity: 'Payment', entityId: id, newValue: { amount, method, paymentType, packageId: dto.packageId ?? null, customerId: dto.customerId ?? null, reference: dto.reference ?? null } }).catch(() => void 0);
     return { ...payment, type: payment.paymentType, hasReceipt: Boolean(receipt), status: 'Paid' };
   }
 
@@ -95,12 +97,21 @@ export class PaymentsService {
   }
 
   async correct(id: string, newAmount: number, reason: string, correctedById: string) {
-    const payment = await this.prisma.payment.findUniqueOrThrow({ where: { id } });
-    return this.prisma.$transaction(async (tx) => {
-      await tx.payment.update({ where: { id }, data: { amount: newAmount } });
-      await tx.paymentCorrection.create({
-        data: { paymentId: id, correctedById, previousAmount: payment.amount, newAmount, reason },
-      });
+    const amount = Number(newAmount);
+    const correctionReason = reason?.trim();
+    if (!Number.isFinite(amount) || amount <= 0) throw new BadRequestException('Corrected amount must be greater than zero');
+    if (!correctionReason || correctionReason.length < 5) throw new BadRequestException('Enter a correction reason of at least 5 characters');
+    const result = await this.prisma.$transaction(async (tx) => {
+      const [payment] = await tx.$queryRaw<Array<{ id: string; amount: unknown; status: string }>>`SELECT "id", "amount", "status"::text AS "status" FROM "payments" WHERE "id" = ${id} FOR UPDATE`;
+      if (!payment) throw new NotFoundException('Payment not found');
+      if (payment.status !== 'COMPLETED') throw new BadRequestException('Only completed payments can be corrected');
+      const previousAmount = Number(payment.amount);
+      if (amount === previousAmount) throw new BadRequestException('Corrected amount must differ from the current amount');
+      await tx.payment.update({ where: { id }, data: { amount } });
+      const correction = await tx.paymentCorrection.create({ data: { paymentId: id, correctedById, previousAmount, newAmount: amount, reason: correctionReason } });
+      return { correction, previousAmount };
     });
+    this.audit.log({ userId: correctedById, action: 'UPDATE', entity: 'Payment', entityId: id, previousValue: { amount: result.previousAmount }, newValue: { amount, correctionId: result.correction.id, reason: correctionReason } }).catch(() => void 0);
+    return result.correction;
   }
 }

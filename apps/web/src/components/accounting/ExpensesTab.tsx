@@ -8,10 +8,12 @@ import { ExpenseCreateDrawer } from '@/components/expenses/ExpenseCreateDrawer';
 import { MetricCard } from '@/components/ui/MetricCard';
 import { SelectField } from '@/components/ui/SelectField';
 import { ExpenseDetailDrawer } from '@/components/expenses/ExpenseDetailDrawer';
+import { useAuth } from '@/context/auth-context';
 
 const fmt = (n: number | string) => `₦${Number(n).toLocaleString()}`;
 
 export function ExpensesTab() {
+  const { user } = useAuth();
   const [showAdd, setShowAdd] = useState(false);
   const [expenseTarget, setExpenseTarget] = useState<any | null>(null);
   const [editExpense, setEditExpense] = useState<any | null>(null);
@@ -129,7 +131,7 @@ export function ExpensesTab() {
       </div>
 
       {showAdd && <ExpenseCreateDrawer onClose={() => { setShowAdd(false); setEditExpense(null); }} expense={editExpense ?? undefined} />}
-      {expenseTarget && <ExpenseDetailDrawer expense={expenseTarget} onClose={() => setExpenseTarget(null)} onEdit={() => { setEditExpense(expenseTarget); setExpenseTarget(null); setShowAdd(true); }} />}
+      {expenseTarget && <ExpenseDetailDrawer expense={expenseTarget} onClose={() => setExpenseTarget(null)} canCorrect={['ADMINISTRATOR', 'MANAGER'].includes(user?.role ?? '')} onEdit={() => { setEditExpense(expenseTarget); setExpenseTarget(null); setShowAdd(true); }} />}
     </div>
   );
 }

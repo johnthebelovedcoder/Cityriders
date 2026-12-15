@@ -16,7 +16,9 @@ async function bootstrap() {
   const configService = app.get(ConfigService);
   const nodeEnv = configService.get<string>('NODE_ENV', 'development');
   const defaultCorsOrigins =
-    nodeEnv === 'production' ? 'https://cityriders.onrender.com' : 'http://localhost:3000';
+    nodeEnv === 'production'
+      ? 'https://cityriders.onrender.com,https://cityriders-demo.onrender.com'
+      : 'http://localhost:3000';
   const corsOrigins = (configService.get<string>('CORS_ORIGINS')?.trim() || defaultCorsOrigins)
     .split(',')
     .map((origin) => origin.trim())

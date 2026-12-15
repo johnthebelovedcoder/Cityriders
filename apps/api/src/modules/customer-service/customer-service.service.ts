@@ -105,19 +105,27 @@ export class CustomerServiceService {
     const coveredIds = await this.coveredCustomerIds(userId, role);
     return this.prisma.package.findMany({
       where: {
-        status: { in: ['DELIVERY_ATTEMPTED', 'RESCHEDULED'] },
+        OR: [
+          { status: { in: ['DELIVERY_ATTEMPTED', 'FAILED', 'RESCHEDULED'] } },
+          {
+            promisedDelivery: { lte: new Date() },
+            status: { notIn: ['DELIVERED', 'RETURNED', 'CANCELLED', 'FAILED'] },
+          },
+        ],
         ...(coveredIds ? { senderId: { in: coveredIds } } : {}),
       },
       orderBy: { updatedAt: 'asc' },
       take: 100,
       select: {
-        id: true, trackingNumber: true, status: true, updatedAt: true, reattemptAt: true, destCity: true,
+        id: true, trackingNumber: true, status: true, updatedAt: true, reattemptAt: true, promisedDelivery: true, destCity: true, csFlag: true,
         sender: { select: { name: true } }, recipient: { select: { name: true } },
       },
     });
   }
 
-  async listInteractions(packageId: string | undefined, customerId: string | undefined, userId: string, role: string) {
+  async listInteractions(packageId: string | undefined, customerId: string | undefined, userId: string, role: string, page = 1, requestedLimit = 50) {
+    const limit = Math.min(Math.max(requestedLimit, 1), 100);
+    const currentPage = Math.max(1, page);
     const where: any = {};
     const coveredIds = await this.coveredCustomerIds(userId, role);
     if (coveredIds) where.customerId = customerId ? (coveredIds.includes(customerId) ? customerId : { in: [] }) : { in: coveredIds };
@@ -128,11 +136,14 @@ export class CustomerServiceService {
       await this.assertCustomerCoverage(pkg.senderId, userId, role);
       where.packageId = packageId;
     }
-    return this.prisma.customerInteraction.findMany({
-      where,
-      orderBy: { createdAt: 'desc' },
-      include: { staff: { select: { firstName: true, lastName: true } } },
-    });
+    const [data, total] = await Promise.all([
+      this.prisma.customerInteraction.findMany({
+        where, orderBy: { createdAt: 'desc' }, skip: (currentPage - 1) * limit, take: limit,
+        include: { staff: { select: { firstName: true, lastName: true } } },
+      }),
+      this.prisma.customerInteraction.count({ where }),
+    ]);
+    return { data, meta: { total, page: currentPage, limit, pageCount: Math.ceil(total / limit) } };
   }
 
   async createInteraction(dto: {
@@ -168,21 +179,35 @@ export class CustomerServiceService {
     });
   }
 
-  async listEscalations(status: string | undefined, userId: string, role: string) {
+  async listEscalations(status: string | undefined, userId: string, role: string, page = 1, requestedLimit = 50) {
+    const limit = Math.min(Math.max(requestedLimit, 1), 100);
+    const currentPage = Math.max(1, page);
     const where: any = {};
     if (status) where.status = status;
     const coveredIds = await this.coveredCustomerIds(userId, role);
     if (coveredIds) where.OR = [{ customerId: { in: coveredIds } }, { package: { senderId: { in: coveredIds } } }];
-    return this.prisma.escalation.findMany({
-      where,
-      orderBy: [{ priority: 'desc' }, { createdAt: 'desc' }],
-      include: {
-        raisedBy: { select: { firstName: true, lastName: true } },
-        package: { select: { trackingNumber: true, status: true, destCity: true } },
-        customer: { select: { name: true, phone: true } },
-        events: { orderBy: { createdAt: 'asc' }, include: { changedBy: { select: { firstName: true, lastName: true } } } },
-      },
-    });
+    const summaryWhere = { ...where };
+    delete summaryWhere.status;
+    const [data, total, statusCounts] = await Promise.all([
+      this.prisma.escalation.findMany({
+        where, skip: (currentPage - 1) * limit, take: limit,
+        orderBy: [{ priority: 'desc' }, { createdAt: 'desc' }],
+        include: {
+          raisedBy: { select: { firstName: true, lastName: true } },
+          package: { select: { trackingNumber: true, status: true, destCity: true } },
+          customer: { select: { name: true, phone: true } },
+          events: { orderBy: { createdAt: 'asc' }, include: { changedBy: { select: { firstName: true, lastName: true } } } },
+        },
+      }),
+      this.prisma.escalation.count({ where }),
+      this.prisma.escalation.groupBy({ by: ['status', 'priority'], where: summaryWhere, _count: { _all: true } }),
+    ]);
+    const summary = { OPEN: 0, IN_PROGRESS: 0, RESOLVED: 0, URGENT: 0 };
+    for (const row of statusCounts) {
+      if (Object.prototype.hasOwnProperty.call(summary, row.status)) summary[row.status as keyof typeof summary] += row._count._all;
+      if (row.priority === 'URGENT') summary.URGENT += row._count._all;
+    }
+    return { data, meta: { total, page: currentPage, limit, pageCount: Math.ceil(total / limit) }, summary };
   }
 
   async createEscalation(dto: {

@@ -17,6 +17,7 @@ const STATUS_COLORS: Record<string, string> = {
   IN_TRANSIT: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
   OUT_FOR_DELIVERY: 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400',
   DELIVERY_ATTEMPTED: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-400',
+  FAILED: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
   RESCHEDULED: 'bg-purple-100 text-purple-800 dark:bg-purple-900/30 dark:text-purple-400',
   RETURNED: 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400',
   CANCELLED: 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-400',
@@ -48,6 +49,7 @@ export default function CustomerServicePage() {
   const [showLogDrawer, setShowLogDrawer] = useState(false);
   const [showEscalateModal, setShowEscalateModal] = useState(false);
   const [escalationFilter, setEscalationFilter] = useState('');
+  const [escalationPage, setEscalationPage] = useState(1);
   const [resolutionId, setResolutionId] = useState<string | null>(null);
   const [resolutionText, setResolutionText] = useState('');
 
@@ -87,8 +89,8 @@ export default function CustomerServicePage() {
   });
 
   const { data: escalations } = useQuery({
-    queryKey: ['cs-escalations', escalationFilter],
-    queryFn: () => api.get(`/customer-service/escalations${escalationFilter ? `?status=${escalationFilter}` : ''}`).then((r) => r.data),
+    queryKey: ['cs-escalations', escalationFilter, escalationPage],
+    queryFn: () => api.get('/customer-service/escalations', { params: { ...(escalationFilter ? { status: escalationFilter } : {}), page: escalationPage, limit: 50 } }).then((r) => r.data),
     enabled: tab === 'escalations',
   });
 
@@ -112,7 +114,9 @@ export default function CustomerServicePage() {
 
   const detail = pkgDetail as any;
   const results = (searchResults as any[]) ?? [];
-  const escalationList = (escalations as any[]) ?? [];
+  const escalationResponse = escalations as any;
+  const escalationList = escalationResponse?.data ?? [];
+  const escalationSummary = escalationResponse?.summary ?? { OPEN: 0, IN_PROGRESS: 0, RESOLVED: 0, URGENT: 0 };
 
   return (
     <div className="flex h-full flex-col">
@@ -385,7 +389,7 @@ export default function CustomerServicePage() {
           <div>
             <h2 className="text-sm font-semibold">Follow-up Queue</h2>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Unsuccessful deliveries and scheduled reattempts that need follow-up.
+              Overdue delivery promises, unsuccessful attempts, and scheduled reattempts.
             </p>
           </div>
           {!followupPackages && <p className="text-sm text-muted-foreground">Loading…</p>}
@@ -407,7 +411,7 @@ export default function CustomerServicePage() {
                         </span>
                       ) : (
                         <span className="rounded-full bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400 px-2 py-0.5 text-[10px] font-medium uppercase">
-                          {pkg.status === 'RESCHEDULED' ? 'Reattempt planned' : 'Attempted'}
+                          {pkg.promisedDelivery && new Date(pkg.promisedDelivery) <= new Date() && !['DELIVERY_ATTEMPTED', 'FAILED', 'RESCHEDULED'].includes(pkg.status) ? 'Promise overdue' : pkg.status === 'RESCHEDULED' ? 'Reattempt planned' : pkg.status === 'FAILED' ? 'Failed' : 'Attempted'}
                         </span>
                       )}
                     </div>
@@ -418,6 +422,11 @@ export default function CustomerServicePage() {
                     {pkg.reattemptAt && (
                       <p className="text-xs text-amber-600 dark:text-amber-400 mt-1">
                         Scheduled reattempt: {new Date(pkg.reattemptAt).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                      </p>
+                    )}
+                    {pkg.promisedDelivery && (
+                      <p className={`text-xs mt-1 ${new Date(pkg.promisedDelivery) <= new Date() ? 'text-red-600 dark:text-red-400' : 'text-muted-foreground'}`}>
+                        Promised delivery: {new Date(pkg.promisedDelivery).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
                       </p>
                     )}
                     <p className="text-xs text-muted-foreground">
@@ -440,16 +449,16 @@ export default function CustomerServicePage() {
       {tab === 'escalations' && (
         <div className="flex-1 overflow-y-auto p-6 space-y-4">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <MetricCard label="Open" value={escalationList.filter((e: any) => e.status === 'OPEN').length} sub="Awaiting action" icon={AlertOctagon} iconCls="text-red-500" valueColor="text-red-600" />
-            <MetricCard label="In Progress" value={escalationList.filter((e: any) => e.status === 'IN_PROGRESS').length} sub="Being handled" icon={RefreshCw05} iconCls="text-blue-500" valueColor="text-blue-600" />
-            <MetricCard label="Resolved" value={escalationList.filter((e: any) => e.status === 'RESOLVED').length} sub="Closed cases" icon={CheckCircle} iconCls="text-emerald-500" valueColor="text-emerald-600" />
-            <MetricCard label="Urgent" value={escalationList.filter((e: any) => e.priority === 'URGENT').length} sub="High priority" icon={AlertTriangle} iconCls="text-orange-500" valueColor="text-orange-600" />
+            <MetricCard label="Open" value={escalationSummary.OPEN} sub="Awaiting action" icon={AlertOctagon} iconCls="text-red-500" valueColor="text-red-600" />
+            <MetricCard label="In Progress" value={escalationSummary.IN_PROGRESS} sub="Being handled" icon={RefreshCw05} iconCls="text-blue-500" valueColor="text-blue-600" />
+            <MetricCard label="Resolved" value={escalationSummary.RESOLVED} sub="Closed cases" icon={CheckCircle} iconCls="text-emerald-500" valueColor="text-emerald-600" />
+            <MetricCard label="Urgent" value={escalationSummary.URGENT} sub="High priority" icon={AlertTriangle} iconCls="text-orange-500" valueColor="text-orange-600" />
           </div>
           <div className="flex items-center gap-2">
             {['', 'OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'].map((s) => (
               <button
                 key={s}
-                onClick={() => setEscalationFilter(s)}
+                onClick={() => { setEscalationFilter(s); setEscalationPage(1); }}
                 className={`rounded-full border px-3 py-1 text-xs font-medium transition-colors ${escalationFilter === s ? 'bg-primary text-primary-foreground border-primary' : 'hover:bg-muted'}`}
               >
                 {s || 'All'}
@@ -521,6 +530,15 @@ export default function CustomerServicePage() {
                   )}
                 </div>
               ))}
+            </div>
+          )}
+          {(escalationResponse?.meta?.pageCount ?? 0) > 1 && (
+            <div className="flex items-center justify-between border-t pt-4 text-sm">
+              <span className="text-muted-foreground">Page {escalationResponse.meta.page} of {escalationResponse.meta.pageCount} · {escalationResponse.meta.total} escalations</span>
+              <div className="flex gap-2">
+                <button className="rounded-md border px-3 py-1.5 disabled:opacity-50" disabled={escalationPage <= 1} onClick={() => setEscalationPage((page) => page - 1)}>Previous</button>
+                <button className="rounded-md border px-3 py-1.5 disabled:opacity-50" disabled={escalationPage >= escalationResponse.meta.pageCount} onClick={() => setEscalationPage((page) => page + 1)}>Next</button>
+              </div>
             </div>
           )}
         </div>

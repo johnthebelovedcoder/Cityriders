@@ -614,10 +614,12 @@ const MOCK_DB: Record<string, any> = {
   ],
   'get /reports/sla-breach': {
     breachRate: 23,
+    trackedPackages: 94,
     totalPackages: 94,
+    untrackedDeliveredPackages: 18,
     breachedPackages: 22,
     avgDeliveryHours: 4.2,
-    slaHours: 4,
+    avgPromisedHours: 5.1,
     byZone: [
       { zone: 'Lagos Island',    total: 25, breached: 4,  breachRate: 16 },
       { zone: 'Victoria Island', total: 20, breached: 5,  breachRate: 25 },
@@ -626,20 +628,20 @@ const MOCK_DB: Record<string, any> = {
       { zone: 'Yaba',           total: 15, breached: 2,  breachRate: 13 },
     ],
     byDay: [
-      { date: reportDayLabel(6), delivered: 10, breached: 2 },
-      { date: reportDayLabel(5), delivered: 15, breached: 4 },
-      { date: reportDayLabel(4), delivered: 14, breached: 3 },
-      { date: reportDayLabel(3), delivered: 13, breached: 2 },
-      { date: reportDayLabel(2), delivered: 12, breached: 1 },
-      { date: reportDayLabel(1), delivered: 15, breached: 4 },
-      { date: reportDayLabel(0), delivered: 15, breached: 6 },
+      { date: reportDayLabel(6), onTime: 8, breached: 2 },
+      { date: reportDayLabel(5), onTime: 11, breached: 4 },
+      { date: reportDayLabel(4), onTime: 11, breached: 3 },
+      { date: reportDayLabel(3), onTime: 11, breached: 2 },
+      { date: reportDayLabel(2), onTime: 11, breached: 1 },
+      { date: reportDayLabel(1), onTime: 11, breached: 4 },
+      { date: reportDayLabel(0), onTime: 9, breached: 6 },
     ],
     topBreached: [
-      { trackingNumber: 'CRD-MK0000005', zone: 'Lekki',          deliveryHours: 7.5, slaHours: 4 },
-      { trackingNumber: 'CRD-MK0000007', zone: 'Lekki',          deliveryHours: 6.2, slaHours: 4 },
-      { trackingNumber: 'CRD-MK0000008', zone: 'Ikeja',          deliveryHours: 5.9, slaHours: 4 },
-      { trackingNumber: 'CRD-MK0000009', zone: 'Victoria Island', deliveryHours: 5.4, slaHours: 4 },
-      { trackingNumber: 'CRD-MK0000010', zone: 'Lagos Island',   deliveryHours: 4.8, slaHours: 4 },
+      { trackingNumber: 'CRD-MK0000005', zone: 'Lekki',          deliveryHours: 7.5, slaHours: 6, overdueHours: 1.5 },
+      { trackingNumber: 'CRD-MK0000007', zone: 'Lekki',          deliveryHours: 6.2, slaHours: 4.5, overdueHours: 1.7 },
+      { trackingNumber: 'CRD-MK0000008', zone: 'Ikeja',          deliveryHours: 5.9, slaHours: 4.5, overdueHours: 1.4 },
+      { trackingNumber: 'CRD-MK0000009', zone: 'Victoria Island', deliveryHours: 5.4, slaHours: 4, overdueHours: 1.4 },
+      { trackingNumber: 'CRD-MK0000010', zone: 'Lagos Island',   deliveryHours: 4.8, slaHours: 4, overdueHours: 0.8 },
     ],
   },
   'get /reports/revenue-by-zone': {
@@ -714,8 +716,8 @@ const MOCK_DB: Record<string, any> = {
     { id: 'r3', score: 58, scoreLabel: 'Available',  zoneMatch: false, currentLoad: 0, onTimeRate: 73, vehicleType: 'Motorcycle', zone: { name: 'Lekki'           }, user: { firstName: 'Chidi',  lastName: 'Nkem',  phone: '+2348033333333' } },
   ],
   'get /packages/sla-alerts': [
-    { id: 'p1', trackingNumber: 'CRD-MK0000001', status: 'IN_TRANSIT', destCity: 'Yaba',  hoursElapsed: 4.5, slaHours: 4, isBreached: true,  riderName: 'Emeka Obi'   },
-    { id: 'p7', trackingNumber: 'CRD-MK0000007', status: 'IN_TRANSIT', destCity: 'Ikeja', hoursElapsed: 3.7, slaHours: 4, isBreached: false, riderName: 'Fatima Musa' },
+    { id: 'p1', trackingNumber: 'CRD-MK0000001', status: 'IN_TRANSIT', destCity: 'Yaba', promisedDelivery: new Date(Date.now() - 3600000).toISOString(), overdueHours: 1, isBreached: true, riderName: 'Emeka Obi' },
+    { id: 'p7', trackingNumber: 'CRD-MK0000007', status: 'OUT_FOR_DELIVERY', destCity: 'Ikeja', promisedDelivery: new Date(Date.now() - 1800000).toISOString(), overdueHours: 0.5, isBreached: true, riderName: 'Fatima Musa' },
   ],
 
   'post /notifications/package-registered': { ok: true, smsSent: true, emailSent: true },
@@ -861,8 +863,9 @@ const MOCK_DB: Record<string, any> = {
   },
   'get /customer-service/interactions': [],
   'get /customer-service/followups': [
-    { id: 'p1', trackingNumber: 'CRD-MK0000001', status: 'DELIVERY_ATTEMPTED', updatedAt: new Date(Date.now() - 3600000 * 4).toISOString(), reattemptAt: null, csFlag: false, destCity: 'Lagos', sender: { name: 'Alice Corp' }, recipient: { name: 'Bob Smith', phone: '+2348009876543' } },
+    { id: 'p1', trackingNumber: 'CRD-MK0000001', status: 'DELIVERY_ATTEMPTED', updatedAt: new Date(Date.now() - 3600000 * 4).toISOString(), promisedDelivery: new Date(Date.now() - 3600000).toISOString(), reattemptAt: null, csFlag: false, destCity: 'Lagos', sender: { name: 'Alice Corp' }, recipient: { name: 'Bob Smith', phone: '+2348009876543' } },
     { id: 'p3', trackingNumber: 'CRD-MK0000003', status: 'RESCHEDULED', updatedAt: new Date(Date.now() - 3600000 * 2).toISOString(), reattemptAt: new Date(Date.now() + 86400000).toISOString(), csFlag: true, destCity: 'Port Harcourt', sender: { name: 'Beta Ltd' }, recipient: { name: 'Test User', phone: '+2348005551234' } },
+    { id: 'p10', trackingNumber: 'CRD-MK0000010', status: 'IN_TRANSIT', updatedAt: new Date(Date.now() - 86400000).toISOString(), promisedDelivery: new Date(Date.now() - 3600000 * 2).toISOString(), reattemptAt: null, csFlag: false, destCity: 'Yaba', sender: { name: 'Acme Ltd' }, recipient: { name: 'Musa Bello', phone: '+2348001112222' } },
   ],
   'get /customer-service/escalations': [
     { id: 'e1', priority: 'HIGH', status: 'OPEN', reason: 'Package stuck in transit for 3 days', requestedAction: 'Contact rider and investigate', createdAt: new Date(Date.now() - 86400000).toISOString(), raisedBy: { firstName: 'Jane', lastName: 'Staff' }, package: { trackingNumber: 'CRD-MK0000001', status: 'IN_TRANSIT', destCity: 'Lagos' }, customer: { name: 'Alice Corp', phone: '+2348001234567' } },
@@ -1175,6 +1178,15 @@ function mockAdapter(config: any): Promise<any> {
     const e = { id: 'exp' + uid(), createdAt: new Date().toISOString(), status: Number(body.amount) > Number(settings?.expenseApprovalThreshold ?? 0) ? 'PendingApproval' : 'Approved', currency: 'NGN', ...body, expenseDate: body.date };
     (MOCK_DB['get /expenses'] as any).data.push(e);
     return created(e);
+  }
+  if (method === 'post' && /^\/expenses\/[^/]+\/corrections$/.test(path)) {
+    const expenseId = path.split('/')[2];
+    const item = ((MOCK_DB['get /expenses'] as any).data as any[]).find((expense: any) => expense.id === expenseId);
+    if (!item) return ok(null);
+    const correction = { id: 'expc' + uid(), expenseId, previousAmount: Number(item.amount), newAmount: Number(body.newAmount), reason: body.reason, correctedBy: { firstName: 'Admin', lastName: 'User' }, createdAt: new Date().toISOString() };
+    item.corrections = [correction, ...(item.corrections ?? [])];
+    item.amount = Number(body.newAmount);
+    return created({ correction, expense: item });
   }
   if (method === 'patch' && /^\/expenses\/[^/]+\/approve$/.test(path)) {
     const expId = path.split('/')[2];
@@ -1757,11 +1769,37 @@ function mockAdapter(config: any): Promise<any> {
 
   if (method === 'get') {
     const params = config.params ?? {};
-    if (path === '/reports/customer-service-activity' && result && typeof result === 'object') {
+    if (path === '/customer-service/escalations' && Array.isArray(result)) {
+      const all = applyFilters(result, { ...params, status: undefined });
+      const page = Math.max(1, Number(params.page) || 1);
+      const limit = Math.min(100, Math.max(1, Number(params.limit) || 50));
+      const statusFilter = params.status;
+      const filtered = statusFilter ? all.filter((item: any) => item.status === statusFilter) : all;
       result = {
-        ...result,
-        interactions: applyFilters(result.interactions ?? [], params),
-        escalations: applyFilters(result.escalations ?? [], params),
+        data: filtered.slice((page - 1) * limit, page * limit),
+        meta: { total: filtered.length, page, limit, pageCount: Math.ceil(filtered.length / limit) },
+        summary: {
+          OPEN: all.filter((item: any) => item.status === 'OPEN').length,
+          IN_PROGRESS: all.filter((item: any) => item.status === 'IN_PROGRESS').length,
+          RESOLVED: all.filter((item: any) => item.status === 'RESOLVED').length,
+          URGENT: all.filter((item: any) => item.priority === 'URGENT').length,
+        },
+      };
+    }
+    if (path === '/customer-service/interactions' && Array.isArray(result)) {
+      const filtered = applyFilters(result, params);
+      const page = Math.max(1, Number(params.page) || 1);
+      const limit = Math.min(100, Math.max(1, Number(params.limit) || 50));
+      result = { data: filtered.slice((page - 1) * limit, page * limit), meta: { total: filtered.length, page, limit, pageCount: Math.ceil(filtered.length / limit) } };
+    }
+    if (path === '/reports/customer-service-activity' && result && typeof result === 'object') {
+      const page = Math.max(1, Number(params.page) || 1);
+      const limit = Math.min(100, Math.max(1, Number(params.limit) || 50));
+      const interactions = applyFilters(result.interactions ?? [], params);
+      const escalations = applyFilters(result.escalations ?? [], params);
+      result = {
+        interactions: { data: interactions.slice((page - 1) * limit, page * limit), meta: { total: interactions.length, page, limit, pageCount: Math.ceil(interactions.length / limit) } },
+        escalations: { data: escalations.slice((page - 1) * limit, page * limit), meta: { total: escalations.length, page, limit, pageCount: Math.ceil(escalations.length / limit) } },
       };
     }
     const reportDateField = path === '/reports/delivery-exceptions'
@@ -1770,7 +1808,7 @@ function mockAdapter(config: any): Promise<any> {
       : path === '/reports/expense-summary' ? 'date' : 'createdAt';
     if (Array.isArray(result)) {
       result = applyFilters(result, params, reportDateField);
-    } else if (result && typeof result === 'object' && Array.isArray(result.data)) {
+    } else if (!['/customer-service/escalations', '/customer-service/interactions'].includes(path) && result && typeof result === 'object' && Array.isArray(result.data)) {
       const filtered = applyFilters(result.data, params);
       result = { ...result, data: filtered, meta: result.meta ? { ...result.meta, total: filtered.length } : undefined };
     }

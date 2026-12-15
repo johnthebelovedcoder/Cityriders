@@ -189,38 +189,62 @@ export class InvoicesService {
       return inv;
     });
 
+    this.audit.log({ userId: createdById, action: 'CREATE', entity: 'Invoice', entityId: invoice.id, newValue: { invoiceNumber, customerId, totalAmount: Number(totalAmount), billingPeriodStart: periodStart, billingPeriodEnd: periodEnd } }).catch(() => void 0);
+
     return invoice;
   }
 
   async recordPayment(invoiceId: string, dto: { amount: number; method: string; reference?: string; notes?: string }, recordedById: string) {
     if (!Number.isFinite(Number(dto.amount)) || Number(dto.amount) <= 0) throw new BadRequestException('Payment amount must be greater than zero');
-    const invoice = await this.prisma.invoice.findUniqueOrThrow({
-      where: { id: invoiceId },
-      include: { payments: true },
+    if (!['CASH', 'BANK_TRANSFER', 'POS', 'ONLINE', 'OTHER'].includes(String(dto.method).toUpperCase())) throw new BadRequestException('Select a valid payment method');
+    dto.method = String(dto.method).toUpperCase();
+    const amount = Number(dto.amount);
+    const result = await this.prisma.$transaction(async (tx) => {
+      const [locked] = await tx.$queryRaw<Array<{ id: string; status: string; totalAmount: unknown }>>`SELECT "id", "status"::text AS "status", "totalAmount" FROM "invoices" WHERE "id" = ${invoiceId} FOR UPDATE`;
+      if (!locked) throw new NotFoundException('Invoice not found');
+      if (!['SENT', 'PARTIALLY_PAID', 'OVERDUE', 'DISPUTED'].includes(locked.status)) throw new BadRequestException('Payments can only be recorded against an issued invoice');
+      const payments = await tx.invoicePayment.findMany({ where: { invoiceId }, select: { amount: true } });
+      const paidBefore = payments.reduce((sum, payment) => sum + Number(payment.amount), 0);
+      const total = Number(locked.totalAmount);
+      if (paidBefore >= total) throw new BadRequestException('This invoice is already fully paid');
+      if (amount > total - paidBefore) throw new BadRequestException('Payment exceeds the invoice outstanding balance');
+      const payment = await tx.invoicePayment.create({
+        data: { invoiceId, amount, method: dto.method as any, reference: dto.reference, notes: dto.notes, recordedById },
+      });
+      const totalPaid = paidBefore + amount;
+      const status = totalPaid >= total ? InvoiceStatus.PAID : InvoiceStatus.PARTIALLY_PAID;
+      const updated = await tx.invoice.update({ where: { id: invoiceId }, data: { status } });
+      return { payment, updated, previousStatus: locked.status };
     });
-
-    const paidBefore = invoice.payments.reduce((s, p) => s + Number(p.amount), 0);
-    const total = Number(invoice.totalAmount);
-    if (paidBefore >= total) throw new BadRequestException('This invoice is already fully paid');
-    if (Number(dto.amount) > total - paidBefore) throw new BadRequestException('Payment exceeds the invoice outstanding balance');
-    await this.prisma.invoicePayment.create({
-      data: { invoiceId, amount: dto.amount, method: dto.method as any, reference: dto.reference, notes: dto.notes, recordedById },
-    });
-    const totalPaid = paidBefore + Number(dto.amount);
-    let status: InvoiceStatus;
-    if (totalPaid >= total) status = InvoiceStatus.PAID;
-    else if (totalPaid > 0) status = InvoiceStatus.PARTIALLY_PAID;
-    else status = invoice.status;
-
-    return this.prisma.invoice.update({ where: { id: invoiceId }, data: { status } });
+    this.audit.log({ userId: recordedById, action: 'CREATE', entity: 'InvoicePayment', entityId: result.payment.id, newValue: { invoiceId, amount, method: dto.method, reference: dto.reference ?? null, invoiceStatus: result.updated.status } }).catch(() => void 0);
+    if (result.previousStatus !== result.updated.status) {
+      this.audit.log({ userId: recordedById, action: 'STATUS_CHANGE', entity: 'Invoice', entityId: invoiceId, previousValue: { status: result.previousStatus }, newValue: { status: result.updated.status } }).catch(() => void 0);
+    }
+    return result.updated;
   }
 
-  async updateStatus(id: string, status: InvoiceStatus) {
-    return this.prisma.invoice.update({ where: { id }, data: { status, sentAt: status === InvoiceStatus.SENT ? new Date() : undefined } });
+  async updateStatus(id: string, status: InvoiceStatus, updatedById: string) {
+    const allowed: Record<string, string[]> = {
+      DRAFT: ['SENT', 'VOID'],
+      SENT: ['OVERDUE', 'DISPUTED', 'VOID'],
+      PARTIALLY_PAID: ['OVERDUE', 'DISPUTED', 'VOID'],
+      OVERDUE: ['DISPUTED', 'VOID'],
+      DISPUTED: ['SENT', 'VOID'],
+      PAID: [],
+      VOID: [],
+    };
+    if (!Object.values(InvoiceStatus).includes(status)) throw new BadRequestException('Select a valid invoice status');
+    const existing = await this.prisma.invoice.findUnique({ where: { id }, select: { id: true, status: true } });
+    if (!existing) throw new NotFoundException('Invoice not found');
+    if (!allowed[existing.status]?.includes(status)) throw new BadRequestException(`Cannot change invoice status from ${existing.status} to ${status}`);
+    const updated = await this.prisma.invoice.update({ where: { id }, data: { status, sentAt: status === InvoiceStatus.SENT ? new Date() : undefined } });
+    this.audit.log({ userId: updatedById, action: 'STATUS_CHANGE', entity: 'Invoice', entityId: id, previousValue: { status: existing.status }, newValue: { status } }).catch(() => void 0);
+    return updated;
   }
 
   async generatePdf(id: string): Promise<Buffer> {
     const invoice = await this.findOne(id);
+    const company = await this.prisma.systemSettings.findUnique({ where: { id: 'default' }, select: { companyName: true, email: true, phone: true, address: true, bankName: true, accountNumber: true, accountName: true, invoiceFooterNote: true } });
     return new Promise((resolve, reject) => {
       const doc = new PDFDocument({ margin: 50, size: 'A4' });
       const chunks: Buffer[] = [];
@@ -228,12 +252,14 @@ export class InvoicesService {
       doc.on('end', () => resolve(Buffer.concat(chunks)));
       doc.on('error', reject);
 
-      const settings = { companyName: 'CityRider Logistics', email: 'billing@cityrider.ng', phone: '+234 000 000 0000' };
+      const settings = company ?? { companyName: 'CityRider Logistics', email: null, phone: null, address: null, bankName: null, accountNumber: null, accountName: null, invoiceFooterNote: null };
 
       // Header
       doc.fontSize(20).font('Helvetica-Bold').text(settings.companyName, 50, 50);
-      doc.fontSize(9).font('Helvetica').fillColor('#6b7280')
-        .text(settings.email, 50, 75).text(settings.phone, 50, 88);
+      doc.fontSize(9).font('Helvetica').fillColor('#6b7280');
+      if (settings.email) doc.text(settings.email, 50, 75);
+      if (settings.phone) doc.text(settings.phone, 50, settings.email ? 88 : 75);
+      if (settings.address) doc.text(settings.address, 50, 101, { width: 280 });
 
       doc.fontSize(28).font('Helvetica-Bold').fillColor('#111827').text('INVOICE', 400, 50, { align: 'right' });
       doc.fontSize(10).font('Helvetica').fillColor('#374151')
@@ -293,9 +319,13 @@ export class InvoicesService {
         .text(`₦${Number(invoice.totalAmount).toLocaleString()}`, 480, y, { width: 60, align: 'right' });
 
       // Footer
+      const paymentInstructions = settings.bankName && settings.accountNumber
+        ? `Payment instructions: ${settings.bankName} ${settings.accountNumber}${settings.accountName ? ` — ${settings.accountName}` : ''}`
+        : 'Payment instructions: Contact CityRider to confirm bank transfer details.';
       doc.fontSize(9).font('Helvetica').fillColor('#6b7280')
-        .text('Payment instructions: Bank transfer to GTBank 0123456789 — CityRider Logistics Ltd', 50, 720)
+        .text(paymentInstructions, 50, 720, { width: 495 })
         .text(`Status: ${invoice.status}`, 50, 734);
+      if (settings.invoiceFooterNote) doc.text(settings.invoiceFooterNote, 50, 748, { width: 495 });
 
       doc.end();
     });

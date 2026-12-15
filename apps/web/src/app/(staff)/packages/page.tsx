@@ -228,14 +228,14 @@ function PackagesContent() {
             <AlertTriangle className={`mt-0.5 h-4 w-4 shrink-0 ${slaAlerts.some((a: any) => a.isBreached) ? 'text-red-600 dark:text-red-400' : 'text-amber-600 dark:text-amber-400'}`} />
             <div className="flex-1 min-w-0">
               <p className={`text-sm font-semibold ${slaAlerts.some((a: any) => a.isBreached) ? 'text-red-900 dark:text-red-200' : 'text-amber-900 dark:text-amber-200'}`}>
-                SLA {slaAlerts.some((a: any) => a.isBreached) ? 'Breach' : 'Warning'} — {slaAlerts.length} package{slaAlerts.length > 1 ? 's' : ''}
+                Overdue delivery promise — {slaAlerts.length} package{slaAlerts.length > 1 ? 's' : ''}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {slaAlerts.map((a: any) => (
                   <div key={a.id} className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs ${a.isBreached ? 'bg-red-100 dark:bg-red-900/40 text-red-800 dark:text-red-300' : 'bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300'}`}>
                     <span className="font-mono font-semibold">{a.trackingNumber}</span>
                     <span>·</span>
-                    <span>{a.isBreached ? `${a.hoursElapsed}h (breached ${(a.hoursElapsed - a.slaHours).toFixed(1)}h ago)` : `${a.hoursElapsed}h / ${a.slaHours}h SLA`}</span>
+                    <span>{a.overdueHours}h overdue · promised {new Date(a.promisedDelivery).toLocaleString('en-GB', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
                     {a.riderName && <span className="text-muted-foreground">· {a.riderName}</span>}
                   </div>
                 ))}

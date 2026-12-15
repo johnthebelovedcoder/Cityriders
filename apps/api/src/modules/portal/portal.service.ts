@@ -156,6 +156,11 @@ export class PortalService {
   }
 
   async reschedulePackage(userId: string, packageId: string, requestedDate?: string) {
+    if (!requestedDate) throw new BadRequestException('Choose a preferred delivery date and time');
+    const reattemptAt = new Date(requestedDate);
+    if (Number.isNaN(reattemptAt.getTime()) || reattemptAt.getTime() <= Date.now()) {
+      throw new BadRequestException('Preferred delivery date and time must be in the future');
+    }
     const [customer, user] = await Promise.all([
       this.findCustomerByUserId(userId),
       this.findUserById(userId),
@@ -168,16 +173,15 @@ export class PortalService {
       throw new BadRequestException('Only packages with a failed delivery attempt can be rescheduled');
     }
 
-    const note = requestedDate
-      ? `Customer requested reschedule for ${new Date(requestedDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}`
-      : 'Customer requested reschedule';
+    const note = `Customer requested reattempt for ${reattemptAt.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' })}`;
 
     await this.prisma.package.update({
       where: { id: packageId },
       data: {
         status: 'RESCHEDULED' as any,
+        reattemptAt,
         statusHistory: {
-          create: { status: 'RESCHEDULED' as any, note, performedById: user.id, isCustomerVisible: true },
+          create: { status: 'RESCHEDULED' as any, note, reattemptAt, performedById: user.id, isCustomerVisible: true },
         },
       },
     });

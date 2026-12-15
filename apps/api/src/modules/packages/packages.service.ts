@@ -221,6 +221,10 @@ export class PackagesService {
       throw new BadRequestException('Expected package count must be a non-negative integer');
     }
     const trackingNumber = await this.ensureUniqueTrackingNumber();
+    const promisedDelivery = dto.promisedDelivery ? new Date(dto.promisedDelivery) : undefined;
+    if (promisedDelivery && Number.isNaN(promisedDelivery.getTime())) {
+      throw new BadRequestException('Promise date and time must be valid');
+    }
     const autoFee = dto.deliveryFee == null
       ? await this.calcDeliveryFee(dto.fromZoneId, dto.toZoneId, dto.weight)
       : undefined;
@@ -250,6 +254,7 @@ export class PackagesService {
           declaredValue: dto.declaredValue,
           deliveryFee: dto.deliveryFee ?? autoFee,
           specialInstructions: dto.specialInstructions,
+          promisedDelivery,
           originStreet: dto.originAddress.street,
           originCity: dto.originAddress.city,
           originState: dto.originAddress.state,
@@ -455,14 +460,12 @@ export class PackagesService {
     return { success, failed: errors.length, errors };
   }
 
-  async getSlaAlerts(slaHours = 4) {
-    const cutoff = new Date(Date.now() - slaHours * 60 * 60 * 1000);
-    const warningCutoff = new Date(Date.now() - (slaHours - 1) * 60 * 60 * 1000);
-
+  async getSlaAlerts() {
+    const now = new Date();
     const packages = await this.prisma.package.findMany({
       where: {
-        status: { in: ['IN_TRANSIT', 'PICKED_UP', 'OUT_FOR_DELIVERY', 'DISPATCHED'] as any },
-        updatedAt: { lte: warningCutoff },
+        status: { notIn: ['DELIVERED', 'RETURNED', 'CANCELLED', 'FAILED'] as any },
+        promisedDelivery: { lte: now },
       },
       include: {
         assignments: {
@@ -474,16 +477,16 @@ export class PackagesService {
     });
 
     return packages.map((p) => {
-      const hoursElapsed = (Date.now() - new Date(p.updatedAt).getTime()) / (1000 * 60 * 60);
+      const overdueHours = (now.getTime() - new Date(p.promisedDelivery!).getTime()) / (1000 * 60 * 60);
       const rider = p.assignments[0]?.rider;
       return {
         id: p.id,
         trackingNumber: p.trackingNumber,
         status: p.status,
         destCity: p.destCity,
-        hoursElapsed: Math.round(hoursElapsed * 10) / 10,
-        slaHours,
-        isBreached: hoursElapsed > slaHours,
+        promisedDelivery: p.promisedDelivery,
+        overdueHours: Math.round(overdueHours * 10) / 10,
+        isBreached: true,
         riderName: rider ? `${rider.user.firstName} ${rider.user.lastName}` : null,
       };
     });

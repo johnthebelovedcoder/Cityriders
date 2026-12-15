@@ -15,63 +15,68 @@ export class ReportsService {
     const dateRange = this.range(from, to);
     const where = dateRange ? { createdAt: dateRange } : {};
 
-    const [all, byStatus] = await Promise.all([
-      this.prisma.package.findMany({ where, select: { status: true, createdAt: true } }),
+    const [total, byStatus, byDay] = await Promise.all([
+      this.prisma.package.count({ where }),
       this.prisma.package.groupBy({ by: ['status'], where, _count: { _all: true } }),
+      this.prisma.$queryRaw<Array<{ date: string; delivered: number; failed: number }>>`
+        SELECT to_char(date_trunc('day', "createdAt"), 'YYYY-MM-DD') AS "date",
+          COUNT(*) FILTER (WHERE "status" = 'DELIVERED')::int AS "delivered",
+          COUNT(*) FILTER (WHERE "status" IN ('DELIVERY_ATTEMPTED', 'FAILED', 'RETURNED'))::int AS "failed"
+        FROM "package_status_events"
+        WHERE (${dateRange?.gte ?? null}::timestamp IS NULL OR "createdAt" >= ${dateRange?.gte ?? null}::timestamp)
+          AND (${dateRange?.lte ?? null}::timestamp IS NULL OR "createdAt" <= ${dateRange?.lte ?? null}::timestamp)
+        GROUP BY date_trunc('day', "createdAt")
+        ORDER BY date_trunc('day', "createdAt")
+      `,
     ]);
 
-    const total = all.length;
-    const totalDelivered = all.filter((p) => p.status === 'DELIVERED').length;
+    const totalDelivered = byStatus.find((status) => status.status === 'DELIVERED')?._count._all ?? 0;
     const successRate = total > 0 ? Math.round((totalDelivered / total) * 100) : 0;
-
-    // Bucket by day
-    const dayMap: Record<string, { delivered: number; failed: number }> = {};
-    for (const p of all) {
-      const day = new Date(p.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
-      dayMap[day] = dayMap[day] ?? { delivered: 0, failed: 0 };
-      if (p.status === 'DELIVERED') dayMap[day].delivered++;
-      else if (p.status === 'DELIVERY_ATTEMPTED' || p.status === 'RETURNED') dayMap[day].failed++;
-    }
 
     return {
       total,
       totalDelivered,
       successRate,
-      byDay: Object.entries(dayMap).map(([date, v]) => ({ date, ...v })),
+      byDay: byDay.map((row) => ({ ...row, date: new Date(`${row.date}T00:00:00`).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' }) })),
       byStatus: byStatus.map((s) => ({ name: s.status.replace(/_/g, ' '), value: s._count._all })),
     };
   }
 
   async getRevenue(from?: string, to?: string) {
     const dateRange = this.range(from, to);
-    const where = dateRange ? { paymentDate: dateRange } : {};
-
-    const [payments, invoicePayments] = await Promise.all([
-      this.prisma.payment.findMany({ where: { ...where, status: 'COMPLETED' }, select: { paymentDate: true, amount: true, method: true } }),
-      this.prisma.invoicePayment.findMany({ where: dateRange ? { recordedAt: dateRange } : undefined, select: { recordedAt: true, amount: true, method: true } }),
-    ]);
-    const receipts = [
-      ...payments.map((p) => ({ date: p.paymentDate, amount: p.amount, method: p.method })),
-      ...invoicePayments.map((p) => ({ date: p.recordedAt, amount: p.amount, method: p.method })),
-    ];
-    const total = receipts.reduce((s, p) => s + Number(p.amount), 0);
-
-    const dayMap: Record<string, number> = {};
-    for (const p of receipts) {
-      const day = new Date(p.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
-      dayMap[day] = (dayMap[day] ?? 0) + Number(p.amount);
-    }
-
-    const methodMap: Record<string, number> = {};
-    for (const p of receipts) {
-      methodMap[p.method] = (methodMap[p.method] ?? 0) + Number(p.amount);
+    const receipts = await this.prisma.$queryRaw<Array<{ day: Date; method: string; amount: unknown; count: number }>>`
+      WITH receipts AS (
+        SELECT "paymentDate" AS date, "method"::text AS method, "amount"
+        FROM "payments" WHERE "status" = 'COMPLETED'
+          AND (${dateRange?.gte ?? null}::timestamp IS NULL OR "paymentDate" >= ${dateRange?.gte ?? null}::timestamp)
+          AND (${dateRange?.lte ?? null}::timestamp IS NULL OR "paymentDate" <= ${dateRange?.lte ?? null}::timestamp)
+        UNION ALL
+        SELECT "recordedAt" AS date, "method"::text AS method, "amount"
+        FROM "invoice_payments"
+          WHERE (${dateRange?.gte ?? null}::timestamp IS NULL OR "recordedAt" >= ${dateRange?.gte ?? null}::timestamp)
+            AND (${dateRange?.lte ?? null}::timestamp IS NULL OR "recordedAt" <= ${dateRange?.lte ?? null}::timestamp)
+      )
+      SELECT date_trunc('day', date) AS day, method, SUM(amount) AS amount, COUNT(*)::int AS count
+      FROM receipts GROUP BY date_trunc('day', date), method ORDER BY day
+    `;
+    const dayMap = new Map<string, number>();
+    const methodMap = new Map<string, number>();
+    let total = 0;
+    let transactionCount = 0;
+    for (const receipt of receipts) {
+      const amount = Number(receipt.amount);
+      const day = new Date(receipt.day).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+      dayMap.set(day, (dayMap.get(day) ?? 0) + amount);
+      methodMap.set(receipt.method, (methodMap.get(receipt.method) ?? 0) + amount);
+      total += amount;
+      transactionCount += Number(receipt.count);
     }
 
     return {
       total,
-      transactionCount: receipts.length,
-      byDay: Object.entries(dayMap).map(([date, amount]) => ({ date, amount })),
-      byMethod: Object.entries(methodMap).map(([method, amount]) => ({ method: method.replace(/_/g, ' '), amount })),
+      transactionCount,
+      byDay: [...dayMap].map(([date, amount]) => ({ date, amount })),
+      byMethod: [...methodMap].map(([method, amount]) => ({ method: method.replace(/_/g, ' '), amount })),
     };
   }
 
@@ -118,29 +123,50 @@ export class ReportsService {
     const expWhere = dateRange ? { expenseDate: dateRange } : {};
 
     const now = new Date();
-    const sixMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 5, 1);
+    const trendStart = dateRange?.gte
+      ? new Date(dateRange.gte.getFullYear(), dateRange.gte.getMonth(), 1)
+      : new Date(now.getFullYear(), now.getMonth() - 5, 1);
+    const trendEnd = dateRange?.lte
+      ? new Date(dateRange.lte.getFullYear(), dateRange.lte.getMonth() + 1, 1)
+      : new Date(now.getFullYear(), now.getMonth() + 1, 1);
+    const trendDataStart = dateRange?.gte ?? trendStart;
+    const trendDataEnd = dateRange?.lte ?? now;
 
-    const [payAgg, invoicePayAgg, expAgg, monthPayments, monthInvoicePayments, monthExpenses, expByCategory] = await Promise.all([
+    const [payAgg, invoicePayAgg, expAgg, monthly, expByCategory] = await Promise.all([
       this.prisma.payment.aggregate({ where: { ...payWhere, status: 'COMPLETED' }, _sum: { amount: true } }),
       this.prisma.invoicePayment.aggregate({ where: dateRange ? { recordedAt: dateRange } : {}, _sum: { amount: true } }),
-      this.prisma.expense.aggregate({ where: expWhere, _sum: { amount: true } }),
-      this.prisma.payment.findMany({
-        where: { paymentDate: { gte: sixMonthsAgo }, status: 'COMPLETED' },
-        select: { paymentDate: true, amount: true },
-      }),
-      this.prisma.invoicePayment.findMany({ where: { recordedAt: { gte: sixMonthsAgo } }, select: { recordedAt: true, amount: true } }),
-      this.prisma.expense.findMany({
-        where: { expenseDate: { gte: sixMonthsAgo } },
-        select: { expenseDate: true, amount: true },
-      }),
-      this.prisma.expense.groupBy({ by: ['category'], where: expWhere, _sum: { amount: true } }),
+      this.prisma.expense.aggregate({ where: { ...expWhere, approvalStatus: 'Approved' }, _sum: { amount: true } }),
+      this.prisma.$queryRaw<Array<{ month: Date; revenue: unknown; expenses: unknown }>>`
+        WITH revenue_rows AS (
+          SELECT date_trunc('month', "paymentDate") AS month, SUM("amount") AS amount
+          FROM "payments" WHERE "status" = 'COMPLETED' AND "paymentDate" >= ${trendDataStart} AND "paymentDate" <= ${trendDataEnd} GROUP BY 1
+          UNION ALL
+          SELECT date_trunc('month', "recordedAt") AS month, SUM("amount") AS amount
+          FROM "invoice_payments" WHERE "recordedAt" >= ${trendDataStart} AND "recordedAt" <= ${trendDataEnd} GROUP BY 1
+        ), revenue AS (
+          SELECT month, SUM(amount) AS amount FROM revenue_rows GROUP BY month
+        ), expenses AS (
+          SELECT date_trunc('month', "expenseDate") AS month, SUM("amount") AS amount
+          FROM "expenses" WHERE "expenseDate" >= ${trendDataStart} AND "expenseDate" <= ${trendDataEnd} AND "approvalStatus" = 'Approved' GROUP BY 1
+        )
+        SELECT months.month, COALESCE(revenue.amount, 0) AS revenue, COALESCE(expenses.amount, 0) AS expenses
+        FROM generate_series(date_trunc('month', ${trendStart}::timestamp), date_trunc('month', (${trendEnd}::timestamp - interval '1 month')), interval '1 month') AS months(month)
+        LEFT JOIN revenue ON revenue.month = months.month
+        LEFT JOIN expenses ON expenses.month = months.month
+        ORDER BY months.month
+      `,
+      this.prisma.expense.groupBy({ by: ['category'], where: { ...expWhere, approvalStatus: 'Approved' }, _sum: { amount: true } }),
     ]);
 
     const revenue = Number(payAgg._sum.amount ?? 0) + Number(invoicePayAgg._sum.amount ?? 0);
     const expenses = Number(expAgg._sum.amount ?? 0);
     const profit = revenue - expenses;
 
-    const byMonth = this.buildMonthly([...monthPayments, ...monthInvoicePayments.map((p) => ({ paymentDate: p.recordedAt, amount: p.amount }))], monthExpenses, 6);
+    const byMonth = monthly.map((row) => ({
+      month: new Date(row.month).toLocaleDateString('en-GB', { month: 'short', year: '2-digit' }),
+      revenue: Number(row.revenue),
+      expenses: Number(row.expenses),
+    }));
 
     return {
       revenue,
@@ -157,127 +183,96 @@ export class ReportsService {
 
   async getCustomerActivity(from?: string, to?: string) {
     const dateRange = this.range(from, to);
-    const where = dateRange ? { createdAt: dateRange } : {};
-
-    const packages = await this.prisma.package.findMany({
-      where,
-      select: { senderId: true, deliveryFee: true, createdAt: true, sender: { select: { name: true } } },
-    });
-
-    const customerMap: Record<string, { name: string; shipments: number; spend: number; lastShipment: Date }> = {};
-    for (const p of packages) {
-      if (!p.senderId) continue;
-      if (!customerMap[p.senderId]) customerMap[p.senderId] = { name: p.sender?.name ?? 'Unknown', shipments: 0, spend: 0, lastShipment: p.createdAt };
-      customerMap[p.senderId]!.shipments++;
-      customerMap[p.senderId]!.spend += Number(p.deliveryFee ?? 0);
-      if (p.createdAt > customerMap[p.senderId]!.lastShipment) customerMap[p.senderId]!.lastShipment = p.createdAt;
-    }
-
-    return Object.values(customerMap)
-      .sort((a, b) => b.spend - a.spend)
-      .slice(0, 20);
-  }
-
-  private buildMonthly(payments: { paymentDate: Date; amount: any }[], expenses: { expenseDate: Date; amount: any }[], months: number) {
-    const result: { month: string; revenue: number; expenses: number }[] = [];
-    const now = new Date();
-    for (let i = months - 1; i >= 0; i--) {
-      const start = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      const end = new Date(now.getFullYear(), now.getMonth() - i + 1, 0, 23, 59, 59);
-      const label = start.toLocaleDateString('en-GB', { month: 'short', year: '2-digit' });
-      const revenue = payments.filter((p) => { const d = new Date(p.paymentDate); return d >= start && d <= end; }).reduce((s, p) => s + Number(p.amount), 0);
-      const exp = expenses.filter((e) => { const d = new Date(e.expenseDate); return d >= start && d <= end; }).reduce((s, e) => s + Number(e.amount), 0);
-      result.push({ month: label, revenue, expenses: exp });
-    }
-    return result;
+    return this.prisma.$queryRaw<Array<{ name: string; shipments: number; spend: unknown; lastShipment: Date }>>`
+      SELECT c."name", COUNT(p."id")::int AS "shipments", COALESCE(SUM(p."deliveryFee"), 0) AS "spend", MAX(p."createdAt") AS "lastShipment"
+      FROM "packages" p JOIN "customers" c ON c."id" = p."senderId"
+      WHERE (${dateRange?.gte ?? null}::timestamp IS NULL OR p."createdAt" >= ${dateRange?.gte ?? null}::timestamp)
+        AND (${dateRange?.lte ?? null}::timestamp IS NULL OR p."createdAt" <= ${dateRange?.lte ?? null}::timestamp)
+      GROUP BY c."id", c."name" ORDER BY SUM(p."deliveryFee") DESC NULLS LAST LIMIT 20
+    `.then((rows) => rows.map((row) => ({ ...row, spend: Number(row.spend ?? 0) })));
   }
 
   async getSlaBreach(from?: string, to?: string) {
-    const slaHours = 4;
     const dateRange = this.range(from, to);
-    const where: any = { status: 'DELIVERED' };
-    if (dateRange) where.statusHistory = { some: { status: 'DELIVERED', createdAt: dateRange } };
-    const [packages, zones] = await Promise.all([
-      this.prisma.package.findMany({
-        where,
-        select: {
-          id: true, trackingNumber: true, destCity: true, toZoneId: true,
-          statusHistory: { where: { status: { in: ['IN_TRANSIT', 'PICKED_UP', 'OUT_FOR_DELIVERY', 'DISPATCHED', 'DELIVERED'] } }, orderBy: { createdAt: 'asc' }, select: { status: true, createdAt: true } },
-        },
-      }),
-      this.prisma.zone.findMany({ select: { id: true, name: true } }),
-    ]);
-    const zoneName = new Map(zones.map((z) => [z.id, z.name]));
-    const records = packages.flatMap((pkg) => {
-      const events = pkg.statusHistory;
-      const start = [...events].reverse().find((e) => ['DISPATCHED', 'PICKED_UP', 'IN_TRANSIT', 'OUT_FOR_DELIVERY'].includes(e.status));
-      const delivered = [...events].reverse().find((e) => e.status === 'DELIVERED');
-      if (!start || !delivered) return [];
-      const deliveryHours = Math.max(0, (delivered.createdAt.getTime() - start.createdAt.getTime()) / 3_600_000);
-      return [{ trackingNumber: pkg.trackingNumber, zone: pkg.toZoneId ? zoneName.get(pkg.toZoneId) ?? 'Unknown' : pkg.destCity || 'Unassigned', date: delivered.createdAt.toISOString().slice(0, 10), deliveryHours, breached: deliveryHours > slaHours }];
-    });
-    const byDayMap = new Map<string, { date: string; delivered: number; breached: number }>();
-    const byZoneMap = new Map<string, { zone: string; total: number; breached: number }>();
-    for (const row of records) {
-      const day = byDayMap.get(row.date) ?? { date: row.date, delivered: 0, breached: 0 };
-      day.delivered++;
-      if (row.breached) day.breached++;
-      byDayMap.set(row.date, day);
-      const zone = byZoneMap.get(row.zone) ?? { zone: row.zone, total: 0, breached: 0 };
-      zone.total++;
-      if (row.breached) zone.breached++;
-      byZoneMap.set(row.zone, zone);
-    }
-    const breachedRecords = records.filter((r) => r.breached).sort((a, b) => b.deliveryHours - a.deliveryHours);
-    const breachedPackages = breachedRecords.length;
-    const avgDeliveryHours = records.length ? Number((records.reduce((s, r) => s + r.deliveryHours, 0) / records.length).toFixed(1)) : 0;
-    return {
-      slaHours,
-      totalPackages: records.length,
-      breachedPackages,
-      breachRate: records.length ? Math.round(breachedPackages / records.length * 100) : 0,
-      avgDeliveryHours,
-      byDay: [...byDayMap.values()].sort((a, b) => a.date.localeCompare(b.date)),
-      byZone: [...byZoneMap.values()].map((z) => ({ ...z, breachRate: z.total ? Math.round(z.breached / z.total * 100) : 0 })),
-      topBreached: breachedRecords.slice(0, 10).map((r) => ({ trackingNumber: r.trackingNumber, zone: r.zone, deliveryHours: Number(r.deliveryHours.toFixed(1)), slaHours })),
-    };
+    const [result] = await this.prisma.$queryRaw<Array<{ report: any }>>`
+      WITH delivered AS (
+        SELECT p."id", p."trackingNumber", p."destCity", p."createdAt", p."promisedDelivery",
+          COALESCE(z."name", NULLIF(p."destCity", ''), 'Unassigned') AS "zone",
+          event."createdAt" AS "deliveredAt"
+        FROM "packages" p
+        JOIN LATERAL (
+          SELECT e."createdAt" FROM "package_status_events" e
+          WHERE e."packageId" = p."id" AND e."status" = 'DELIVERED'
+            AND (${dateRange?.gte ?? null}::timestamp IS NULL OR e."createdAt" >= ${dateRange?.gte ?? null}::timestamp)
+            AND (${dateRange?.lte ?? null}::timestamp IS NULL OR e."createdAt" <= ${dateRange?.lte ?? null}::timestamp)
+          ORDER BY e."createdAt" DESC LIMIT 1
+        ) event ON TRUE
+        LEFT JOIN "zones" z ON z."id" = p."toZoneId"
+        WHERE p."status" = 'DELIVERED'
+      ), measured AS (
+        SELECT *,
+          GREATEST(0, EXTRACT(EPOCH FROM ("deliveredAt" - "createdAt")) / 3600.0) AS "deliveryHours",
+          GREATEST(0, EXTRACT(EPOCH FROM ("promisedDelivery" - "createdAt")) / 3600.0) AS "slaHours",
+          GREATEST(0, EXTRACT(EPOCH FROM ("deliveredAt" - "promisedDelivery")) / 3600.0) AS "overdueHours"
+        FROM delivered
+      ), metrics AS (
+        SELECT COUNT(*)::int AS "totalPackages",
+          COUNT(*) FILTER (WHERE "promisedDelivery" IS NOT NULL)::int AS "trackedPackages",
+          COUNT(*) FILTER (WHERE "promisedDelivery" IS NULL)::int AS "untrackedDeliveredPackages",
+          COUNT(*) FILTER (WHERE "promisedDelivery" IS NOT NULL AND "overdueHours" > 0)::int AS "breachedPackages",
+          COALESCE(AVG("deliveryHours") FILTER (WHERE "promisedDelivery" IS NOT NULL), 0) AS "avgDeliveryHours",
+          COALESCE(AVG("slaHours") FILTER (WHERE "promisedDelivery" IS NOT NULL), 0) AS "avgPromisedHours"
+        FROM measured
+      ), days AS (
+        SELECT to_char(date_trunc('day', "deliveredAt"), 'YYYY-MM-DD') AS "date",
+          COUNT(*) FILTER (WHERE "overdueHours" = 0)::int AS "onTime",
+          COUNT(*) FILTER (WHERE "overdueHours" > 0)::int AS "breached"
+        FROM measured WHERE "promisedDelivery" IS NOT NULL GROUP BY 1 ORDER BY 1
+      ), zones AS (
+        SELECT "zone", COUNT(*)::int AS "total", COUNT(*) FILTER (WHERE "overdueHours" > 0)::int AS "breached"
+        FROM measured WHERE "promisedDelivery" IS NOT NULL GROUP BY "zone" ORDER BY "zone"
+      ), top_breached AS (
+        SELECT "trackingNumber", "zone", ROUND("deliveryHours"::numeric, 1) AS "deliveryHours",
+          ROUND("slaHours"::numeric, 1) AS "slaHours", ROUND("overdueHours"::numeric, 1) AS "overdueHours"
+        FROM measured WHERE "promisedDelivery" IS NOT NULL AND "overdueHours" > 0
+        ORDER BY "overdueHours" DESC LIMIT 10
+      )
+      SELECT jsonb_build_object(
+        'totalPackages', metrics."totalPackages", 'trackedPackages', metrics."trackedPackages",
+        'untrackedDeliveredPackages', metrics."untrackedDeliveredPackages", 'breachedPackages', metrics."breachedPackages",
+        'breachRate', CASE WHEN metrics."trackedPackages" > 0 THEN ROUND(metrics."breachedPackages" * 100.0 / metrics."trackedPackages") ELSE 0 END,
+        'avgDeliveryHours', ROUND(metrics."avgDeliveryHours"::numeric, 1), 'avgPromisedHours', ROUND(metrics."avgPromisedHours"::numeric, 1),
+        'byDay', COALESCE((SELECT jsonb_agg(to_jsonb(days) ORDER BY days."date") FROM days), '[]'::jsonb),
+        'byZone', COALESCE((SELECT jsonb_agg(jsonb_build_object('zone', zones."zone", 'total', zones."total", 'breached', zones."breached", 'breachRate', CASE WHEN zones."total" > 0 THEN ROUND(zones."breached" * 100.0 / zones."total") ELSE 0 END) ORDER BY zones."zone") FROM zones), '[]'::jsonb),
+        'topBreached', COALESCE((SELECT jsonb_agg(to_jsonb(top_breached)) FROM top_breached), '[]'::jsonb)
+      ) AS report FROM metrics
+    `;
+    return result?.report ?? { totalPackages: 0, trackedPackages: 0, untrackedDeliveredPackages: 0, breachedPackages: 0, breachRate: 0, avgDeliveryHours: 0, avgPromisedHours: 0, byDay: [], byZone: [], topBreached: [] };
   }
 
   async getRevenueByZone(from?: string, to?: string) {
     const dateRange = this.range(from, to);
-    const where: any = {};
-    if (dateRange) where.createdAt = dateRange;
-
-    const [packages, zones] = await Promise.all([
-      this.prisma.package.findMany({
-        where,
-        select: { deliveryFee: true, toZoneId: true, destCity: true, status: true },
-      }),
-      this.prisma.zone.findMany({ select: { id: true, name: true } }),
-    ]);
-
-    const zoneNames = new Map(zones.map((z) => [z.id, z.name]));
-
-    const zoneMap: Record<string, { zone: string; revenue: number; shipments: number; delivered: number }> = {};
-    for (const p of packages) {
-      const zoneId = p.toZoneId ?? `city:${p.destCity ?? 'unknown'}`;
-      const zoneName = p.toZoneId ? (zoneNames.get(p.toZoneId) ?? 'Unknown Zone') : (p.destCity ?? 'No Zone');
-      if (!zoneMap[zoneId]) zoneMap[zoneId] = { zone: zoneName, revenue: 0, shipments: 0, delivered: 0 };
-      zoneMap[zoneId]!.shipments++;
-      if (p.status === 'DELIVERED') {
-        zoneMap[zoneId]!.delivered++;
-        zoneMap[zoneId]!.revenue += Number(p.deliveryFee ?? 0);
-      }
-    }
-
-    const byZone = Object.values(zoneMap).map((z) => ({
-      zone: z.zone,
-      revenue: z.revenue,
-      shipments: z.shipments,
-      deliveries: z.delivered,
-      avgFee: z.delivered ? z.revenue / z.delivered : 0,
-      successRate: z.shipments > 0 ? Math.round((z.delivered / z.shipments) * 100) : 0,
-    })).sort((a, b) => b.revenue - a.revenue);
+    const rows = await this.prisma.$queryRaw<Array<{ zone: string; revenue: unknown; shipments: number; deliveries: number }>>`
+      SELECT COALESCE(z."name", NULLIF(p."destCity", ''), 'No Zone') AS "zone",
+        COALESCE(SUM(p."deliveryFee") FILTER (WHERE p."status" = 'DELIVERED'), 0) AS "revenue",
+        COUNT(*)::int AS "shipments",
+        COUNT(*) FILTER (WHERE p."status" = 'DELIVERED')::int AS "deliveries"
+      FROM "packages" p LEFT JOIN "zones" z ON z."id" = p."toZoneId"
+      WHERE (${dateRange?.gte ?? null}::timestamp IS NULL OR p."createdAt" >= ${dateRange?.gte ?? null}::timestamp)
+        AND (${dateRange?.lte ?? null}::timestamp IS NULL OR p."createdAt" <= ${dateRange?.lte ?? null}::timestamp)
+      GROUP BY COALESCE(z."name", NULLIF(p."destCity", ''), 'No Zone') ORDER BY "revenue" DESC
+    `;
+    const byZone = rows.map((row) => {
+      const revenue = Number(row.revenue ?? 0);
+      return {
+        zone: row.zone,
+        revenue,
+        shipments: row.shipments,
+        deliveries: row.deliveries,
+        avgFee: row.deliveries ? revenue / row.deliveries : 0,
+        successRate: row.shipments > 0 ? Math.round((row.deliveries / row.shipments) * 100) : 0,
+      };
+    }).sort((a, b) => b.revenue - a.revenue);
     return { total: byZone.reduce((sum, z) => sum + z.revenue, 0), byZone };
   }
 
@@ -286,34 +281,49 @@ export class ReportsService {
     const statsFor = async (targetYear: number) => {
       const start = new Date(targetYear, 0, 1);
       const end = new Date(targetYear + 1, 0, 1);
-      const [packages, payments, invoicePayments, delivered, total] = await Promise.all([
-        this.prisma.package.findMany({ where: { createdAt: { gte: start, lt: end } }, select: { createdAt: true, status: true } }),
-        this.prisma.payment.findMany({ where: { paymentDate: { gte: start, lt: end }, status: 'COMPLETED' }, select: { paymentDate: true, amount: true } }),
-        this.prisma.invoicePayment.findMany({ where: { recordedAt: { gte: start, lt: end } }, select: { recordedAt: true, amount: true } }),
-        this.prisma.package.count({ where: { statusHistory: { some: { status: 'DELIVERED', createdAt: { gte: start, lt: end } } } } }),
+      const [monthRows, outcome, packageCount] = await Promise.all([
+        this.prisma.$queryRaw<Array<{ month: Date; revenue: unknown; packages: number }>>`
+          WITH months AS (
+            SELECT generate_series(${start}::timestamp, ${new Date(targetYear, 11, 1)}::timestamp, interval '1 month') AS month
+          ), receipts AS (
+            SELECT date_trunc('month', "paymentDate") AS month, "amount" FROM "payments"
+            WHERE "status" = 'COMPLETED' AND "paymentDate" >= ${start} AND "paymentDate" < ${end}
+            UNION ALL
+            SELECT date_trunc('month', "recordedAt") AS month, "amount" FROM "invoice_payments"
+            WHERE "recordedAt" >= ${start} AND "recordedAt" < ${end}
+          ), revenue AS (
+            SELECT month, SUM(amount) AS amount FROM receipts GROUP BY month
+          ), packages AS (
+            SELECT date_trunc('month', "createdAt") AS month, COUNT(*)::int AS count
+            FROM "packages" WHERE "createdAt" >= ${start} AND "createdAt" < ${end} GROUP BY 1
+          )
+          SELECT months.month, COALESCE(revenue.amount, 0) AS revenue, COALESCE(packages.count, 0)::int AS packages
+          FROM months LEFT JOIN revenue USING (month) LEFT JOIN packages USING (month) ORDER BY months.month
+        `,
+        this.prisma.$queryRaw<Array<{ deliveries: number; terminal: number }>>`
+          WITH outcomes AS (
+            SELECT DISTINCT ON ("packageId") "packageId", "status"::text AS status
+            FROM "package_status_events"
+            WHERE "createdAt" >= ${start} AND "createdAt" < ${end}
+              AND "status" IN ('DELIVERED', 'FAILED', 'RETURNED', 'CANCELLED')
+            ORDER BY "packageId", "createdAt" DESC
+          )
+          SELECT COUNT(*) FILTER (WHERE status = 'DELIVERED')::int AS deliveries, COUNT(*)::int AS terminal FROM outcomes
+        `,
         this.prisma.package.count({ where: { createdAt: { gte: start, lt: end } } }),
       ]);
-      const monthStats = Array.from({ length: 12 }, (_, month) => {
-        const monthStart = new Date(targetYear, month, 1);
-        const monthEnd = new Date(targetYear, month + 1, 1);
-        const revenue = payments
-          .filter((payment) => payment.paymentDate >= monthStart && payment.paymentDate < monthEnd)
-          .reduce((sum, payment) => sum + Number(payment.amount), 0)
-          + invoicePayments
-            .filter((payment) => payment.recordedAt >= monthStart && payment.recordedAt < monthEnd)
-            .reduce((sum, payment) => sum + Number(payment.amount), 0);
-        return {
-          month: monthStart.toLocaleDateString('en-GB', { month: 'short' }),
-          revenue,
-          packages: packages.filter((pkg) => pkg.createdAt >= monthStart && pkg.createdAt < monthEnd).length,
-        };
-      });
+      const monthStats = monthRows.map((row) => ({
+        month: new Date(row.month).toLocaleDateString('en-GB', { month: 'short' }),
+        revenue: Number(row.revenue ?? 0),
+        packages: row.packages,
+      }));
+      const deliveries = outcome[0]?.deliveries ?? 0;
+      const terminal = outcome[0]?.terminal ?? 0;
       return {
-        packages: packages.length,
-        revenue: payments.reduce((sum, payment) => sum + Number(payment.amount), 0)
-          + invoicePayments.reduce((sum, payment) => sum + Number(payment.amount), 0),
-        deliveries: delivered,
-        successRate: total ? Math.round((delivered / total) * 100) : 0,
+        packages: packageCount,
+        revenue: monthStats.reduce((sum, month) => sum + month.revenue, 0),
+        deliveries,
+        successRate: terminal ? Math.round((deliveries / terminal) * 100) : 0,
         monthStats,
       };
     };
@@ -343,28 +353,23 @@ export class ReportsService {
 
   async getRoutePerformance(from?: string, to?: string) {
     const dateRange = this.range(from, to);
-    const packages = await this.prisma.package.findMany({
-      where: dateRange ? { createdAt: dateRange } : undefined,
-      select: {
-        toZoneId: true, destCity: true, status: true,
-        assignments: { where: { isActive: true }, select: { rider: { select: { user: { select: { firstName: true, lastName: true } } } } } },
-      },
-    });
-    const zones = await this.prisma.zone.findMany({ select: { id: true, name: true } });
-    const names = new Map(zones.map((z) => [z.id, z.name]));
-    const grouped = new Map<string, { route: string; packages: number; delivered: number; unsuccessful: number; pending: number; riders: Set<string> }>();
-    for (const pkg of packages) {
-      const key = pkg.toZoneId ?? `city:${pkg.destCity}`;
-      const route = pkg.toZoneId ? names.get(pkg.toZoneId) ?? 'Unknown route' : pkg.destCity || 'Unassigned route';
-      const row = grouped.get(key) ?? { route, packages: 0, delivered: 0, unsuccessful: 0, pending: 0, riders: new Set<string>() };
-      row.packages++;
-      for (const assignment of pkg.assignments) row.riders.add(`${assignment.rider.user.firstName} ${assignment.rider.user.lastName}`);
-      if (pkg.status === 'DELIVERED') row.delivered++;
-      else if (['FAILED', 'DELIVERY_ATTEMPTED', 'RETURNED', 'CANCELLED'].includes(pkg.status)) row.unsuccessful++;
-      else row.pending++;
-      grouped.set(key, row);
-    }
-    return [...grouped.entries()].map(([routeId, r]) => ({ routeId, ...r, riders: [...r.riders].join(', '), riderCount: r.riders.size, completionRate: r.packages ? Math.round(r.delivered / r.packages * 100) : 0 }));
+    const rows = await this.prisma.$queryRaw<Array<{ routeId: string | null; route: string; packages: number; delivered: number; unsuccessful: number; pending: number; riders: string[] }>>`
+      SELECT COALESCE(z."id", 'city:' || COALESCE(p."destCity", 'unknown')) AS "routeId",
+        COALESCE(z."name", NULLIF(p."destCity", ''), 'Unassigned route') AS "route",
+        COUNT(DISTINCT p."id")::int AS "packages",
+        COUNT(DISTINCT p."id") FILTER (WHERE p."status" = 'DELIVERED')::int AS "delivered",
+        COUNT(DISTINCT p."id") FILTER (WHERE p."status" IN ('FAILED', 'DELIVERY_ATTEMPTED', 'RETURNED', 'CANCELLED'))::int AS "unsuccessful",
+        COUNT(DISTINCT p."id") FILTER (WHERE p."status" NOT IN ('DELIVERED', 'FAILED', 'DELIVERY_ATTEMPTED', 'RETURNED', 'CANCELLED'))::int AS "pending",
+        COALESCE(ARRAY_AGG(DISTINCT u."firstName" || ' ' || u."lastName") FILTER (WHERE u."id" IS NOT NULL), ARRAY[]::text[]) AS "riders"
+      FROM "packages" p LEFT JOIN "zones" z ON z."id" = p."toZoneId"
+      LEFT JOIN "assignments" a ON a."packageId" = p."id" AND a."isActive" = TRUE
+      LEFT JOIN "riders" r ON r."id" = a."riderId" LEFT JOIN "users" u ON u."id" = r."userId"
+      WHERE (${dateRange?.gte ?? null}::timestamp IS NULL OR p."createdAt" >= ${dateRange?.gte ?? null}::timestamp)
+        AND (${dateRange?.lte ?? null}::timestamp IS NULL OR p."createdAt" <= ${dateRange?.lte ?? null}::timestamp)
+      GROUP BY COALESCE(z."id", 'city:' || COALESCE(p."destCity", 'unknown')), COALESCE(z."name", NULLIF(p."destCity", ''), 'Unassigned route')
+      ORDER BY "packages" DESC
+    `;
+    return rows.map((row) => ({ ...row, riders: row.riders.join(', '), riderCount: row.riders.length, completionRate: row.packages ? Math.round((row.delivered / row.packages) * 100) : 0 }));
   }
 
   async getDeliveryExceptions(from?: string, to?: string) {
@@ -398,13 +403,25 @@ export class ReportsService {
     });
   }
 
-  async getCustomerServiceActivity(from?: string, to?: string) {
+  async getCustomerServiceActivity(from?: string, to?: string, userId?: string, role?: string, page = 1, requestedLimit = 50) {
     const dateRange = this.range(from, to);
-    const [interactions, escalations] = await Promise.all([
-      this.prisma.customerInteraction.findMany({ where: dateRange ? { createdAt: dateRange } : undefined, include: { customer: { select: { name: true } }, staff: { select: { firstName: true, lastName: true } }, package: { select: { trackingNumber: true } } }, orderBy: { createdAt: 'desc' }, take: 1000 }),
-      this.prisma.escalation.findMany({ where: dateRange ? { createdAt: dateRange } : undefined, include: { customer: { select: { name: true } }, package: { select: { trackingNumber: true } } }, orderBy: { createdAt: 'desc' }, take: 1000 }),
+    const limit = Math.min(Math.max(requestedLimit, 1), 100);
+    const currentPage = Math.max(1, page);
+    const coveredCustomerIds = role === 'CUSTOMER_SERVICE'
+      ? (await this.prisma.customerServiceCoverage.findMany({ where: { staffUserId: userId }, select: { customerId: true } })).map((row) => row.customerId)
+      : undefined;
+    const interactionWhere = { ...(dateRange ? { createdAt: dateRange } : {}), ...(coveredCustomerIds ? { customerId: { in: coveredCustomerIds } } : {}) };
+    const escalationWhere = { ...(dateRange ? { createdAt: dateRange } : {}), ...(coveredCustomerIds ? { OR: [{ customerId: { in: coveredCustomerIds } }, { package: { senderId: { in: coveredCustomerIds } } }] } : {}) };
+    const [interactions, escalations, interactionTotal, escalationTotal] = await Promise.all([
+      this.prisma.customerInteraction.findMany({ where: interactionWhere, include: { customer: { select: { name: true } }, staff: { select: { firstName: true, lastName: true } }, package: { select: { trackingNumber: true } } }, orderBy: { createdAt: 'desc' }, skip: (currentPage - 1) * limit, take: limit }),
+      this.prisma.escalation.findMany({ where: escalationWhere, include: { customer: { select: { name: true } }, package: { select: { trackingNumber: true } } }, orderBy: { createdAt: 'desc' }, skip: (currentPage - 1) * limit, take: limit }),
+      this.prisma.customerInteraction.count({ where: interactionWhere }),
+      this.prisma.escalation.count({ where: escalationWhere }),
     ]);
-    return { interactions, escalations };
+    return {
+      interactions: { data: interactions, meta: { total: interactionTotal, page: currentPage, limit, pageCount: Math.ceil(interactionTotal / limit) } },
+      escalations: { data: escalations, meta: { total: escalationTotal, page: currentPage, limit, pageCount: Math.ceil(escalationTotal / limit) } },
+    };
   }
 
   async getMaintenanceHistory(from?: string, to?: string) {

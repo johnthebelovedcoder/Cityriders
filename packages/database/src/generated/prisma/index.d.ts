@@ -109,6 +109,11 @@ export type PaymentCorrection = $Result.DefaultSelection<Prisma.$PaymentCorrecti
  */
 export type Expense = $Result.DefaultSelection<Prisma.$ExpensePayload>
 /**
+ * Model ExpenseCorrection
+ * 
+ */
+export type ExpenseCorrection = $Result.DefaultSelection<Prisma.$ExpenseCorrectionPayload>
+/**
  * Model ExpenseCategoryOption
  * 
  */
@@ -860,6 +865,16 @@ export class PrismaClient<
   get expense(): Prisma.ExpenseDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.expenseCorrection`: Exposes CRUD operations for the **ExpenseCorrection** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ExpenseCorrections
+    * const expenseCorrections = await prisma.expenseCorrection.findMany()
+    * ```
+    */
+  get expenseCorrection(): Prisma.ExpenseCorrectionDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.expenseCategoryOption`: Exposes CRUD operations for the **ExpenseCategoryOption** model.
     * Example usage:
     * ```ts
@@ -1528,6 +1543,7 @@ export namespace Prisma {
     Payment: 'Payment',
     PaymentCorrection: 'PaymentCorrection',
     Expense: 'Expense',
+    ExpenseCorrection: 'ExpenseCorrection',
     ExpenseCategoryOption: 'ExpenseCategoryOption',
     CustomerAccountAdjustment: 'CustomerAccountAdjustment',
     SystemSettings: 'SystemSettings',
@@ -1567,7 +1583,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "mfaRecoveryCode" | "passwordResetToken" | "rider" | "vehicle" | "customer" | "recipient" | "package" | "customerOrder" | "deliveryOutcomeCorrection" | "packageStatusEvent" | "deliveryAttempt" | "failureReasonCode" | "dispatchManifest" | "assignment" | "proofOfDelivery" | "payment" | "paymentCorrection" | "expense" | "expenseCategoryOption" | "customerAccountAdjustment" | "systemSettings" | "zone" | "pricingMatrix" | "auditLog" | "invoice" | "invoiceLineItem" | "invoicePayment" | "invoicePaymentProof" | "cODRemittance" | "customerInteraction" | "escalation" | "escalationEvent" | "payrollRecord" | "maintenance" | "customerServiceCoverage" | "customerPickupLocation" | "employee" | "companyPayrollRun" | "customerPricingOverride"
+      modelProps: "user" | "mfaRecoveryCode" | "passwordResetToken" | "rider" | "vehicle" | "customer" | "recipient" | "package" | "customerOrder" | "deliveryOutcomeCorrection" | "packageStatusEvent" | "deliveryAttempt" | "failureReasonCode" | "dispatchManifest" | "assignment" | "proofOfDelivery" | "payment" | "paymentCorrection" | "expense" | "expenseCorrection" | "expenseCategoryOption" | "customerAccountAdjustment" | "systemSettings" | "zone" | "pricingMatrix" | "auditLog" | "invoice" | "invoiceLineItem" | "invoicePayment" | "invoicePaymentProof" | "cODRemittance" | "customerInteraction" | "escalation" | "escalationEvent" | "payrollRecord" | "maintenance" | "customerServiceCoverage" | "customerPickupLocation" | "employee" | "companyPayrollRun" | "customerPricingOverride"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2974,6 +2990,80 @@ export namespace Prisma {
           count: {
             args: Prisma.ExpenseCountArgs<ExtArgs>
             result: $Utils.Optional<ExpenseCountAggregateOutputType> | number
+          }
+        }
+      }
+      ExpenseCorrection: {
+        payload: Prisma.$ExpenseCorrectionPayload<ExtArgs>
+        fields: Prisma.ExpenseCorrectionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ExpenseCorrectionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCorrectionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ExpenseCorrectionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCorrectionPayload>
+          }
+          findFirst: {
+            args: Prisma.ExpenseCorrectionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCorrectionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ExpenseCorrectionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCorrectionPayload>
+          }
+          findMany: {
+            args: Prisma.ExpenseCorrectionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCorrectionPayload>[]
+          }
+          create: {
+            args: Prisma.ExpenseCorrectionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCorrectionPayload>
+          }
+          createMany: {
+            args: Prisma.ExpenseCorrectionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ExpenseCorrectionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCorrectionPayload>[]
+          }
+          delete: {
+            args: Prisma.ExpenseCorrectionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCorrectionPayload>
+          }
+          update: {
+            args: Prisma.ExpenseCorrectionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCorrectionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ExpenseCorrectionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ExpenseCorrectionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ExpenseCorrectionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCorrectionPayload>[]
+          }
+          upsert: {
+            args: Prisma.ExpenseCorrectionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ExpenseCorrectionPayload>
+          }
+          aggregate: {
+            args: Prisma.ExpenseCorrectionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateExpenseCorrection>
+          }
+          groupBy: {
+            args: Prisma.ExpenseCorrectionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ExpenseCorrectionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ExpenseCorrectionCountArgs<ExtArgs>
+            result: $Utils.Optional<ExpenseCorrectionCountAggregateOutputType> | number
           }
         }
       }
@@ -4646,6 +4736,7 @@ export namespace Prisma {
     payment?: PaymentOmit
     paymentCorrection?: PaymentCorrectionOmit
     expense?: ExpenseOmit
+    expenseCorrection?: ExpenseCorrectionOmit
     expenseCategoryOption?: ExpenseCategoryOptionOmit
     customerAccountAdjustment?: CustomerAccountAdjustmentOmit
     systemSettings?: SystemSettingsOmit
@@ -4752,6 +4843,7 @@ export namespace Prisma {
     assignmentsCreated: number
     paymentsRecorded: number
     expensesRecorded: number
+    expenseCorrections: number
     auditLogs: number
     proofsSubmitted: number
     passwordResetTokens: number
@@ -4781,6 +4873,7 @@ export namespace Prisma {
     assignmentsCreated?: boolean | UserCountOutputTypeCountAssignmentsCreatedArgs
     paymentsRecorded?: boolean | UserCountOutputTypeCountPaymentsRecordedArgs
     expensesRecorded?: boolean | UserCountOutputTypeCountExpensesRecordedArgs
+    expenseCorrections?: boolean | UserCountOutputTypeCountExpenseCorrectionsArgs
     auditLogs?: boolean | UserCountOutputTypeCountAuditLogsArgs
     proofsSubmitted?: boolean | UserCountOutputTypeCountProofsSubmittedArgs
     passwordResetTokens?: boolean | UserCountOutputTypeCountPasswordResetTokensArgs
@@ -4848,6 +4941,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountExpensesRecordedArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ExpenseWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountExpenseCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExpenseCorrectionWhereInput
   }
 
   /**
@@ -5534,6 +5634,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type ExpenseCountOutputType
+   */
+
+  export type ExpenseCountOutputType = {
+    corrections: number
+  }
+
+  export type ExpenseCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    corrections?: boolean | ExpenseCountOutputTypeCountCorrectionsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ExpenseCountOutputType without action
+   */
+  export type ExpenseCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCountOutputType
+     */
+    select?: ExpenseCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ExpenseCountOutputType without action
+   */
+  export type ExpenseCountOutputTypeCountCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExpenseCorrectionWhereInput
+  }
+
+
+  /**
    * Count Type SystemSettingsCountOutputType
    */
 
@@ -6017,6 +6148,7 @@ export namespace Prisma {
     assignmentsCreated?: boolean | User$assignmentsCreatedArgs<ExtArgs>
     paymentsRecorded?: boolean | User$paymentsRecordedArgs<ExtArgs>
     expensesRecorded?: boolean | User$expensesRecordedArgs<ExtArgs>
+    expenseCorrections?: boolean | User$expenseCorrectionsArgs<ExtArgs>
     auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
     proofsSubmitted?: boolean | User$proofsSubmittedArgs<ExtArgs>
     passwordResetTokens?: boolean | User$passwordResetTokensArgs<ExtArgs>
@@ -6109,6 +6241,7 @@ export namespace Prisma {
     assignmentsCreated?: boolean | User$assignmentsCreatedArgs<ExtArgs>
     paymentsRecorded?: boolean | User$paymentsRecordedArgs<ExtArgs>
     expensesRecorded?: boolean | User$expensesRecordedArgs<ExtArgs>
+    expenseCorrections?: boolean | User$expenseCorrectionsArgs<ExtArgs>
     auditLogs?: boolean | User$auditLogsArgs<ExtArgs>
     proofsSubmitted?: boolean | User$proofsSubmittedArgs<ExtArgs>
     passwordResetTokens?: boolean | User$passwordResetTokensArgs<ExtArgs>
@@ -6149,6 +6282,7 @@ export namespace Prisma {
       assignmentsCreated: Prisma.$AssignmentPayload<ExtArgs>[]
       paymentsRecorded: Prisma.$PaymentPayload<ExtArgs>[]
       expensesRecorded: Prisma.$ExpensePayload<ExtArgs>[]
+      expenseCorrections: Prisma.$ExpenseCorrectionPayload<ExtArgs>[]
       auditLogs: Prisma.$AuditLogPayload<ExtArgs>[]
       proofsSubmitted: Prisma.$ProofOfDeliveryPayload<ExtArgs>[]
       passwordResetTokens: Prisma.$PasswordResetTokenPayload<ExtArgs>[]
@@ -6589,6 +6723,7 @@ export namespace Prisma {
     assignmentsCreated<T extends User$assignmentsCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$assignmentsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AssignmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     paymentsRecorded<T extends User$paymentsRecordedArgs<ExtArgs> = {}>(args?: Subset<T, User$paymentsRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     expensesRecorded<T extends User$expensesRecordedArgs<ExtArgs> = {}>(args?: Subset<T, User$expensesRecordedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpensePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    expenseCorrections<T extends User$expenseCorrectionsArgs<ExtArgs> = {}>(args?: Subset<T, User$expenseCorrectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpenseCorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     auditLogs<T extends User$auditLogsArgs<ExtArgs> = {}>(args?: Subset<T, User$auditLogsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     proofsSubmitted<T extends User$proofsSubmittedArgs<ExtArgs> = {}>(args?: Subset<T, User$proofsSubmittedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProofOfDeliveryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     passwordResetTokens<T extends User$passwordResetTokensArgs<ExtArgs> = {}>(args?: Subset<T, User$passwordResetTokensArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PasswordResetTokenPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7188,6 +7323,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ExpenseScalarFieldEnum | ExpenseScalarFieldEnum[]
+  }
+
+  /**
+   * User.expenseCorrections
+   */
+  export type User$expenseCorrectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCorrection
+     */
+    select?: ExpenseCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCorrection
+     */
+    omit?: ExpenseCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCorrectionInclude<ExtArgs> | null
+    where?: ExpenseCorrectionWhereInput
+    orderBy?: ExpenseCorrectionOrderByWithRelationInput | ExpenseCorrectionOrderByWithRelationInput[]
+    cursor?: ExpenseCorrectionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ExpenseCorrectionScalarFieldEnum | ExpenseCorrectionScalarFieldEnum[]
   }
 
   /**
@@ -15285,6 +15444,7 @@ export namespace Prisma {
     currency: string | null
     specialInstructions: string | null
     internalNotes: string | null
+    promisedDelivery: Date | null
     status: $Enums.PackageStatus | null
     originStreet: string | null
     originCity: string | null
@@ -15329,6 +15489,7 @@ export namespace Prisma {
     currency: string | null
     specialInstructions: string | null
     internalNotes: string | null
+    promisedDelivery: Date | null
     status: $Enums.PackageStatus | null
     originStreet: string | null
     originCity: string | null
@@ -15373,6 +15534,7 @@ export namespace Prisma {
     currency: number
     specialInstructions: number
     internalNotes: number
+    promisedDelivery: number
     status: number
     originStreet: number
     originCity: number
@@ -15437,6 +15599,7 @@ export namespace Prisma {
     currency?: true
     specialInstructions?: true
     internalNotes?: true
+    promisedDelivery?: true
     status?: true
     originStreet?: true
     originCity?: true
@@ -15481,6 +15644,7 @@ export namespace Prisma {
     currency?: true
     specialInstructions?: true
     internalNotes?: true
+    promisedDelivery?: true
     status?: true
     originStreet?: true
     originCity?: true
@@ -15525,6 +15689,7 @@ export namespace Prisma {
     currency?: true
     specialInstructions?: true
     internalNotes?: true
+    promisedDelivery?: true
     status?: true
     originStreet?: true
     originCity?: true
@@ -15656,6 +15821,7 @@ export namespace Prisma {
     currency: string
     specialInstructions: string | null
     internalNotes: string | null
+    promisedDelivery: Date | null
     status: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -15719,6 +15885,7 @@ export namespace Prisma {
     currency?: boolean
     specialInstructions?: boolean
     internalNotes?: boolean
+    promisedDelivery?: boolean
     status?: boolean
     originStreet?: boolean
     originCity?: boolean
@@ -15780,6 +15947,7 @@ export namespace Prisma {
     currency?: boolean
     specialInstructions?: boolean
     internalNotes?: boolean
+    promisedDelivery?: boolean
     status?: boolean
     originStreet?: boolean
     originCity?: boolean
@@ -15829,6 +15997,7 @@ export namespace Prisma {
     currency?: boolean
     specialInstructions?: boolean
     internalNotes?: boolean
+    promisedDelivery?: boolean
     status?: boolean
     originStreet?: boolean
     originCity?: boolean
@@ -15878,6 +16047,7 @@ export namespace Prisma {
     currency?: boolean
     specialInstructions?: boolean
     internalNotes?: boolean
+    promisedDelivery?: boolean
     status?: boolean
     originStreet?: boolean
     originCity?: boolean
@@ -15906,7 +16076,7 @@ export namespace Prisma {
     csFlag?: boolean
   }
 
-  export type PackageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "trackingNumber" | "orderReference" | "customerOrderId" | "description" | "weight" | "dimensionsLength" | "dimensionsWidth" | "dimensionsHeight" | "dimensionsUnit" | "declaredValue" | "deliveryFee" | "currency" | "specialInstructions" | "internalNotes" | "status" | "originStreet" | "originCity" | "originState" | "originCountry" | "originPostalCode" | "originLandmark" | "destStreet" | "destCity" | "destState" | "destCountry" | "destPostalCode" | "destLandmark" | "senderId" | "recipientId" | "createdById" | "fromZoneId" | "toZoneId" | "createdAt" | "updatedAt" | "reattemptAt" | "manifestId" | "invoicedAt" | "receiptReconciled" | "receiptReconciledAt" | "csFlag", ExtArgs["result"]["package"]>
+  export type PackageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "trackingNumber" | "orderReference" | "customerOrderId" | "description" | "weight" | "dimensionsLength" | "dimensionsWidth" | "dimensionsHeight" | "dimensionsUnit" | "declaredValue" | "deliveryFee" | "currency" | "specialInstructions" | "internalNotes" | "promisedDelivery" | "status" | "originStreet" | "originCity" | "originState" | "originCountry" | "originPostalCode" | "originLandmark" | "destStreet" | "destCity" | "destState" | "destCountry" | "destPostalCode" | "destLandmark" | "senderId" | "recipientId" | "createdById" | "fromZoneId" | "toZoneId" | "createdAt" | "updatedAt" | "reattemptAt" | "manifestId" | "invoicedAt" | "receiptReconciled" | "receiptReconciledAt" | "csFlag", ExtArgs["result"]["package"]>
   export type PackageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     sender?: boolean | CustomerDefaultArgs<ExtArgs>
     recipient?: boolean | RecipientDefaultArgs<ExtArgs>
@@ -15977,6 +16147,7 @@ export namespace Prisma {
       currency: string
       specialInstructions: string | null
       internalNotes: string | null
+      promisedDelivery: Date | null
       status: $Enums.PackageStatus
       originStreet: string
       originCity: string
@@ -16457,6 +16628,7 @@ export namespace Prisma {
     readonly currency: FieldRef<"Package", 'String'>
     readonly specialInstructions: FieldRef<"Package", 'String'>
     readonly internalNotes: FieldRef<"Package", 'String'>
+    readonly promisedDelivery: FieldRef<"Package", 'DateTime'>
     readonly status: FieldRef<"Package", 'PackageStatus'>
     readonly originStreet: FieldRef<"Package", 'String'>
     readonly originCity: FieldRef<"Package", 'String'>
@@ -29320,6 +29492,8 @@ export namespace Prisma {
     vehicle?: boolean | Expense$vehicleArgs<ExtArgs>
     recordedBy?: boolean | UserDefaultArgs<ExtArgs>
     approvedBy?: boolean | Expense$approvedByArgs<ExtArgs>
+    corrections?: boolean | Expense$correctionsArgs<ExtArgs>
+    _count?: boolean | ExpenseCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["expense"]>
 
   export type ExpenseSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -29414,6 +29588,8 @@ export namespace Prisma {
     vehicle?: boolean | Expense$vehicleArgs<ExtArgs>
     recordedBy?: boolean | UserDefaultArgs<ExtArgs>
     approvedBy?: boolean | Expense$approvedByArgs<ExtArgs>
+    corrections?: boolean | Expense$correctionsArgs<ExtArgs>
+    _count?: boolean | ExpenseCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ExpenseIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     package?: boolean | Expense$packageArgs<ExtArgs>
@@ -29438,6 +29614,7 @@ export namespace Prisma {
       vehicle: Prisma.$VehiclePayload<ExtArgs> | null
       recordedBy: Prisma.$UserPayload<ExtArgs>
       approvedBy: Prisma.$UserPayload<ExtArgs> | null
+      corrections: Prisma.$ExpenseCorrectionPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -29861,6 +30038,7 @@ export namespace Prisma {
     vehicle<T extends Expense$vehicleArgs<ExtArgs> = {}>(args?: Subset<T, Expense$vehicleArgs<ExtArgs>>): Prisma__VehicleClient<$Result.GetResult<Prisma.$VehiclePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     recordedBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     approvedBy<T extends Expense$approvedByArgs<ExtArgs> = {}>(args?: Subset<T, Expense$approvedByArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    corrections<T extends Expense$correctionsArgs<ExtArgs> = {}>(args?: Subset<T, Expense$correctionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpenseCorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -30384,6 +30562,30 @@ export namespace Prisma {
   }
 
   /**
+   * Expense.corrections
+   */
+  export type Expense$correctionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCorrection
+     */
+    select?: ExpenseCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCorrection
+     */
+    omit?: ExpenseCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCorrectionInclude<ExtArgs> | null
+    where?: ExpenseCorrectionWhereInput
+    orderBy?: ExpenseCorrectionOrderByWithRelationInput | ExpenseCorrectionOrderByWithRelationInput[]
+    cursor?: ExpenseCorrectionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ExpenseCorrectionScalarFieldEnum | ExpenseCorrectionScalarFieldEnum[]
+  }
+
+  /**
    * Expense without action
    */
   export type ExpenseDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -30399,6 +30601,1136 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ExpenseInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ExpenseCorrection
+   */
+
+  export type AggregateExpenseCorrection = {
+    _count: ExpenseCorrectionCountAggregateOutputType | null
+    _avg: ExpenseCorrectionAvgAggregateOutputType | null
+    _sum: ExpenseCorrectionSumAggregateOutputType | null
+    _min: ExpenseCorrectionMinAggregateOutputType | null
+    _max: ExpenseCorrectionMaxAggregateOutputType | null
+  }
+
+  export type ExpenseCorrectionAvgAggregateOutputType = {
+    previousAmount: Decimal | null
+    newAmount: Decimal | null
+  }
+
+  export type ExpenseCorrectionSumAggregateOutputType = {
+    previousAmount: Decimal | null
+    newAmount: Decimal | null
+  }
+
+  export type ExpenseCorrectionMinAggregateOutputType = {
+    id: string | null
+    expenseId: string | null
+    previousAmount: Decimal | null
+    newAmount: Decimal | null
+    reason: string | null
+    correctedById: string | null
+    createdAt: Date | null
+  }
+
+  export type ExpenseCorrectionMaxAggregateOutputType = {
+    id: string | null
+    expenseId: string | null
+    previousAmount: Decimal | null
+    newAmount: Decimal | null
+    reason: string | null
+    correctedById: string | null
+    createdAt: Date | null
+  }
+
+  export type ExpenseCorrectionCountAggregateOutputType = {
+    id: number
+    expenseId: number
+    previousAmount: number
+    newAmount: number
+    reason: number
+    correctedById: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ExpenseCorrectionAvgAggregateInputType = {
+    previousAmount?: true
+    newAmount?: true
+  }
+
+  export type ExpenseCorrectionSumAggregateInputType = {
+    previousAmount?: true
+    newAmount?: true
+  }
+
+  export type ExpenseCorrectionMinAggregateInputType = {
+    id?: true
+    expenseId?: true
+    previousAmount?: true
+    newAmount?: true
+    reason?: true
+    correctedById?: true
+    createdAt?: true
+  }
+
+  export type ExpenseCorrectionMaxAggregateInputType = {
+    id?: true
+    expenseId?: true
+    previousAmount?: true
+    newAmount?: true
+    reason?: true
+    correctedById?: true
+    createdAt?: true
+  }
+
+  export type ExpenseCorrectionCountAggregateInputType = {
+    id?: true
+    expenseId?: true
+    previousAmount?: true
+    newAmount?: true
+    reason?: true
+    correctedById?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ExpenseCorrectionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ExpenseCorrection to aggregate.
+     */
+    where?: ExpenseCorrectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExpenseCorrections to fetch.
+     */
+    orderBy?: ExpenseCorrectionOrderByWithRelationInput | ExpenseCorrectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ExpenseCorrectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExpenseCorrections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExpenseCorrections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ExpenseCorrections
+    **/
+    _count?: true | ExpenseCorrectionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ExpenseCorrectionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ExpenseCorrectionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ExpenseCorrectionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ExpenseCorrectionMaxAggregateInputType
+  }
+
+  export type GetExpenseCorrectionAggregateType<T extends ExpenseCorrectionAggregateArgs> = {
+        [P in keyof T & keyof AggregateExpenseCorrection]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateExpenseCorrection[P]>
+      : GetScalarType<T[P], AggregateExpenseCorrection[P]>
+  }
+
+
+
+
+  export type ExpenseCorrectionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ExpenseCorrectionWhereInput
+    orderBy?: ExpenseCorrectionOrderByWithAggregationInput | ExpenseCorrectionOrderByWithAggregationInput[]
+    by: ExpenseCorrectionScalarFieldEnum[] | ExpenseCorrectionScalarFieldEnum
+    having?: ExpenseCorrectionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ExpenseCorrectionCountAggregateInputType | true
+    _avg?: ExpenseCorrectionAvgAggregateInputType
+    _sum?: ExpenseCorrectionSumAggregateInputType
+    _min?: ExpenseCorrectionMinAggregateInputType
+    _max?: ExpenseCorrectionMaxAggregateInputType
+  }
+
+  export type ExpenseCorrectionGroupByOutputType = {
+    id: string
+    expenseId: string
+    previousAmount: Decimal
+    newAmount: Decimal
+    reason: string
+    correctedById: string
+    createdAt: Date
+    _count: ExpenseCorrectionCountAggregateOutputType | null
+    _avg: ExpenseCorrectionAvgAggregateOutputType | null
+    _sum: ExpenseCorrectionSumAggregateOutputType | null
+    _min: ExpenseCorrectionMinAggregateOutputType | null
+    _max: ExpenseCorrectionMaxAggregateOutputType | null
+  }
+
+  type GetExpenseCorrectionGroupByPayload<T extends ExpenseCorrectionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ExpenseCorrectionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ExpenseCorrectionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ExpenseCorrectionGroupByOutputType[P]>
+            : GetScalarType<T[P], ExpenseCorrectionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ExpenseCorrectionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    expenseId?: boolean
+    previousAmount?: boolean
+    newAmount?: boolean
+    reason?: boolean
+    correctedById?: boolean
+    createdAt?: boolean
+    expense?: boolean | ExpenseDefaultArgs<ExtArgs>
+    correctedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["expenseCorrection"]>
+
+  export type ExpenseCorrectionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    expenseId?: boolean
+    previousAmount?: boolean
+    newAmount?: boolean
+    reason?: boolean
+    correctedById?: boolean
+    createdAt?: boolean
+    expense?: boolean | ExpenseDefaultArgs<ExtArgs>
+    correctedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["expenseCorrection"]>
+
+  export type ExpenseCorrectionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    expenseId?: boolean
+    previousAmount?: boolean
+    newAmount?: boolean
+    reason?: boolean
+    correctedById?: boolean
+    createdAt?: boolean
+    expense?: boolean | ExpenseDefaultArgs<ExtArgs>
+    correctedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["expenseCorrection"]>
+
+  export type ExpenseCorrectionSelectScalar = {
+    id?: boolean
+    expenseId?: boolean
+    previousAmount?: boolean
+    newAmount?: boolean
+    reason?: boolean
+    correctedById?: boolean
+    createdAt?: boolean
+  }
+
+  export type ExpenseCorrectionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "expenseId" | "previousAmount" | "newAmount" | "reason" | "correctedById" | "createdAt", ExtArgs["result"]["expenseCorrection"]>
+  export type ExpenseCorrectionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    expense?: boolean | ExpenseDefaultArgs<ExtArgs>
+    correctedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ExpenseCorrectionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    expense?: boolean | ExpenseDefaultArgs<ExtArgs>
+    correctedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type ExpenseCorrectionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    expense?: boolean | ExpenseDefaultArgs<ExtArgs>
+    correctedBy?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $ExpenseCorrectionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ExpenseCorrection"
+    objects: {
+      expense: Prisma.$ExpensePayload<ExtArgs>
+      correctedBy: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      expenseId: string
+      previousAmount: Prisma.Decimal
+      newAmount: Prisma.Decimal
+      reason: string
+      correctedById: string
+      createdAt: Date
+    }, ExtArgs["result"]["expenseCorrection"]>
+    composites: {}
+  }
+
+  type ExpenseCorrectionGetPayload<S extends boolean | null | undefined | ExpenseCorrectionDefaultArgs> = $Result.GetResult<Prisma.$ExpenseCorrectionPayload, S>
+
+  type ExpenseCorrectionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ExpenseCorrectionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ExpenseCorrectionCountAggregateInputType | true
+    }
+
+  export interface ExpenseCorrectionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ExpenseCorrection'], meta: { name: 'ExpenseCorrection' } }
+    /**
+     * Find zero or one ExpenseCorrection that matches the filter.
+     * @param {ExpenseCorrectionFindUniqueArgs} args - Arguments to find a ExpenseCorrection
+     * @example
+     * // Get one ExpenseCorrection
+     * const expenseCorrection = await prisma.expenseCorrection.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ExpenseCorrectionFindUniqueArgs>(args: SelectSubset<T, ExpenseCorrectionFindUniqueArgs<ExtArgs>>): Prisma__ExpenseCorrectionClient<$Result.GetResult<Prisma.$ExpenseCorrectionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ExpenseCorrection that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ExpenseCorrectionFindUniqueOrThrowArgs} args - Arguments to find a ExpenseCorrection
+     * @example
+     * // Get one ExpenseCorrection
+     * const expenseCorrection = await prisma.expenseCorrection.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ExpenseCorrectionFindUniqueOrThrowArgs>(args: SelectSubset<T, ExpenseCorrectionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ExpenseCorrectionClient<$Result.GetResult<Prisma.$ExpenseCorrectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ExpenseCorrection that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpenseCorrectionFindFirstArgs} args - Arguments to find a ExpenseCorrection
+     * @example
+     * // Get one ExpenseCorrection
+     * const expenseCorrection = await prisma.expenseCorrection.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ExpenseCorrectionFindFirstArgs>(args?: SelectSubset<T, ExpenseCorrectionFindFirstArgs<ExtArgs>>): Prisma__ExpenseCorrectionClient<$Result.GetResult<Prisma.$ExpenseCorrectionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ExpenseCorrection that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpenseCorrectionFindFirstOrThrowArgs} args - Arguments to find a ExpenseCorrection
+     * @example
+     * // Get one ExpenseCorrection
+     * const expenseCorrection = await prisma.expenseCorrection.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ExpenseCorrectionFindFirstOrThrowArgs>(args?: SelectSubset<T, ExpenseCorrectionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ExpenseCorrectionClient<$Result.GetResult<Prisma.$ExpenseCorrectionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ExpenseCorrections that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpenseCorrectionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ExpenseCorrections
+     * const expenseCorrections = await prisma.expenseCorrection.findMany()
+     * 
+     * // Get first 10 ExpenseCorrections
+     * const expenseCorrections = await prisma.expenseCorrection.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const expenseCorrectionWithIdOnly = await prisma.expenseCorrection.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ExpenseCorrectionFindManyArgs>(args?: SelectSubset<T, ExpenseCorrectionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpenseCorrectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ExpenseCorrection.
+     * @param {ExpenseCorrectionCreateArgs} args - Arguments to create a ExpenseCorrection.
+     * @example
+     * // Create one ExpenseCorrection
+     * const ExpenseCorrection = await prisma.expenseCorrection.create({
+     *   data: {
+     *     // ... data to create a ExpenseCorrection
+     *   }
+     * })
+     * 
+     */
+    create<T extends ExpenseCorrectionCreateArgs>(args: SelectSubset<T, ExpenseCorrectionCreateArgs<ExtArgs>>): Prisma__ExpenseCorrectionClient<$Result.GetResult<Prisma.$ExpenseCorrectionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ExpenseCorrections.
+     * @param {ExpenseCorrectionCreateManyArgs} args - Arguments to create many ExpenseCorrections.
+     * @example
+     * // Create many ExpenseCorrections
+     * const expenseCorrection = await prisma.expenseCorrection.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ExpenseCorrectionCreateManyArgs>(args?: SelectSubset<T, ExpenseCorrectionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ExpenseCorrections and returns the data saved in the database.
+     * @param {ExpenseCorrectionCreateManyAndReturnArgs} args - Arguments to create many ExpenseCorrections.
+     * @example
+     * // Create many ExpenseCorrections
+     * const expenseCorrection = await prisma.expenseCorrection.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ExpenseCorrections and only return the `id`
+     * const expenseCorrectionWithIdOnly = await prisma.expenseCorrection.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ExpenseCorrectionCreateManyAndReturnArgs>(args?: SelectSubset<T, ExpenseCorrectionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpenseCorrectionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ExpenseCorrection.
+     * @param {ExpenseCorrectionDeleteArgs} args - Arguments to delete one ExpenseCorrection.
+     * @example
+     * // Delete one ExpenseCorrection
+     * const ExpenseCorrection = await prisma.expenseCorrection.delete({
+     *   where: {
+     *     // ... filter to delete one ExpenseCorrection
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ExpenseCorrectionDeleteArgs>(args: SelectSubset<T, ExpenseCorrectionDeleteArgs<ExtArgs>>): Prisma__ExpenseCorrectionClient<$Result.GetResult<Prisma.$ExpenseCorrectionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ExpenseCorrection.
+     * @param {ExpenseCorrectionUpdateArgs} args - Arguments to update one ExpenseCorrection.
+     * @example
+     * // Update one ExpenseCorrection
+     * const expenseCorrection = await prisma.expenseCorrection.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ExpenseCorrectionUpdateArgs>(args: SelectSubset<T, ExpenseCorrectionUpdateArgs<ExtArgs>>): Prisma__ExpenseCorrectionClient<$Result.GetResult<Prisma.$ExpenseCorrectionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ExpenseCorrections.
+     * @param {ExpenseCorrectionDeleteManyArgs} args - Arguments to filter ExpenseCorrections to delete.
+     * @example
+     * // Delete a few ExpenseCorrections
+     * const { count } = await prisma.expenseCorrection.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ExpenseCorrectionDeleteManyArgs>(args?: SelectSubset<T, ExpenseCorrectionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ExpenseCorrections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpenseCorrectionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ExpenseCorrections
+     * const expenseCorrection = await prisma.expenseCorrection.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ExpenseCorrectionUpdateManyArgs>(args: SelectSubset<T, ExpenseCorrectionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ExpenseCorrections and returns the data updated in the database.
+     * @param {ExpenseCorrectionUpdateManyAndReturnArgs} args - Arguments to update many ExpenseCorrections.
+     * @example
+     * // Update many ExpenseCorrections
+     * const expenseCorrection = await prisma.expenseCorrection.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ExpenseCorrections and only return the `id`
+     * const expenseCorrectionWithIdOnly = await prisma.expenseCorrection.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ExpenseCorrectionUpdateManyAndReturnArgs>(args: SelectSubset<T, ExpenseCorrectionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ExpenseCorrectionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ExpenseCorrection.
+     * @param {ExpenseCorrectionUpsertArgs} args - Arguments to update or create a ExpenseCorrection.
+     * @example
+     * // Update or create a ExpenseCorrection
+     * const expenseCorrection = await prisma.expenseCorrection.upsert({
+     *   create: {
+     *     // ... data to create a ExpenseCorrection
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ExpenseCorrection we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ExpenseCorrectionUpsertArgs>(args: SelectSubset<T, ExpenseCorrectionUpsertArgs<ExtArgs>>): Prisma__ExpenseCorrectionClient<$Result.GetResult<Prisma.$ExpenseCorrectionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ExpenseCorrections.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpenseCorrectionCountArgs} args - Arguments to filter ExpenseCorrections to count.
+     * @example
+     * // Count the number of ExpenseCorrections
+     * const count = await prisma.expenseCorrection.count({
+     *   where: {
+     *     // ... the filter for the ExpenseCorrections we want to count
+     *   }
+     * })
+    **/
+    count<T extends ExpenseCorrectionCountArgs>(
+      args?: Subset<T, ExpenseCorrectionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ExpenseCorrectionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ExpenseCorrection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpenseCorrectionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ExpenseCorrectionAggregateArgs>(args: Subset<T, ExpenseCorrectionAggregateArgs>): Prisma.PrismaPromise<GetExpenseCorrectionAggregateType<T>>
+
+    /**
+     * Group by ExpenseCorrection.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ExpenseCorrectionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ExpenseCorrectionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ExpenseCorrectionGroupByArgs['orderBy'] }
+        : { orderBy?: ExpenseCorrectionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ExpenseCorrectionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetExpenseCorrectionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ExpenseCorrection model
+   */
+  readonly fields: ExpenseCorrectionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ExpenseCorrection.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ExpenseCorrectionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    expense<T extends ExpenseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ExpenseDefaultArgs<ExtArgs>>): Prisma__ExpenseClient<$Result.GetResult<Prisma.$ExpensePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    correctedBy<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ExpenseCorrection model
+   */
+  interface ExpenseCorrectionFieldRefs {
+    readonly id: FieldRef<"ExpenseCorrection", 'String'>
+    readonly expenseId: FieldRef<"ExpenseCorrection", 'String'>
+    readonly previousAmount: FieldRef<"ExpenseCorrection", 'Decimal'>
+    readonly newAmount: FieldRef<"ExpenseCorrection", 'Decimal'>
+    readonly reason: FieldRef<"ExpenseCorrection", 'String'>
+    readonly correctedById: FieldRef<"ExpenseCorrection", 'String'>
+    readonly createdAt: FieldRef<"ExpenseCorrection", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ExpenseCorrection findUnique
+   */
+  export type ExpenseCorrectionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCorrection
+     */
+    select?: ExpenseCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCorrection
+     */
+    omit?: ExpenseCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCorrectionInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpenseCorrection to fetch.
+     */
+    where: ExpenseCorrectionWhereUniqueInput
+  }
+
+  /**
+   * ExpenseCorrection findUniqueOrThrow
+   */
+  export type ExpenseCorrectionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCorrection
+     */
+    select?: ExpenseCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCorrection
+     */
+    omit?: ExpenseCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCorrectionInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpenseCorrection to fetch.
+     */
+    where: ExpenseCorrectionWhereUniqueInput
+  }
+
+  /**
+   * ExpenseCorrection findFirst
+   */
+  export type ExpenseCorrectionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCorrection
+     */
+    select?: ExpenseCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCorrection
+     */
+    omit?: ExpenseCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCorrectionInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpenseCorrection to fetch.
+     */
+    where?: ExpenseCorrectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExpenseCorrections to fetch.
+     */
+    orderBy?: ExpenseCorrectionOrderByWithRelationInput | ExpenseCorrectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ExpenseCorrections.
+     */
+    cursor?: ExpenseCorrectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExpenseCorrections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExpenseCorrections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExpenseCorrections.
+     */
+    distinct?: ExpenseCorrectionScalarFieldEnum | ExpenseCorrectionScalarFieldEnum[]
+  }
+
+  /**
+   * ExpenseCorrection findFirstOrThrow
+   */
+  export type ExpenseCorrectionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCorrection
+     */
+    select?: ExpenseCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCorrection
+     */
+    omit?: ExpenseCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCorrectionInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpenseCorrection to fetch.
+     */
+    where?: ExpenseCorrectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExpenseCorrections to fetch.
+     */
+    orderBy?: ExpenseCorrectionOrderByWithRelationInput | ExpenseCorrectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ExpenseCorrections.
+     */
+    cursor?: ExpenseCorrectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExpenseCorrections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExpenseCorrections.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ExpenseCorrections.
+     */
+    distinct?: ExpenseCorrectionScalarFieldEnum | ExpenseCorrectionScalarFieldEnum[]
+  }
+
+  /**
+   * ExpenseCorrection findMany
+   */
+  export type ExpenseCorrectionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCorrection
+     */
+    select?: ExpenseCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCorrection
+     */
+    omit?: ExpenseCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCorrectionInclude<ExtArgs> | null
+    /**
+     * Filter, which ExpenseCorrections to fetch.
+     */
+    where?: ExpenseCorrectionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ExpenseCorrections to fetch.
+     */
+    orderBy?: ExpenseCorrectionOrderByWithRelationInput | ExpenseCorrectionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ExpenseCorrections.
+     */
+    cursor?: ExpenseCorrectionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ExpenseCorrections from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ExpenseCorrections.
+     */
+    skip?: number
+    distinct?: ExpenseCorrectionScalarFieldEnum | ExpenseCorrectionScalarFieldEnum[]
+  }
+
+  /**
+   * ExpenseCorrection create
+   */
+  export type ExpenseCorrectionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCorrection
+     */
+    select?: ExpenseCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCorrection
+     */
+    omit?: ExpenseCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCorrectionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ExpenseCorrection.
+     */
+    data: XOR<ExpenseCorrectionCreateInput, ExpenseCorrectionUncheckedCreateInput>
+  }
+
+  /**
+   * ExpenseCorrection createMany
+   */
+  export type ExpenseCorrectionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ExpenseCorrections.
+     */
+    data: ExpenseCorrectionCreateManyInput | ExpenseCorrectionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ExpenseCorrection createManyAndReturn
+   */
+  export type ExpenseCorrectionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCorrection
+     */
+    select?: ExpenseCorrectionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCorrection
+     */
+    omit?: ExpenseCorrectionOmit<ExtArgs> | null
+    /**
+     * The data used to create many ExpenseCorrections.
+     */
+    data: ExpenseCorrectionCreateManyInput | ExpenseCorrectionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCorrectionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ExpenseCorrection update
+   */
+  export type ExpenseCorrectionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCorrection
+     */
+    select?: ExpenseCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCorrection
+     */
+    omit?: ExpenseCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCorrectionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ExpenseCorrection.
+     */
+    data: XOR<ExpenseCorrectionUpdateInput, ExpenseCorrectionUncheckedUpdateInput>
+    /**
+     * Choose, which ExpenseCorrection to update.
+     */
+    where: ExpenseCorrectionWhereUniqueInput
+  }
+
+  /**
+   * ExpenseCorrection updateMany
+   */
+  export type ExpenseCorrectionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ExpenseCorrections.
+     */
+    data: XOR<ExpenseCorrectionUpdateManyMutationInput, ExpenseCorrectionUncheckedUpdateManyInput>
+    /**
+     * Filter which ExpenseCorrections to update
+     */
+    where?: ExpenseCorrectionWhereInput
+    /**
+     * Limit how many ExpenseCorrections to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExpenseCorrection updateManyAndReturn
+   */
+  export type ExpenseCorrectionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCorrection
+     */
+    select?: ExpenseCorrectionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCorrection
+     */
+    omit?: ExpenseCorrectionOmit<ExtArgs> | null
+    /**
+     * The data used to update ExpenseCorrections.
+     */
+    data: XOR<ExpenseCorrectionUpdateManyMutationInput, ExpenseCorrectionUncheckedUpdateManyInput>
+    /**
+     * Filter which ExpenseCorrections to update
+     */
+    where?: ExpenseCorrectionWhereInput
+    /**
+     * Limit how many ExpenseCorrections to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCorrectionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ExpenseCorrection upsert
+   */
+  export type ExpenseCorrectionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCorrection
+     */
+    select?: ExpenseCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCorrection
+     */
+    omit?: ExpenseCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCorrectionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ExpenseCorrection to update in case it exists.
+     */
+    where: ExpenseCorrectionWhereUniqueInput
+    /**
+     * In case the ExpenseCorrection found by the `where` argument doesn't exist, create a new ExpenseCorrection with this data.
+     */
+    create: XOR<ExpenseCorrectionCreateInput, ExpenseCorrectionUncheckedCreateInput>
+    /**
+     * In case the ExpenseCorrection was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ExpenseCorrectionUpdateInput, ExpenseCorrectionUncheckedUpdateInput>
+  }
+
+  /**
+   * ExpenseCorrection delete
+   */
+  export type ExpenseCorrectionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCorrection
+     */
+    select?: ExpenseCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCorrection
+     */
+    omit?: ExpenseCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCorrectionInclude<ExtArgs> | null
+    /**
+     * Filter which ExpenseCorrection to delete.
+     */
+    where: ExpenseCorrectionWhereUniqueInput
+  }
+
+  /**
+   * ExpenseCorrection deleteMany
+   */
+  export type ExpenseCorrectionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ExpenseCorrections to delete
+     */
+    where?: ExpenseCorrectionWhereInput
+    /**
+     * Limit how many ExpenseCorrections to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ExpenseCorrection without action
+   */
+  export type ExpenseCorrectionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ExpenseCorrection
+     */
+    select?: ExpenseCorrectionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ExpenseCorrection
+     */
+    omit?: ExpenseCorrectionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ExpenseCorrectionInclude<ExtArgs> | null
   }
 
 
@@ -55424,6 +56756,7 @@ export namespace Prisma {
     currency: 'currency',
     specialInstructions: 'specialInstructions',
     internalNotes: 'internalNotes',
+    promisedDelivery: 'promisedDelivery',
     status: 'status',
     originStreet: 'originStreet',
     originCity: 'originCity',
@@ -55639,6 +56972,19 @@ export namespace Prisma {
   };
 
   export type ExpenseScalarFieldEnum = (typeof ExpenseScalarFieldEnum)[keyof typeof ExpenseScalarFieldEnum]
+
+
+  export const ExpenseCorrectionScalarFieldEnum: {
+    id: 'id',
+    expenseId: 'expenseId',
+    previousAmount: 'previousAmount',
+    newAmount: 'newAmount',
+    reason: 'reason',
+    correctedById: 'correctedById',
+    createdAt: 'createdAt'
+  };
+
+  export type ExpenseCorrectionScalarFieldEnum = (typeof ExpenseCorrectionScalarFieldEnum)[keyof typeof ExpenseCorrectionScalarFieldEnum]
 
 
   export const ExpenseCategoryOptionScalarFieldEnum: {
@@ -56495,6 +57841,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentListRelationFilter
     paymentsRecorded?: PaymentListRelationFilter
     expensesRecorded?: ExpenseListRelationFilter
+    expenseCorrections?: ExpenseCorrectionListRelationFilter
     auditLogs?: AuditLogListRelationFilter
     proofsSubmitted?: ProofOfDeliveryListRelationFilter
     passwordResetTokens?: PasswordResetTokenListRelationFilter
@@ -56542,6 +57889,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentOrderByRelationAggregateInput
     paymentsRecorded?: PaymentOrderByRelationAggregateInput
     expensesRecorded?: ExpenseOrderByRelationAggregateInput
+    expenseCorrections?: ExpenseCorrectionOrderByRelationAggregateInput
     auditLogs?: AuditLogOrderByRelationAggregateInput
     proofsSubmitted?: ProofOfDeliveryOrderByRelationAggregateInput
     passwordResetTokens?: PasswordResetTokenOrderByRelationAggregateInput
@@ -56592,6 +57940,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentListRelationFilter
     paymentsRecorded?: PaymentListRelationFilter
     expensesRecorded?: ExpenseListRelationFilter
+    expenseCorrections?: ExpenseCorrectionListRelationFilter
     auditLogs?: AuditLogListRelationFilter
     proofsSubmitted?: ProofOfDeliveryListRelationFilter
     passwordResetTokens?: PasswordResetTokenListRelationFilter
@@ -57240,6 +58589,7 @@ export namespace Prisma {
     currency?: StringFilter<"Package"> | string
     specialInstructions?: StringNullableFilter<"Package"> | string | null
     internalNotes?: StringNullableFilter<"Package"> | string | null
+    promisedDelivery?: DateTimeNullableFilter<"Package"> | Date | string | null
     status?: EnumPackageStatusFilter<"Package"> | $Enums.PackageStatus
     originStreet?: StringFilter<"Package"> | string
     originCity?: StringFilter<"Package"> | string
@@ -57300,6 +58650,7 @@ export namespace Prisma {
     currency?: SortOrder
     specialInstructions?: SortOrderInput | SortOrder
     internalNotes?: SortOrderInput | SortOrder
+    promisedDelivery?: SortOrderInput | SortOrder
     status?: SortOrder
     originStreet?: SortOrder
     originCity?: SortOrder
@@ -57363,6 +58714,7 @@ export namespace Prisma {
     currency?: StringFilter<"Package"> | string
     specialInstructions?: StringNullableFilter<"Package"> | string | null
     internalNotes?: StringNullableFilter<"Package"> | string | null
+    promisedDelivery?: DateTimeNullableFilter<"Package"> | Date | string | null
     status?: EnumPackageStatusFilter<"Package"> | $Enums.PackageStatus
     originStreet?: StringFilter<"Package"> | string
     originCity?: StringFilter<"Package"> | string
@@ -57423,6 +58775,7 @@ export namespace Prisma {
     currency?: SortOrder
     specialInstructions?: SortOrderInput | SortOrder
     internalNotes?: SortOrderInput | SortOrder
+    promisedDelivery?: SortOrderInput | SortOrder
     status?: SortOrder
     originStreet?: SortOrder
     originCity?: SortOrder
@@ -57475,6 +58828,7 @@ export namespace Prisma {
     currency?: StringWithAggregatesFilter<"Package"> | string
     specialInstructions?: StringNullableWithAggregatesFilter<"Package"> | string | null
     internalNotes?: StringNullableWithAggregatesFilter<"Package"> | string | null
+    promisedDelivery?: DateTimeNullableWithAggregatesFilter<"Package"> | Date | string | null
     status?: EnumPackageStatusWithAggregatesFilter<"Package"> | $Enums.PackageStatus
     originStreet?: StringWithAggregatesFilter<"Package"> | string
     originCity?: StringWithAggregatesFilter<"Package"> | string
@@ -58396,6 +59750,7 @@ export namespace Prisma {
     vehicle?: XOR<VehicleNullableScalarRelationFilter, VehicleWhereInput> | null
     recordedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     approvedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    corrections?: ExpenseCorrectionListRelationFilter
   }
 
   export type ExpenseOrderByWithRelationInput = {
@@ -58426,6 +59781,7 @@ export namespace Prisma {
     vehicle?: VehicleOrderByWithRelationInput
     recordedBy?: UserOrderByWithRelationInput
     approvedBy?: UserOrderByWithRelationInput
+    corrections?: ExpenseCorrectionOrderByRelationAggregateInput
   }
 
   export type ExpenseWhereUniqueInput = Prisma.AtLeast<{
@@ -58459,6 +59815,7 @@ export namespace Prisma {
     vehicle?: XOR<VehicleNullableScalarRelationFilter, VehicleWhereInput> | null
     recordedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     approvedBy?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
+    corrections?: ExpenseCorrectionListRelationFilter
   }, "id">
 
   export type ExpenseOrderByWithAggregationInput = {
@@ -58517,6 +59874,76 @@ export namespace Prisma {
     approvalNote?: StringNullableWithAggregatesFilter<"Expense"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"Expense"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"Expense"> | Date | string
+  }
+
+  export type ExpenseCorrectionWhereInput = {
+    AND?: ExpenseCorrectionWhereInput | ExpenseCorrectionWhereInput[]
+    OR?: ExpenseCorrectionWhereInput[]
+    NOT?: ExpenseCorrectionWhereInput | ExpenseCorrectionWhereInput[]
+    id?: StringFilter<"ExpenseCorrection"> | string
+    expenseId?: StringFilter<"ExpenseCorrection"> | string
+    previousAmount?: DecimalFilter<"ExpenseCorrection"> | Decimal | DecimalJsLike | number | string
+    newAmount?: DecimalFilter<"ExpenseCorrection"> | Decimal | DecimalJsLike | number | string
+    reason?: StringFilter<"ExpenseCorrection"> | string
+    correctedById?: StringFilter<"ExpenseCorrection"> | string
+    createdAt?: DateTimeFilter<"ExpenseCorrection"> | Date | string
+    expense?: XOR<ExpenseScalarRelationFilter, ExpenseWhereInput>
+    correctedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type ExpenseCorrectionOrderByWithRelationInput = {
+    id?: SortOrder
+    expenseId?: SortOrder
+    previousAmount?: SortOrder
+    newAmount?: SortOrder
+    reason?: SortOrder
+    correctedById?: SortOrder
+    createdAt?: SortOrder
+    expense?: ExpenseOrderByWithRelationInput
+    correctedBy?: UserOrderByWithRelationInput
+  }
+
+  export type ExpenseCorrectionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: ExpenseCorrectionWhereInput | ExpenseCorrectionWhereInput[]
+    OR?: ExpenseCorrectionWhereInput[]
+    NOT?: ExpenseCorrectionWhereInput | ExpenseCorrectionWhereInput[]
+    expenseId?: StringFilter<"ExpenseCorrection"> | string
+    previousAmount?: DecimalFilter<"ExpenseCorrection"> | Decimal | DecimalJsLike | number | string
+    newAmount?: DecimalFilter<"ExpenseCorrection"> | Decimal | DecimalJsLike | number | string
+    reason?: StringFilter<"ExpenseCorrection"> | string
+    correctedById?: StringFilter<"ExpenseCorrection"> | string
+    createdAt?: DateTimeFilter<"ExpenseCorrection"> | Date | string
+    expense?: XOR<ExpenseScalarRelationFilter, ExpenseWhereInput>
+    correctedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id">
+
+  export type ExpenseCorrectionOrderByWithAggregationInput = {
+    id?: SortOrder
+    expenseId?: SortOrder
+    previousAmount?: SortOrder
+    newAmount?: SortOrder
+    reason?: SortOrder
+    correctedById?: SortOrder
+    createdAt?: SortOrder
+    _count?: ExpenseCorrectionCountOrderByAggregateInput
+    _avg?: ExpenseCorrectionAvgOrderByAggregateInput
+    _max?: ExpenseCorrectionMaxOrderByAggregateInput
+    _min?: ExpenseCorrectionMinOrderByAggregateInput
+    _sum?: ExpenseCorrectionSumOrderByAggregateInput
+  }
+
+  export type ExpenseCorrectionScalarWhereWithAggregatesInput = {
+    AND?: ExpenseCorrectionScalarWhereWithAggregatesInput | ExpenseCorrectionScalarWhereWithAggregatesInput[]
+    OR?: ExpenseCorrectionScalarWhereWithAggregatesInput[]
+    NOT?: ExpenseCorrectionScalarWhereWithAggregatesInput | ExpenseCorrectionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"ExpenseCorrection"> | string
+    expenseId?: StringWithAggregatesFilter<"ExpenseCorrection"> | string
+    previousAmount?: DecimalWithAggregatesFilter<"ExpenseCorrection"> | Decimal | DecimalJsLike | number | string
+    newAmount?: DecimalWithAggregatesFilter<"ExpenseCorrection"> | Decimal | DecimalJsLike | number | string
+    reason?: StringWithAggregatesFilter<"ExpenseCorrection"> | string
+    correctedById?: StringWithAggregatesFilter<"ExpenseCorrection"> | string
+    createdAt?: DateTimeWithAggregatesFilter<"ExpenseCorrection"> | Date | string
   }
 
   export type ExpenseCategoryOptionWhereInput = {
@@ -60435,6 +61862,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -60482,6 +61910,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -60527,6 +61956,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -60574,6 +62004,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -61314,6 +62745,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -61370,6 +62802,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -61424,6 +62857,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -61480,6 +62914,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -61535,6 +62970,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -61578,6 +63014,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -61618,6 +63055,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -62564,6 +64002,7 @@ export namespace Prisma {
     vehicle?: VehicleCreateNestedOneWithoutExpensesInput
     recordedBy: UserCreateNestedOneWithoutExpensesRecordedInput
     approvedBy?: UserCreateNestedOneWithoutExpensesApprovedInput
+    corrections?: ExpenseCorrectionCreateNestedManyWithoutExpenseInput
   }
 
   export type ExpenseUncheckedCreateInput = {
@@ -62589,6 +64028,7 @@ export namespace Prisma {
     approvalNote?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    corrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutExpenseInput
   }
 
   export type ExpenseUpdateInput = {
@@ -62614,6 +64054,7 @@ export namespace Prisma {
     vehicle?: VehicleUpdateOneWithoutExpensesNestedInput
     recordedBy?: UserUpdateOneRequiredWithoutExpensesRecordedNestedInput
     approvedBy?: UserUpdateOneWithoutExpensesApprovedNestedInput
+    corrections?: ExpenseCorrectionUpdateManyWithoutExpenseNestedInput
   }
 
   export type ExpenseUncheckedUpdateInput = {
@@ -62639,6 +64080,7 @@ export namespace Prisma {
     approvalNote?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    corrections?: ExpenseCorrectionUncheckedUpdateManyWithoutExpenseNestedInput
   }
 
   export type ExpenseCreateManyInput = {
@@ -62709,6 +64151,74 @@ export namespace Prisma {
     approvalNote?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpenseCorrectionCreateInput = {
+    id?: string
+    previousAmount: Decimal | DecimalJsLike | number | string
+    newAmount: Decimal | DecimalJsLike | number | string
+    reason: string
+    createdAt?: Date | string
+    expense: ExpenseCreateNestedOneWithoutCorrectionsInput
+    correctedBy: UserCreateNestedOneWithoutExpenseCorrectionsInput
+  }
+
+  export type ExpenseCorrectionUncheckedCreateInput = {
+    id?: string
+    expenseId: string
+    previousAmount: Decimal | DecimalJsLike | number | string
+    newAmount: Decimal | DecimalJsLike | number | string
+    reason: string
+    correctedById: string
+    createdAt?: Date | string
+  }
+
+  export type ExpenseCorrectionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reason?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expense?: ExpenseUpdateOneRequiredWithoutCorrectionsNestedInput
+    correctedBy?: UserUpdateOneRequiredWithoutExpenseCorrectionsNestedInput
+  }
+
+  export type ExpenseCorrectionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    expenseId?: StringFieldUpdateOperationsInput | string
+    previousAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reason?: StringFieldUpdateOperationsInput | string
+    correctedById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpenseCorrectionCreateManyInput = {
+    id?: string
+    expenseId: string
+    previousAmount: Decimal | DecimalJsLike | number | string
+    newAmount: Decimal | DecimalJsLike | number | string
+    reason: string
+    correctedById: string
+    createdAt?: Date | string
+  }
+
+  export type ExpenseCorrectionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reason?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpenseCorrectionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    expenseId?: StringFieldUpdateOperationsInput | string
+    previousAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reason?: StringFieldUpdateOperationsInput | string
+    correctedById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type ExpenseCategoryOptionCreateInput = {
@@ -64895,6 +66405,12 @@ export namespace Prisma {
     none?: ExpenseWhereInput
   }
 
+  export type ExpenseCorrectionListRelationFilter = {
+    every?: ExpenseCorrectionWhereInput
+    some?: ExpenseCorrectionWhereInput
+    none?: ExpenseCorrectionWhereInput
+  }
+
   export type AuditLogListRelationFilter = {
     every?: AuditLogWhereInput
     some?: AuditLogWhereInput
@@ -65024,6 +66540,10 @@ export namespace Prisma {
   }
 
   export type ExpenseOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ExpenseCorrectionOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -65858,6 +67378,7 @@ export namespace Prisma {
     currency?: SortOrder
     specialInstructions?: SortOrder
     internalNotes?: SortOrder
+    promisedDelivery?: SortOrder
     status?: SortOrder
     originStreet?: SortOrder
     originCity?: SortOrder
@@ -65911,6 +67432,7 @@ export namespace Prisma {
     currency?: SortOrder
     specialInstructions?: SortOrder
     internalNotes?: SortOrder
+    promisedDelivery?: SortOrder
     status?: SortOrder
     originStreet?: SortOrder
     originCity?: SortOrder
@@ -65955,6 +67477,7 @@ export namespace Prisma {
     currency?: SortOrder
     specialInstructions?: SortOrder
     internalNotes?: SortOrder
+    promisedDelivery?: SortOrder
     status?: SortOrder
     originStreet?: SortOrder
     originCity?: SortOrder
@@ -66750,6 +68273,51 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedEnumPaymentMethodNullableFilter<$PrismaModel>
     _max?: NestedEnumPaymentMethodNullableFilter<$PrismaModel>
+  }
+
+  export type ExpenseScalarRelationFilter = {
+    is?: ExpenseWhereInput
+    isNot?: ExpenseWhereInput
+  }
+
+  export type ExpenseCorrectionCountOrderByAggregateInput = {
+    id?: SortOrder
+    expenseId?: SortOrder
+    previousAmount?: SortOrder
+    newAmount?: SortOrder
+    reason?: SortOrder
+    correctedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ExpenseCorrectionAvgOrderByAggregateInput = {
+    previousAmount?: SortOrder
+    newAmount?: SortOrder
+  }
+
+  export type ExpenseCorrectionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    expenseId?: SortOrder
+    previousAmount?: SortOrder
+    newAmount?: SortOrder
+    reason?: SortOrder
+    correctedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ExpenseCorrectionMinOrderByAggregateInput = {
+    id?: SortOrder
+    expenseId?: SortOrder
+    previousAmount?: SortOrder
+    newAmount?: SortOrder
+    reason?: SortOrder
+    correctedById?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ExpenseCorrectionSumOrderByAggregateInput = {
+    previousAmount?: SortOrder
+    newAmount?: SortOrder
   }
 
   export type ExpenseCategoryOptionCountOrderByAggregateInput = {
@@ -68173,6 +69741,13 @@ export namespace Prisma {
     connect?: ExpenseWhereUniqueInput | ExpenseWhereUniqueInput[]
   }
 
+  export type ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput = {
+    create?: XOR<ExpenseCorrectionCreateWithoutCorrectedByInput, ExpenseCorrectionUncheckedCreateWithoutCorrectedByInput> | ExpenseCorrectionCreateWithoutCorrectedByInput[] | ExpenseCorrectionUncheckedCreateWithoutCorrectedByInput[]
+    connectOrCreate?: ExpenseCorrectionCreateOrConnectWithoutCorrectedByInput | ExpenseCorrectionCreateOrConnectWithoutCorrectedByInput[]
+    createMany?: ExpenseCorrectionCreateManyCorrectedByInputEnvelope
+    connect?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+  }
+
   export type AuditLogCreateNestedManyWithoutUserInput = {
     create?: XOR<AuditLogCreateWithoutUserInput, AuditLogUncheckedCreateWithoutUserInput> | AuditLogCreateWithoutUserInput[] | AuditLogUncheckedCreateWithoutUserInput[]
     connectOrCreate?: AuditLogCreateOrConnectWithoutUserInput | AuditLogCreateOrConnectWithoutUserInput[]
@@ -68365,6 +69940,13 @@ export namespace Prisma {
     connectOrCreate?: ExpenseCreateOrConnectWithoutRecordedByInput | ExpenseCreateOrConnectWithoutRecordedByInput[]
     createMany?: ExpenseCreateManyRecordedByInputEnvelope
     connect?: ExpenseWhereUniqueInput | ExpenseWhereUniqueInput[]
+  }
+
+  export type ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput = {
+    create?: XOR<ExpenseCorrectionCreateWithoutCorrectedByInput, ExpenseCorrectionUncheckedCreateWithoutCorrectedByInput> | ExpenseCorrectionCreateWithoutCorrectedByInput[] | ExpenseCorrectionUncheckedCreateWithoutCorrectedByInput[]
+    connectOrCreate?: ExpenseCorrectionCreateOrConnectWithoutCorrectedByInput | ExpenseCorrectionCreateOrConnectWithoutCorrectedByInput[]
+    createMany?: ExpenseCorrectionCreateManyCorrectedByInputEnvelope
+    connect?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
   }
 
   export type AuditLogUncheckedCreateNestedManyWithoutUserInput = {
@@ -68620,6 +70202,20 @@ export namespace Prisma {
     update?: ExpenseUpdateWithWhereUniqueWithoutRecordedByInput | ExpenseUpdateWithWhereUniqueWithoutRecordedByInput[]
     updateMany?: ExpenseUpdateManyWithWhereWithoutRecordedByInput | ExpenseUpdateManyWithWhereWithoutRecordedByInput[]
     deleteMany?: ExpenseScalarWhereInput | ExpenseScalarWhereInput[]
+  }
+
+  export type ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput = {
+    create?: XOR<ExpenseCorrectionCreateWithoutCorrectedByInput, ExpenseCorrectionUncheckedCreateWithoutCorrectedByInput> | ExpenseCorrectionCreateWithoutCorrectedByInput[] | ExpenseCorrectionUncheckedCreateWithoutCorrectedByInput[]
+    connectOrCreate?: ExpenseCorrectionCreateOrConnectWithoutCorrectedByInput | ExpenseCorrectionCreateOrConnectWithoutCorrectedByInput[]
+    upsert?: ExpenseCorrectionUpsertWithWhereUniqueWithoutCorrectedByInput | ExpenseCorrectionUpsertWithWhereUniqueWithoutCorrectedByInput[]
+    createMany?: ExpenseCorrectionCreateManyCorrectedByInputEnvelope
+    set?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    disconnect?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    delete?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    connect?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    update?: ExpenseCorrectionUpdateWithWhereUniqueWithoutCorrectedByInput | ExpenseCorrectionUpdateWithWhereUniqueWithoutCorrectedByInput[]
+    updateMany?: ExpenseCorrectionUpdateManyWithWhereWithoutCorrectedByInput | ExpenseCorrectionUpdateManyWithWhereWithoutCorrectedByInput[]
+    deleteMany?: ExpenseCorrectionScalarWhereInput | ExpenseCorrectionScalarWhereInput[]
   }
 
   export type AuditLogUpdateManyWithoutUserNestedInput = {
@@ -69004,6 +70600,20 @@ export namespace Prisma {
     update?: ExpenseUpdateWithWhereUniqueWithoutRecordedByInput | ExpenseUpdateWithWhereUniqueWithoutRecordedByInput[]
     updateMany?: ExpenseUpdateManyWithWhereWithoutRecordedByInput | ExpenseUpdateManyWithWhereWithoutRecordedByInput[]
     deleteMany?: ExpenseScalarWhereInput | ExpenseScalarWhereInput[]
+  }
+
+  export type ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput = {
+    create?: XOR<ExpenseCorrectionCreateWithoutCorrectedByInput, ExpenseCorrectionUncheckedCreateWithoutCorrectedByInput> | ExpenseCorrectionCreateWithoutCorrectedByInput[] | ExpenseCorrectionUncheckedCreateWithoutCorrectedByInput[]
+    connectOrCreate?: ExpenseCorrectionCreateOrConnectWithoutCorrectedByInput | ExpenseCorrectionCreateOrConnectWithoutCorrectedByInput[]
+    upsert?: ExpenseCorrectionUpsertWithWhereUniqueWithoutCorrectedByInput | ExpenseCorrectionUpsertWithWhereUniqueWithoutCorrectedByInput[]
+    createMany?: ExpenseCorrectionCreateManyCorrectedByInputEnvelope
+    set?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    disconnect?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    delete?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    connect?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    update?: ExpenseCorrectionUpdateWithWhereUniqueWithoutCorrectedByInput | ExpenseCorrectionUpdateWithWhereUniqueWithoutCorrectedByInput[]
+    updateMany?: ExpenseCorrectionUpdateManyWithWhereWithoutCorrectedByInput | ExpenseCorrectionUpdateManyWithWhereWithoutCorrectedByInput[]
+    deleteMany?: ExpenseCorrectionScalarWhereInput | ExpenseCorrectionScalarWhereInput[]
   }
 
   export type AuditLogUncheckedUpdateManyWithoutUserNestedInput = {
@@ -71512,6 +73122,20 @@ export namespace Prisma {
     connect?: UserWhereUniqueInput
   }
 
+  export type ExpenseCorrectionCreateNestedManyWithoutExpenseInput = {
+    create?: XOR<ExpenseCorrectionCreateWithoutExpenseInput, ExpenseCorrectionUncheckedCreateWithoutExpenseInput> | ExpenseCorrectionCreateWithoutExpenseInput[] | ExpenseCorrectionUncheckedCreateWithoutExpenseInput[]
+    connectOrCreate?: ExpenseCorrectionCreateOrConnectWithoutExpenseInput | ExpenseCorrectionCreateOrConnectWithoutExpenseInput[]
+    createMany?: ExpenseCorrectionCreateManyExpenseInputEnvelope
+    connect?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+  }
+
+  export type ExpenseCorrectionUncheckedCreateNestedManyWithoutExpenseInput = {
+    create?: XOR<ExpenseCorrectionCreateWithoutExpenseInput, ExpenseCorrectionUncheckedCreateWithoutExpenseInput> | ExpenseCorrectionCreateWithoutExpenseInput[] | ExpenseCorrectionUncheckedCreateWithoutExpenseInput[]
+    connectOrCreate?: ExpenseCorrectionCreateOrConnectWithoutExpenseInput | ExpenseCorrectionCreateOrConnectWithoutExpenseInput[]
+    createMany?: ExpenseCorrectionCreateManyExpenseInputEnvelope
+    connect?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+  }
+
   export type EnumExpenseCategoryFieldUpdateOperationsInput = {
     set?: $Enums.ExpenseCategory
   }
@@ -71566,6 +73190,62 @@ export namespace Prisma {
     delete?: UserWhereInput | boolean
     connect?: UserWhereUniqueInput
     update?: XOR<XOR<UserUpdateToOneWithWhereWithoutExpensesApprovedInput, UserUpdateWithoutExpensesApprovedInput>, UserUncheckedUpdateWithoutExpensesApprovedInput>
+  }
+
+  export type ExpenseCorrectionUpdateManyWithoutExpenseNestedInput = {
+    create?: XOR<ExpenseCorrectionCreateWithoutExpenseInput, ExpenseCorrectionUncheckedCreateWithoutExpenseInput> | ExpenseCorrectionCreateWithoutExpenseInput[] | ExpenseCorrectionUncheckedCreateWithoutExpenseInput[]
+    connectOrCreate?: ExpenseCorrectionCreateOrConnectWithoutExpenseInput | ExpenseCorrectionCreateOrConnectWithoutExpenseInput[]
+    upsert?: ExpenseCorrectionUpsertWithWhereUniqueWithoutExpenseInput | ExpenseCorrectionUpsertWithWhereUniqueWithoutExpenseInput[]
+    createMany?: ExpenseCorrectionCreateManyExpenseInputEnvelope
+    set?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    disconnect?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    delete?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    connect?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    update?: ExpenseCorrectionUpdateWithWhereUniqueWithoutExpenseInput | ExpenseCorrectionUpdateWithWhereUniqueWithoutExpenseInput[]
+    updateMany?: ExpenseCorrectionUpdateManyWithWhereWithoutExpenseInput | ExpenseCorrectionUpdateManyWithWhereWithoutExpenseInput[]
+    deleteMany?: ExpenseCorrectionScalarWhereInput | ExpenseCorrectionScalarWhereInput[]
+  }
+
+  export type ExpenseCorrectionUncheckedUpdateManyWithoutExpenseNestedInput = {
+    create?: XOR<ExpenseCorrectionCreateWithoutExpenseInput, ExpenseCorrectionUncheckedCreateWithoutExpenseInput> | ExpenseCorrectionCreateWithoutExpenseInput[] | ExpenseCorrectionUncheckedCreateWithoutExpenseInput[]
+    connectOrCreate?: ExpenseCorrectionCreateOrConnectWithoutExpenseInput | ExpenseCorrectionCreateOrConnectWithoutExpenseInput[]
+    upsert?: ExpenseCorrectionUpsertWithWhereUniqueWithoutExpenseInput | ExpenseCorrectionUpsertWithWhereUniqueWithoutExpenseInput[]
+    createMany?: ExpenseCorrectionCreateManyExpenseInputEnvelope
+    set?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    disconnect?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    delete?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    connect?: ExpenseCorrectionWhereUniqueInput | ExpenseCorrectionWhereUniqueInput[]
+    update?: ExpenseCorrectionUpdateWithWhereUniqueWithoutExpenseInput | ExpenseCorrectionUpdateWithWhereUniqueWithoutExpenseInput[]
+    updateMany?: ExpenseCorrectionUpdateManyWithWhereWithoutExpenseInput | ExpenseCorrectionUpdateManyWithWhereWithoutExpenseInput[]
+    deleteMany?: ExpenseCorrectionScalarWhereInput | ExpenseCorrectionScalarWhereInput[]
+  }
+
+  export type ExpenseCreateNestedOneWithoutCorrectionsInput = {
+    create?: XOR<ExpenseCreateWithoutCorrectionsInput, ExpenseUncheckedCreateWithoutCorrectionsInput>
+    connectOrCreate?: ExpenseCreateOrConnectWithoutCorrectionsInput
+    connect?: ExpenseWhereUniqueInput
+  }
+
+  export type UserCreateNestedOneWithoutExpenseCorrectionsInput = {
+    create?: XOR<UserCreateWithoutExpenseCorrectionsInput, UserUncheckedCreateWithoutExpenseCorrectionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutExpenseCorrectionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type ExpenseUpdateOneRequiredWithoutCorrectionsNestedInput = {
+    create?: XOR<ExpenseCreateWithoutCorrectionsInput, ExpenseUncheckedCreateWithoutCorrectionsInput>
+    connectOrCreate?: ExpenseCreateOrConnectWithoutCorrectionsInput
+    upsert?: ExpenseUpsertWithoutCorrectionsInput
+    connect?: ExpenseWhereUniqueInput
+    update?: XOR<XOR<ExpenseUpdateToOneWithWhereWithoutCorrectionsInput, ExpenseUpdateWithoutCorrectionsInput>, ExpenseUncheckedUpdateWithoutCorrectionsInput>
+  }
+
+  export type UserUpdateOneRequiredWithoutExpenseCorrectionsNestedInput = {
+    create?: XOR<UserCreateWithoutExpenseCorrectionsInput, UserUncheckedCreateWithoutExpenseCorrectionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutExpenseCorrectionsInput
+    upsert?: UserUpsertWithoutExpenseCorrectionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutExpenseCorrectionsInput, UserUpdateWithoutExpenseCorrectionsInput>, UserUncheckedUpdateWithoutExpenseCorrectionsInput>
   }
 
   export type CustomerCreateNestedOneWithoutAccountAdjustmentsInput = {
@@ -73341,6 +75021,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -73396,6 +75077,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -73584,6 +75266,7 @@ export namespace Prisma {
     rider?: RiderCreateNestedOneWithoutExpensesInput
     vehicle?: VehicleCreateNestedOneWithoutExpensesInput
     approvedBy?: UserCreateNestedOneWithoutExpensesApprovedInput
+    corrections?: ExpenseCorrectionCreateNestedManyWithoutExpenseInput
   }
 
   export type ExpenseUncheckedCreateWithoutRecordedByInput = {
@@ -73608,6 +75291,7 @@ export namespace Prisma {
     approvalNote?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    corrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutExpenseInput
   }
 
   export type ExpenseCreateOrConnectWithoutRecordedByInput = {
@@ -73617,6 +75301,34 @@ export namespace Prisma {
 
   export type ExpenseCreateManyRecordedByInputEnvelope = {
     data: ExpenseCreateManyRecordedByInput | ExpenseCreateManyRecordedByInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ExpenseCorrectionCreateWithoutCorrectedByInput = {
+    id?: string
+    previousAmount: Decimal | DecimalJsLike | number | string
+    newAmount: Decimal | DecimalJsLike | number | string
+    reason: string
+    createdAt?: Date | string
+    expense: ExpenseCreateNestedOneWithoutCorrectionsInput
+  }
+
+  export type ExpenseCorrectionUncheckedCreateWithoutCorrectedByInput = {
+    id?: string
+    expenseId: string
+    previousAmount: Decimal | DecimalJsLike | number | string
+    newAmount: Decimal | DecimalJsLike | number | string
+    reason: string
+    createdAt?: Date | string
+  }
+
+  export type ExpenseCorrectionCreateOrConnectWithoutCorrectedByInput = {
+    where: ExpenseCorrectionWhereUniqueInput
+    create: XOR<ExpenseCorrectionCreateWithoutCorrectedByInput, ExpenseCorrectionUncheckedCreateWithoutCorrectedByInput>
+  }
+
+  export type ExpenseCorrectionCreateManyCorrectedByInputEnvelope = {
+    data: ExpenseCorrectionCreateManyCorrectedByInput | ExpenseCorrectionCreateManyCorrectedByInput[]
     skipDuplicates?: boolean
   }
 
@@ -74308,6 +76020,7 @@ export namespace Prisma {
     rider?: RiderCreateNestedOneWithoutExpensesInput
     vehicle?: VehicleCreateNestedOneWithoutExpensesInput
     recordedBy: UserCreateNestedOneWithoutExpensesRecordedInput
+    corrections?: ExpenseCorrectionCreateNestedManyWithoutExpenseInput
   }
 
   export type ExpenseUncheckedCreateWithoutApprovedByInput = {
@@ -74332,6 +76045,7 @@ export namespace Prisma {
     approvalNote?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    corrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutExpenseInput
   }
 
   export type ExpenseCreateOrConnectWithoutApprovedByInput = {
@@ -74525,6 +76239,7 @@ export namespace Prisma {
     currency?: StringFilter<"Package"> | string
     specialInstructions?: StringNullableFilter<"Package"> | string | null
     internalNotes?: StringNullableFilter<"Package"> | string | null
+    promisedDelivery?: DateTimeNullableFilter<"Package"> | Date | string | null
     status?: EnumPackageStatusFilter<"Package"> | $Enums.PackageStatus
     originStreet?: StringFilter<"Package"> | string
     originCity?: StringFilter<"Package"> | string
@@ -74697,6 +76412,35 @@ export namespace Prisma {
     approvalNote?: StringNullableFilter<"Expense"> | string | null
     createdAt?: DateTimeFilter<"Expense"> | Date | string
     updatedAt?: DateTimeFilter<"Expense"> | Date | string
+  }
+
+  export type ExpenseCorrectionUpsertWithWhereUniqueWithoutCorrectedByInput = {
+    where: ExpenseCorrectionWhereUniqueInput
+    update: XOR<ExpenseCorrectionUpdateWithoutCorrectedByInput, ExpenseCorrectionUncheckedUpdateWithoutCorrectedByInput>
+    create: XOR<ExpenseCorrectionCreateWithoutCorrectedByInput, ExpenseCorrectionUncheckedCreateWithoutCorrectedByInput>
+  }
+
+  export type ExpenseCorrectionUpdateWithWhereUniqueWithoutCorrectedByInput = {
+    where: ExpenseCorrectionWhereUniqueInput
+    data: XOR<ExpenseCorrectionUpdateWithoutCorrectedByInput, ExpenseCorrectionUncheckedUpdateWithoutCorrectedByInput>
+  }
+
+  export type ExpenseCorrectionUpdateManyWithWhereWithoutCorrectedByInput = {
+    where: ExpenseCorrectionScalarWhereInput
+    data: XOR<ExpenseCorrectionUpdateManyMutationInput, ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByInput>
+  }
+
+  export type ExpenseCorrectionScalarWhereInput = {
+    AND?: ExpenseCorrectionScalarWhereInput | ExpenseCorrectionScalarWhereInput[]
+    OR?: ExpenseCorrectionScalarWhereInput[]
+    NOT?: ExpenseCorrectionScalarWhereInput | ExpenseCorrectionScalarWhereInput[]
+    id?: StringFilter<"ExpenseCorrection"> | string
+    expenseId?: StringFilter<"ExpenseCorrection"> | string
+    previousAmount?: DecimalFilter<"ExpenseCorrection"> | Decimal | DecimalJsLike | number | string
+    newAmount?: DecimalFilter<"ExpenseCorrection"> | Decimal | DecimalJsLike | number | string
+    reason?: StringFilter<"ExpenseCorrection"> | string
+    correctedById?: StringFilter<"ExpenseCorrection"> | string
+    createdAt?: DateTimeFilter<"ExpenseCorrection"> | Date | string
   }
 
   export type AuditLogUpsertWithWhereUniqueWithoutUserInput = {
@@ -75386,6 +77130,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -75432,6 +77177,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -75492,6 +77238,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -75538,6 +77285,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -75582,6 +77330,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
@@ -75628,6 +77377,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
@@ -75688,6 +77438,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
@@ -75734,6 +77485,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
@@ -75777,6 +77529,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -75823,6 +77576,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -75938,6 +77692,7 @@ export namespace Prisma {
     vehicle?: VehicleCreateNestedOneWithoutExpensesInput
     recordedBy: UserCreateNestedOneWithoutExpensesRecordedInput
     approvedBy?: UserCreateNestedOneWithoutExpensesApprovedInput
+    corrections?: ExpenseCorrectionCreateNestedManyWithoutExpenseInput
   }
 
   export type ExpenseUncheckedCreateWithoutRiderInput = {
@@ -75962,6 +77717,7 @@ export namespace Prisma {
     approvalNote?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    corrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutExpenseInput
   }
 
   export type ExpenseCreateOrConnectWithoutRiderInput = {
@@ -76188,6 +77944,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -76234,6 +77991,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -76513,6 +78271,7 @@ export namespace Prisma {
     rider?: RiderCreateNestedOneWithoutExpensesInput
     recordedBy: UserCreateNestedOneWithoutExpensesRecordedInput
     approvedBy?: UserCreateNestedOneWithoutExpensesApprovedInput
+    corrections?: ExpenseCorrectionCreateNestedManyWithoutExpenseInput
   }
 
   export type ExpenseUncheckedCreateWithoutVehicleInput = {
@@ -76537,6 +78296,7 @@ export namespace Prisma {
     approvalNote?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    corrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutExpenseInput
   }
 
   export type ExpenseCreateOrConnectWithoutVehicleInput = {
@@ -76721,6 +78481,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -76776,6 +78537,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -77163,6 +78925,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -77208,6 +78971,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -77515,6 +79279,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -77570,6 +79335,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -77743,6 +79509,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -77789,6 +79556,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -78016,6 +79784,7 @@ export namespace Prisma {
     vehicle?: VehicleCreateNestedOneWithoutExpensesInput
     recordedBy: UserCreateNestedOneWithoutExpensesRecordedInput
     approvedBy?: UserCreateNestedOneWithoutExpensesApprovedInput
+    corrections?: ExpenseCorrectionCreateNestedManyWithoutExpenseInput
   }
 
   export type ExpenseUncheckedCreateWithoutPackageInput = {
@@ -78040,6 +79809,7 @@ export namespace Prisma {
     approvalNote?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    corrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutExpenseInput
   }
 
   export type ExpenseCreateOrConnectWithoutPackageInput = {
@@ -78419,6 +80189,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -78465,6 +80236,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -78884,6 +80656,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -78930,6 +80703,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -79014,6 +80788,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -79060,6 +80835,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -79109,6 +80885,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -79155,6 +80932,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -79197,6 +80975,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -79251,6 +81030,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -79400,6 +81180,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -79446,6 +81227,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -79542,6 +81324,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -79588,6 +81371,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -79643,6 +81427,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -79689,6 +81474,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -79742,6 +81528,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -79797,6 +81584,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -79862,6 +81650,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -79908,6 +81697,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -79961,6 +81751,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -80016,6 +81807,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -80087,6 +81879,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -80133,6 +81926,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -80170,6 +81964,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -80225,6 +82020,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -80289,6 +82085,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -80335,6 +82132,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -80410,6 +82208,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -80465,6 +82264,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -80535,6 +82335,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -80581,6 +82382,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -80646,6 +82448,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -80701,6 +82504,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -80842,6 +82646,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -80897,6 +82702,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -81188,6 +82994,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -81234,6 +83041,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -81276,6 +83084,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -81331,6 +83140,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -81469,6 +83279,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -81515,6 +83326,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -81568,6 +83380,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -81623,6 +83436,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -81738,6 +83552,7 @@ export namespace Prisma {
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -81784,6 +83599,7 @@ export namespace Prisma {
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -81901,6 +83717,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -81956,6 +83773,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -82083,6 +83901,7 @@ export namespace Prisma {
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -82129,6 +83948,7 @@ export namespace Prisma {
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -82218,6 +84038,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -82273,6 +84094,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -82338,6 +84160,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
     mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
@@ -82384,6 +84207,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
     mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
@@ -82437,6 +84261,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -82492,6 +84317,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -82563,6 +84389,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
     mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
@@ -82609,6 +84436,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
     mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
@@ -82646,6 +84474,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -82701,6 +84530,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -82826,6 +84656,7 @@ export namespace Prisma {
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -82872,6 +84703,7 @@ export namespace Prisma {
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -82954,6 +84786,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -83009,6 +84842,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -83146,6 +84980,7 @@ export namespace Prisma {
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -83192,6 +85027,7 @@ export namespace Prisma {
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -83355,6 +85191,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -83410,6 +85247,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -83566,6 +85404,7 @@ export namespace Prisma {
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -83612,6 +85451,7 @@ export namespace Prisma {
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -83662,6 +85502,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -83708,6 +85549,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -83733,6 +85575,34 @@ export namespace Prisma {
   export type UserCreateOrConnectWithoutExpensesApprovedInput = {
     where: UserWhereUniqueInput
     create: XOR<UserCreateWithoutExpensesApprovedInput, UserUncheckedCreateWithoutExpensesApprovedInput>
+  }
+
+  export type ExpenseCorrectionCreateWithoutExpenseInput = {
+    id?: string
+    previousAmount: Decimal | DecimalJsLike | number | string
+    newAmount: Decimal | DecimalJsLike | number | string
+    reason: string
+    createdAt?: Date | string
+    correctedBy: UserCreateNestedOneWithoutExpenseCorrectionsInput
+  }
+
+  export type ExpenseCorrectionUncheckedCreateWithoutExpenseInput = {
+    id?: string
+    previousAmount: Decimal | DecimalJsLike | number | string
+    newAmount: Decimal | DecimalJsLike | number | string
+    reason: string
+    correctedById: string
+    createdAt?: Date | string
+  }
+
+  export type ExpenseCorrectionCreateOrConnectWithoutExpenseInput = {
+    where: ExpenseCorrectionWhereUniqueInput
+    create: XOR<ExpenseCorrectionCreateWithoutExpenseInput, ExpenseCorrectionUncheckedCreateWithoutExpenseInput>
+  }
+
+  export type ExpenseCorrectionCreateManyExpenseInputEnvelope = {
+    data: ExpenseCorrectionCreateManyExpenseInput | ExpenseCorrectionCreateManyExpenseInput[]
+    skipDuplicates?: boolean
   }
 
   export type PackageUpsertWithoutExpensesInput = {
@@ -83761,6 +85631,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -83816,6 +85687,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -83990,6 +85862,7 @@ export namespace Prisma {
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -84036,6 +85909,7 @@ export namespace Prisma {
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -84092,6 +85966,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -84138,6 +86013,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -84157,6 +86033,338 @@ export namespace Prisma {
     customerOrdersCollected?: CustomerOrderUncheckedUpdateManyWithoutCollectedByNestedInput
     customerOrdersReceived?: CustomerOrderUncheckedUpdateManyWithoutOfficeReceivedByNestedInput
     deliveryCorrections?: DeliveryOutcomeCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentUncheckedUpdateManyWithoutRecordedByNestedInput
+  }
+
+  export type ExpenseCorrectionUpsertWithWhereUniqueWithoutExpenseInput = {
+    where: ExpenseCorrectionWhereUniqueInput
+    update: XOR<ExpenseCorrectionUpdateWithoutExpenseInput, ExpenseCorrectionUncheckedUpdateWithoutExpenseInput>
+    create: XOR<ExpenseCorrectionCreateWithoutExpenseInput, ExpenseCorrectionUncheckedCreateWithoutExpenseInput>
+  }
+
+  export type ExpenseCorrectionUpdateWithWhereUniqueWithoutExpenseInput = {
+    where: ExpenseCorrectionWhereUniqueInput
+    data: XOR<ExpenseCorrectionUpdateWithoutExpenseInput, ExpenseCorrectionUncheckedUpdateWithoutExpenseInput>
+  }
+
+  export type ExpenseCorrectionUpdateManyWithWhereWithoutExpenseInput = {
+    where: ExpenseCorrectionScalarWhereInput
+    data: XOR<ExpenseCorrectionUpdateManyMutationInput, ExpenseCorrectionUncheckedUpdateManyWithoutExpenseInput>
+  }
+
+  export type ExpenseCreateWithoutCorrectionsInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    category: $Enums.ExpenseCategory
+    description: string
+    payee?: string | null
+    paymentMethod?: $Enums.PaymentMethod | null
+    attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
+    expenseDate: Date | string
+    approvalStatus?: string
+    approvedAt?: Date | string | null
+    approvalNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    package?: PackageCreateNestedOneWithoutExpensesInput
+    rider?: RiderCreateNestedOneWithoutExpensesInput
+    vehicle?: VehicleCreateNestedOneWithoutExpensesInput
+    recordedBy: UserCreateNestedOneWithoutExpensesRecordedInput
+    approvedBy?: UserCreateNestedOneWithoutExpensesApprovedInput
+  }
+
+  export type ExpenseUncheckedCreateWithoutCorrectionsInput = {
+    id?: string
+    amount: Decimal | DecimalJsLike | number | string
+    currency?: string
+    category: $Enums.ExpenseCategory
+    description: string
+    payee?: string | null
+    paymentMethod?: $Enums.PaymentMethod | null
+    attachmentUrl?: string | null
+    attachmentData?: Bytes | null
+    attachmentMimeType?: string | null
+    attachmentFileName?: string | null
+    packageId?: string | null
+    riderId?: string | null
+    vehicleId?: string | null
+    recordedById: string
+    expenseDate: Date | string
+    approvalStatus?: string
+    approvedById?: string | null
+    approvedAt?: Date | string | null
+    approvalNote?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ExpenseCreateOrConnectWithoutCorrectionsInput = {
+    where: ExpenseWhereUniqueInput
+    create: XOR<ExpenseCreateWithoutCorrectionsInput, ExpenseUncheckedCreateWithoutCorrectionsInput>
+  }
+
+  export type UserCreateWithoutExpenseCorrectionsInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    password: string
+    phone?: string | null
+    role?: $Enums.UserRole
+    status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    rider?: RiderCreateNestedOneWithoutUserInput
+    packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
+    packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
+    assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
+    paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
+    expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    auditLogs?: AuditLogCreateNestedManyWithoutUserInput
+    proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
+    passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
+    manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
+    invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
+    invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
+    codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
+    interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
+    escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
+    payrollPaid?: PayrollRecordCreateNestedManyWithoutPaidByInput
+    escalationEvents?: EscalationEventCreateNestedManyWithoutChangedByInput
+    customerServiceCoverage?: CustomerServiceCoverageCreateNestedManyWithoutStaffUserInput
+    coverageAssignmentsMade?: CustomerServiceCoverageCreateNestedManyWithoutAssignedByInput
+    customerOrdersCreated?: CustomerOrderCreateNestedManyWithoutCreatedByInput
+    customerOrdersCollected?: CustomerOrderCreateNestedManyWithoutCollectedByInput
+    customerOrdersReceived?: CustomerOrderCreateNestedManyWithoutOfficeReceivedByInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionCreateNestedManyWithoutCorrectedByInput
+    expensesApproved?: ExpenseCreateNestedManyWithoutApprovedByInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentCreateNestedManyWithoutRecordedByInput
+    portalCustomer?: CustomerCreateNestedOneWithoutPortalUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutExpenseCorrectionsInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    password: string
+    phone?: string | null
+    customerId?: string | null
+    role?: $Enums.UserRole
+    status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    rider?: RiderUncheckedCreateNestedOneWithoutUserInput
+    packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
+    packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
+    assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
+    proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
+    passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+    manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
+    invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+    invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
+    codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
+    interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
+    escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
+    payrollPaid?: PayrollRecordUncheckedCreateNestedManyWithoutPaidByInput
+    escalationEvents?: EscalationEventUncheckedCreateNestedManyWithoutChangedByInput
+    customerServiceCoverage?: CustomerServiceCoverageUncheckedCreateNestedManyWithoutStaffUserInput
+    coverageAssignmentsMade?: CustomerServiceCoverageUncheckedCreateNestedManyWithoutAssignedByInput
+    customerOrdersCreated?: CustomerOrderUncheckedCreateNestedManyWithoutCreatedByInput
+    customerOrdersCollected?: CustomerOrderUncheckedCreateNestedManyWithoutCollectedByInput
+    customerOrdersReceived?: CustomerOrderUncheckedCreateNestedManyWithoutOfficeReceivedByInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
+    expensesApproved?: ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentUncheckedCreateNestedManyWithoutRecordedByInput
+  }
+
+  export type UserCreateOrConnectWithoutExpenseCorrectionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutExpenseCorrectionsInput, UserUncheckedCreateWithoutExpenseCorrectionsInput>
+  }
+
+  export type ExpenseUpsertWithoutCorrectionsInput = {
+    update: XOR<ExpenseUpdateWithoutCorrectionsInput, ExpenseUncheckedUpdateWithoutCorrectionsInput>
+    create: XOR<ExpenseCreateWithoutCorrectionsInput, ExpenseUncheckedCreateWithoutCorrectionsInput>
+    where?: ExpenseWhereInput
+  }
+
+  export type ExpenseUpdateToOneWithWhereWithoutCorrectionsInput = {
+    where?: ExpenseWhereInput
+    data: XOR<ExpenseUpdateWithoutCorrectionsInput, ExpenseUncheckedUpdateWithoutCorrectionsInput>
+  }
+
+  export type ExpenseUpdateWithoutCorrectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    category?: EnumExpenseCategoryFieldUpdateOperationsInput | $Enums.ExpenseCategory
+    description?: StringFieldUpdateOperationsInput | string
+    payee?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
+    attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    expenseDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvalNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    package?: PackageUpdateOneWithoutExpensesNestedInput
+    rider?: RiderUpdateOneWithoutExpensesNestedInput
+    vehicle?: VehicleUpdateOneWithoutExpensesNestedInput
+    recordedBy?: UserUpdateOneRequiredWithoutExpensesRecordedNestedInput
+    approvedBy?: UserUpdateOneWithoutExpensesApprovedNestedInput
+  }
+
+  export type ExpenseUncheckedUpdateWithoutCorrectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    currency?: StringFieldUpdateOperationsInput | string
+    category?: EnumExpenseCategoryFieldUpdateOperationsInput | $Enums.ExpenseCategory
+    description?: StringFieldUpdateOperationsInput | string
+    payee?: NullableStringFieldUpdateOperationsInput | string | null
+    paymentMethod?: NullableEnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod | null
+    attachmentUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentData?: NullableBytesFieldUpdateOperationsInput | Bytes | null
+    attachmentMimeType?: NullableStringFieldUpdateOperationsInput | string | null
+    attachmentFileName?: NullableStringFieldUpdateOperationsInput | string | null
+    packageId?: NullableStringFieldUpdateOperationsInput | string | null
+    riderId?: NullableStringFieldUpdateOperationsInput | string | null
+    vehicleId?: NullableStringFieldUpdateOperationsInput | string | null
+    recordedById?: StringFieldUpdateOperationsInput | string
+    expenseDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvalStatus?: StringFieldUpdateOperationsInput | string
+    approvedById?: NullableStringFieldUpdateOperationsInput | string | null
+    approvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    approvalNote?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUpsertWithoutExpenseCorrectionsInput = {
+    update: XOR<UserUpdateWithoutExpenseCorrectionsInput, UserUncheckedUpdateWithoutExpenseCorrectionsInput>
+    create: XOR<UserCreateWithoutExpenseCorrectionsInput, UserUncheckedCreateWithoutExpenseCorrectionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutExpenseCorrectionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutExpenseCorrectionsInput, UserUncheckedUpdateWithoutExpenseCorrectionsInput>
+  }
+
+  export type UserUpdateWithoutExpenseCorrectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rider?: RiderUpdateOneWithoutUserNestedInput
+    packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
+    packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
+    assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
+    paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
+    expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
+    proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
+    passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
+    manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
+    invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
+    invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
+    codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
+    interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
+    escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
+    payrollPaid?: PayrollRecordUpdateManyWithoutPaidByNestedInput
+    escalationEvents?: EscalationEventUpdateManyWithoutChangedByNestedInput
+    customerServiceCoverage?: CustomerServiceCoverageUpdateManyWithoutStaffUserNestedInput
+    coverageAssignmentsMade?: CustomerServiceCoverageUpdateManyWithoutAssignedByNestedInput
+    customerOrdersCreated?: CustomerOrderUpdateManyWithoutCreatedByNestedInput
+    customerOrdersCollected?: CustomerOrderUpdateManyWithoutCollectedByNestedInput
+    customerOrdersReceived?: CustomerOrderUpdateManyWithoutOfficeReceivedByNestedInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionUpdateManyWithoutCorrectedByNestedInput
+    expensesApproved?: ExpenseUpdateManyWithoutApprovedByNestedInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentUpdateManyWithoutRecordedByNestedInput
+    portalCustomer?: CustomerUpdateOneWithoutPortalUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutExpenseCorrectionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
+    packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
+    packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
+    assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
+    proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
+    passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+    manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
+    invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+    invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
+    codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
+    interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
+    escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
+    payrollPaid?: PayrollRecordUncheckedUpdateManyWithoutPaidByNestedInput
+    escalationEvents?: EscalationEventUncheckedUpdateManyWithoutChangedByNestedInput
+    customerServiceCoverage?: CustomerServiceCoverageUncheckedUpdateManyWithoutStaffUserNestedInput
+    coverageAssignmentsMade?: CustomerServiceCoverageUncheckedUpdateManyWithoutAssignedByNestedInput
+    customerOrdersCreated?: CustomerOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+    customerOrdersCollected?: CustomerOrderUncheckedUpdateManyWithoutCollectedByNestedInput
+    customerOrdersReceived?: CustomerOrderUncheckedUpdateManyWithoutOfficeReceivedByNestedInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
+    expensesApproved?: ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
     customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentUncheckedUpdateManyWithoutRecordedByNestedInput
   }
 
@@ -84243,6 +86451,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -84289,6 +86498,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -84416,6 +86626,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -84462,6 +86673,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -85030,6 +87242,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
     mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
@@ -85076,6 +87289,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
     mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
@@ -85136,6 +87350,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
     mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
@@ -85182,6 +87397,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
     mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
@@ -85287,6 +87503,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -85333,6 +87550,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -85552,6 +87770,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -85598,6 +87817,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -85732,6 +87952,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -85787,6 +88008,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -85911,6 +88133,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -85966,6 +88189,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -86075,6 +88299,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -86121,6 +88346,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -86236,6 +88462,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -86282,6 +88509,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -86375,6 +88603,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -86421,6 +88650,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -86536,6 +88766,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -86582,6 +88813,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -86670,6 +88902,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -86725,6 +88958,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -86790,6 +89024,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -86836,6 +89071,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -86946,6 +89182,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -87001,6 +89238,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -87072,6 +89310,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -87118,6 +89357,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -87155,6 +89395,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -87210,6 +89451,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -87336,6 +89578,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -87382,6 +89625,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -87435,6 +89679,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -87490,6 +89735,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -87628,6 +89874,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -87674,6 +89921,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -87711,6 +89959,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -87766,6 +90015,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -87918,6 +90168,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -87964,6 +90215,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -88017,6 +90269,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -88072,6 +90325,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -88226,6 +90480,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -88272,6 +90527,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -88351,6 +90607,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -88397,6 +90654,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -88498,6 +90756,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -88544,6 +90803,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -88639,6 +90899,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -88685,6 +90946,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -88802,6 +91064,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -88848,6 +91111,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -88980,6 +91244,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -89026,6 +91291,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -89136,6 +91402,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
@@ -89182,6 +91449,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
     paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
     expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
     auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
     proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
     passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
@@ -89242,6 +91510,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -89288,6 +91557,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -89410,6 +91680,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -89456,6 +91727,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -90013,6 +92285,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -90104,6 +92377,15 @@ export namespace Prisma {
     approvalNote?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+  }
+
+  export type ExpenseCorrectionCreateManyCorrectedByInput = {
+    id?: string
+    expenseId: string
+    previousAmount: Decimal | DecimalJsLike | number | string
+    newAmount: Decimal | DecimalJsLike | number | string
+    reason: string
+    createdAt?: Date | string
   }
 
   export type AuditLogCreateManyUserInput = {
@@ -90384,6 +92666,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -90439,6 +92722,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -90493,6 +92777,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -90672,6 +92957,7 @@ export namespace Prisma {
     rider?: RiderUpdateOneWithoutExpensesNestedInput
     vehicle?: VehicleUpdateOneWithoutExpensesNestedInput
     approvedBy?: UserUpdateOneWithoutExpensesApprovedNestedInput
+    corrections?: ExpenseCorrectionUpdateManyWithoutExpenseNestedInput
   }
 
   export type ExpenseUncheckedUpdateWithoutRecordedByInput = {
@@ -90696,6 +92982,7 @@ export namespace Prisma {
     approvalNote?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    corrections?: ExpenseCorrectionUncheckedUpdateManyWithoutExpenseNestedInput
   }
 
   export type ExpenseUncheckedUpdateManyWithoutRecordedByInput = {
@@ -90720,6 +93007,33 @@ export namespace Prisma {
     approvalNote?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpenseCorrectionUpdateWithoutCorrectedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reason?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    expense?: ExpenseUpdateOneRequiredWithoutCorrectionsNestedInput
+  }
+
+  export type ExpenseCorrectionUncheckedUpdateWithoutCorrectedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    expenseId?: StringFieldUpdateOperationsInput | string
+    previousAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reason?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    expenseId?: StringFieldUpdateOperationsInput | string
+    previousAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reason?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AuditLogUpdateWithoutUserInput = {
@@ -91450,6 +93764,7 @@ export namespace Prisma {
     rider?: RiderUpdateOneWithoutExpensesNestedInput
     vehicle?: VehicleUpdateOneWithoutExpensesNestedInput
     recordedBy?: UserUpdateOneRequiredWithoutExpensesRecordedNestedInput
+    corrections?: ExpenseCorrectionUpdateManyWithoutExpenseNestedInput
   }
 
   export type ExpenseUncheckedUpdateWithoutApprovedByInput = {
@@ -91474,6 +93789,7 @@ export namespace Prisma {
     approvalNote?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    corrections?: ExpenseCorrectionUncheckedUpdateManyWithoutExpenseNestedInput
   }
 
   export type ExpenseUncheckedUpdateManyWithoutApprovedByInput = {
@@ -91682,6 +93998,7 @@ export namespace Prisma {
     vehicle?: VehicleUpdateOneWithoutExpensesNestedInput
     recordedBy?: UserUpdateOneRequiredWithoutExpensesRecordedNestedInput
     approvedBy?: UserUpdateOneWithoutExpensesApprovedNestedInput
+    corrections?: ExpenseCorrectionUpdateManyWithoutExpenseNestedInput
   }
 
   export type ExpenseUncheckedUpdateWithoutRiderInput = {
@@ -91706,6 +94023,7 @@ export namespace Prisma {
     approvalNote?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    corrections?: ExpenseCorrectionUncheckedUpdateManyWithoutExpenseNestedInput
   }
 
   export type ExpenseUncheckedUpdateManyWithoutRiderInput = {
@@ -91991,6 +94309,7 @@ export namespace Prisma {
     rider?: RiderUpdateOneWithoutExpensesNestedInput
     recordedBy?: UserUpdateOneRequiredWithoutExpensesRecordedNestedInput
     approvedBy?: UserUpdateOneWithoutExpensesApprovedNestedInput
+    corrections?: ExpenseCorrectionUpdateManyWithoutExpenseNestedInput
   }
 
   export type ExpenseUncheckedUpdateWithoutVehicleInput = {
@@ -92015,6 +94334,7 @@ export namespace Prisma {
     approvalNote?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    corrections?: ExpenseCorrectionUncheckedUpdateManyWithoutExpenseNestedInput
   }
 
   export type ExpenseUncheckedUpdateManyWithoutVehicleInput = {
@@ -92111,6 +94431,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -92284,6 +94605,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -92339,6 +94661,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -92393,6 +94716,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -92768,6 +95092,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
@@ -92813,6 +95138,7 @@ export namespace Prisma {
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
     paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
     expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
     auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
     proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
     passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
@@ -92897,6 +95223,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -92939,6 +95266,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -92994,6 +95322,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -93048,6 +95377,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -93379,6 +95709,7 @@ export namespace Prisma {
     vehicle?: VehicleUpdateOneWithoutExpensesNestedInput
     recordedBy?: UserUpdateOneRequiredWithoutExpensesRecordedNestedInput
     approvedBy?: UserUpdateOneWithoutExpensesApprovedNestedInput
+    corrections?: ExpenseCorrectionUpdateManyWithoutExpenseNestedInput
   }
 
   export type ExpenseUncheckedUpdateWithoutPackageInput = {
@@ -93403,6 +95734,7 @@ export namespace Prisma {
     approvalNote?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    corrections?: ExpenseCorrectionUncheckedUpdateManyWithoutExpenseNestedInput
   }
 
   export type ExpenseUncheckedUpdateManyWithoutPackageInput = {
@@ -93584,6 +95916,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -93627,6 +95960,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -93681,6 +96015,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -93735,6 +96070,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -93867,6 +96203,7 @@ export namespace Prisma {
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
+    promisedDelivery?: Date | string | null
     status?: $Enums.PackageStatus
     originStreet: string
     originCity: string
@@ -93909,6 +96246,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -93964,6 +96302,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -94018,6 +96357,7 @@ export namespace Prisma {
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
+    promisedDelivery?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: EnumPackageStatusFieldUpdateOperationsInput | $Enums.PackageStatus
     originStreet?: StringFieldUpdateOperationsInput | string
     originCity?: StringFieldUpdateOperationsInput | string
@@ -94124,6 +96464,42 @@ export namespace Prisma {
     previousAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     newAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     reason?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpenseCorrectionCreateManyExpenseInput = {
+    id?: string
+    previousAmount: Decimal | DecimalJsLike | number | string
+    newAmount: Decimal | DecimalJsLike | number | string
+    reason: string
+    correctedById: string
+    createdAt?: Date | string
+  }
+
+  export type ExpenseCorrectionUpdateWithoutExpenseInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reason?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    correctedBy?: UserUpdateOneRequiredWithoutExpenseCorrectionsNestedInput
+  }
+
+  export type ExpenseCorrectionUncheckedUpdateWithoutExpenseInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reason?: StringFieldUpdateOperationsInput | string
+    correctedById?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ExpenseCorrectionUncheckedUpdateManyWithoutExpenseInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    previousAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    newAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reason?: StringFieldUpdateOperationsInput | string
+    correctedById?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 

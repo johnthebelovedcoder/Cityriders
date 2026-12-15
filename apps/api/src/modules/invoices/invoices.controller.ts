@@ -82,7 +82,7 @@ export class InvoicesController {
   @Patch(':id/status')
   @Roles(UserRole.ADMINISTRATOR, UserRole.MANAGER, UserRole.ACCOUNTANT)
   @ApiOperation({ summary: 'Update invoice status (e.g. mark as SENT)' })
-  updateStatus(@Param('id') id: string, @Body() body: { status: InvoiceStatus }) {
-    return this.invoicesService.updateStatus(id, body.status);
+  updateStatus(@Param('id') id: string, @Body() body: { status: InvoiceStatus }, @Request() req: any) {
+    return this.invoicesService.updateStatus(id, body.status, req.user.id);
   }
 }
