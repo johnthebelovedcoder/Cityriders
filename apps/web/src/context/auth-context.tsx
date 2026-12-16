@@ -141,20 +141,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       .finally(() => setIsLoading(false));
   }, []);
 
-  const completeApiLogin = useCallback(async (tokens: { accessToken: string; refreshToken: string }) => {
+  const completeApiLogin = useCallback(async (tokens: { accessToken: string; refreshToken: string; user?: Partial<AuthUser> }) => {
     const payload = decodeJwt(tokens.accessToken);
     if (!payload?.sub || !payload?.email || !payload?.role) {
       throw new Error('The API returned an invalid sign-in response');
     }
-    const { data: me } = await api.get('/users/me', {
-      headers: { Authorization: `Bearer ${tokens.accessToken}` },
-    });
+    const profile = tokens.user && typeof tokens.user.firstName === 'string' && typeof tokens.user.lastName === 'string'
+      ? tokens.user
+      : payload.firstName && payload.lastName
+        ? { firstName: payload.firstName, lastName: payload.lastName }
+        : (await api.get('/users/me', { headers: { Authorization: `Bearer ${tokens.accessToken}` } })).data;
     const authUser = {
-      id: payload.sub,
-      email: payload.email,
-      role: payload.role,
-      firstName: me.firstName,
-      lastName: me.lastName,
+      id: tokens.user?.id ?? payload.sub,
+      email: tokens.user?.email ?? payload.email,
+      role: tokens.user?.role ?? payload.role,
+      firstName: profile.firstName,
+      lastName: profile.lastName,
     };
     localStorage.setItem('cr_access_token', tokens.accessToken);
     localStorage.setItem('cr_refresh_token', tokens.refreshToken);

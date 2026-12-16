@@ -25,7 +25,7 @@ export class AuthController {
   @Throttle({ default: { limit: 10, ttl: 60_000 } })
   @HttpCode(HttpStatus.OK)
   @ApiOperation({ summary: 'Sign in with email and password' })
-  async login(@Request() req: { user: { id: string; email: string; role: string } }) {
+  async login(@Request() req: { user: { id: string; email: string; role: string; status: string; firstName: string; lastName: string; mfaEnabled: boolean } }) {
     return this.authService.login(req.user);
   }
 

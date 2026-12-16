@@ -68,22 +68,21 @@ export class AuthService {
     };
   }
 
-  async login(user: { id: string; email: string; role: string }) {
-    const currentUser = await this.usersService.findById(user.id);
-    if (!currentUser || currentUser.status !== 'ACTIVE') {
+  async login(user: Pick<AuthUser, 'id' | 'email' | 'role' | 'status' | 'firstName' | 'lastName' | 'mfaEnabled'>) {
+    if (user.status !== 'ACTIVE') {
       throw new UnauthorizedException('Account is not active');
     }
 
-    if (this.requiresMfa(currentUser.role)) {
-      const purpose: MfaChallengePurpose = currentUser.mfaEnabled ? 'mfa_verify' : 'mfa_setup';
+    if (this.requiresMfa(user.role)) {
+      const purpose: MfaChallengePurpose = user.mfaEnabled ? 'mfa_verify' : 'mfa_setup';
       return {
         requiresMfa: true,
         setupRequired: purpose === 'mfa_setup',
         challengeToken: this.jwtService.sign(
           {
-            sub: currentUser.id,
-            email: currentUser.email,
-            role: currentUser.role,
+            sub: user.id,
+            email: user.email,
+            role: user.role,
             purpose,
           } satisfies MfaChallengePayload,
           { expiresIn: '10m' },
@@ -91,7 +90,7 @@ export class AuthService {
       };
     }
 
-    return this.issueTokens(currentUser);
+    return this.issueTokens(user);
   }
 
   async beginMfaSetup(challengeToken: string) {
@@ -247,7 +246,17 @@ export class AuthService {
       expiresIn: this.configService.get<string>('JWT_REFRESH_EXPIRES_IN', '7d'),
     });
     this.audit.log({ userId: user.id, action: 'LOGIN', entity: 'User', entityId: user.id }).catch(() => void 0);
-    return { accessToken, refreshToken };
+    return {
+      accessToken,
+      refreshToken,
+      user: {
+        id: user.id,
+        email: user.email,
+        role: user.role,
+        firstName: user.firstName ?? '',
+        lastName: user.lastName ?? '',
+      },
+    };
   }
 
   async refresh(refreshToken: string) {

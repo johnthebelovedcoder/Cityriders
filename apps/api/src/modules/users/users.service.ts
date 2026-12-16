@@ -23,7 +23,10 @@ export class UsersService {
   }
 
   async findByEmail(email: string) {
-    return this.prisma.user.findUnique({ where: { email } });
+    return this.prisma.user.findUnique({
+      where: { email },
+      select: { id: true, firstName: true, lastName: true, email: true, password: true, role: true, status: true, mfaEnabled: true, customerId: true },
+    });
   }
 
   async create(dto: { firstName: string; lastName: string; email: string; password: string; phone?: string; role: any; customerId?: string }, performedById: string) {
@@ -76,10 +79,9 @@ export class UsersService {
   async findOrThrow(id: string) {
     const user = await this.prisma.user.findUnique({
       where: { id },
-      select: { id: true, firstName: true, lastName: true, email: true, phone: true, role: true, status: true, createdAt: true, lastLoginAt: true },
+      select: { id: true, firstName: true, lastName: true, email: true, phone: true, role: true, status: true, createdAt: true, lastLoginAt: true, customerId: true },
     });
     if (!user) throw new NotFoundException(`User ${id} not found`);
-    const [link] = await this.prisma.$queryRaw<Array<{ customerId: string | null }>>`SELECT "customerId" FROM "users" WHERE "id" = ${id}`;
-    return { ...user, customerId: link?.customerId ?? null };
+    return user;
   }
 }
