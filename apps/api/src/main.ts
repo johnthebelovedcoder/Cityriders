@@ -11,7 +11,11 @@ import { ensureLiveAdministrator } from './bootstrap/live-admin';
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     logger: ['error', 'warn', 'log', 'debug'],
+    rawBody: true,
   });
+  // Render terminates TLS in front of Express; trust only that single proxy
+  // hop so per-client throttles use the actual visitor IP.
+  app.getHttpAdapter().getInstance().set('trust proxy', 1);
 
   const configService = app.get(ConfigService);
   const nodeEnv = configService.get<string>('NODE_ENV', 'development');

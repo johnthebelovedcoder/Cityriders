@@ -84,6 +84,7 @@ frontends. For a demo web service, set `NEXT_PUBLIC_DEMO_MODE=true` and leave
 `NEXT_PUBLIC_API_URL=https://cityriders-live-api.onrender.com/api/v1`.
 Administrator and dispatcher accounts must enroll an authenticator after password sign-in.
 The API issues session tokens only after a valid authenticator or single-use recovery code.
+Refresh sessions are stored server-side and can be revoked on logout or password reset; refresh tokens have a fixed expiry and are not silently extended. Deploy the session migration before switching the API to this version. Existing access and refresh tokens do not contain a session ID, so users will need to sign in again after deployment.
 TOTP secrets are encrypted using a key derived from `JWT_SECRET`; keep that secret strong
 and persistent, because changing it makes existing authenticator secrets unreadable.
 The live administrator bootstrap variables create the configured account if it is missing;
@@ -95,6 +96,7 @@ pnpm install --frozen-lockfile && pnpm --filter @cityrider/database db:generate 
 ```
 
 This applies schema migrations only; it does not seed accounts or data.
+Configure the live Paystack webhook URL as `https://cityriders-live-api.onrender.com/api/v1/paystack/webhook`; charge notifications are signature checked and then verified against Paystack before the payment ledger is updated.
 
 ### 3. Install dependencies
 

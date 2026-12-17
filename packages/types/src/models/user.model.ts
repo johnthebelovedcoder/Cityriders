@@ -23,6 +23,7 @@ export interface JwtPayload {
   sub: string;
   email: string;
   role: UserRole;
+  sid?: string;
   mfaVerified?: boolean;
   iat?: number;
   exp?: number;

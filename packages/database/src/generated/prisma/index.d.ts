@@ -19,6 +19,11 @@ export type PrismaPromise<T> = $Public.PrismaPromise<T>
  */
 export type User = $Result.DefaultSelection<Prisma.$UserPayload>
 /**
+ * Model AuthSession
+ * 
+ */
+export type AuthSession = $Result.DefaultSelection<Prisma.$AuthSessionPayload>
+/**
  * Model MfaRecoveryCode
  * 
  */
@@ -683,6 +688,16 @@ export class PrismaClient<
     * ```
     */
   get user(): Prisma.UserDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.authSession`: Exposes CRUD operations for the **AuthSession** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more AuthSessions
+    * const authSessions = await prisma.authSession.findMany()
+    * ```
+    */
+  get authSession(): Prisma.AuthSessionDelegate<ExtArgs, ClientOptions>;
 
   /**
    * `prisma.mfaRecoveryCode`: Exposes CRUD operations for the **MfaRecoveryCode** model.
@@ -1525,6 +1540,7 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
+    AuthSession: 'AuthSession',
     MfaRecoveryCode: 'MfaRecoveryCode',
     PasswordResetToken: 'PasswordResetToken',
     Rider: 'Rider',
@@ -1583,7 +1599,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "mfaRecoveryCode" | "passwordResetToken" | "rider" | "vehicle" | "customer" | "recipient" | "package" | "customerOrder" | "deliveryOutcomeCorrection" | "packageStatusEvent" | "deliveryAttempt" | "failureReasonCode" | "dispatchManifest" | "assignment" | "proofOfDelivery" | "payment" | "paymentCorrection" | "expense" | "expenseCorrection" | "expenseCategoryOption" | "customerAccountAdjustment" | "systemSettings" | "zone" | "pricingMatrix" | "auditLog" | "invoice" | "invoiceLineItem" | "invoicePayment" | "invoicePaymentProof" | "cODRemittance" | "customerInteraction" | "escalation" | "escalationEvent" | "payrollRecord" | "maintenance" | "customerServiceCoverage" | "customerPickupLocation" | "employee" | "companyPayrollRun" | "customerPricingOverride"
+      modelProps: "user" | "authSession" | "mfaRecoveryCode" | "passwordResetToken" | "rider" | "vehicle" | "customer" | "recipient" | "package" | "customerOrder" | "deliveryOutcomeCorrection" | "packageStatusEvent" | "deliveryAttempt" | "failureReasonCode" | "dispatchManifest" | "assignment" | "proofOfDelivery" | "payment" | "paymentCorrection" | "expense" | "expenseCorrection" | "expenseCategoryOption" | "customerAccountAdjustment" | "systemSettings" | "zone" | "pricingMatrix" | "auditLog" | "invoice" | "invoiceLineItem" | "invoicePayment" | "invoicePaymentProof" | "cODRemittance" | "customerInteraction" | "escalation" | "escalationEvent" | "payrollRecord" | "maintenance" | "customerServiceCoverage" | "customerPickupLocation" | "employee" | "companyPayrollRun" | "customerPricingOverride"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1658,6 +1674,80 @@ export namespace Prisma {
           count: {
             args: Prisma.UserCountArgs<ExtArgs>
             result: $Utils.Optional<UserCountAggregateOutputType> | number
+          }
+        }
+      }
+      AuthSession: {
+        payload: Prisma.$AuthSessionPayload<ExtArgs>
+        fields: Prisma.AuthSessionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.AuthSessionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthSessionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.AuthSessionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthSessionPayload>
+          }
+          findFirst: {
+            args: Prisma.AuthSessionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthSessionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.AuthSessionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthSessionPayload>
+          }
+          findMany: {
+            args: Prisma.AuthSessionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthSessionPayload>[]
+          }
+          create: {
+            args: Prisma.AuthSessionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthSessionPayload>
+          }
+          createMany: {
+            args: Prisma.AuthSessionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.AuthSessionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthSessionPayload>[]
+          }
+          delete: {
+            args: Prisma.AuthSessionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthSessionPayload>
+          }
+          update: {
+            args: Prisma.AuthSessionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthSessionPayload>
+          }
+          deleteMany: {
+            args: Prisma.AuthSessionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.AuthSessionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.AuthSessionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthSessionPayload>[]
+          }
+          upsert: {
+            args: Prisma.AuthSessionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$AuthSessionPayload>
+          }
+          aggregate: {
+            args: Prisma.AuthSessionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateAuthSession>
+          }
+          groupBy: {
+            args: Prisma.AuthSessionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<AuthSessionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.AuthSessionCountArgs<ExtArgs>
+            result: $Utils.Optional<AuthSessionCountAggregateOutputType> | number
           }
         }
       }
@@ -4718,6 +4808,7 @@ export namespace Prisma {
   }
   export type GlobalOmitConfig = {
     user?: UserOmit
+    authSession?: AuthSessionOmit
     mfaRecoveryCode?: MfaRecoveryCodeOmit
     passwordResetToken?: PasswordResetTokenOmit
     rider?: RiderOmit
@@ -4838,6 +4929,7 @@ export namespace Prisma {
    */
 
   export type UserCountOutputType = {
+    authSessions: number
     packagesCreated: number
     packagesUpdated: number
     assignmentsCreated: number
@@ -4868,6 +4960,7 @@ export namespace Prisma {
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    authSessions?: boolean | UserCountOutputTypeCountAuthSessionsArgs
     packagesCreated?: boolean | UserCountOutputTypeCountPackagesCreatedArgs
     packagesUpdated?: boolean | UserCountOutputTypeCountPackagesUpdatedArgs
     assignmentsCreated?: boolean | UserCountOutputTypeCountAssignmentsCreatedArgs
@@ -4906,6 +4999,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the UserCountOutputType
      */
     select?: UserCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountAuthSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AuthSessionWhereInput
   }
 
   /**
@@ -6142,6 +6242,7 @@ export namespace Prisma {
     lastLoginAt?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    authSessions?: boolean | User$authSessionsArgs<ExtArgs>
     rider?: boolean | User$riderArgs<ExtArgs>
     packagesCreated?: boolean | User$packagesCreatedArgs<ExtArgs>
     packagesUpdated?: boolean | User$packagesUpdatedArgs<ExtArgs>
@@ -6235,6 +6336,7 @@ export namespace Prisma {
 
   export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "firstName" | "lastName" | "email" | "password" | "phone" | "customerId" | "role" | "status" | "mfaEnabled" | "mfaSecret" | "mfaPendingSecret" | "mfaPendingExpiresAt" | "lastLoginAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    authSessions?: boolean | User$authSessionsArgs<ExtArgs>
     rider?: boolean | User$riderArgs<ExtArgs>
     packagesCreated?: boolean | User$packagesCreatedArgs<ExtArgs>
     packagesUpdated?: boolean | User$packagesUpdatedArgs<ExtArgs>
@@ -6276,6 +6378,7 @@ export namespace Prisma {
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
     objects: {
+      authSessions: Prisma.$AuthSessionPayload<ExtArgs>[]
       rider: Prisma.$RiderPayload<ExtArgs> | null
       packagesCreated: Prisma.$PackagePayload<ExtArgs>[]
       packagesUpdated: Prisma.$PackageStatusEventPayload<ExtArgs>[]
@@ -6717,6 +6820,7 @@ export namespace Prisma {
    */
   export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    authSessions<T extends User$authSessionsArgs<ExtArgs> = {}>(args?: Subset<T, User$authSessionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     rider<T extends User$riderArgs<ExtArgs> = {}>(args?: Subset<T, User$riderArgs<ExtArgs>>): Prisma__RiderClient<$Result.GetResult<Prisma.$RiderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     packagesCreated<T extends User$packagesCreatedArgs<ExtArgs> = {}>(args?: Subset<T, User$packagesCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PackagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     packagesUpdated<T extends User$packagesUpdatedArgs<ExtArgs> = {}>(args?: Subset<T, User$packagesUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PackageStatusEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -7184,6 +7288,30 @@ export namespace Prisma {
      * Limit how many Users to delete.
      */
     limit?: number
+  }
+
+  /**
+   * User.authSessions
+   */
+  export type User$authSessionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthSession
+     */
+    select?: AuthSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuthSession
+     */
+    omit?: AuthSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuthSessionInclude<ExtArgs> | null
+    where?: AuthSessionWhereInput
+    orderBy?: AuthSessionOrderByWithRelationInput | AuthSessionOrderByWithRelationInput[]
+    cursor?: AuthSessionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: AuthSessionScalarFieldEnum | AuthSessionScalarFieldEnum[]
   }
 
   /**
@@ -7888,6 +8016,1090 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UserInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model AuthSession
+   */
+
+  export type AggregateAuthSession = {
+    _count: AuthSessionCountAggregateOutputType | null
+    _min: AuthSessionMinAggregateOutputType | null
+    _max: AuthSessionMaxAggregateOutputType | null
+  }
+
+  export type AuthSessionMinAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    refreshTokenHash: string | null
+    expiresAt: Date | null
+    revokedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AuthSessionMaxAggregateOutputType = {
+    id: string | null
+    userId: string | null
+    refreshTokenHash: string | null
+    expiresAt: Date | null
+    revokedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type AuthSessionCountAggregateOutputType = {
+    id: number
+    userId: number
+    refreshTokenHash: number
+    expiresAt: number
+    revokedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type AuthSessionMinAggregateInputType = {
+    id?: true
+    userId?: true
+    refreshTokenHash?: true
+    expiresAt?: true
+    revokedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AuthSessionMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    refreshTokenHash?: true
+    expiresAt?: true
+    revokedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type AuthSessionCountAggregateInputType = {
+    id?: true
+    userId?: true
+    refreshTokenHash?: true
+    expiresAt?: true
+    revokedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type AuthSessionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AuthSession to aggregate.
+     */
+    where?: AuthSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuthSessions to fetch.
+     */
+    orderBy?: AuthSessionOrderByWithRelationInput | AuthSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: AuthSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuthSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuthSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned AuthSessions
+    **/
+    _count?: true | AuthSessionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: AuthSessionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: AuthSessionMaxAggregateInputType
+  }
+
+  export type GetAuthSessionAggregateType<T extends AuthSessionAggregateArgs> = {
+        [P in keyof T & keyof AggregateAuthSession]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateAuthSession[P]>
+      : GetScalarType<T[P], AggregateAuthSession[P]>
+  }
+
+
+
+
+  export type AuthSessionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: AuthSessionWhereInput
+    orderBy?: AuthSessionOrderByWithAggregationInput | AuthSessionOrderByWithAggregationInput[]
+    by: AuthSessionScalarFieldEnum[] | AuthSessionScalarFieldEnum
+    having?: AuthSessionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: AuthSessionCountAggregateInputType | true
+    _min?: AuthSessionMinAggregateInputType
+    _max?: AuthSessionMaxAggregateInputType
+  }
+
+  export type AuthSessionGroupByOutputType = {
+    id: string
+    userId: string
+    refreshTokenHash: string
+    expiresAt: Date
+    revokedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: AuthSessionCountAggregateOutputType | null
+    _min: AuthSessionMinAggregateOutputType | null
+    _max: AuthSessionMaxAggregateOutputType | null
+  }
+
+  type GetAuthSessionGroupByPayload<T extends AuthSessionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<AuthSessionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof AuthSessionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], AuthSessionGroupByOutputType[P]>
+            : GetScalarType<T[P], AuthSessionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type AuthSessionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    refreshTokenHash?: boolean
+    expiresAt?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["authSession"]>
+
+  export type AuthSessionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    refreshTokenHash?: boolean
+    expiresAt?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["authSession"]>
+
+  export type AuthSessionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    refreshTokenHash?: boolean
+    expiresAt?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["authSession"]>
+
+  export type AuthSessionSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    refreshTokenHash?: boolean
+    expiresAt?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type AuthSessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "refreshTokenHash" | "expiresAt" | "revokedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["authSession"]>
+  export type AuthSessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AuthSessionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type AuthSessionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $AuthSessionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "AuthSession"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      userId: string
+      refreshTokenHash: string
+      expiresAt: Date
+      revokedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["authSession"]>
+    composites: {}
+  }
+
+  type AuthSessionGetPayload<S extends boolean | null | undefined | AuthSessionDefaultArgs> = $Result.GetResult<Prisma.$AuthSessionPayload, S>
+
+  type AuthSessionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<AuthSessionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: AuthSessionCountAggregateInputType | true
+    }
+
+  export interface AuthSessionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['AuthSession'], meta: { name: 'AuthSession' } }
+    /**
+     * Find zero or one AuthSession that matches the filter.
+     * @param {AuthSessionFindUniqueArgs} args - Arguments to find a AuthSession
+     * @example
+     * // Get one AuthSession
+     * const authSession = await prisma.authSession.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends AuthSessionFindUniqueArgs>(args: SelectSubset<T, AuthSessionFindUniqueArgs<ExtArgs>>): Prisma__AuthSessionClient<$Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one AuthSession that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {AuthSessionFindUniqueOrThrowArgs} args - Arguments to find a AuthSession
+     * @example
+     * // Get one AuthSession
+     * const authSession = await prisma.authSession.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends AuthSessionFindUniqueOrThrowArgs>(args: SelectSubset<T, AuthSessionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__AuthSessionClient<$Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AuthSession that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuthSessionFindFirstArgs} args - Arguments to find a AuthSession
+     * @example
+     * // Get one AuthSession
+     * const authSession = await prisma.authSession.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends AuthSessionFindFirstArgs>(args?: SelectSubset<T, AuthSessionFindFirstArgs<ExtArgs>>): Prisma__AuthSessionClient<$Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first AuthSession that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuthSessionFindFirstOrThrowArgs} args - Arguments to find a AuthSession
+     * @example
+     * // Get one AuthSession
+     * const authSession = await prisma.authSession.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends AuthSessionFindFirstOrThrowArgs>(args?: SelectSubset<T, AuthSessionFindFirstOrThrowArgs<ExtArgs>>): Prisma__AuthSessionClient<$Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more AuthSessions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuthSessionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all AuthSessions
+     * const authSessions = await prisma.authSession.findMany()
+     * 
+     * // Get first 10 AuthSessions
+     * const authSessions = await prisma.authSession.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const authSessionWithIdOnly = await prisma.authSession.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends AuthSessionFindManyArgs>(args?: SelectSubset<T, AuthSessionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a AuthSession.
+     * @param {AuthSessionCreateArgs} args - Arguments to create a AuthSession.
+     * @example
+     * // Create one AuthSession
+     * const AuthSession = await prisma.authSession.create({
+     *   data: {
+     *     // ... data to create a AuthSession
+     *   }
+     * })
+     * 
+     */
+    create<T extends AuthSessionCreateArgs>(args: SelectSubset<T, AuthSessionCreateArgs<ExtArgs>>): Prisma__AuthSessionClient<$Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many AuthSessions.
+     * @param {AuthSessionCreateManyArgs} args - Arguments to create many AuthSessions.
+     * @example
+     * // Create many AuthSessions
+     * const authSession = await prisma.authSession.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends AuthSessionCreateManyArgs>(args?: SelectSubset<T, AuthSessionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many AuthSessions and returns the data saved in the database.
+     * @param {AuthSessionCreateManyAndReturnArgs} args - Arguments to create many AuthSessions.
+     * @example
+     * // Create many AuthSessions
+     * const authSession = await prisma.authSession.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many AuthSessions and only return the `id`
+     * const authSessionWithIdOnly = await prisma.authSession.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends AuthSessionCreateManyAndReturnArgs>(args?: SelectSubset<T, AuthSessionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a AuthSession.
+     * @param {AuthSessionDeleteArgs} args - Arguments to delete one AuthSession.
+     * @example
+     * // Delete one AuthSession
+     * const AuthSession = await prisma.authSession.delete({
+     *   where: {
+     *     // ... filter to delete one AuthSession
+     *   }
+     * })
+     * 
+     */
+    delete<T extends AuthSessionDeleteArgs>(args: SelectSubset<T, AuthSessionDeleteArgs<ExtArgs>>): Prisma__AuthSessionClient<$Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one AuthSession.
+     * @param {AuthSessionUpdateArgs} args - Arguments to update one AuthSession.
+     * @example
+     * // Update one AuthSession
+     * const authSession = await prisma.authSession.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends AuthSessionUpdateArgs>(args: SelectSubset<T, AuthSessionUpdateArgs<ExtArgs>>): Prisma__AuthSessionClient<$Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more AuthSessions.
+     * @param {AuthSessionDeleteManyArgs} args - Arguments to filter AuthSessions to delete.
+     * @example
+     * // Delete a few AuthSessions
+     * const { count } = await prisma.authSession.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends AuthSessionDeleteManyArgs>(args?: SelectSubset<T, AuthSessionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AuthSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuthSessionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many AuthSessions
+     * const authSession = await prisma.authSession.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends AuthSessionUpdateManyArgs>(args: SelectSubset<T, AuthSessionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more AuthSessions and returns the data updated in the database.
+     * @param {AuthSessionUpdateManyAndReturnArgs} args - Arguments to update many AuthSessions.
+     * @example
+     * // Update many AuthSessions
+     * const authSession = await prisma.authSession.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more AuthSessions and only return the `id`
+     * const authSessionWithIdOnly = await prisma.authSession.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends AuthSessionUpdateManyAndReturnArgs>(args: SelectSubset<T, AuthSessionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one AuthSession.
+     * @param {AuthSessionUpsertArgs} args - Arguments to update or create a AuthSession.
+     * @example
+     * // Update or create a AuthSession
+     * const authSession = await prisma.authSession.upsert({
+     *   create: {
+     *     // ... data to create a AuthSession
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the AuthSession we want to update
+     *   }
+     * })
+     */
+    upsert<T extends AuthSessionUpsertArgs>(args: SelectSubset<T, AuthSessionUpsertArgs<ExtArgs>>): Prisma__AuthSessionClient<$Result.GetResult<Prisma.$AuthSessionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of AuthSessions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuthSessionCountArgs} args - Arguments to filter AuthSessions to count.
+     * @example
+     * // Count the number of AuthSessions
+     * const count = await prisma.authSession.count({
+     *   where: {
+     *     // ... the filter for the AuthSessions we want to count
+     *   }
+     * })
+    **/
+    count<T extends AuthSessionCountArgs>(
+      args?: Subset<T, AuthSessionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], AuthSessionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a AuthSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuthSessionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends AuthSessionAggregateArgs>(args: Subset<T, AuthSessionAggregateArgs>): Prisma.PrismaPromise<GetAuthSessionAggregateType<T>>
+
+    /**
+     * Group by AuthSession.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {AuthSessionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends AuthSessionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: AuthSessionGroupByArgs['orderBy'] }
+        : { orderBy?: AuthSessionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, AuthSessionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetAuthSessionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the AuthSession model
+   */
+  readonly fields: AuthSessionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for AuthSession.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__AuthSessionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the AuthSession model
+   */
+  interface AuthSessionFieldRefs {
+    readonly id: FieldRef<"AuthSession", 'String'>
+    readonly userId: FieldRef<"AuthSession", 'String'>
+    readonly refreshTokenHash: FieldRef<"AuthSession", 'String'>
+    readonly expiresAt: FieldRef<"AuthSession", 'DateTime'>
+    readonly revokedAt: FieldRef<"AuthSession", 'DateTime'>
+    readonly createdAt: FieldRef<"AuthSession", 'DateTime'>
+    readonly updatedAt: FieldRef<"AuthSession", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * AuthSession findUnique
+   */
+  export type AuthSessionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthSession
+     */
+    select?: AuthSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuthSession
+     */
+    omit?: AuthSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuthSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AuthSession to fetch.
+     */
+    where: AuthSessionWhereUniqueInput
+  }
+
+  /**
+   * AuthSession findUniqueOrThrow
+   */
+  export type AuthSessionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthSession
+     */
+    select?: AuthSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuthSession
+     */
+    omit?: AuthSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuthSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AuthSession to fetch.
+     */
+    where: AuthSessionWhereUniqueInput
+  }
+
+  /**
+   * AuthSession findFirst
+   */
+  export type AuthSessionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthSession
+     */
+    select?: AuthSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuthSession
+     */
+    omit?: AuthSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuthSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AuthSession to fetch.
+     */
+    where?: AuthSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuthSessions to fetch.
+     */
+    orderBy?: AuthSessionOrderByWithRelationInput | AuthSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AuthSessions.
+     */
+    cursor?: AuthSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuthSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuthSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AuthSessions.
+     */
+    distinct?: AuthSessionScalarFieldEnum | AuthSessionScalarFieldEnum[]
+  }
+
+  /**
+   * AuthSession findFirstOrThrow
+   */
+  export type AuthSessionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthSession
+     */
+    select?: AuthSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuthSession
+     */
+    omit?: AuthSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuthSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AuthSession to fetch.
+     */
+    where?: AuthSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuthSessions to fetch.
+     */
+    orderBy?: AuthSessionOrderByWithRelationInput | AuthSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for AuthSessions.
+     */
+    cursor?: AuthSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuthSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuthSessions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of AuthSessions.
+     */
+    distinct?: AuthSessionScalarFieldEnum | AuthSessionScalarFieldEnum[]
+  }
+
+  /**
+   * AuthSession findMany
+   */
+  export type AuthSessionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthSession
+     */
+    select?: AuthSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuthSession
+     */
+    omit?: AuthSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuthSessionInclude<ExtArgs> | null
+    /**
+     * Filter, which AuthSessions to fetch.
+     */
+    where?: AuthSessionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of AuthSessions to fetch.
+     */
+    orderBy?: AuthSessionOrderByWithRelationInput | AuthSessionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing AuthSessions.
+     */
+    cursor?: AuthSessionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` AuthSessions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` AuthSessions.
+     */
+    skip?: number
+    distinct?: AuthSessionScalarFieldEnum | AuthSessionScalarFieldEnum[]
+  }
+
+  /**
+   * AuthSession create
+   */
+  export type AuthSessionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthSession
+     */
+    select?: AuthSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuthSession
+     */
+    omit?: AuthSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuthSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a AuthSession.
+     */
+    data: XOR<AuthSessionCreateInput, AuthSessionUncheckedCreateInput>
+  }
+
+  /**
+   * AuthSession createMany
+   */
+  export type AuthSessionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many AuthSessions.
+     */
+    data: AuthSessionCreateManyInput | AuthSessionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * AuthSession createManyAndReturn
+   */
+  export type AuthSessionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthSession
+     */
+    select?: AuthSessionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuthSession
+     */
+    omit?: AuthSessionOmit<ExtArgs> | null
+    /**
+     * The data used to create many AuthSessions.
+     */
+    data: AuthSessionCreateManyInput | AuthSessionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuthSessionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AuthSession update
+   */
+  export type AuthSessionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthSession
+     */
+    select?: AuthSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuthSession
+     */
+    omit?: AuthSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuthSessionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a AuthSession.
+     */
+    data: XOR<AuthSessionUpdateInput, AuthSessionUncheckedUpdateInput>
+    /**
+     * Choose, which AuthSession to update.
+     */
+    where: AuthSessionWhereUniqueInput
+  }
+
+  /**
+   * AuthSession updateMany
+   */
+  export type AuthSessionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update AuthSessions.
+     */
+    data: XOR<AuthSessionUpdateManyMutationInput, AuthSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which AuthSessions to update
+     */
+    where?: AuthSessionWhereInput
+    /**
+     * Limit how many AuthSessions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * AuthSession updateManyAndReturn
+   */
+  export type AuthSessionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthSession
+     */
+    select?: AuthSessionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuthSession
+     */
+    omit?: AuthSessionOmit<ExtArgs> | null
+    /**
+     * The data used to update AuthSessions.
+     */
+    data: XOR<AuthSessionUpdateManyMutationInput, AuthSessionUncheckedUpdateManyInput>
+    /**
+     * Filter which AuthSessions to update
+     */
+    where?: AuthSessionWhereInput
+    /**
+     * Limit how many AuthSessions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuthSessionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * AuthSession upsert
+   */
+  export type AuthSessionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthSession
+     */
+    select?: AuthSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuthSession
+     */
+    omit?: AuthSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuthSessionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the AuthSession to update in case it exists.
+     */
+    where: AuthSessionWhereUniqueInput
+    /**
+     * In case the AuthSession found by the `where` argument doesn't exist, create a new AuthSession with this data.
+     */
+    create: XOR<AuthSessionCreateInput, AuthSessionUncheckedCreateInput>
+    /**
+     * In case the AuthSession was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<AuthSessionUpdateInput, AuthSessionUncheckedUpdateInput>
+  }
+
+  /**
+   * AuthSession delete
+   */
+  export type AuthSessionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthSession
+     */
+    select?: AuthSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuthSession
+     */
+    omit?: AuthSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuthSessionInclude<ExtArgs> | null
+    /**
+     * Filter which AuthSession to delete.
+     */
+    where: AuthSessionWhereUniqueInput
+  }
+
+  /**
+   * AuthSession deleteMany
+   */
+  export type AuthSessionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which AuthSessions to delete
+     */
+    where?: AuthSessionWhereInput
+    /**
+     * Limit how many AuthSessions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * AuthSession without action
+   */
+  export type AuthSessionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the AuthSession
+     */
+    select?: AuthSessionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the AuthSession
+     */
+    omit?: AuthSessionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: AuthSessionInclude<ExtArgs> | null
   }
 
 
@@ -26726,6 +27938,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod | null
     status: $Enums.PaymentStatus | null
     reference: string | null
+    gatewayReference: string | null
     notes: string | null
     packageId: string | null
     customerId: string | null
@@ -26746,6 +27959,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod | null
     status: $Enums.PaymentStatus | null
     reference: string | null
+    gatewayReference: string | null
     notes: string | null
     packageId: string | null
     customerId: string | null
@@ -26766,6 +27980,7 @@ export namespace Prisma {
     method: number
     status: number
     reference: number
+    gatewayReference: number
     notes: number
     packageId: number
     customerId: number
@@ -26796,6 +28011,7 @@ export namespace Prisma {
     method?: true
     status?: true
     reference?: true
+    gatewayReference?: true
     notes?: true
     packageId?: true
     customerId?: true
@@ -26816,6 +28032,7 @@ export namespace Prisma {
     method?: true
     status?: true
     reference?: true
+    gatewayReference?: true
     notes?: true
     packageId?: true
     customerId?: true
@@ -26836,6 +28053,7 @@ export namespace Prisma {
     method?: true
     status?: true
     reference?: true
+    gatewayReference?: true
     notes?: true
     packageId?: true
     customerId?: true
@@ -26943,6 +28161,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status: $Enums.PaymentStatus
     reference: string | null
+    gatewayReference: string | null
     notes: string | null
     packageId: string | null
     customerId: string | null
@@ -26982,6 +28201,7 @@ export namespace Prisma {
     method?: boolean
     status?: boolean
     reference?: boolean
+    gatewayReference?: boolean
     notes?: boolean
     packageId?: boolean
     customerId?: boolean
@@ -27007,6 +28227,7 @@ export namespace Prisma {
     method?: boolean
     status?: boolean
     reference?: boolean
+    gatewayReference?: boolean
     notes?: boolean
     packageId?: boolean
     customerId?: boolean
@@ -27030,6 +28251,7 @@ export namespace Prisma {
     method?: boolean
     status?: boolean
     reference?: boolean
+    gatewayReference?: boolean
     notes?: boolean
     packageId?: boolean
     customerId?: boolean
@@ -27053,6 +28275,7 @@ export namespace Prisma {
     method?: boolean
     status?: boolean
     reference?: boolean
+    gatewayReference?: boolean
     notes?: boolean
     packageId?: boolean
     customerId?: boolean
@@ -27066,7 +28289,7 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type PaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "amount" | "currency" | "method" | "status" | "reference" | "notes" | "packageId" | "customerId" | "recordedById" | "paymentDate" | "paymentType" | "receiptData" | "receiptMimeType" | "receiptFileName" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
+  export type PaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "amount" | "currency" | "method" | "status" | "reference" | "gatewayReference" | "notes" | "packageId" | "customerId" | "recordedById" | "paymentDate" | "paymentType" | "receiptData" | "receiptMimeType" | "receiptFileName" | "createdAt" | "updatedAt", ExtArgs["result"]["payment"]>
   export type PaymentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     package?: boolean | Payment$packageArgs<ExtArgs>
     customer?: boolean | Payment$customerArgs<ExtArgs>
@@ -27100,6 +28323,7 @@ export namespace Prisma {
       method: $Enums.PaymentMethod
       status: $Enums.PaymentStatus
       reference: string | null
+      gatewayReference: string | null
       notes: string | null
       packageId: string | null
       customerId: string | null
@@ -27544,6 +28768,7 @@ export namespace Prisma {
     readonly method: FieldRef<"Payment", 'PaymentMethod'>
     readonly status: FieldRef<"Payment", 'PaymentStatus'>
     readonly reference: FieldRef<"Payment", 'String'>
+    readonly gatewayReference: FieldRef<"Payment", 'String'>
     readonly notes: FieldRef<"Payment", 'String'>
     readonly packageId: FieldRef<"Payment", 'String'>
     readonly customerId: FieldRef<"Payment", 'String'>
@@ -56641,6 +57866,19 @@ export namespace Prisma {
   export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+  export const AuthSessionScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    refreshTokenHash: 'refreshTokenHash',
+    expiresAt: 'expiresAt',
+    revokedAt: 'revokedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type AuthSessionScalarFieldEnum = (typeof AuthSessionScalarFieldEnum)[keyof typeof AuthSessionScalarFieldEnum]
+
+
   export const MfaRecoveryCodeScalarFieldEnum: {
     id: 'id',
     userId: 'userId',
@@ -56917,6 +58155,7 @@ export namespace Prisma {
     method: 'method',
     status: 'status',
     reference: 'reference',
+    gatewayReference: 'gatewayReference',
     notes: 'notes',
     packageId: 'packageId',
     customerId: 'customerId',
@@ -57835,6 +59074,7 @@ export namespace Prisma {
     lastLoginAt?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
+    authSessions?: AuthSessionListRelationFilter
     rider?: XOR<RiderNullableScalarRelationFilter, RiderWhereInput> | null
     packagesCreated?: PackageListRelationFilter
     packagesUpdated?: PackageStatusEventListRelationFilter
@@ -57883,6 +59123,7 @@ export namespace Prisma {
     lastLoginAt?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    authSessions?: AuthSessionOrderByRelationAggregateInput
     rider?: RiderOrderByWithRelationInput
     packagesCreated?: PackageOrderByRelationAggregateInput
     packagesUpdated?: PackageStatusEventOrderByRelationAggregateInput
@@ -57934,6 +59175,7 @@ export namespace Prisma {
     lastLoginAt?: DateTimeNullableFilter<"User"> | Date | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
+    authSessions?: AuthSessionListRelationFilter
     rider?: XOR<RiderNullableScalarRelationFilter, RiderWhereInput> | null
     packagesCreated?: PackageListRelationFilter
     packagesUpdated?: PackageStatusEventListRelationFilter
@@ -58007,6 +59249,71 @@ export namespace Prisma {
     lastLoginAt?: DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
+  }
+
+  export type AuthSessionWhereInput = {
+    AND?: AuthSessionWhereInput | AuthSessionWhereInput[]
+    OR?: AuthSessionWhereInput[]
+    NOT?: AuthSessionWhereInput | AuthSessionWhereInput[]
+    id?: StringFilter<"AuthSession"> | string
+    userId?: StringFilter<"AuthSession"> | string
+    refreshTokenHash?: StringFilter<"AuthSession"> | string
+    expiresAt?: DateTimeFilter<"AuthSession"> | Date | string
+    revokedAt?: DateTimeNullableFilter<"AuthSession"> | Date | string | null
+    createdAt?: DateTimeFilter<"AuthSession"> | Date | string
+    updatedAt?: DateTimeFilter<"AuthSession"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }
+
+  export type AuthSessionOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    refreshTokenHash?: SortOrder
+    expiresAt?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+  }
+
+  export type AuthSessionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    refreshTokenHash?: string
+    AND?: AuthSessionWhereInput | AuthSessionWhereInput[]
+    OR?: AuthSessionWhereInput[]
+    NOT?: AuthSessionWhereInput | AuthSessionWhereInput[]
+    userId?: StringFilter<"AuthSession"> | string
+    expiresAt?: DateTimeFilter<"AuthSession"> | Date | string
+    revokedAt?: DateTimeNullableFilter<"AuthSession"> | Date | string | null
+    createdAt?: DateTimeFilter<"AuthSession"> | Date | string
+    updatedAt?: DateTimeFilter<"AuthSession"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+  }, "id" | "refreshTokenHash">
+
+  export type AuthSessionOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    refreshTokenHash?: SortOrder
+    expiresAt?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: AuthSessionCountOrderByAggregateInput
+    _max?: AuthSessionMaxOrderByAggregateInput
+    _min?: AuthSessionMinOrderByAggregateInput
+  }
+
+  export type AuthSessionScalarWhereWithAggregatesInput = {
+    AND?: AuthSessionScalarWhereWithAggregatesInput | AuthSessionScalarWhereWithAggregatesInput[]
+    OR?: AuthSessionScalarWhereWithAggregatesInput[]
+    NOT?: AuthSessionScalarWhereWithAggregatesInput | AuthSessionScalarWhereWithAggregatesInput[]
+    id?: StringWithAggregatesFilter<"AuthSession"> | string
+    userId?: StringWithAggregatesFilter<"AuthSession"> | string
+    refreshTokenHash?: StringWithAggregatesFilter<"AuthSession"> | string
+    expiresAt?: DateTimeWithAggregatesFilter<"AuthSession"> | Date | string
+    revokedAt?: DateTimeNullableWithAggregatesFilter<"AuthSession"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"AuthSession"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"AuthSession"> | Date | string
   }
 
   export type MfaRecoveryCodeWhereInput = {
@@ -59536,6 +60843,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
     status?: EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
     reference?: StringNullableFilter<"Payment"> | string | null
+    gatewayReference?: StringNullableFilter<"Payment"> | string | null
     notes?: StringNullableFilter<"Payment"> | string | null
     packageId?: StringNullableFilter<"Payment"> | string | null
     customerId?: StringNullableFilter<"Payment"> | string | null
@@ -59560,6 +60868,7 @@ export namespace Prisma {
     method?: SortOrder
     status?: SortOrder
     reference?: SortOrderInput | SortOrder
+    gatewayReference?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
     packageId?: SortOrderInput | SortOrder
     customerId?: SortOrderInput | SortOrder
@@ -59579,6 +60888,7 @@ export namespace Prisma {
 
   export type PaymentWhereUniqueInput = Prisma.AtLeast<{
     id?: string
+    gatewayReference?: string
     AND?: PaymentWhereInput | PaymentWhereInput[]
     OR?: PaymentWhereInput[]
     NOT?: PaymentWhereInput | PaymentWhereInput[]
@@ -59602,7 +60912,7 @@ export namespace Prisma {
     customer?: XOR<CustomerNullableScalarRelationFilter, CustomerWhereInput> | null
     recordedBy?: XOR<UserScalarRelationFilter, UserWhereInput>
     corrections?: PaymentCorrectionListRelationFilter
-  }, "id">
+  }, "id" | "gatewayReference">
 
   export type PaymentOrderByWithAggregationInput = {
     id?: SortOrder
@@ -59611,6 +60921,7 @@ export namespace Prisma {
     method?: SortOrder
     status?: SortOrder
     reference?: SortOrderInput | SortOrder
+    gatewayReference?: SortOrderInput | SortOrder
     notes?: SortOrderInput | SortOrder
     packageId?: SortOrderInput | SortOrder
     customerId?: SortOrderInput | SortOrder
@@ -59639,6 +60950,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodWithAggregatesFilter<"Payment"> | $Enums.PaymentMethod
     status?: EnumPaymentStatusWithAggregatesFilter<"Payment"> | $Enums.PaymentStatus
     reference?: StringNullableWithAggregatesFilter<"Payment"> | string | null
+    gatewayReference?: StringNullableWithAggregatesFilter<"Payment"> | string | null
     notes?: StringNullableWithAggregatesFilter<"Payment"> | string | null
     packageId?: StringNullableWithAggregatesFilter<"Payment"> | string | null
     customerId?: StringNullableWithAggregatesFilter<"Payment"> | string | null
@@ -61856,6 +63168,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -61904,6 +63217,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -61950,6 +63264,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -61998,6 +63313,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -62080,6 +63396,75 @@ export namespace Prisma {
     mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
     mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuthSessionCreateInput = {
+    id: string
+    refreshTokenHash: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    user: UserCreateNestedOneWithoutAuthSessionsInput
+  }
+
+  export type AuthSessionUncheckedCreateInput = {
+    id: string
+    userId: string
+    refreshTokenHash: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AuthSessionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    refreshTokenHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutAuthSessionsNestedInput
+  }
+
+  export type AuthSessionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    refreshTokenHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuthSessionCreateManyInput = {
+    id: string
+    userId: string
+    refreshTokenHash: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AuthSessionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    refreshTokenHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuthSessionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    userId?: StringFieldUpdateOperationsInput | string
+    refreshTokenHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -63776,6 +65161,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status?: $Enums.PaymentStatus
     reference?: string | null
+    gatewayReference?: string | null
     notes?: string | null
     paymentDate: Date | string
     paymentType?: string
@@ -63797,6 +65183,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status?: $Enums.PaymentStatus
     reference?: string | null
+    gatewayReference?: string | null
     notes?: string | null
     packageId?: string | null
     customerId?: string | null
@@ -63818,6 +65205,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentType?: StringFieldUpdateOperationsInput | string
@@ -63839,6 +65227,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -63860,6 +65249,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status?: $Enums.PaymentStatus
     reference?: string | null
+    gatewayReference?: string | null
     notes?: string | null
     packageId?: string | null
     customerId?: string | null
@@ -63880,6 +65270,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentType?: StringFieldUpdateOperationsInput | string
@@ -63897,6 +65288,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -66370,6 +67762,12 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
+  export type AuthSessionListRelationFilter = {
+    every?: AuthSessionWhereInput
+    some?: AuthSessionWhereInput
+    none?: AuthSessionWhereInput
+  }
+
   export type RiderNullableScalarRelationFilter = {
     is?: RiderWhereInput | null
     isNot?: RiderWhereInput | null
@@ -66521,6 +67919,10 @@ export namespace Prisma {
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
+  }
+
+  export type AuthSessionOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type PackageOrderByRelationAggregateInput = {
@@ -66767,6 +68169,36 @@ export namespace Prisma {
   export type UserScalarRelationFilter = {
     is?: UserWhereInput
     isNot?: UserWhereInput
+  }
+
+  export type AuthSessionCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    refreshTokenHash?: SortOrder
+    expiresAt?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AuthSessionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    refreshTokenHash?: SortOrder
+    expiresAt?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type AuthSessionMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    refreshTokenHash?: SortOrder
+    expiresAt?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
   }
 
   export type MfaRecoveryCodeCountOrderByAggregateInput = {
@@ -68001,6 +69433,7 @@ export namespace Prisma {
     method?: SortOrder
     status?: SortOrder
     reference?: SortOrder
+    gatewayReference?: SortOrder
     notes?: SortOrder
     packageId?: SortOrder
     customerId?: SortOrder
@@ -68025,6 +69458,7 @@ export namespace Prisma {
     method?: SortOrder
     status?: SortOrder
     reference?: SortOrder
+    gatewayReference?: SortOrder
     notes?: SortOrder
     packageId?: SortOrder
     customerId?: SortOrder
@@ -68045,6 +69479,7 @@ export namespace Prisma {
     method?: SortOrder
     status?: SortOrder
     reference?: SortOrder
+    gatewayReference?: SortOrder
     notes?: SortOrder
     packageId?: SortOrder
     customerId?: SortOrder
@@ -69700,6 +71135,13 @@ export namespace Prisma {
     discountPercent?: SortOrder
   }
 
+  export type AuthSessionCreateNestedManyWithoutUserInput = {
+    create?: XOR<AuthSessionCreateWithoutUserInput, AuthSessionUncheckedCreateWithoutUserInput> | AuthSessionCreateWithoutUserInput[] | AuthSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AuthSessionCreateOrConnectWithoutUserInput | AuthSessionCreateOrConnectWithoutUserInput[]
+    createMany?: AuthSessionCreateManyUserInputEnvelope
+    connect?: AuthSessionWhereUniqueInput | AuthSessionWhereUniqueInput[]
+  }
+
   export type RiderCreateNestedOneWithoutUserInput = {
     create?: XOR<RiderCreateWithoutUserInput, RiderUncheckedCreateWithoutUserInput>
     connectOrCreate?: RiderCreateOrConnectWithoutUserInput
@@ -69899,6 +71341,13 @@ export namespace Prisma {
     create?: XOR<CustomerCreateWithoutPortalUsersInput, CustomerUncheckedCreateWithoutPortalUsersInput>
     connectOrCreate?: CustomerCreateOrConnectWithoutPortalUsersInput
     connect?: CustomerWhereUniqueInput
+  }
+
+  export type AuthSessionUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<AuthSessionCreateWithoutUserInput, AuthSessionUncheckedCreateWithoutUserInput> | AuthSessionCreateWithoutUserInput[] | AuthSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AuthSessionCreateOrConnectWithoutUserInput | AuthSessionCreateOrConnectWithoutUserInput[]
+    createMany?: AuthSessionCreateManyUserInputEnvelope
+    connect?: AuthSessionWhereUniqueInput | AuthSessionWhereUniqueInput[]
   }
 
   export type RiderUncheckedCreateNestedOneWithoutUserInput = {
@@ -70122,6 +71571,20 @@ export namespace Prisma {
 
   export type DateTimeFieldUpdateOperationsInput = {
     set?: Date | string
+  }
+
+  export type AuthSessionUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AuthSessionCreateWithoutUserInput, AuthSessionUncheckedCreateWithoutUserInput> | AuthSessionCreateWithoutUserInput[] | AuthSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AuthSessionCreateOrConnectWithoutUserInput | AuthSessionCreateOrConnectWithoutUserInput[]
+    upsert?: AuthSessionUpsertWithWhereUniqueWithoutUserInput | AuthSessionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AuthSessionCreateManyUserInputEnvelope
+    set?: AuthSessionWhereUniqueInput | AuthSessionWhereUniqueInput[]
+    disconnect?: AuthSessionWhereUniqueInput | AuthSessionWhereUniqueInput[]
+    delete?: AuthSessionWhereUniqueInput | AuthSessionWhereUniqueInput[]
+    connect?: AuthSessionWhereUniqueInput | AuthSessionWhereUniqueInput[]
+    update?: AuthSessionUpdateWithWhereUniqueWithoutUserInput | AuthSessionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AuthSessionUpdateManyWithWhereWithoutUserInput | AuthSessionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AuthSessionScalarWhereInput | AuthSessionScalarWhereInput[]
   }
 
   export type RiderUpdateOneWithoutUserNestedInput = {
@@ -70522,6 +71985,20 @@ export namespace Prisma {
     update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutPortalUsersInput, CustomerUpdateWithoutPortalUsersInput>, CustomerUncheckedUpdateWithoutPortalUsersInput>
   }
 
+  export type AuthSessionUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<AuthSessionCreateWithoutUserInput, AuthSessionUncheckedCreateWithoutUserInput> | AuthSessionCreateWithoutUserInput[] | AuthSessionUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: AuthSessionCreateOrConnectWithoutUserInput | AuthSessionCreateOrConnectWithoutUserInput[]
+    upsert?: AuthSessionUpsertWithWhereUniqueWithoutUserInput | AuthSessionUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: AuthSessionCreateManyUserInputEnvelope
+    set?: AuthSessionWhereUniqueInput | AuthSessionWhereUniqueInput[]
+    disconnect?: AuthSessionWhereUniqueInput | AuthSessionWhereUniqueInput[]
+    delete?: AuthSessionWhereUniqueInput | AuthSessionWhereUniqueInput[]
+    connect?: AuthSessionWhereUniqueInput | AuthSessionWhereUniqueInput[]
+    update?: AuthSessionUpdateWithWhereUniqueWithoutUserInput | AuthSessionUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: AuthSessionUpdateManyWithWhereWithoutUserInput | AuthSessionUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: AuthSessionScalarWhereInput | AuthSessionScalarWhereInput[]
+  }
+
   export type RiderUncheckedUpdateOneWithoutUserNestedInput = {
     create?: XOR<RiderCreateWithoutUserInput, RiderUncheckedCreateWithoutUserInput>
     connectOrCreate?: RiderCreateOrConnectWithoutUserInput
@@ -70908,6 +72385,20 @@ export namespace Prisma {
     update?: CustomerAccountAdjustmentUpdateWithWhereUniqueWithoutRecordedByInput | CustomerAccountAdjustmentUpdateWithWhereUniqueWithoutRecordedByInput[]
     updateMany?: CustomerAccountAdjustmentUpdateManyWithWhereWithoutRecordedByInput | CustomerAccountAdjustmentUpdateManyWithWhereWithoutRecordedByInput[]
     deleteMany?: CustomerAccountAdjustmentScalarWhereInput | CustomerAccountAdjustmentScalarWhereInput[]
+  }
+
+  export type UserCreateNestedOneWithoutAuthSessionsInput = {
+    create?: XOR<UserCreateWithoutAuthSessionsInput, UserUncheckedCreateWithoutAuthSessionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAuthSessionsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type UserUpdateOneRequiredWithoutAuthSessionsNestedInput = {
+    create?: XOR<UserCreateWithoutAuthSessionsInput, UserUncheckedCreateWithoutAuthSessionsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutAuthSessionsInput
+    upsert?: UserUpsertWithoutAuthSessionsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutAuthSessionsInput, UserUpdateWithoutAuthSessionsInput>, UserUncheckedUpdateWithoutAuthSessionsInput>
   }
 
   export type UserCreateNestedOneWithoutMfaRecoveryCodesInput = {
@@ -74955,6 +76446,34 @@ export namespace Prisma {
     _max?: NestedEnumMaintenanceStatusFilter<$PrismaModel>
   }
 
+  export type AuthSessionCreateWithoutUserInput = {
+    id: string
+    refreshTokenHash: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AuthSessionUncheckedCreateWithoutUserInput = {
+    id: string
+    refreshTokenHash: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type AuthSessionCreateOrConnectWithoutUserInput = {
+    where: AuthSessionWhereUniqueInput
+    create: XOR<AuthSessionCreateWithoutUserInput, AuthSessionUncheckedCreateWithoutUserInput>
+  }
+
+  export type AuthSessionCreateManyUserInputEnvelope = {
+    data: AuthSessionCreateManyUserInput | AuthSessionCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
   export type RiderCreateWithoutUserInput = {
     id?: string
     riderId?: string | null
@@ -75201,6 +76720,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status?: $Enums.PaymentStatus
     reference?: string | null
+    gatewayReference?: string | null
     notes?: string | null
     paymentDate: Date | string
     paymentType?: string
@@ -75221,6 +76741,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status?: $Enums.PaymentStatus
     reference?: string | null
+    gatewayReference?: string | null
     notes?: string | null
     packageId?: string | null
     customerId?: string | null
@@ -76147,6 +77668,35 @@ export namespace Prisma {
     create: XOR<CustomerCreateWithoutPortalUsersInput, CustomerUncheckedCreateWithoutPortalUsersInput>
   }
 
+  export type AuthSessionUpsertWithWhereUniqueWithoutUserInput = {
+    where: AuthSessionWhereUniqueInput
+    update: XOR<AuthSessionUpdateWithoutUserInput, AuthSessionUncheckedUpdateWithoutUserInput>
+    create: XOR<AuthSessionCreateWithoutUserInput, AuthSessionUncheckedCreateWithoutUserInput>
+  }
+
+  export type AuthSessionUpdateWithWhereUniqueWithoutUserInput = {
+    where: AuthSessionWhereUniqueInput
+    data: XOR<AuthSessionUpdateWithoutUserInput, AuthSessionUncheckedUpdateWithoutUserInput>
+  }
+
+  export type AuthSessionUpdateManyWithWhereWithoutUserInput = {
+    where: AuthSessionScalarWhereInput
+    data: XOR<AuthSessionUpdateManyMutationInput, AuthSessionUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type AuthSessionScalarWhereInput = {
+    AND?: AuthSessionScalarWhereInput | AuthSessionScalarWhereInput[]
+    OR?: AuthSessionScalarWhereInput[]
+    NOT?: AuthSessionScalarWhereInput | AuthSessionScalarWhereInput[]
+    id?: StringFilter<"AuthSession"> | string
+    userId?: StringFilter<"AuthSession"> | string
+    refreshTokenHash?: StringFilter<"AuthSession"> | string
+    expiresAt?: DateTimeFilter<"AuthSession"> | Date | string
+    revokedAt?: DateTimeNullableFilter<"AuthSession"> | Date | string | null
+    createdAt?: DateTimeFilter<"AuthSession"> | Date | string
+    updatedAt?: DateTimeFilter<"AuthSession"> | Date | string
+  }
+
   export type RiderUpsertWithoutUserInput = {
     update: XOR<RiderUpdateWithoutUserInput, RiderUncheckedUpdateWithoutUserInput>
     create: XOR<RiderCreateWithoutUserInput, RiderUncheckedCreateWithoutUserInput>
@@ -76357,6 +77907,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFilter<"Payment"> | $Enums.PaymentMethod
     status?: EnumPaymentStatusFilter<"Payment"> | $Enums.PaymentStatus
     reference?: StringNullableFilter<"Payment"> | string | null
+    gatewayReference?: StringNullableFilter<"Payment"> | string | null
     notes?: StringNullableFilter<"Payment"> | string | null
     packageId?: StringNullableFilter<"Payment"> | string | null
     customerId?: StringNullableFilter<"Payment"> | string | null
@@ -77108,6 +78659,210 @@ export namespace Prisma {
     accountAdjustments?: CustomerAccountAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
+  export type UserCreateWithoutAuthSessionsInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    password: string
+    phone?: string | null
+    role?: $Enums.UserRole
+    status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    rider?: RiderCreateNestedOneWithoutUserInput
+    packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
+    packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
+    assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
+    paymentsRecorded?: PaymentCreateNestedManyWithoutRecordedByInput
+    expensesRecorded?: ExpenseCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionCreateNestedManyWithoutCorrectedByInput
+    auditLogs?: AuditLogCreateNestedManyWithoutUserInput
+    proofsSubmitted?: ProofOfDeliveryCreateNestedManyWithoutSubmittedByInput
+    passwordResetTokens?: PasswordResetTokenCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeCreateNestedManyWithoutUserInput
+    manifestsCreated?: DispatchManifestCreateNestedManyWithoutCreatedByInput
+    invoicesCreated?: InvoiceCreateNestedManyWithoutCreatedByInput
+    invoicePaymentsRecorded?: InvoicePaymentCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofCreateNestedManyWithoutUploadedByInput
+    codRemittancesConfirmed?: CODRemittanceCreateNestedManyWithoutConfirmedByInput
+    interactions?: CustomerInteractionCreateNestedManyWithoutStaffInput
+    escalationsRaised?: EscalationCreateNestedManyWithoutRaisedByInput
+    payrollPaid?: PayrollRecordCreateNestedManyWithoutPaidByInput
+    escalationEvents?: EscalationEventCreateNestedManyWithoutChangedByInput
+    customerServiceCoverage?: CustomerServiceCoverageCreateNestedManyWithoutStaffUserInput
+    coverageAssignmentsMade?: CustomerServiceCoverageCreateNestedManyWithoutAssignedByInput
+    customerOrdersCreated?: CustomerOrderCreateNestedManyWithoutCreatedByInput
+    customerOrdersCollected?: CustomerOrderCreateNestedManyWithoutCollectedByInput
+    customerOrdersReceived?: CustomerOrderCreateNestedManyWithoutOfficeReceivedByInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionCreateNestedManyWithoutCorrectedByInput
+    expensesApproved?: ExpenseCreateNestedManyWithoutApprovedByInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentCreateNestedManyWithoutRecordedByInput
+    portalCustomer?: CustomerCreateNestedOneWithoutPortalUsersInput
+  }
+
+  export type UserUncheckedCreateWithoutAuthSessionsInput = {
+    id?: string
+    firstName: string
+    lastName: string
+    email: string
+    password: string
+    phone?: string | null
+    customerId?: string | null
+    role?: $Enums.UserRole
+    status?: $Enums.UserStatus
+    mfaEnabled?: boolean
+    mfaSecret?: string | null
+    mfaPendingSecret?: string | null
+    mfaPendingExpiresAt?: Date | string | null
+    lastLoginAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    rider?: RiderUncheckedCreateNestedOneWithoutUserInput
+    packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
+    packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
+    assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
+    paymentsRecorded?: PaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    expensesRecorded?: ExpenseUncheckedCreateNestedManyWithoutRecordedByInput
+    expenseCorrections?: ExpenseCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
+    auditLogs?: AuditLogUncheckedCreateNestedManyWithoutUserInput
+    proofsSubmitted?: ProofOfDeliveryUncheckedCreateNestedManyWithoutSubmittedByInput
+    passwordResetTokens?: PasswordResetTokenUncheckedCreateNestedManyWithoutUserInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedCreateNestedManyWithoutUserInput
+    manifestsCreated?: DispatchManifestUncheckedCreateNestedManyWithoutCreatedByInput
+    invoicesCreated?: InvoiceUncheckedCreateNestedManyWithoutCreatedByInput
+    invoicePaymentsRecorded?: InvoicePaymentUncheckedCreateNestedManyWithoutRecordedByInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedCreateNestedManyWithoutUploadedByInput
+    codRemittancesConfirmed?: CODRemittanceUncheckedCreateNestedManyWithoutConfirmedByInput
+    interactions?: CustomerInteractionUncheckedCreateNestedManyWithoutStaffInput
+    escalationsRaised?: EscalationUncheckedCreateNestedManyWithoutRaisedByInput
+    payrollPaid?: PayrollRecordUncheckedCreateNestedManyWithoutPaidByInput
+    escalationEvents?: EscalationEventUncheckedCreateNestedManyWithoutChangedByInput
+    customerServiceCoverage?: CustomerServiceCoverageUncheckedCreateNestedManyWithoutStaffUserInput
+    coverageAssignmentsMade?: CustomerServiceCoverageUncheckedCreateNestedManyWithoutAssignedByInput
+    customerOrdersCreated?: CustomerOrderUncheckedCreateNestedManyWithoutCreatedByInput
+    customerOrdersCollected?: CustomerOrderUncheckedCreateNestedManyWithoutCollectedByInput
+    customerOrdersReceived?: CustomerOrderUncheckedCreateNestedManyWithoutOfficeReceivedByInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionUncheckedCreateNestedManyWithoutCorrectedByInput
+    expensesApproved?: ExpenseUncheckedCreateNestedManyWithoutApprovedByInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentUncheckedCreateNestedManyWithoutRecordedByInput
+  }
+
+  export type UserCreateOrConnectWithoutAuthSessionsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutAuthSessionsInput, UserUncheckedCreateWithoutAuthSessionsInput>
+  }
+
+  export type UserUpsertWithoutAuthSessionsInput = {
+    update: XOR<UserUpdateWithoutAuthSessionsInput, UserUncheckedUpdateWithoutAuthSessionsInput>
+    create: XOR<UserCreateWithoutAuthSessionsInput, UserUncheckedCreateWithoutAuthSessionsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutAuthSessionsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutAuthSessionsInput, UserUncheckedUpdateWithoutAuthSessionsInput>
+  }
+
+  export type UserUpdateWithoutAuthSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rider?: RiderUpdateOneWithoutUserNestedInput
+    packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
+    packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
+    assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
+    paymentsRecorded?: PaymentUpdateManyWithoutRecordedByNestedInput
+    expensesRecorded?: ExpenseUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUpdateManyWithoutCorrectedByNestedInput
+    auditLogs?: AuditLogUpdateManyWithoutUserNestedInput
+    proofsSubmitted?: ProofOfDeliveryUpdateManyWithoutSubmittedByNestedInput
+    passwordResetTokens?: PasswordResetTokenUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUpdateManyWithoutUserNestedInput
+    manifestsCreated?: DispatchManifestUpdateManyWithoutCreatedByNestedInput
+    invoicesCreated?: InvoiceUpdateManyWithoutCreatedByNestedInput
+    invoicePaymentsRecorded?: InvoicePaymentUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUpdateManyWithoutUploadedByNestedInput
+    codRemittancesConfirmed?: CODRemittanceUpdateManyWithoutConfirmedByNestedInput
+    interactions?: CustomerInteractionUpdateManyWithoutStaffNestedInput
+    escalationsRaised?: EscalationUpdateManyWithoutRaisedByNestedInput
+    payrollPaid?: PayrollRecordUpdateManyWithoutPaidByNestedInput
+    escalationEvents?: EscalationEventUpdateManyWithoutChangedByNestedInput
+    customerServiceCoverage?: CustomerServiceCoverageUpdateManyWithoutStaffUserNestedInput
+    coverageAssignmentsMade?: CustomerServiceCoverageUpdateManyWithoutAssignedByNestedInput
+    customerOrdersCreated?: CustomerOrderUpdateManyWithoutCreatedByNestedInput
+    customerOrdersCollected?: CustomerOrderUpdateManyWithoutCollectedByNestedInput
+    customerOrdersReceived?: CustomerOrderUpdateManyWithoutOfficeReceivedByNestedInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionUpdateManyWithoutCorrectedByNestedInput
+    expensesApproved?: ExpenseUpdateManyWithoutApprovedByNestedInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentUpdateManyWithoutRecordedByNestedInput
+    portalCustomer?: CustomerUpdateOneWithoutPortalUsersNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutAuthSessionsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    firstName?: StringFieldUpdateOperationsInput | string
+    lastName?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    phone?: NullableStringFieldUpdateOperationsInput | string | null
+    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    status?: EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+    mfaEnabled?: BoolFieldUpdateOperationsInput | boolean
+    mfaSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingSecret?: NullableStringFieldUpdateOperationsInput | string | null
+    mfaPendingExpiresAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
+    packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
+    packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
+    assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
+    paymentsRecorded?: PaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    expensesRecorded?: ExpenseUncheckedUpdateManyWithoutRecordedByNestedInput
+    expenseCorrections?: ExpenseCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
+    auditLogs?: AuditLogUncheckedUpdateManyWithoutUserNestedInput
+    proofsSubmitted?: ProofOfDeliveryUncheckedUpdateManyWithoutSubmittedByNestedInput
+    passwordResetTokens?: PasswordResetTokenUncheckedUpdateManyWithoutUserNestedInput
+    mfaRecoveryCodes?: MfaRecoveryCodeUncheckedUpdateManyWithoutUserNestedInput
+    manifestsCreated?: DispatchManifestUncheckedUpdateManyWithoutCreatedByNestedInput
+    invoicesCreated?: InvoiceUncheckedUpdateManyWithoutCreatedByNestedInput
+    invoicePaymentsRecorded?: InvoicePaymentUncheckedUpdateManyWithoutRecordedByNestedInput
+    invoiceProofsUploaded?: InvoicePaymentProofUncheckedUpdateManyWithoutUploadedByNestedInput
+    codRemittancesConfirmed?: CODRemittanceUncheckedUpdateManyWithoutConfirmedByNestedInput
+    interactions?: CustomerInteractionUncheckedUpdateManyWithoutStaffNestedInput
+    escalationsRaised?: EscalationUncheckedUpdateManyWithoutRaisedByNestedInput
+    payrollPaid?: PayrollRecordUncheckedUpdateManyWithoutPaidByNestedInput
+    escalationEvents?: EscalationEventUncheckedUpdateManyWithoutChangedByNestedInput
+    customerServiceCoverage?: CustomerServiceCoverageUncheckedUpdateManyWithoutStaffUserNestedInput
+    coverageAssignmentsMade?: CustomerServiceCoverageUncheckedUpdateManyWithoutAssignedByNestedInput
+    customerOrdersCreated?: CustomerOrderUncheckedUpdateManyWithoutCreatedByNestedInput
+    customerOrdersCollected?: CustomerOrderUncheckedUpdateManyWithoutCollectedByNestedInput
+    customerOrdersReceived?: CustomerOrderUncheckedUpdateManyWithoutOfficeReceivedByNestedInput
+    deliveryCorrections?: DeliveryOutcomeCorrectionUncheckedUpdateManyWithoutCorrectedByNestedInput
+    expensesApproved?: ExpenseUncheckedUpdateManyWithoutApprovedByNestedInput
+    customerAccountAdjustmentsRecorded?: CustomerAccountAdjustmentUncheckedUpdateManyWithoutRecordedByNestedInput
+  }
+
   export type UserCreateWithoutMfaRecoveryCodesInput = {
     id?: string
     firstName: string
@@ -77124,6 +78879,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -77171,6 +78927,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -77232,6 +78989,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -77279,6 +79037,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -77324,6 +79083,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -77371,6 +79131,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -77432,6 +79193,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -77479,6 +79241,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -77524,6 +79287,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
@@ -77571,6 +79335,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
@@ -77939,6 +79704,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
@@ -77986,6 +79752,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
@@ -78593,6 +80360,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status?: $Enums.PaymentStatus
     reference?: string | null
+    gatewayReference?: string | null
     notes?: string | null
     paymentDate: Date | string
     paymentType?: string
@@ -78613,6 +80381,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status?: $Enums.PaymentStatus
     reference?: string | null
+    gatewayReference?: string | null
     notes?: string | null
     packageId?: string | null
     recordedById: string
@@ -78919,6 +80688,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -78965,6 +80735,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -79504,6 +81275,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
@@ -79551,6 +81323,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
@@ -79719,6 +81492,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status?: $Enums.PaymentStatus
     reference?: string | null
+    gatewayReference?: string | null
     notes?: string | null
     paymentDate: Date | string
     paymentType?: string
@@ -79739,6 +81513,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status?: $Enums.PaymentStatus
     reference?: string | null
+    gatewayReference?: string | null
     notes?: string | null
     customerId?: string | null
     recordedById: string
@@ -80184,6 +81959,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
@@ -80231,6 +82007,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
@@ -80650,6 +82427,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -80697,6 +82475,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -80782,6 +82561,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -80829,6 +82609,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -80879,6 +82660,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -80926,6 +82708,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -81174,6 +82957,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -81221,6 +83005,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -81318,6 +83103,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -81365,6 +83151,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -81421,6 +83208,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -81468,6 +83256,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -81644,6 +83433,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -81691,6 +83481,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -81873,6 +83664,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -81920,6 +83712,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -82080,6 +83873,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     assignmentsCreated?: AssignmentCreateNestedManyWithoutAssignedByInput
@@ -82127,6 +83921,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     assignmentsCreated?: AssignmentUncheckedCreateNestedManyWithoutAssignedByInput
@@ -82330,6 +84125,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     assignmentsCreated?: AssignmentUpdateManyWithoutAssignedByNestedInput
@@ -82377,6 +84173,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     assignmentsCreated?: AssignmentUncheckedUpdateManyWithoutAssignedByNestedInput
@@ -82988,6 +84785,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -83035,6 +84833,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -83273,6 +85072,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -83320,6 +85120,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -83547,6 +85348,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -83594,6 +85396,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -83896,6 +85699,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -83943,6 +85747,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -84154,6 +85959,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -84201,6 +86007,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -84383,6 +86190,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -84430,6 +86238,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -84651,6 +86460,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -84698,6 +86508,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -84975,6 +86786,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -85022,6 +86834,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -85087,6 +86900,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status?: $Enums.PaymentStatus
     reference?: string | null
+    gatewayReference?: string | null
     notes?: string | null
     paymentDate: Date | string
     paymentType?: string
@@ -85107,6 +86921,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status?: $Enums.PaymentStatus
     reference?: string | null
+    gatewayReference?: string | null
     notes?: string | null
     packageId?: string | null
     customerId?: string | null
@@ -85143,6 +86958,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentType?: StringFieldUpdateOperationsInput | string
@@ -85163,6 +86979,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85399,6 +87216,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -85446,6 +87264,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -85496,6 +87315,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -85543,6 +87363,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -85857,6 +87678,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -85904,6 +87726,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -85960,6 +87783,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -86007,6 +87831,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -86123,6 +87948,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -86170,6 +87996,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -86292,6 +88119,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -86339,6 +88167,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -86445,6 +88274,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -86492,6 +88322,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -86620,6 +88451,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -86667,6 +88499,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -87236,6 +89069,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -87283,6 +89117,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -87344,6 +89179,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -87391,6 +89227,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -87497,6 +89334,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -87544,6 +89382,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -87764,6 +89603,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -87811,6 +89651,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -88293,6 +90134,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -88340,6 +90182,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -88456,6 +90299,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -88503,6 +90347,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -88597,6 +90442,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -88644,6 +90490,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -88760,6 +90607,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -88807,6 +90655,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -89018,6 +90867,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -89065,6 +90915,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -89304,6 +91155,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -89351,6 +91203,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -89572,6 +91425,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -89619,6 +91473,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -89868,6 +91723,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -89915,6 +91771,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -90162,6 +92019,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -90209,6 +92067,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -90474,6 +92333,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -90521,6 +92381,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -90601,6 +92462,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -90648,6 +92510,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -90750,6 +92613,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -90797,6 +92661,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -90893,6 +92758,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -90940,6 +92806,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -91058,6 +92925,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -91105,6 +92973,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -91238,6 +93107,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -91285,6 +93155,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -91396,6 +93267,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionCreateNestedManyWithoutUserInput
     rider?: RiderCreateNestedOneWithoutUserInput
     packagesCreated?: PackageCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventCreateNestedManyWithoutPerformedByInput
@@ -91443,6 +93315,7 @@ export namespace Prisma {
     lastLoginAt?: Date | string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    authSessions?: AuthSessionUncheckedCreateNestedManyWithoutUserInput
     rider?: RiderUncheckedCreateNestedOneWithoutUserInput
     packagesCreated?: PackageUncheckedCreateNestedManyWithoutCreatedByInput
     packagesUpdated?: PackageStatusEventUncheckedCreateNestedManyWithoutPerformedByInput
@@ -91504,6 +93377,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -91551,6 +93425,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -91674,6 +93549,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -91721,6 +93597,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -92269,6 +94146,15 @@ export namespace Prisma {
     accountAdjustments?: CustomerAccountAdjustmentUncheckedUpdateManyWithoutCustomerNestedInput
   }
 
+  export type AuthSessionCreateManyUserInput = {
+    id: string
+    refreshTokenHash: string
+    expiresAt: Date | string
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type PackageCreateManyCreatedByInput = {
     id?: string
     trackingNumber: string
@@ -92343,6 +94229,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status?: $Enums.PaymentStatus
     reference?: string | null
+    gatewayReference?: string | null
     notes?: string | null
     packageId?: string | null
     customerId?: string | null
@@ -92651,6 +94538,33 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type AuthSessionUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    refreshTokenHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuthSessionUncheckedUpdateWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    refreshTokenHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type AuthSessionUncheckedUpdateManyWithoutUserInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    refreshTokenHash?: StringFieldUpdateOperationsInput | string
+    expiresAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type PackageUpdateWithoutCreatedByInput = {
     id?: StringFieldUpdateOperationsInput | string
     trackingNumber?: StringFieldUpdateOperationsInput | string
@@ -92883,6 +94797,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentType?: StringFieldUpdateOperationsInput | string
@@ -92903,6 +94818,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -92923,6 +94839,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
@@ -94466,6 +96383,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status?: $Enums.PaymentStatus
     reference?: string | null
+    gatewayReference?: string | null
     notes?: string | null
     packageId?: string | null
     recordedById: string
@@ -94751,6 +96669,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentType?: StringFieldUpdateOperationsInput | string
@@ -94771,6 +96690,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
@@ -94791,6 +96711,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     packageId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
@@ -95086,6 +97007,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUpdateManyWithoutUserNestedInput
     rider?: RiderUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUpdateManyWithoutPerformedByNestedInput
@@ -95132,6 +97054,7 @@ export namespace Prisma {
     lastLoginAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    authSessions?: AuthSessionUncheckedUpdateManyWithoutUserNestedInput
     rider?: RiderUncheckedUpdateOneWithoutUserNestedInput
     packagesCreated?: PackageUncheckedUpdateManyWithoutCreatedByNestedInput
     packagesUpdated?: PackageStatusEventUncheckedUpdateManyWithoutPerformedByNestedInput
@@ -95445,6 +97368,7 @@ export namespace Prisma {
     method: $Enums.PaymentMethod
     status?: $Enums.PaymentStatus
     reference?: string | null
+    gatewayReference?: string | null
     notes?: string | null
     customerId?: string | null
     recordedById: string
@@ -95635,6 +97559,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
     paymentType?: StringFieldUpdateOperationsInput | string
@@ -95655,6 +97580,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string
@@ -95675,6 +97601,7 @@ export namespace Prisma {
     method?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
     status?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
     reference?: NullableStringFieldUpdateOperationsInput | string | null
+    gatewayReference?: NullableStringFieldUpdateOperationsInput | string | null
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     customerId?: NullableStringFieldUpdateOperationsInput | string | null
     recordedById?: StringFieldUpdateOperationsInput | string

@@ -72,11 +72,6 @@ api.interceptors.response.use(
       );
       localStorage.setItem('cr_access_token', data.accessToken);
       localStorage.setItem('cr_refresh_token', data.refreshToken);
-      // Keep the middleware session marker aligned with the rolling refresh
-      // token lifetime, otherwise it can expire while the API session is valid.
-      document.cookie = 'cr_session=1; path=/; max-age=604800; samesite=lax';
-      const role = document.cookie.match(/(?:^|; )cr_role=([^;]*)/)?.[1];
-      if (role) document.cookie = `cr_role=${role}; path=/; max-age=604800; samesite=lax`;
       const pendingRequests = queue;
       queue = [];
       pendingRequests.forEach(({ resolve }) => resolve(data.accessToken));

@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Patch, Delete, Param, Body, Query, UseGuards, Request, UploadedFile, UseInterceptors } from '@nestjs/common';
+import { BadRequestException, Controller, Get, Post, Patch, Delete, Param, Body, Query, UseGuards, Request, UploadedFile, UseInterceptors } from '@nestjs/common';
 import { ApiTags, ApiBearerAuth, ApiOperation, ApiConsumes } from '@nestjs/swagger';
 import { FileInterceptor } from '@nestjs/platform-express';
 
@@ -84,8 +84,18 @@ export class PackagesController {
   @Roles(UserRole.ADMINISTRATOR, UserRole.MANAGER, UserRole.DISPATCHER)
   @ApiOperation({ summary: 'Bulk create packages from CSV or Excel file' })
   @ApiConsumes('multipart/form-data')
-  @UseInterceptors(FileInterceptor('file'))
+  @UseInterceptors(FileInterceptor('file', {
+    limits: { fileSize: 10 * 1024 * 1024, files: 1 },
+    fileFilter: (_req, file, callback) => {
+      if (!/\.(csv|xlsx|xls)$/i.test(file.originalname)) {
+        callback(new BadRequestException('Upload a CSV, XLSX, or XLS file'), false);
+        return;
+      }
+      callback(null, true);
+    },
+  }))
   bulkUpload(@UploadedFile() file: Express.Multer.File, @Request() req: any) {
+    if (!file) throw new BadRequestException('Choose a package import file');
     return this.packagesService.bulkUpload(file.buffer, req.user.id, file.originalname);
   }
 

@@ -6,6 +6,7 @@ import {
   UnauthorizedException,
   BadRequestException,
 } from '@nestjs/common';
+import { Cron, CronExpression } from '@nestjs/schedule';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
@@ -234,17 +235,31 @@ export class AuthService {
     return user;
   }
 
-  private issueTokens(user: AuthUser, mfaVerified = false) {
+  private async issueTokens(
+    user: AuthUser,
+    mfaVerified = false,
+  ) {
+    const sessionId = crypto.randomUUID();
     const payload: JwtPayload = {
       sub: user.id,
       email: user.email,
       role: user.role as UserRole,
+      sid: sessionId,
       ...(mfaVerified ? { mfaVerified: true } : {}),
     };
     const accessToken = this.jwtService.sign(payload);
     const refreshToken = this.jwtService.sign(payload, {
       expiresIn: this.configService.get<string>('JWT_REFRESH_EXPIRES_IN', '7d'),
     });
+    const refreshPayload = this.jwtService.decode(refreshToken) as { exp?: number } | null;
+    if (!refreshPayload?.exp) throw new Error('Could not determine refresh token expiry');
+    const refreshTokenHash = crypto.createHash('sha256').update(refreshToken).digest('hex');
+    const expiresAt = new Date(refreshPayload.exp * 1000);
+
+    await this.prisma.authSession.create({
+      data: { id: sessionId, userId: user.id, refreshTokenHash, expiresAt },
+    });
+
     this.audit.log({ userId: user.id, action: 'LOGIN', entity: 'User', entityId: user.id }).catch(() => void 0);
     return {
       accessToken,
@@ -268,12 +283,20 @@ export class AuthService {
     } catch {
       throw new UnauthorizedException('Invalid or expired refresh token');
     }
-    if (payload.purpose) {
+    if (payload.purpose || !payload.sid) {
       throw new UnauthorizedException('Invalid or expired refresh token');
     }
 
-    const user = await this.usersService.findById(payload.sub);
-    if (!user || user.status !== 'ACTIVE') {
+    const refreshTokenHash = crypto.createHash('sha256').update(refreshToken).digest('hex');
+    const [user, session] = await Promise.all([
+      this.usersService.findById(payload.sub),
+      this.prisma.authSession.findUnique({ where: { id: payload.sid } }),
+    ]);
+    if (
+      !user || user.status !== 'ACTIVE' ||
+      !session || session.userId !== user.id || session.revokedAt ||
+      session.expiresAt <= new Date() || session.refreshTokenHash !== refreshTokenHash
+    ) {
       throw new UnauthorizedException('Invalid or expired refresh token');
     }
     if (
@@ -282,7 +305,48 @@ export class AuthService {
     ) {
       throw new UnauthorizedException('MFA verification is required');
     }
-    return this.issueTokens(user, this.requiresMfa(user.role));
+    const mfaVerified = this.requiresMfa(user.role);
+    const accessToken = this.jwtService.sign({
+      sub: user.id,
+      email: user.email,
+      role: user.role as UserRole,
+      sid: session.id,
+      ...(mfaVerified ? { mfaVerified: true } : {}),
+    } satisfies JwtPayload);
+    return {
+      accessToken,
+      refreshToken,
+      user: {
+        id: user.id,
+        email: user.email,
+        role: user.role,
+        firstName: user.firstName ?? '',
+        lastName: user.lastName ?? '',
+      },
+    };
+  }
+
+  async logout(refreshToken?: string) {
+    if (!refreshToken) return;
+    let payload: JwtPayload & { sid?: string };
+    try {
+      payload = this.jwtService.verify<JwtPayload & { sid?: string }>(refreshToken, {
+        secret: this.configService.get<string>('JWT_SECRET'),
+      });
+    } catch {
+      return;
+    }
+    if (!payload.sid) return;
+    const refreshTokenHash = crypto.createHash('sha256').update(refreshToken).digest('hex');
+    await this.prisma.authSession.updateMany({
+      where: {
+        id: payload.sid,
+        userId: payload.sub,
+        refreshTokenHash,
+        revokedAt: null,
+      },
+      data: { revokedAt: new Date() },
+    });
   }
 
   async forgotPassword(email: string) {
@@ -294,21 +358,42 @@ export class AuthService {
     const tokenHash = crypto.createHash('sha256').update(token).digest('hex');
     const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
 
-    await this.prisma.passwordResetToken.create({ data: { email, token: tokenHash, expiresAt } });
+    await this.prisma.$transaction(async (tx) => {
+      await tx.passwordResetToken.updateMany({
+        where: {
+          OR: [
+            { userId: user.id },
+            { userId: null, email: user.email },
+          ],
+          usedAt: null,
+        },
+        data: { usedAt: new Date() },
+      });
+      await tx.passwordResetToken.create({
+        data: { email, userId: user.id, token: tokenHash, expiresAt },
+      });
+    });
 
     if (this.notifications.isEmailConfigured) {
       const appUrl = this.configService.get<string>('APP_URL', 'http://localhost:3000');
       const resetUrl = `${appUrl}/reset-password?token=${encodeURIComponent(token)}`;
-      await this.notifications.sendEmail(
+      void this.notifications.sendEmail(
         email,
         'Reset your CityRider password',
         `<p>A password reset was requested for your CityRider account.</p><p><a href="${resetUrl}">Reset password</a></p><p>This link expires in one hour. If you did not request this, you can ignore this email.</p>`,
-      );
+      ).catch(() => void 0);
     } else if (this.configService.get<string>('NODE_ENV') === 'production') {
       console.warn('[Auth] Password reset requested but email delivery is not configured.');
     }
 
     return { message: 'If that email exists, a reset link has been sent.' };
+  }
+
+  @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)
+  async purgePasswordResetTokens() {
+    await this.prisma.passwordResetToken.deleteMany({
+      where: { OR: [{ expiresAt: { lte: new Date() } }, { usedAt: { not: null } }] },
+    });
   }
 
   async resetPassword(token: string, newPassword: string) {
@@ -325,10 +410,12 @@ export class AuthService {
     });
     if (!record) throw new BadRequestException('Invalid or expired reset token');
 
-    const user = await this.usersService.findByEmail(record.email);
+    const user = record.userId
+      ? await this.usersService.findById(record.userId)
+      : await this.usersService.findByEmail(record.email);
     if (!user) throw new BadRequestException('User not found');
 
-    const hashed = await bcrypt.hash(newPassword, 10);
+    const hashed = await bcrypt.hash(newPassword, 12);
     await this.prisma.$transaction(async (tx) => {
       const claimed = await tx.passwordResetToken.updateMany({
         where: { id: record.id, usedAt: null, expiresAt: { gt: new Date() } },
@@ -336,6 +423,20 @@ export class AuthService {
       });
       if (claimed.count !== 1) throw new BadRequestException('Invalid or expired reset token');
       await tx.user.update({ where: { id: user.id }, data: { password: hashed } });
+      await tx.passwordResetToken.updateMany({
+        where: {
+          OR: [
+            { userId: user.id },
+            { userId: null, email: user.email },
+          ],
+          usedAt: null,
+        },
+        data: { usedAt: new Date() },
+      });
+      await tx.authSession.updateMany({
+        where: { userId: user.id, revokedAt: null },
+        data: { revokedAt: new Date() },
+      });
     });
 
     return { message: 'Password updated successfully' };
@@ -347,8 +448,8 @@ export class AuthService {
       this.configService.getOrThrow<string>('JWT_SECRET'),
     );
     if (!payload) throw new BadRequestException('Invalid or expired invite link');
-    if (typeof password !== 'string' || password.length < 6 || !password.trim()) {
-      throw new BadRequestException('Password must be at least 6 characters');
+    if (typeof password !== 'string' || password.length < 8 || !password.trim()) {
+      throw new BadRequestException('Password must be at least 8 characters');
     }
     const customer = await this.prisma.customer.findUnique({
       where: { id: payload.customerId },
@@ -379,10 +480,19 @@ export class AuthService {
       }
       // Portal user already exists — just update the password
       const hashed = await bcrypt.hash(password, 12);
-      await this.prisma.user.update({ where: { id: user.id }, data: { password: hashed, status: 'ACTIVE' as any } });
+      const existingUserId = user.id;
+      await this.prisma.$transaction(async (tx) => {
+        await tx.user.update({ where: { id: existingUserId }, data: { password: hashed, status: 'ACTIVE' as any } });
+        await tx.authSession.updateMany({
+          where: { userId: existingUserId, revokedAt: null },
+          data: { revokedAt: new Date() },
+        });
+      });
     }
 
-    const tokens = await this.login({ id: user.id, email: user.email, role: user.role });
-    return { ...tokens, firstName: user.firstName, lastName: user.lastName };
+    if (!user) throw new BadRequestException('Could not activate customer account');
+    const activeUser = user;
+    const tokens = await this.login({ id: activeUser.id, email: activeUser.email, role: activeUser.role });
+    return { ...tokens, firstName: activeUser.firstName, lastName: activeUser.lastName };
   }
 }

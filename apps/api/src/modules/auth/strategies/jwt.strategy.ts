@@ -18,12 +18,19 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(payload: JwtPayload & { purpose?: string; mfaVerified?: boolean }) {
-    if (payload.purpose) return null;
+    if (payload.purpose || !payload.sid) return null;
     // Read current account state and role on every request so deactivation or
     // a role change takes effect immediately instead of waiting for token expiry.
-    const [user] = await this.prisma.$queryRaw<Array<{ id: string; email: string; role: string; status: string; customerId: string | null; mfaEnabled: boolean }>>`
-      SELECT "id", "email", "role"::text AS "role", "status"::text AS "status", "customerId", "mfaEnabled" FROM "users" WHERE "id" = ${payload.sub} LIMIT 1
-    `;
+    const [[user], session] = await Promise.all([
+      this.prisma.$queryRaw<Array<{ id: string; email: string; role: string; status: string; customerId: string | null; mfaEnabled: boolean }>>`
+        SELECT "id", "email", "role"::text AS "role", "status"::text AS "status", "customerId", "mfaEnabled" FROM "users" WHERE "id" = ${payload.sub} LIMIT 1
+      `,
+      this.prisma.authSession.findFirst({
+        where: { id: payload.sid, userId: payload.sub, revokedAt: null, expiresAt: { gt: new Date() } },
+        select: { id: true },
+      }),
+    ]);
+    if (!session) return null;
     if (!user || user.status !== 'ACTIVE') return null;
     if (
       (user.role === 'ADMINISTRATOR' || user.role === 'DISPATCHER') &&
@@ -31,6 +38,6 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     ) {
       return null;
     }
-    return { id: user.id, email: user.email, role: user.role, customerId: user.customerId };
+    return { id: user.id, email: user.email, role: user.role, customerId: user.customerId, sessionId: session.id };
   }
 }

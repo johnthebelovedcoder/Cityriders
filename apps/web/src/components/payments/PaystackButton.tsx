@@ -33,6 +33,7 @@ function loadPaystackScript(): Promise<void> {
 
 export function PaystackButton({ email, amountNgn, packageId, customerId, onSuccess, label = 'Pay Online' }: Props) {
   const [loading, setLoading] = useState(false);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
 
   async function handleClick() {
     setLoading(true);
@@ -52,10 +53,17 @@ export function PaystackButton({ email, amountNgn, packageId, customerId, onSucc
             onSuccess?.(transaction.reference);
           } catch {
             toast.error('Payment verification failed');
+          } finally {
+            setCheckoutOpen(false);
           }
         },
-        onCancel: () => toast.info('Payment cancelled'),
+        onCancel: () => {
+          setCheckoutOpen(false);
+          void api.post(`/paystack/cancel/${encodeURIComponent(data.reference)}`).catch(() => void 0);
+          toast.info('Payment cancelled');
+        },
       }).openIframe();
+      setCheckoutOpen(true);
     } catch {
       toast.error('Could not initialize payment');
     } finally {
@@ -66,11 +74,11 @@ export function PaystackButton({ email, amountNgn, packageId, customerId, onSucc
   return (
     <button
       onClick={handleClick}
-      disabled={loading}
+      disabled={loading || checkoutOpen}
       className="inline-flex h-9 items-center gap-1.5 rounded-md bg-green-600 px-3 text-sm font-medium text-white hover:bg-green-700 disabled:opacity-60"
     >
       <CreditCard01 className="h-3.5 w-3.5" />
-      {loading ? 'Loading…' : label}
+      {loading ? 'Loading…' : checkoutOpen ? 'Checkout open' : label}
     </button>
   );
 }

@@ -359,6 +359,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     });
     if (!shouldLogout) return;
 
+    const refreshToken = localStorage.getItem('cr_refresh_token');
+    if (refreshToken) {
+      try {
+        await api.post('/auth/logout', { refreshToken });
+      } catch {
+        // Local sign-out must still complete if the API is unavailable.
+      }
+    }
+
     localStorage.removeItem('cr_access_token');
     localStorage.removeItem('cr_refresh_token');
     localStorage.removeItem('cr_mock_mode');
