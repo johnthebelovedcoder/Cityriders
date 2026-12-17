@@ -16,7 +16,8 @@ describe('ensureLiveAdministrator', () => {
       get: jest.fn((key: string) => values[key]),
     } as unknown as ConfigService;
     const upsert = jest.fn().mockResolvedValue({ id: 'user-1' });
-    const prisma = { user: { upsert } } as unknown as PrismaService;
+    const findUnique = jest.fn().mockResolvedValue(null);
+    const prisma = { user: { findUnique, upsert } } as unknown as PrismaService;
 
     await expect(ensureLiveAdministrator(prisma, configService)).resolves.toBe(true);
 

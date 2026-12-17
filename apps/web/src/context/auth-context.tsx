@@ -110,15 +110,30 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const confirm = useConfirm();
 
   useEffect(() => {
+    // The login screen is public. Restoring a previous account in the
+    // background can race a new sign-in and adds an unnecessary API request.
+    if (window.location.pathname === '/login') {
+      setIsLoading(false);
+      return;
+    }
+
     const token = localStorage.getItem('cr_access_token');
     if (!token) { setIsLoading(false); return; }
 
     const payload = decodeJwt(token);
-    if (!payload || payload.exp * 1000 <= Date.now()) { setIsLoading(false); return; }
+    if (!payload) {
+      localStorage.removeItem('cr_access_token');
+      localStorage.removeItem('cr_refresh_token');
+      localStorage.removeItem('cr_mock_mode');
+      document.cookie = 'cr_session=; max-age=0; path=/';
+      document.cookie = 'cr_role=; max-age=0; path=/';
+      setIsLoading(false);
+      return;
+    }
 
     // Mock token (signature === 'mock') — restore user from payload directly
     if (token.endsWith('.mock')) {
-      if (isDemoModeEnabled) {
+      if (isDemoModeEnabled && payload.exp * 1000 > Date.now()) {
         setUser({
           id: payload.sub,
           email: payload.email,
@@ -130,14 +145,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         localStorage.removeItem('cr_access_token');
         localStorage.removeItem('cr_refresh_token');
         localStorage.removeItem('cr_mock_mode');
+        document.cookie = 'cr_session=; max-age=0; path=/';
+        document.cookie = 'cr_role=; max-age=0; path=/';
       }
       setIsLoading(false);
       return;
     }
 
+    // Let the API interceptor attempt refresh even when the access token has
+    // expired. Returning early here leaves stale session cookies and forces a
+    // needless login instead of recovering a still-valid refresh session.
     api.get('/users/me')
-      .then(({ data }) => setUser({ id: payload.sub, email: payload.email, role: payload.role, firstName: data.firstName, lastName: data.lastName }))
-      .catch(() => { localStorage.removeItem('cr_access_token'); localStorage.removeItem('cr_refresh_token'); })
+      .then(({ data }) => {
+        const restored = decodeJwt(localStorage.getItem('cr_access_token') ?? '') ?? payload;
+        setUser({ id: restored.sub, email: restored.email, role: restored.role, firstName: data.firstName, lastName: data.lastName });
+      })
+      .catch(() => {
+        localStorage.removeItem('cr_access_token');
+        localStorage.removeItem('cr_refresh_token');
+        localStorage.removeItem('cr_mock_mode');
+        document.cookie = 'cr_session=; max-age=0; path=/';
+        document.cookie = 'cr_role=; max-age=0; path=/';
+      })
       .finally(() => setIsLoading(false));
   }, []);
 

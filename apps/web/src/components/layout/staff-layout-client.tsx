@@ -65,7 +65,13 @@ export function StaffLayoutClient({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (isLoading) return;
     if (!user) {
-      router.replace('/login');
+      const intendedPath = typeof window === 'undefined'
+        ? '/dashboard'
+        : `${window.location.pathname}${window.location.search}`;
+      const loginUrl = new URL('/login', window.location.origin);
+      loginUrl.searchParams.set('reason', 'session-expired');
+      loginUrl.searchParams.set('redirect', intendedPath);
+      router.replace(`${loginUrl.pathname}${loginUrl.search}`);
     } else if (!STAFF_ROLES.has(user.role)) {
       router.replace(user.role === 'RIDER' ? '/deliveries' : user.role === 'CUSTOMER' ? '/portal' : '/login');
     }

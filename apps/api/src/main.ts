@@ -50,6 +50,7 @@ async function bootstrap() {
   app.enableCors({
     origin: corsOrigins,
     credentials: true,
+    maxAge: 86_400,
   });
 
   // Global prefix + versioning

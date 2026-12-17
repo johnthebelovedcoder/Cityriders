@@ -136,7 +136,10 @@ function LoginForm() {
   const [setupData, setSetupData] = useState<{ qrCodeDataUrl: string; manualEntryKey: string } | null>(null);
   const [recoveryCodes, setRecoveryCodes] = useState<string[]>([]);
 
-  const redirect = searchParams.get('redirect') || '/dashboard';
+  const requestedRedirect = searchParams.get('redirect') || searchParams.get('from') || '/dashboard';
+  const redirect = requestedRedirect.startsWith('/') && !requestedRedirect.startsWith('//')
+    ? requestedRedirect
+    : '/dashboard';
   const isLocked = lockedUntil !== null && countdown > 0;
 
   useEffect(() => {
