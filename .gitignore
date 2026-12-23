@@ -44,3 +44,4 @@ coverage
 *.tsbuildinfo
 .vercel
 .neon
+*.dll.node.tmp*
