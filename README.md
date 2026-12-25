@@ -82,8 +82,10 @@ frontends. For a demo web service, set `NEXT_PUBLIC_DEMO_MODE=true` and leave
 `NEXT_PUBLIC_API_URL` empty to use demo data. For a live web service, set
 `NEXT_PUBLIC_DEMO_MODE=false` and set
 `NEXT_PUBLIC_API_URL=https://cityriders-live-api.onrender.com/api/v1`.
-Administrator and dispatcher accounts must enroll an authenticator after password sign-in.
-The API issues session tokens only after a valid authenticator or single-use recovery code.
+MFA is disabled by default so clients can test password sign-in without an authenticator.
+Set `MFA_ENABLED=true` on the API to require administrator and dispatcher accounts to
+enroll an authenticator and verify it after password sign-in. Set
+`NEXT_PUBLIC_MFA_ENABLED=true` on the web app to enable MFA in mock demo mode.
 Refresh sessions are stored server-side and can be revoked on logout or password reset; refresh tokens have a fixed expiry and are not silently extended. Deploy the session migration before switching the API to this version. Existing access and refresh tokens do not contain a session ID, so users will need to sign in again after deployment.
 TOTP secrets are encrypted using a key derived from `JWT_SECRET`; keep that secret strong
 and persistent, because changing it makes existing authenticator secrets unreadable.

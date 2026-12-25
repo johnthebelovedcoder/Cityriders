@@ -24,6 +24,7 @@ describe('AuthService MFA login', () => {
     recoveryResults: number[] = [],
     verifiedPayload?: Record<string, unknown>,
     session?: Record<string, unknown> | null,
+    mfaFeatureEnabled = true,
   ) => {
     const usersService = {
       findById: jest.fn().mockResolvedValue(user),
@@ -39,7 +40,9 @@ describe('AuthService MFA login', () => {
       }),
     } as unknown as JwtService;
     const configService = {
-      get: jest.fn().mockReturnValue('7d'),
+      get: jest.fn().mockImplementation((key: string) =>
+        key === 'MFA_ENABLED' ? (mfaFeatureEnabled ? 'true' : 'false') : '7d',
+      ),
     } as unknown as ConfigService;
     const audit = { log: jest.fn().mockResolvedValue(undefined) } as unknown as AuditService;
     const recoveryCodeStore = {
@@ -102,6 +105,34 @@ describe('AuthService MFA login', () => {
       { expiresIn: '10m' },
     );
     expect(audit.log).not.toHaveBeenCalled();
+  });
+
+  it('issues tokens directly when MFA is disabled', async () => {
+    const { service, jwtService, audit } = makeService({
+      id: 'user-1',
+      email: 'admin@example.com',
+      role: UserRole.ADMINISTRATOR,
+      status: 'ACTIVE',
+      mfaEnabled: true,
+    }, [], undefined, null, false);
+
+    const response = await service.login({
+      id: 'user-1',
+      email: 'admin@example.com',
+      role: UserRole.ADMINISTRATOR,
+      status: 'ACTIVE',
+      firstName: 'Admin',
+      lastName: 'User',
+      mfaEnabled: true,
+    });
+
+    expect(response).toMatchObject({
+      accessToken: 'signed-token',
+      refreshToken: 'signed-token',
+      user: { id: 'user-1', role: UserRole.ADMINISTRATOR },
+    });
+    expect(jwtService.sign).toHaveBeenCalledTimes(2);
+    expect(audit.log).toHaveBeenCalled();
   });
 
   it('continues issuing tokens immediately for non-required roles', async () => {
@@ -189,6 +220,40 @@ describe('AuthService MFA login', () => {
     });
     expect(jwtService.sign).toHaveBeenCalledWith(expect.objectContaining({ sid: 'session-1' }));
     expect(authSessionStore.create).not.toHaveBeenCalled();
+  });
+
+  it('refreshes an MFA-required account when MFA is disabled', async () => {
+    const refreshToken = 'valid-refresh-token';
+    const refreshTokenHash = crypto.createHash('sha256').update(refreshToken).digest('hex');
+    const now = new Date();
+    const { service, jwtService } = makeService(
+      {
+        id: 'user-1',
+        email: 'admin@example.com',
+        role: UserRole.ADMINISTRATOR,
+        status: 'ACTIVE',
+        mfaEnabled: true,
+      },
+      [],
+      { sub: 'user-1', email: 'admin@example.com', role: UserRole.ADMINISTRATOR, sid: 'session-1' },
+      {
+        id: 'session-1',
+        userId: 'user-1',
+        refreshTokenHash,
+        revokedAt: null,
+        expiresAt: new Date(now.getTime() + 60_000),
+      },
+      false,
+    );
+
+    await expect(service.refresh(refreshToken)).resolves.toMatchObject({
+      accessToken: 'signed-token',
+      refreshToken,
+      user: { id: 'user-1', email: 'admin@example.com' },
+    });
+    expect(jwtService.sign).toHaveBeenCalledWith(
+      expect.not.objectContaining({ mfaVerified: true }),
+    );
   });
 
   it('revokes only the session identified by the supplied refresh token', async () => {

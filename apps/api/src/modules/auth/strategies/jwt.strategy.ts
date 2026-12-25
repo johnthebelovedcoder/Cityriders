@@ -9,7 +9,10 @@ import type { JwtPayload } from '@cityrider/types';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(configService: ConfigService, private readonly prisma: PrismaService) {
+  constructor(
+    private readonly configService: ConfigService,
+    private readonly prisma: PrismaService,
+  ) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
@@ -33,11 +36,16 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     if (!session) return null;
     if (!user || user.status !== 'ACTIVE') return null;
     if (
+      this.mfaEnabled() &&
       (user.role === 'ADMINISTRATOR' || user.role === 'DISPATCHER') &&
       (!user.mfaEnabled || payload.mfaVerified !== true)
     ) {
       return null;
     }
     return { id: user.id, email: user.email, role: user.role, customerId: user.customerId, sessionId: session.id };
+  }
+
+  private mfaEnabled() {
+    return this.configService.get<string>('MFA_ENABLED', 'false') === 'true';
   }
 }

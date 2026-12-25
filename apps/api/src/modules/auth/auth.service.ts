@@ -74,7 +74,7 @@ export class AuthService {
       throw new UnauthorizedException('Account is not active');
     }
 
-    if (this.requiresMfa(user.role)) {
+    if (this.mfaEnabled() && this.requiresMfa(user.role)) {
       const purpose: MfaChallengePurpose = user.mfaEnabled ? 'mfa_verify' : 'mfa_setup';
       return {
         requiresMfa: true,
@@ -207,6 +207,10 @@ export class AuthService {
     return role === UserRole.ADMINISTRATOR || role === UserRole.DISPATCHER;
   }
 
+  private mfaEnabled() {
+    return this.configService.get<string>('MFA_ENABLED', 'false') === 'true';
+  }
+
   private verifyMfaChallenge(token: string, purpose: MfaChallengePurpose) {
     let payload: MfaChallengePayload;
     try {
@@ -300,12 +304,13 @@ export class AuthService {
       throw new UnauthorizedException('Invalid or expired refresh token');
     }
     if (
+      this.mfaEnabled() &&
       this.requiresMfa(user.role) &&
       (!user.mfaEnabled || payload.mfaVerified !== true)
     ) {
       throw new UnauthorizedException('MFA verification is required');
     }
-    const mfaVerified = this.requiresMfa(user.role);
+    const mfaVerified = this.mfaEnabled() && this.requiresMfa(user.role);
     const accessToken = this.jwtService.sign({
       sub: user.id,
       email: user.email,

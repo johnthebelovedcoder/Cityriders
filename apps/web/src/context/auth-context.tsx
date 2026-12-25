@@ -3,7 +3,7 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
-import { apiBaseUrl, isDemoModeEnabled } from '@/lib/deployment-mode';
+import { apiBaseUrl, isDemoModeEnabled, isMfaEnabled } from '@/lib/deployment-mode';
 import { useConfirm, type ConfirmOptions } from '@/components/ui/ConfirmProvider';
 
 type MockUser = { password: string; role: string; firstName: string; lastName: string; id: string; twoFactorEnabled?: boolean };
@@ -246,7 +246,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!apiBaseUrl && isDemoModeEnabled) {
       const mockUser = MOCK_USERS[email.toLowerCase()];
       if (mockUser && mockUser.password === password) {
-        if (mockUser.twoFactorEnabled) {
+        if (isMfaEnabled && mockUser.twoFactorEnabled) {
           setPendingMfaSession({
             kind: 'mock',
             user: {
