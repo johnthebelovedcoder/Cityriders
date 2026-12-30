@@ -207,8 +207,8 @@ export default function PortalDashboard() {
                 <input value={description} onChange={(e) => setDescription(e.target.value)} className={inp} placeholder="e.g. Documents" />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold uppercase tracking-wide">Weight (kg)</label>
-                <input type="number" min="0" step="0.1" value={weight} onChange={(e) => setWeight(e.target.value)} className={inp} placeholder="0.0" />
+                <label className="text-xs font-semibold uppercase tracking-wide">Weight (kg) <span className="font-normal normal-case opacity-60">(optional)</span></label>
+                <input type="number" min="0" step="any" value={weight} onChange={(e) => setWeight(e.target.value)} className={inp} placeholder="0.0" />
               </div>
             </div>
           </div>

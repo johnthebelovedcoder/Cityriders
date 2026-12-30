@@ -138,7 +138,8 @@ export class CustomersService {
     const safeCustomerName = escapeHtml(customer.name);
     const safeInviteUrl = escapeHtml(inviteUrl);
 
-    if (this.notifications.isEmailConfigured) {
+    const emailed = this.notifications.isEmailConfigured;
+    if (emailed) {
       await this.notifications.sendEmail(
         customer.email,
         'Your CityRider customer portal invitation',
@@ -152,6 +153,6 @@ export class CustomersService {
       );
     }
 
-    return { inviteUrl, sentTo: customer.email };
+    return { inviteUrl, sentTo: customer.email, emailed };
   }
 }

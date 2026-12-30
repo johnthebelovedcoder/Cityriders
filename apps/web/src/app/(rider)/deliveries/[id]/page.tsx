@@ -83,6 +83,7 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
   const { data: pkg, isLoading } = useQuery({
     queryKey: ['delivery-detail', id],
     queryFn: () => api.get(`/deliveries/${id}`).then((r) => r.data),
+    retry: false,
   });
 
   const statusMutation = useMutation({
@@ -132,7 +133,13 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
       {[1, 2, 3].map((i) => <div key={i} className="h-24 animate-pulse rounded-xl bg-muted" />)}
     </div>
   );
-  if (!pkg) return null;
+  if (!pkg || Array.isArray(pkg) || !pkg.status) return (
+    <div className="space-y-4 py-6 text-center">
+      <p className="font-semibold">Delivery not found</p>
+      <p className="text-sm text-muted-foreground">It may have been reassigned or removed.</p>
+      <Link href="/deliveries" className="inline-flex items-center gap-1 text-sm text-primary hover:underline"><ChevronLeft className="h-4 w-4" /> Back to My Deliveries</Link>
+    </div>
+  );
 
   const transitions = TRANSITIONS[pkg.status] ?? [];
   const isComplete = ['DELIVERED', 'RETURNED', 'CANCELLED'].includes(pkg.status) && myQueue.length === 0;

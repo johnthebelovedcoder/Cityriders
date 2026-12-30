@@ -189,13 +189,12 @@ export function UsersSettings() {
               <div className="space-y-1"><label className="text-xs font-medium text-muted-foreground">Temporary password</label><input type="password" autoComplete="new-password" value={form.password} onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))} className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm" /></div>
               <div className="space-y-1">
                 <label className="text-xs font-medium text-muted-foreground">Role</label>
-                <SelectField value={form.role} onChange={(role) => setForm((current) => ({ ...current, role, customerId: '' }))} options={ROLES.map((role) => ({ value: role, label: ROLE_LABELS[role] ?? role }))} aria-label="New user role" />
+                <SelectField value={form.role} onChange={(role) => setForm((current) => ({ ...current, role, customerId: '' }))} options={ROLES.filter((role) => role !== 'CUSTOMER').map((role) => ({ value: role, label: ROLE_LABELS[role] ?? role }))} aria-label="New user role" />
               </div>
-              {form.role === 'CUSTOMER' && <div className="space-y-1"><label className="text-xs font-medium text-muted-foreground">Customer account</label><SelectField value={form.customerId} onChange={(customerId) => setForm((current) => ({ ...current, customerId }))} placeholder="Select customer" options={(Array.isArray(customers) ? customers : customers?.data ?? []).map((customer: any) => ({ value: customer.id, label: customer.name }))} aria-label="Customer account" /></div>}
             </div>
             <div className="mt-4 flex gap-3">
               <button onClick={() => setShowCreate(false)} className="flex-1 rounded-md border py-2 text-sm hover:bg-muted">Cancel</button>
-              <button disabled={!form.firstName || !form.email || !form.password || (form.role === 'CUSTOMER' && !form.customerId) || createUser.isPending} onClick={() => createUser.mutate()} className="flex-1 rounded-md bg-primary py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60">{createUser.isPending ? 'Creating…' : 'Create account'}</button>
+              <button disabled={!form.firstName || !form.email || !form.password || createUser.isPending} onClick={() => createUser.mutate()} className="flex-1 rounded-md bg-primary py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60">{createUser.isPending ? 'Creating…' : 'Create account'}</button>
             </div>
           </div>
         </div>

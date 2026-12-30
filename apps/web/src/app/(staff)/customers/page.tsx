@@ -23,7 +23,9 @@ export default function CustomersPage() {
   const [detailCustomerId, setDetailCustomerId] = useState<string | null>(null);
   const [editCustomer, setEditCustomer] = useState<any | null>(null);
   const [pricingCustomer, setPricingCustomer] = useState<any | null>(null);
-  const [inviteModal, setInviteModal] = useState<{ customer: any; inviteUrl: string } | null>(null);
+  const [inviteModal, setInviteModal] = useState<{ customer: any; inviteUrl: string; emailed?: boolean } | null>(null);
+  const [sendInvite, setSendInvite] = useState(true);
+  const absoluteUrl = (u: string) => (/^https?:\/\//.test(u) || typeof window === 'undefined' ? u : `${window.location.origin}${u}`);
   const [pricingForm, setPricingForm] = useState({ baseRateFlat: '', baseRatePerKg: '', discountPercent: '', notes: '' });
   const { range, setRange } = usePeriodFilter('this-month');
 
@@ -57,12 +59,17 @@ export default function CustomersPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: () => api.post('/customers', { name, phone, email: email || undefined, address: address || undefined, contactPerson: contactPerson || undefined, billingAddress: billingAddress || undefined, billingCycle, paymentTerms }),
-    onSuccess: () => {
+    mutationFn: () => api.post('/customers', { name, phone, email: email || undefined, address: address || undefined, contactPerson: contactPerson || undefined, billingAddress: billingAddress || undefined, billingCycle, paymentTerms }).then((r) => r.data),
+    onSuccess: (created: any) => {
       toast.success('Customer created');
       qc.invalidateQueries({ queryKey: ['customers'] });
       setShowCreate(false);
-      setName(''); setPhone(''); setEmail(''); setAddress(''); setContactPerson(''); setBillingAddress(''); setBillingCycle('MONTHLY'); setPaymentTerms('PREPAY');
+      if (sendInvite && email && created?.id) {
+        api.post(`/customers/${created.id}/portal-invite`)
+          .then((r) => setInviteModal({ customer: { ...created, email }, inviteUrl: r.data.inviteUrl, emailed: r.data.emailed }))
+          .catch((err: any) => toast.error(err?.response?.data?.message ?? 'Customer created, but the portal invite failed — use the mail icon to retry'));
+      }
+      setName(''); setPhone(''); setEmail(''); setAddress(''); setContactPerson(''); setBillingAddress(''); setBillingCycle('MONTHLY'); setPaymentTerms('PREPAY'); setSendInvite(true);
     },
     onError: (err: any) => toast.error(err?.response?.data?.message ?? 'Failed to create customer'),
   });
@@ -129,10 +136,10 @@ export default function CustomersPage() {
   }
 
   const inviteMutation = useMutation({
-    mutationFn: (id: string) => api.post(`/customers/${id}/portal-invite`).then((r) => r.data as { inviteUrl: string }),
+    mutationFn: (id: string) => api.post(`/customers/${id}/portal-invite`).then((r) => r.data as { inviteUrl: string; emailed?: boolean }),
     onSuccess: (data, id) => {
       const customer = (customers as any[])?.find((c: any) => c.id === id);
-      setInviteModal({ customer: customer ?? { id }, inviteUrl: data.inviteUrl });
+      setInviteModal({ customer: customer ?? { id }, inviteUrl: data.inviteUrl, emailed: data.emailed });
     },
     onError: (err: any) => toast.error(err?.response?.data?.message ?? 'Failed to generate invite'),
   });
@@ -287,7 +294,16 @@ export default function CustomersPage() {
           <div className="space-y-4">
             <div className="space-y-1.5"><label className="text-xs font-semibold uppercase tracking-wide">Name *</label><input required value={name} onChange={(e) => setName(e.target.value)} className={inp} /></div>
             <div className="space-y-1.5"><label className="text-xs font-semibold uppercase tracking-wide">Phone *</label><input type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} className={inp} /></div>
-            <div className="space-y-1.5"><label className="text-xs font-semibold uppercase tracking-wide">Email</label><input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inp} /></div>
+            <div className="space-y-1.5">
+              <label className="text-xs font-semibold uppercase tracking-wide">Email</label>
+              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className={inp} />
+              {email && (
+                <label className="flex items-center gap-2 pt-1 text-sm">
+                  <input type="checkbox" checked={sendInvite} onChange={(e) => setSendInvite(e.target.checked)} className="h-4 w-4" />
+                  Send customer portal invitation
+                </label>
+              )}
+            </div>
             <div className="space-y-1.5"><label className="text-xs font-semibold uppercase tracking-wide">Business Contact Person</label><input value={contactPerson} onChange={(e) => setContactPerson(e.target.value)} className={inp} /></div>
             <div className="space-y-1.5"><label className="text-xs font-semibold uppercase tracking-wide">Address</label><input value={address} onChange={(e) => setAddress(e.target.value)} className={inp} /></div>
             <div className="space-y-1.5"><label className="text-xs font-semibold uppercase tracking-wide">Billing Address</label><input value={billingAddress} onChange={(e) => setBillingAddress(e.target.value)} className={inp} /></div>
@@ -363,13 +379,13 @@ export default function CustomersPage() {
               </div>
             </div>
 
-            {inviteModal.customer.email ? (
+            {inviteModal.emailed ? (
               <div className="rounded-lg bg-green-50 dark:bg-green-950/30 border border-green-200 dark:border-green-800 px-4 py-2.5 text-sm text-green-700 dark:text-green-300">
-                With SMTP configured, this link is emailed to <span className="font-medium">{inviteModal.customer.email}</span> automatically.
+                Invitation emailed to <span className="font-medium">{inviteModal.customer.email}</span>.
               </div>
             ) : (
               <div className="rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 px-4 py-2.5 text-sm text-amber-700 dark:text-amber-300">
-                No email on file — share this link manually.
+                Email delivery is not configured, so nothing was sent. Share this link with the customer manually.
               </div>
             )}
 
@@ -378,13 +394,12 @@ export default function CustomersPage() {
               <div className="flex gap-2">
                 <input
                   readOnly
-                  value={typeof window !== 'undefined' ? `${window.location.origin}${inviteModal.inviteUrl}` : inviteModal.inviteUrl}
+                  value={absoluteUrl(inviteModal.inviteUrl)}
                   className="flex-1 h-9 rounded-md border bg-muted px-3 text-xs font-mono truncate"
                 />
                 <button
                   onClick={() => {
-                    const url = typeof window !== 'undefined' ? `${window.location.origin}${inviteModal.inviteUrl}` : inviteModal.inviteUrl;
-                    navigator.clipboard?.writeText(url).catch(() => {});
+                    navigator.clipboard?.writeText(absoluteUrl(inviteModal.inviteUrl)).catch(() => {});
                     toast.success('Copied!');
                   }}
                   className="h-9 shrink-0 rounded-md bg-primary px-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90"

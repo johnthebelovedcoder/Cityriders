@@ -1044,7 +1044,7 @@ export function mockAdapter(config: any): Promise<any> {
     const tokenPayload = JSON.stringify({ customerId, email: customer.email ?? '', name: customer.name, exp: Date.now() + 48 * 3600 * 1000 });
     const token = btoa(tokenPayload);
     const inviteUrl = `/accept-invite?token=${encodeURIComponent(token)}`;
-    return ok({ inviteUrl, token, sentTo: customer.email });
+    return ok({ inviteUrl, token, sentTo: customer.email, emailed: false });
   }
 
   // Customer Pickup Locations
@@ -1729,6 +1729,15 @@ export function mockAdapter(config: any): Promise<any> {
       const rider = all.find((r: any) => r.id === riderId);
       return ok(rider ?? null);
     }
+  }
+
+  if (method === 'get' && /^\/deliveries\/[^/]+$/.test(path) && path !== '/deliveries/my') {
+    const pkgId = path.split('/')[2];
+    const found = (MOCK_DB['get /deliveries/my'] as any[]).find((a: any) => a.package?.id === pkgId);
+    if (!found) return Promise.reject({ response: { status: 404, data: { message: 'Delivery not found or not assigned to you' } } });
+    const override = MOCK_STATUS_OVERRIDES[pkgId];
+    const p = found.package;
+    return ok({ ...p, status: override ?? p.status, destStreet: p.recipient?.address, recipient: { ...p.recipient, deliveryNotes: null }, statusHistory: [], proofOfDelivery: null });
   }
 
   // GET fallthrough
