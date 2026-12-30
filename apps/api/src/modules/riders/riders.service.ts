@@ -1,11 +1,13 @@
 import { Injectable, NotFoundException, BadRequestException, ConflictException } from '@nestjs/common';
 import * as bcrypt from 'bcryptjs';
+import { randomBytes } from 'crypto';
 import { PrismaService } from '../../prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
+import { StaffInviteService } from '../users/staff-invite.service';
 
 @Injectable()
 export class RidersService {
-  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService) {}
+  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService, private readonly invites: StaffInviteService) {}
 
   async findAll(search?: string) {
     const riders = await this.prisma.rider.findMany({
@@ -44,12 +46,14 @@ export class RidersService {
     });
   }
 
-  async create(dto: { firstName: string; lastName: string; email: string; password: string; phone?: string; riderId?: string; vehicleType?: string; vehiclePlate?: string; emergencyContact?: string; dateJoined?: string }, performedById?: string) {
+  async create(dto: { firstName: string; lastName: string; email: string; password?: string; phone?: string; riderId?: string; vehicleType?: string; vehiclePlate?: string; emergencyContact?: string; dateJoined?: string }, performedById?: string) {
     const existing = await this.prisma.user.findUnique({ where: { email: dto.email } });
     if (existing) throw new BadRequestException('Email already in use');
 
-    return this.prisma.$transaction(async (tx) => {
-      const hashed = await bcrypt.hash(dto.password, 12);
+    // No password given: the rider chooses their own through an emailed invitation.
+    const invited = !dto.password?.trim();
+    const hashed = await bcrypt.hash(invited ? randomBytes(32).toString('hex') : dto.password!, 12);
+    const created = await this.prisma.$transaction(async (tx) => {
       const user = await tx.user.create({
         data: { firstName: dto.firstName, lastName: dto.lastName, email: dto.email, password: hashed, phone: dto.phone, role: 'RIDER' },
       });
@@ -61,6 +65,9 @@ export class RidersService {
       if (performedById) this.audit.log({ userId: performedById, action: 'CREATE', entity: 'Rider', entityId: rider.id, newValue: { riderId: rider.riderId, emergencyContact: dto.emergencyContact, dateJoined: dto.dateJoined } }).catch(() => void 0);
       return rider;
     });
+    if (!invited) return created;
+    const invite = await this.invites.send({ ...created.user, role: 'RIDER' }, hashed);
+    return { ...created, invite };
   }
 
   async update(id: string, dto: { firstName?: string; lastName?: string; email?: string; phone?: string; vehicleType?: string; vehiclePlate?: string; emergencyContact?: string; dateJoined?: string }, performedById: string) {

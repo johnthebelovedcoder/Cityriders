@@ -19,6 +19,7 @@ import { NotificationsService } from '../notifications/notifications.service';
 import { UsersService } from '../users/users.service';
 
 import { verifyCustomerInvite } from './customer-invite-token';
+import { passwordFingerprint, verifyUserInvite } from './user-invite-token';
 import { TwoFactorService } from './two-factor.service';
 
 type MfaChallengePurpose = 'mfa_setup' | 'mfa_verify';
@@ -453,12 +454,36 @@ export class AuthService {
     return { message: 'Password updated successfully' };
   }
 
+  /** A new staff member or rider chooses their first password from an emailed link. Works once. */
+  private async acceptStaffInvite(token: string, password: string) {
+    const payload = verifyUserInvite(token, this.configService.getOrThrow<string>('JWT_SECRET'));
+    if (!payload) throw new BadRequestException('Invalid or expired invite link');
+    if (typeof password !== 'string' || password.length < 8 || !password.trim()) {
+      throw new BadRequestException('Password must be at least 8 characters');
+    }
+    const user = await this.usersService.findByEmail(payload.email);
+    if (
+      !user
+      || user.id !== payload.userId
+      || user.status !== 'ACTIVE'
+      || user.role === 'CUSTOMER'
+      || passwordFingerprint(user.password) !== payload.fp
+    ) {
+      throw new BadRequestException('This invitation is no longer valid');
+    }
+
+    const hashed = await bcrypt.hash(password, 12);
+    await this.prisma.user.update({ where: { id: user.id }, data: { password: hashed } });
+    const tokens = await this.login({ id: user.id, email: user.email, role: user.role });
+    return { ...tokens, firstName: user.firstName, lastName: user.lastName };
+  }
+
   async acceptPortalInvite(token: string, password: string) {
     const payload = verifyCustomerInvite(
       token,
       this.configService.getOrThrow<string>('JWT_SECRET'),
     );
-    if (!payload) throw new BadRequestException('Invalid or expired invite link');
+    if (!payload) return this.acceptStaffInvite(token, password);
     if (typeof password !== 'string' || password.length < 8 || !password.trim()) {
       throw new BadRequestException('Password must be at least 8 characters');
     }

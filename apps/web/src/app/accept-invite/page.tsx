@@ -9,7 +9,7 @@ function AcceptInviteForm() {
   const { acceptInvite } = useAuth();
   const rawToken = params.get('token') ?? '';
 
-  let tokenData: { customerId?: string; email?: string; name?: string; exp?: number } = {};
+  let tokenData: { customerId?: string; userId?: string; email?: string; name?: string; exp?: number } = {};
   try {
     const encodedPayload = rawToken.split('.')[0] ?? '';
     const base64 = encodedPayload.replace(/-/g, '+').replace(/_/g, '/');
@@ -77,7 +77,7 @@ function AcceptInviteForm() {
       <div>
         <h2 className="text-xl font-bold">Create your account</h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Welcome, <span className="font-medium text-foreground">{tokenData.name ?? 'there'}</span>! Set a password to access the CityRider customer portal.
+          Welcome, <span className="font-medium text-foreground">{tokenData.name ?? 'there'}</span>! Choose a password to activate your CityRiders account.
         </p>
       </div>
 
@@ -118,7 +118,7 @@ function AcceptInviteForm() {
         disabled={loading || !password || !confirm}
         className="w-full rounded-lg bg-primary py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
       >
-        {loading ? 'Creating account…' : 'Create account & go to portal'}
+        {loading ? 'Creating account…' : 'Create account & sign in'}
       </button>
     </form>
   );
@@ -130,8 +130,8 @@ export default function AcceptInvitePage() {
       <div className="w-full max-w-sm space-y-6">
         <div className="text-center">
           <div className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold text-xl mb-3">C</div>
-          <h1 className="text-2xl font-bold">CityRider Portal</h1>
-          <p className="text-sm text-muted-foreground">Customer self-service portal</p>
+          <h1 className="text-2xl font-bold">CityRiders</h1>
+          <p className="text-sm text-muted-foreground">Set up your account</p>
         </div>
         <Suspense fallback={<div className="rounded-xl border bg-card p-8 text-center text-sm text-muted-foreground">Loading…</div>}>
           <AcceptInviteForm />

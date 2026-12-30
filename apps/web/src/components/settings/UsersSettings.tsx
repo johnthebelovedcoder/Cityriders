@@ -55,8 +55,8 @@ export function UsersSettings() {
   });
 
   const createUser = useMutation({
-    mutationFn: () => api.post('/users', form),
-    onSuccess: () => { toast.success('User created'); qc.invalidateQueries({ queryKey: ['users'] }); setShowCreate(false); setForm({ firstName: '', lastName: '', email: '', password: '', role: 'DISPATCHER', customerId: '' }); },
+    mutationFn: () => api.post('/users', { ...form, password: form.password || undefined }).then((r) => r.data),
+    onSuccess: (user: any) => { toast.success(user?.invite ? (user.invite.emailed ? `User created. An invitation was emailed to ${user.email}.` : 'User created, but the invitation email could not be sent.') : 'User created'); qc.invalidateQueries({ queryKey: ['users'] }); setShowCreate(false); setForm({ firstName: '', lastName: '', email: '', password: '', role: 'DISPATCHER', customerId: '' }); },
     onError: () => toast.error('Failed to create user'),
   });
 
@@ -175,7 +175,7 @@ export function UsersSettings() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={() => setShowCreate(false)}>
           <div className="w-full max-w-sm rounded-xl bg-card p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <h3 className="mb-1 text-lg font-semibold">Create User Account</h3>
-            <p className="mb-4 text-xs text-muted-foreground">Set a temporary password and share it through your approved secure channel.</p>
+            <p className="mb-4 text-xs text-muted-foreground">They will get an email with a link to set their own password.</p>
             <div className="space-y-3">
               {(['firstName', 'lastName', 'email'] as const).map((key) => (
                 <div key={key} className="space-y-1">
@@ -186,7 +186,7 @@ export function UsersSettings() {
                     className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
                 </div>
               ))}
-              <div className="space-y-1"><label className="text-xs font-medium text-muted-foreground">Temporary password</label><input type="password" autoComplete="new-password" value={form.password} onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))} className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm" /></div>
+              <div className="space-y-1"><label className="text-xs font-medium text-muted-foreground">Password (optional)</label><input type="password" autoComplete="new-password" value={form.password} onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))} className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm" /></div>
               <div className="space-y-1">
                 <label className="text-xs font-medium text-muted-foreground">Role</label>
                 <SelectField value={form.role} onChange={(role) => setForm((current) => ({ ...current, role, customerId: '' }))} options={ROLES.filter((role) => role !== 'CUSTOMER').map((role) => ({ value: role, label: ROLE_LABELS[role] ?? role }))} aria-label="New user role" />
@@ -194,7 +194,7 @@ export function UsersSettings() {
             </div>
             <div className="mt-4 flex gap-3">
               <button onClick={() => setShowCreate(false)} className="flex-1 rounded-md border py-2 text-sm hover:bg-muted">Cancel</button>
-              <button disabled={!form.firstName || !form.email || !form.password || createUser.isPending} onClick={() => createUser.mutate()} className="flex-1 rounded-md bg-primary py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60">{createUser.isPending ? 'Creating…' : 'Create account'}</button>
+              <button disabled={!form.firstName || !form.email || createUser.isPending} onClick={() => createUser.mutate()} className="flex-1 rounded-md bg-primary py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60">{createUser.isPending ? 'Creating…' : 'Create account'}</button>
             </div>
           </div>
         </div>

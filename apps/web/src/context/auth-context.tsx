@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { api } from '@/lib/api';
 import { apiBaseUrl, isDemoModeEnabled, isMfaEnabled } from '@/lib/deployment-mode';
 import { useConfirm, type ConfirmOptions } from '@/components/ui/ConfirmProvider';
+import { AREA_HOME, roleToArea } from '@/lib/portal-hosts';
 
 type MockUser = { password: string; role: string; firstName: string; lastName: string; id: string; twoFactorEnabled?: boolean };
 

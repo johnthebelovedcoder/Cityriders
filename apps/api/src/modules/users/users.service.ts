@@ -1,12 +1,14 @@
 import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
 import * as bcrypt from 'bcryptjs';
+import { randomBytes } from 'crypto';
 
 import { PrismaService } from '../../prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
+import { StaffInviteService } from './staff-invite.service';
 
 @Injectable()
 export class UsersService {
-  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService) {}
+  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService, private readonly invites: StaffInviteService) {}
 
   async findAll() {
     const users = await this.prisma.user.findMany({
@@ -29,15 +31,16 @@ export class UsersService {
     });
   }
 
-  async create(dto: { firstName: string; lastName: string; email: string; password: string; phone?: string; role: any; customerId?: string }, performedById: string) {
-    if (!dto.password?.trim()) throw new ConflictException('A temporary password is required');
+  async create(dto: { firstName: string; lastName: string; email: string; password?: string; phone?: string; role: any; customerId?: string }, performedById: string) {
     if (dto.role === 'CUSTOMER' && !dto.customerId) throw new ConflictException('Select a customer account for this portal user');
     if (dto.role !== 'CUSTOMER' && dto.customerId) throw new ConflictException('Only customer portal users can be linked to a customer account');
     const existing = await this.findByEmail(dto.email);
     if (existing) throw new ConflictException('Email already in use');
 
-    const hashed = await bcrypt.hash(dto.password, 12);
-    const { customerId, ...userInput } = dto;
+    // No password given: the person chooses their own through an emailed invitation.
+    const invited = !dto.password?.trim();
+    const hashed = await bcrypt.hash(invited ? randomBytes(32).toString('hex') : dto.password!, 12);
+    const { customerId, password: _password, ...userInput } = dto;
     const user = await this.prisma.$transaction(async (tx) => {
       const created = await tx.user.create({
         data: { ...userInput, password: hashed },
@@ -47,7 +50,9 @@ export class UsersService {
       return { ...created, customerId: customerId ?? null };
     });
     this.audit.log({ userId: performedById, action: 'CREATE', entity: 'User', entityId: user.id, newValue: { email: user.email, role: user.role, status: user.status } }).catch(() => void 0);
-    return user;
+    if (!invited) return user;
+    const invite = await this.invites.send(user, hashed);
+    return { ...user, invite };
   }
 
   async update(id: string, dto: Partial<{ firstName: string; lastName: string; phone: string; status: any; role: any; customerId: string | null }>, performedById: string) {

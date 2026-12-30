@@ -17,9 +17,9 @@ export function UserCreateDrawer({ onClose }: Props) {
   const set = (k: string, v: string) => setForm((f) => ({ ...f, [k]: v }));
 
   const mutation = useMutation({
-    mutationFn: () => api.post('/users', form),
-    onSuccess: () => {
-      toast.success('User created');
+    mutationFn: () => api.post('/users', { ...form, password: undefined }).then((r) => r.data),
+    onSuccess: (user: any) => {
+      toast.success(user?.invite?.emailed ? `User created. An invitation was emailed to ${user.email}.` : 'User created, but the invitation email could not be sent.');
       qc.invalidateQueries({ queryKey: ['users'] });
       onClose();
     },
@@ -31,10 +31,9 @@ export function UserCreateDrawer({ onClose }: Props) {
     { key: 'lastName', label: 'Last Name *', type: 'text' },
     { key: 'email', label: 'Email *', type: 'email' },
     { key: 'phone', label: 'Phone', type: 'tel' },
-    { key: 'password', label: 'Password *', type: 'password' },
   ] as const;
 
-  const valid = form.firstName && form.lastName && form.email && form.password;
+  const valid = form.firstName && form.lastName && form.email;
 
   return (
     <Drawer
@@ -55,7 +54,7 @@ export function UserCreateDrawer({ onClose }: Props) {
     >
       <div className="grid gap-3 sm:grid-cols-2">
         {fields.map(({ key, label, type }) => (
-          <div key={key} className={`space-y-1 ${key === 'email' || key === 'password' ? 'sm:col-span-2' : ''}`}>
+          <div key={key} className={`space-y-1 ${key === 'email' ? 'sm:col-span-2' : ''}`}>
             <label className="text-sm font-medium">{label}</label>
             <input
               type={type}

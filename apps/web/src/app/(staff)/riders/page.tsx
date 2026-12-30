@@ -27,7 +27,7 @@ export default function RidersPage() {
   const [handoverRider, setHandoverRider] = useState<{ id: string; name: string } | null>(null);
   const [detailRiderId, setDetailRiderId] = useState<string | null>(null);
   const { range, setRange } = usePeriodFilter('this-month');
-  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '', password: '', vehicleType: '', vehiclePlate: '', emergencyContact: '', dateJoined: new Date().toISOString() });
+  const [form, setForm] = useState({ firstName: '', lastName: '', email: '', phone: '', vehicleType: '', vehiclePlate: '', emergencyContact: '', dateJoined: new Date().toISOString() });
 
   const [editRider, setEditRider] = useState<any | null>(null);
   const [editFirstName, setEditFirstName] = useState('');
@@ -51,12 +51,12 @@ export default function RidersPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: () => api.post('/riders', { ...form, password: form.password || Math.random().toString(36).slice(2, 10) }),
-    onSuccess: () => {
-      toast.success('Rider created');
+    mutationFn: () => api.post('/riders', form).then((r) => r.data),
+    onSuccess: (rider: any) => {
+      toast.success(rider?.invite?.emailed ? `Rider created. An invitation was emailed to ${form.email}.` : 'Rider created. Email is not set up, so share their sign-in link manually.');
       qc.invalidateQueries({ queryKey: ['riders'] });
       setShowCreate(false);
-      setForm({ firstName: '', lastName: '', email: '', phone: '', password: '', vehicleType: '', vehiclePlate: '', emergencyContact: '', dateJoined: new Date().toISOString() });
+      setForm({ firstName: '', lastName: '', email: '', phone: '', vehicleType: '', vehiclePlate: '', emergencyContact: '', dateJoined: new Date().toISOString() });
     },
     onError: (err: any) => toast.error(err?.response?.data?.message ?? 'Failed to create rider'),
   });
@@ -331,7 +331,7 @@ export default function RidersPage() {
               <SelectField value={form.vehicleType} onChange={(v) => setForm((f) => ({ ...f, vehicleType: v }))} placeholder="Select type" aria-label="Vehicle type" options={VEHICLE_TYPES.map((t) => ({ value: t, label: t }))} />
             </div>
           </div>
-          <p className="mt-3 text-xs text-muted-foreground">Password will be auto-generated if left blank. Share it with the rider.</p>
+          <p className="mt-3 text-xs text-muted-foreground">The rider gets an email with a link to set their own password.</p>
         </Drawer>
       )}
     </div>
