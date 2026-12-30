@@ -1,0 +1,15 @@
+# Caddy gets and renews HTTPS certificates automatically.
+# DNS must point cityriders.ng, www and api to this server first.
+www.cityriders.ng {
+	redir https://cityriders.ng{uri} permanent
+}
+
+cityriders.ng {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+}
+
+api.cityriders.ng {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:4000
+}

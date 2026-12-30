@@ -1,0 +1,45 @@
+name: Deploy to VPS
+
+# Manual trigger only, so a push never deploys by surprise.
+on:
+  workflow_dispatch:
+
+concurrency: deploy-vps
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @cityrider/database db:generate
+      - name: Build
+        env:
+          NEXT_PUBLIC_DEMO_MODE: 'false'
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+        run: pnpm build
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VPS_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Copy build to server
+        run: |
+          rsync -az --delete \
+            --exclude '.git' --exclude '.turbo' --exclude '.next/cache' \
+            --exclude '*.spec.ts' --exclude 'coverage' --exclude '.env*' \
+            ./ deploy@${{ secrets.VPS_HOST }}:/srv/cityrider/
+
+      - name: Release
+        run: ssh deploy@${{ secrets.VPS_HOST }} 'bash /srv/cityrider/deploy/remote-release.sh'
