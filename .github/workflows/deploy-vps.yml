@@ -1,10 +1,19 @@
 name: Deploy to VPS
 
-# Manual trigger only, so a push never deploys by surprise.
+# Deploys automatically on every push to main (docs-only changes are skipped).
+# "Run workflow" in the Actions tab still works for a manual re-deploy.
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
   workflow_dispatch:
 
-concurrency: deploy-vps
+# One deploy at a time; a newer push waits for the running one to finish.
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -26,6 +35,10 @@ jobs:
           NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
           NEXT_PUBLIC_ROOT_DOMAIN: ${{ vars.NEXT_PUBLIC_ROOT_DOMAIN || 'cityriders.ng' }}
         run: pnpm build
+
+      # A failing test stops the deploy before anything reaches the server.
+      - name: API tests
+        run: pnpm --filter @cityrider/api test
 
       - name: Set up SSH
         run: |

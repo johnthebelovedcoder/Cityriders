@@ -26,9 +26,14 @@ Postgres is **not** on the server: use a managed database (e.g. Neon) to save RA
    `https://api.cityriders.ng/api/v1`.
 
 ## Deploying
-GitHub, Actions, **Deploy to VPS**, Run workflow. It installs, builds, copies the result to
-`/srv/cityrider`, runs `prisma migrate deploy`, reloads PM2, and checks the API answers.
-It is manual-only on purpose.
+Every push to `main` deploys automatically (docs-only changes are skipped). The workflow
+installs, builds, runs the API tests, copies the result to `/srv/cityrider`, runs
+`prisma migrate deploy`, reloads PM2, and checks the API answers. A failing build or test
+stops it before anything reaches the server. To re-deploy without a new commit:
+GitHub, Actions, **Deploy to VPS**, Run workflow.
+
+Because migrations run on every deploy, never push a migration that deletes data without
+checking it first.
 
 ## Notes
 - `NEXT_PUBLIC_*` values are baked in at build time, so change the GitHub variable and re-run.
