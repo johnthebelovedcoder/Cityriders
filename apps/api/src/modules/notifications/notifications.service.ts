@@ -4,6 +4,7 @@ import axios from 'axios';
 import * as nodemailer from 'nodemailer';
 import type { Transporter } from 'nodemailer';
 import { PrismaService } from '../../prisma/prisma.service';
+import { brandedEmail } from './email-layout';
 
 @Injectable()
 export class NotificationsService {
@@ -238,25 +239,11 @@ export class NotificationsService {
   }
 
   private emailHtml(opts: { heading: string; body: string; trackingNumber: string; trackingUrl?: string; cta: string }) {
-    return `<!DOCTYPE html><html><body style="font-family:sans-serif;background:#f5f5f5;margin:0;padding:24px">
-<div style="max-width:520px;margin:0 auto;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.1)">
-  <div style="background:#AE1805;padding:24px 32px">
-    <span style="color:#FFB217;font-weight:900;font-size:20px;letter-spacing:-0.5px">CityRider</span>
-    <span style="color:#D8CFC4;font-size:11px;margin-left:8px;text-transform:uppercase;letter-spacing:2px">Logistics</span>
-  </div>
-  <div style="padding:32px">
-    <h2 style="margin:0 0 12px;font-size:22px;color:#1a1a1a">${opts.heading}</h2>
-    <p style="margin:0 0 20px;color:#555;line-height:1.6">${opts.body}</p>
-    <div style="background:#f9f9f9;border:1px solid #e5e5e5;border-radius:6px;padding:12px 16px;margin-bottom:24px">
-      <span style="font-size:12px;color:#888;text-transform:uppercase;letter-spacing:1px">Tracking number</span><br>
-      <strong style="font-family:monospace;font-size:16px;color:#1a1a1a">${opts.trackingNumber}</strong>
-    </div>
-    ${opts.trackingUrl ? `<a href="${opts.trackingUrl}" style="display:inline-block;background:#AE1805;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:12px 24px;border-radius:6px">${opts.cta} →</a>` : ''}
-  </div>
-  <div style="padding:16px 32px;border-top:1px solid #f0f0f0;font-size:12px;color:#aaa">
-    © ${new Date().getFullYear()} CityRider Logistics · Questions? Reply to this email.
-  </div>
-</div>
-</body></html>`;
+    return brandedEmail({
+      heading: opts.heading,
+      bodyHtml: opts.body,
+      details: [{ label: 'Tracking number', value: opts.trackingNumber, mono: true }],
+      button: opts.trackingUrl ? { label: `${opts.cta} →`, url: opts.trackingUrl } : undefined,
+    });
   }
 }

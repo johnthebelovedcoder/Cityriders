@@ -3,16 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { signCustomerInvite } from '../auth/customer-invite-token';
-
-function escapeHtml(value: string) {
-  return value.replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
-  })[character] ?? character);
-}
+import { brandedEmail, escapeHtml } from '../notifications/email-layout';
 
 @Injectable()
 export class CustomersService {
@@ -138,20 +129,19 @@ export class CustomersService {
       ?? this.configService.get<string>('NEXT_PUBLIC_APP_URL', 'http://localhost:3000');
     const inviteUrl = `${appUrl}/accept-invite?token=${encodeURIComponent(tokenPayload)}`;
     const safeCustomerName = escapeHtml(customer.name);
-    const safeInviteUrl = escapeHtml(inviteUrl);
 
     const emailed = this.notifications.isEmailConfigured;
     if (emailed) {
       await this.notifications.sendEmail(
         customer.email,
-        'Your CityRider customer portal invitation',
-        `<div style="font-family:sans-serif;max-width:480px;margin:0 auto;padding:24px">
-          <h2 style="color:#AE1805">CityRider Portal Invitation</h2>
-          <p>Hi <strong>${safeCustomerName}</strong>,</p>
-          <p>You've been invited to access the CityRider customer portal where you can track shipments and manage your account.</p>
-          <p><a href="${safeInviteUrl}" style="display:inline-block;background:#FFB217;color:#000;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:600">Create your account</a></p>
-          <p style="color:#666;font-size:13px">This link expires in 48 hours.</p>
-        </div>`,
+        'Your CityRiders customer portal invitation',
+        brandedEmail({
+          heading: 'You are invited to CityRiders',
+          bodyHtml: `<p style="margin:0 0 12px">Hi <strong>${safeCustomerName}</strong>,</p>
+            <p style="margin:0">You have been invited to the CityRiders customer portal, where you can book and track shipments, view invoices and manage your account.</p>`,
+          button: { label: 'Create your account', url: inviteUrl },
+          note: 'This link expires in 48 hours. If you were not expecting this invitation, you can ignore this email.',
+        }),
       );
     }
 

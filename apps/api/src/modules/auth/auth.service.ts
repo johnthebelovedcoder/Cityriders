@@ -14,6 +14,7 @@ import * as bcrypt from 'bcryptjs';
 
 import { PrismaService } from '../../prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
+import { brandedEmail } from '../notifications/email-layout';
 import { NotificationsService } from '../notifications/notifications.service';
 import { UsersService } from '../users/users.service';
 
@@ -384,8 +385,13 @@ export class AuthService {
       const resetUrl = `${appUrl}/reset-password?token=${encodeURIComponent(token)}`;
       void this.notifications.sendEmail(
         email,
-        'Reset your CityRider password',
-        `<p>A password reset was requested for your CityRider account.</p><p><a href="${resetUrl}">Reset password</a></p><p>This link expires in one hour. If you did not request this, you can ignore this email.</p>`,
+        'Reset your CityRiders password',
+        brandedEmail({
+          heading: 'Reset your password',
+          bodyHtml: '<p style="margin:0">We received a request to reset the password for your CityRiders account. Choose the button below to set a new one.</p>',
+          button: { label: 'Reset password', url: resetUrl },
+          note: 'This link expires in one hour. If you did not request this, you can safely ignore this email and your password will stay the same.',
+        }),
       ).catch(() => void 0);
     } else if (this.configService.get<string>('NODE_ENV') === 'production') {
       console.warn('[Auth] Password reset requested but email delivery is not configured.');
