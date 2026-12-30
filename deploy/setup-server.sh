@@ -22,7 +22,8 @@ apt-get install -y curl ca-certificates gnupg rsync ufw debian-keyring debian-ar
 # Node 22 LTS
 curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
 apt-get install -y nodejs
-npm install -g pnpm@9 pm2
+# Keep pnpm in step with "packageManager" in the root package.json
+npm install -g pnpm@12.21.0 pm2
 
 # Caddy
 curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
