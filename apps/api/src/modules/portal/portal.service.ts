@@ -1,10 +1,17 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { PrismaService } from '../../prisma/prisma.service';
 import { generateTrackingNumber } from '@cityrider/utils';
+import { ConfigService } from '@nestjs/config';
+import { brandedEmail, escapeHtml } from '../notifications/email-layout';
+import { NotificationsService } from '../notifications/notifications.service';
 
 @Injectable()
 export class PortalService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly notifications: NotificationsService,
+    private readonly config: ConfigService,
+  ) {}
 
   private async findCustomerByUserId(userId: string) {
     const [link] = await this.prisma.$queryRaw<Array<{ customerId: string | null }>>`SELECT "customerId" FROM "users" WHERE "id" = ${userId} LIMIT 1`;
@@ -68,7 +75,7 @@ export class PortalService {
 
     const street = dto.destStreet ?? dto.destAddress ?? '';
 
-    return this.prisma.$transaction(async (tx) => {
+    const request = await this.prisma.$transaction(async (tx) => {
       const recipient = await tx.recipient.create({
         data: { name: dto.recipientName, phone: dto.recipientPhone, deliveryAddress: street },
       });
@@ -116,6 +123,28 @@ export class PortalService {
         recipient: { name: dto.recipientName, phone: dto.recipientPhone },
       };
     });
+
+    void this.confirmRequest(user.email, user.firstName, request.trackingNumber, dto.recipientName, dto.destCity);
+    return request;
+  }
+
+  /** Tells the customer their request was received. Never blocks or fails the request. */
+  private async confirmRequest(email: string, firstName: string, trackingNumber: string, recipientName: string, destCity: string) {
+    try {
+      const appUrl = this.config.get<string>('CUSTOMER_APP_URL') ?? this.config.get<string>('APP_URL') ?? 'http://localhost:3000';
+      await this.notifications.sendEmail(
+        email,
+        `Delivery request received — ${trackingNumber}`,
+        brandedEmail({
+          heading: 'We have your delivery request',
+          bodyHtml: `<p style="margin:0 0 12px">Hi <strong>${escapeHtml(firstName)}</strong>,</p><p style="margin:0">Your request to deliver to <strong>${escapeHtml(recipientName)}</strong> in ${escapeHtml(destCity)} has been received. A dispatcher will confirm it shortly and assign a rider.</p>`,
+          details: [{ label: 'Tracking number', value: trackingNumber, mono: true }],
+          button: { label: 'View my shipments →', url: `${appUrl}/portal/packages` },
+        }),
+      );
+    } catch {
+      /* a failed confirmation email must not affect the request */
+    }
   }
 
   async getInvoices(userId: string) {
@@ -208,8 +237,8 @@ export class PortalService {
           recipient: { select: { name: true, deliveryAddress: true } },
           statusHistory: {
             where: { isCustomerVisible: true },
-            orderBy: { createdAt: 'desc' }, take: 3,
-            select: { status: true, note: true, failedReason: true, failureReasonCode: { select: { label: true } }, createdAt: true },
+            orderBy: { createdAt: 'desc' }, take: 20,
+            select: { status: true, failedReason: true, failureReasonCode: { select: { label: true } }, createdAt: true },
           },
         },
         skip: (page - 1) * limit,

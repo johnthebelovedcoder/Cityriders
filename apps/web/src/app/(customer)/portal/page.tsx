@@ -122,6 +122,7 @@ export default function PortalDashboard() {
         {recent.length === 0 ? (
           <div className="px-6 py-10 text-center text-sm text-muted-foreground">No shipments yet</div>
         ) : (
+          <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b bg-muted/40 text-left">
@@ -148,6 +149,7 @@ export default function PortalDashboard() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
 

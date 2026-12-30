@@ -84,7 +84,7 @@ function InvoiceDrawer({ invId, onClose }: { invId: string; onClose: () => void 
           {/* Line Items */}
           <div>
             <h3 className="text-sm font-semibold mb-3">Deliveries Billed</h3>
-            <div className="rounded-lg border overflow-hidden">
+            <div className="rounded-lg border overflow-x-auto">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-muted/40 text-left border-b">
@@ -142,7 +142,7 @@ function InvoiceDrawer({ invId, onClose }: { invId: string; onClose: () => void 
           {(inv.payments ?? []).length > 0 && (
             <div>
               <h3 className="text-sm font-semibold mb-3">Payment History</h3>
-              <div className="rounded-lg border overflow-hidden">
+              <div className="rounded-lg border overflow-x-auto">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="bg-muted/40 border-b">
@@ -207,7 +207,7 @@ export default function InvoicesPage() {
         <div className="rounded-xl border bg-card px-6 py-20 text-center">
           <File01 className="mx-auto mb-3 h-8 w-8 text-muted-foreground/40" />
           <p className="text-sm font-medium">No invoices yet</p>
-          <p className="mt-1 text-xs text-muted-foreground">Invoices are generated after deliveries are completed</p>
+          <p className="mt-1 text-xs text-muted-foreground">Invoices appear here when your account is billed on its billing cycle</p>
         </div>
       ) : (
         <div className="rounded-xl border bg-card overflow-hidden">

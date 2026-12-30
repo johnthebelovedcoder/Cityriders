@@ -306,7 +306,6 @@ export default function PortalPackagesPage() {
                             <span className={`mt-0.5 rounded-full px-2 py-0.5 font-medium ${STATUS_BADGE[h.status] ?? 'bg-muted text-foreground'}`}>
                               {h.status.replace(/_/g, ' ')}
                             </span>
-                            {h.note && <span className="text-muted-foreground">{h.note}</span>}
                             {(h.failureReasonCode?.label || h.failedReason) && <span className="font-medium text-orange-700 dark:text-orange-400">Reason: {h.failureReasonCode?.label ?? h.failedReason.replaceAll('_', ' ')}</span>}
                             <span className="ml-auto text-muted-foreground shrink-0">{new Date(h.createdAt).toLocaleString()}</span>
                           </div>
