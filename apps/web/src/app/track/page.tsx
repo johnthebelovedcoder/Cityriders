@@ -119,7 +119,6 @@ export default function TrackPage() {
                           <p className={`text-sm font-medium ${isCurrent ? 'text-foreground' : ''}`}>
                             {event.status.replace(/_/g, ' ')}
                           </p>
-                          {event.note && <p className="text-xs">{event.note}</p>}
                           <p className="text-xs">{new Date(event.createdAt).toLocaleString()}</p>
                         </div>
                       </div>

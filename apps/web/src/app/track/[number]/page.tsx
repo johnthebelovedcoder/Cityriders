@@ -232,7 +232,6 @@ export default function TrackNumberPage({ params }: { params: Promise<{ number: 
                         </span>
                         <div className="pt-0.5">
                           <p className={`text-sm font-medium ${isFirst ? '' : 'text-muted-foreground'}`}>{STEP_LABELS[ev.status] ?? ev.status.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, (c: string) => c.toUpperCase())}</p>
-                          {ev.note && <p className="text-xs text-muted-foreground">{ev.note}</p>}
                           <p className="text-xs text-muted-foreground/70">{new Date(ev.createdAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })}</p>
                         </div>
                       </li>

@@ -65,10 +65,11 @@ export class TrackingService {
         destCity: true,
         destCountry: true,
         createdAt: true,
-        // Public-safe status events only
+        // Public-safe status events only. Never select `note`: staff and riders
+        // write internal remarks there, and this endpoint needs no login.
         statusHistory: {
           where: { isCustomerVisible: true },
-          select: { status: true, note: true, createdAt: true },
+          select: { status: true, createdAt: true },
           orderBy: { createdAt: 'asc' },
         },
       },
