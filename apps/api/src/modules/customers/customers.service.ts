@@ -132,7 +132,9 @@ export class CustomersService {
       exp: Date.now() + 48 * 3600 * 1000,
     }, this.configService.getOrThrow<string>('JWT_SECRET'));
 
-    const appUrl = this.configService.get<string>('APP_URL')
+    // Customers sign in on their own address (e.g. https://customer.cityriders.ng).
+    const appUrl = this.configService.get<string>('CUSTOMER_APP_URL')
+      ?? this.configService.get<string>('APP_URL')
       ?? this.configService.get<string>('NEXT_PUBLIC_APP_URL', 'http://localhost:3000');
     const inviteUrl = `${appUrl}/accept-invite?token=${encodeURIComponent(tokenPayload)}`;
     const safeCustomerName = escapeHtml(customer.name);

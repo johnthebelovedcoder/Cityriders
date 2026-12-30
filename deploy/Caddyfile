@@ -1,10 +1,13 @@
 # Caddy gets and renews HTTPS certificates automatically.
-# DNS must point cityriders.ng, www and api to this server first.
+# DNS must point cityriders.ng, www and every name below to this server first
+# (a wildcard "*" A record covers admin, riders, customer and api).
 www.cityriders.ng {
 	redir https://cityriders.ng{uri} permanent
 }
 
-cityriders.ng {
+# Main domain (portal chooser, package tracking) and the three portals.
+# One Next.js app serves all of them; it decides what each address may show.
+cityriders.ng, admin.cityriders.ng, riders.cityriders.ng, customer.cityriders.ng {
 	encode zstd gzip
 	reverse_proxy 127.0.0.1:3000
 }
