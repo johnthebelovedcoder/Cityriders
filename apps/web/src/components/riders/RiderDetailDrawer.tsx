@@ -18,7 +18,7 @@ const STATUS_BADGE: Record<string, string> = {
   REGISTERED: 'bg-gray-100 text-gray-700',
   AWAITING_ASSIGNMENT: 'bg-yellow-100 text-yellow-700',
   ASSIGNED: 'bg-blue-100 text-blue-700',
-  PICKED_UP: 'bg-indigo-100 text-indigo-700',
+  PICKED_UP: 'bg-amber-100 text-amber-800',
   IN_TRANSIT: 'bg-amber-100 text-amber-700',
   DELIVERY_ATTEMPTED: 'bg-orange-100 text-orange-700',
   DELIVERED: 'bg-green-100 text-green-700',

@@ -40,9 +40,8 @@ const STATUS_BADGE: Record<string, string> = {
 function PackagesContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const [search, setSearch] = useState(() => {
-    try { return localStorage.getItem('pkg-search') ?? ''; } catch { return ''; }
-  });
+  // The search text is not remembered between visits: a stale search hides newly registered packages.
+  const [search, setSearch] = useState('');
   const [status, setStatus] = useState(() => {
     try { return localStorage.getItem('pkg-status') ?? ''; } catch { return ''; }
   });
@@ -95,7 +94,6 @@ function PackagesContent() {
     const v = e.target.value;
     setSearch(v);
     setPage(1);
-    try { if (v) localStorage.setItem('pkg-search', v); else localStorage.removeItem('pkg-search'); } catch {}
   }, []);
 
   const qc = useQueryClient();

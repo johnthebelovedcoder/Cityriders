@@ -41,6 +41,7 @@ export function RegisterPackageModal({ onClose }: Props) {
 
   const [recipientName, setRecipientName] = useState('');
   const [recipientPhone, setRecipientPhone] = useState('');
+  const [recipientEmail, setRecipientEmail] = useState('');
   const [recipientAddress, setRecipientAddress] = useState('');
   const [recipientCity, setRecipientCity] = useState('');
   const [recipientNotes, setRecipientNotes] = useState('');
@@ -112,6 +113,7 @@ export function RegisterPackageModal({ onClose }: Props) {
 
       const { data: recipient } = await api.post('/recipients', {
         name: recipientName, phone: recipientPhone,
+        email: recipientEmail.trim() || undefined,
         deliveryAddress: `${recipientAddress}, ${recipientCity}`,
         deliveryNotes: recipientNotes || undefined,
       });
@@ -249,6 +251,7 @@ export function RegisterPackageModal({ onClose }: Props) {
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5"><label className="text-xs font-semibold uppercase tracking-wide">Name *</label><input required value={recipientName} onChange={(e) => setRecipientName(e.target.value)} className={inp} placeholder="Full name" /></div>
             <div className="space-y-1.5"><label className="text-xs font-semibold uppercase tracking-wide">Phone *</label><input type="tel" required value={recipientPhone} onChange={(e) => setRecipientPhone(e.target.value)} className={inp} placeholder="+234..." /></div>
+            <div className="space-y-1.5 sm:col-span-2"><label className="text-xs font-semibold uppercase tracking-wide">Email <span className="font-normal normal-case text-muted-foreground">(optional, for delivery updates)</span></label><input type="email" value={recipientEmail} onChange={(e) => setRecipientEmail(e.target.value)} className={inp} placeholder="name@example.com" /></div>
             <div className="space-y-1.5"><label className="text-xs font-semibold uppercase tracking-wide">Delivery Street *</label><input required value={recipientAddress} onChange={(e) => setRecipientAddress(e.target.value)} className={inp} placeholder="Street address" /></div>
             <div className="space-y-1.5"><label className="text-xs font-semibold uppercase tracking-wide">City *</label><input required value={recipientCity} onChange={(e) => setRecipientCity(e.target.value)} className={inp} placeholder="Lagos" /></div>
             <div className="space-y-1.5 sm:col-span-2"><label className="text-xs font-semibold uppercase tracking-wide">Delivery Notes</label><textarea rows={2} value={recipientNotes} onChange={(e) => setRecipientNotes(e.target.value)} className={textarea} placeholder="Gate code, landmark, etc." /></div>

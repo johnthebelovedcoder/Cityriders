@@ -73,7 +73,7 @@ export class AssignmentsService {
         );
       }
       await tx.packageStatusEvent.create({
-        data: { packageId, status: 'ASSIGNED', note: reason, performedById: assignedById, isCustomerVisible: false },
+        data: { packageId, status: 'ASSIGNED', note: reason, performedById: assignedById, isCustomerVisible: true },
       });
 
       return assignment;

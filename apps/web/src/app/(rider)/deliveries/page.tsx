@@ -12,8 +12,8 @@ const ACTIVE_STATUSES = ['ASSIGNED', 'PICKED_UP', 'DISPATCHED', 'IN_TRANSIT', 'O
 
 const STATUS_CONFIG: Record<string, { label: string; cls: string }> = {
   ASSIGNED:           { label: 'Assigned',           cls: 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400' },
-  PICKED_UP:          { label: 'Picked Up',           cls: 'bg-indigo-100 text-indigo-700' },
-  DISPATCHED:         { label: 'Dispatched',          cls: 'bg-purple-100 text-purple-700' },
+  PICKED_UP:          { label: 'Picked Up',           cls: 'bg-amber-100 text-amber-800' },
+  DISPATCHED:         { label: 'Dispatched',          cls: 'bg-orange-100 text-orange-800' },
   IN_TRANSIT:         { label: 'In Transit',          cls: 'bg-amber-100 text-amber-700' },
   OUT_FOR_DELIVERY:   { label: 'Out for Delivery',    cls: 'bg-amber-100 text-amber-700' },
   DELIVERY_ATTEMPTED: { label: 'Attempted',           cls: 'bg-orange-100 text-orange-700' },

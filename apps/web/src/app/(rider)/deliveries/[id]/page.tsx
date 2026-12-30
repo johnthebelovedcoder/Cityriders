@@ -14,8 +14,8 @@ import { DateTimePicker } from '@/components/ui/DateTimePicker';
 import { useConfirm } from '@/components/ui/ConfirmProvider';
 
 const TRANSITIONS: Record<string, { label: string; nextStatus: string; className: string; requiresPod?: boolean }[]> = {
-  ASSIGNED:           [{ label: 'Mark as Picked Up', nextStatus: 'PICKED_UP', className: 'bg-indigo-600 text-white hover:bg-indigo-700' }],
-  PICKED_UP:          [{ label: 'Mark as In Transit', nextStatus: 'IN_TRANSIT', className: 'bg-amber-600 text-white hover:bg-amber-700' }],
+  ASSIGNED:           [{ label: 'Mark as Picked Up', nextStatus: 'PICKED_UP', className: 'bg-primary text-primary-foreground hover:bg-primary/90' }],
+  PICKED_UP:          [{ label: 'Mark as In Transit', nextStatus: 'IN_TRANSIT', className: 'bg-primary text-primary-foreground hover:bg-primary/90' }],
   DISPATCHED: [
     { label: 'Confirm Delivered', nextStatus: 'DELIVERED', className: 'bg-green-600 text-white hover:bg-green-700', requiresPod: true },
     { label: 'Record Failed Attempt', nextStatus: 'DELIVERY_ATTEMPTED', className: 'border border-orange-300 bg-orange-50 text-orange-800 hover:bg-orange-100' },
