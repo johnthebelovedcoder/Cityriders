@@ -474,7 +474,7 @@ export class AuthService {
 
     const hashed = await bcrypt.hash(password, 12);
     await this.prisma.user.update({ where: { id: user.id }, data: { password: hashed } });
-    const tokens = await this.login({ id: user.id, email: user.email, role: user.role });
+    const tokens = await this.login(user);
     return { ...tokens, firstName: user.firstName, lastName: user.lastName };
   }
 
@@ -528,7 +528,7 @@ export class AuthService {
 
     if (!user) throw new BadRequestException('Could not activate customer account');
     const activeUser = user;
-    const tokens = await this.login({ id: activeUser.id, email: activeUser.email, role: activeUser.role });
+    const tokens = await this.login({ ...activeUser, status: 'ACTIVE' as any });
     return { ...tokens, firstName: activeUser.firstName, lastName: activeUser.lastName };
   }
 }

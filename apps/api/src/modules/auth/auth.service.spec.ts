@@ -4,6 +4,7 @@ import * as crypto from 'crypto';
 
 import { AuthService } from './auth.service';
 import { signCustomerInvite } from './customer-invite-token';
+import { passwordFingerprint, signUserInvite } from './user-invite-token';
 
 import type { TwoFactorService } from './two-factor.service';
 import type { PrismaService } from '../../prisma/prisma.service';
@@ -308,5 +309,52 @@ describe('AuthService password flows', () => {
     await expect(service.acceptPortalInvite(token, password)).rejects.toThrow(
       BadRequestException,
     );
+  });
+});
+
+describe('AuthService staff invite', () => {
+  const secret = 'staff-invite-secret';
+  const placeholderHash = 'placeholder-password-hash';
+
+  const build = (userOverrides: Record<string, unknown> = {}) => {
+    const user = {
+      id: 'user-1', email: 'rider@example.com', firstName: 'Ada', lastName: 'Obi',
+      role: 'RIDER', status: 'ACTIVE', mfaEnabled: false, password: placeholderHash, ...userOverrides,
+    };
+    const usersService = { findByEmail: jest.fn().mockResolvedValue(user) } as unknown as UsersService;
+    const jwtService = {
+      sign: jest.fn().mockReturnValue('signed-token'),
+      decode: jest.fn().mockReturnValue({ exp: Math.floor(Date.now() / 1000) + 3600 }),
+    } as unknown as JwtService;
+    const configService = {
+      getOrThrow: jest.fn().mockReturnValue(secret),
+      get: jest.fn().mockImplementation((key: string) => (key === 'MFA_ENABLED' ? 'false' : '7d')),
+    } as unknown as ConfigService;
+    const prisma = {
+      user: { update: jest.fn().mockResolvedValue({}) },
+      authSession: { create: jest.fn().mockResolvedValue({}) },
+    } as unknown as PrismaService;
+    const service = new AuthService(
+      usersService, jwtService, configService, { log: jest.fn().mockResolvedValue(undefined) } as unknown as AuditService, prisma, {} as NotificationsService, {} as TwoFactorService,
+    );
+    return { service, prisma };
+  };
+
+  const inviteFor = (hash: string) => signUserInvite(
+    { userId: 'user-1', email: 'rider@example.com', name: 'Ada Obi', fp: passwordFingerprint(hash), exp: Date.now() + 60_000 },
+    secret,
+  );
+
+  it('sets the password and signs the new rider in', async () => {
+    const { service, prisma } = build();
+    const result = await service.acceptPortalInvite(inviteFor(placeholderHash), 'a-good-password');
+    expect(prisma.user.update).toHaveBeenCalledWith(expect.objectContaining({ where: { id: 'user-1' } }));
+    expect(result).toMatchObject({ firstName: 'Ada', lastName: 'Obi' });
+    expect(result).toHaveProperty('accessToken');
+  });
+
+  it('rejects a link once the password has already been set', async () => {
+    const { service } = build({ password: 'a-different-hash' });
+    await expect(service.acceptPortalInvite(inviteFor(placeholderHash), 'a-good-password')).rejects.toThrow(BadRequestException);
   });
 });
