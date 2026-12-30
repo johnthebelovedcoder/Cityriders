@@ -291,7 +291,7 @@ export class PackagesService {
 
     // Fire intake SMS + email (non-blocking, outside transaction)
     if (recipient) {
-      const appUrl = this.config.get<string>('NEXT_PUBLIC_APP_URL', 'http://localhost:3000');
+      const appUrl = this.config.get<string>('APP_URL') ?? this.config.get<string>('NEXT_PUBLIC_APP_URL', 'http://localhost:3000');
       this.notifications
         .notifyPackageIntake(recipient.phone, recipient.email, pkg.trackingNumber, appUrl, recipient.name ?? undefined)
         .catch(() => void 0);
@@ -358,7 +358,7 @@ export class PackagesService {
     });
 
     // Fire SMS + email notification (non-blocking)
-    const appUrl = this.config.get<string>('NEXT_PUBLIC_APP_URL', 'http://localhost:3000');
+    const appUrl = this.config.get<string>('APP_URL') ?? this.config.get<string>('NEXT_PUBLIC_APP_URL', 'http://localhost:3000');
     this.notifications
       .notifyPackageStatus(pkg.recipient.phone, pkg.recipient.email, pkg.trackingNumber, status, appUrl)
       .catch(() => void 0);
