@@ -48,6 +48,7 @@ describe('DeliveriesService', () => {
       'CR123456',
       'DELIVERED',
       'https://cityriders.onrender.com',
+      expect.any(Object),
     );
   });
 });
