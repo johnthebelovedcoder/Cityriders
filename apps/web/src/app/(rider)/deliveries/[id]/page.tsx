@@ -58,6 +58,7 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
   const [failedReason, setFailedReason] = useState('');
   const [reattemptAt, setReattemptAt] = useState('');
   const [showPod, setShowPod] = useState(false);
+  const [cashCollected, setCashCollected] = useState('');
   const [isOnline, setIsOnline] = useState(true);
   const { queue, enqueue, removeEntry, isSyncing, sync } = useOfflineQueue();
 
@@ -87,8 +88,8 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
   });
 
   const statusMutation = useMutation({
-    mutationFn: ({ status, note: n, failedReason: fr, reattemptAt: ra }: { status: string; note?: string; failedReason?: string; reattemptAt?: string }) =>
-      api.post(`/deliveries/${id}/status`, { status, note: n || undefined, failedReason: fr || undefined, reattemptAt: ra || undefined }),
+    mutationFn: ({ status, note: n, failedReason: fr, reattemptAt: ra, cashCollected: cash }: { status: string; note?: string; failedReason?: string; reattemptAt?: string; cashCollected?: number }) =>
+      api.post(`/deliveries/${id}/status`, { status, note: n || undefined, failedReason: fr || undefined, reattemptAt: ra || undefined, cashCollected: cash }),
     onSuccess: (_, vars) => {
       toast.success(`Status updated to ${(STATUS_LABEL[vars.status] ?? vars.status).toLowerCase()}`);
       qc.invalidateQueries({ queryKey: ['delivery-detail', id] });
@@ -98,8 +99,16 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
     onError: (err: any) => toast.error(err?.response?.data?.message ?? 'Update failed'),
   });
 
+  const codDue = Number(pkg?.codAmount ?? 0);
+  const cashEntered = cashCollected.trim() !== '' && Number(cashCollected) >= 0;
+  const cashAmount = cashEntered ? Number(cashCollected) : undefined;
+
   function handleTransition(t: { label: string; nextStatus: string; className: string; requiresPod?: boolean }) {
     if (t.requiresPod) {
+      if (codDue > 0 && !cashEntered) {
+        toast.error('Enter the cash you collected from the recipient first');
+        return;
+      }
       setShowPod(true);
       return;
     }
@@ -119,12 +128,12 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
 
   function handlePodSuccess() {
     setShowPod(false);
-    statusMutation.mutate({ status: 'DELIVERED' });
+    statusMutation.mutate({ status: 'DELIVERED', cashCollected: cashAmount });
   }
 
   function handlePodOfflineQueue(photoDataUrl?: string, signatureDataUrl?: string) {
     setShowPod(false);
-    enqueue({ type: 'pod', packageId: id, photoDataUrl, signatureDataUrl });
+    enqueue({ type: 'pod', packageId: id, photoDataUrl, signatureDataUrl, cashCollected: cashAmount });
     toast.info('Proof of delivery saved offline — will upload and mark delivered when you reconnect.');
   }
 
@@ -307,6 +316,20 @@ export default function RiderDeliveryDetailPage({ params }: { params: Promise<{ 
                 <DateTimePicker minDate={new Date().toISOString()} value={reattemptAt} onChange={setReattemptAt} aria-label="Schedule delivery reattempt date and time" />
               </div>
             </>
+          )}
+
+          {codDue > 0 && transitions.some((t) => t.requiresPod) && (
+            <div className="space-y-2 rounded-lg border border-amber-300 bg-amber-50 p-3">
+              <p className="text-sm font-semibold text-amber-900">Collect ₦{codDue.toLocaleString('en-NG')} cash from the recipient</p>
+              <label className="text-xs text-amber-900">Cash collected (₦)</label>
+              <input
+                type="number" inputMode="decimal" min="0" step="0.01"
+                value={cashCollected}
+                onChange={(e) => setCashCollected(e.target.value)}
+                className="flex h-10 w-full rounded-lg border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                placeholder={String(codDue)}
+              />
+            </div>
           )}
 
           <div className="grid gap-2.5">

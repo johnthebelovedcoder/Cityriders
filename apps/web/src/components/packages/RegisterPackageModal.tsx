@@ -49,6 +49,7 @@ export function RegisterPackageModal({ onClose }: Props) {
   const [description, setDescription] = useState('');
   const [weight, setWeight] = useState('');
   const [deliveryFee, setDeliveryFee] = useState('');
+  const [codAmount, setCodAmount] = useState('');
   const [promisedDelivery, setPromisedDelivery] = useState('');
   const [specialInstructions, setSpecialInstructions] = useState('');
   const [orderReference, setOrderReference] = useState('');
@@ -122,6 +123,7 @@ export function RegisterPackageModal({ onClose }: Props) {
         description: description || undefined,
         weight: weight ? parseFloat(weight) : undefined,
         deliveryFee: deliveryFee ? parseFloat(deliveryFee) : undefined,
+        codAmount: codAmount ? parseFloat(codAmount) : undefined,
         promisedDelivery: promisedDelivery || undefined,
         specialInstructions: specialInstructions || undefined,
         orderReference: orderReference.trim() || undefined,
@@ -269,6 +271,7 @@ export function RegisterPackageModal({ onClose }: Props) {
             <div className="space-y-1.5 sm:col-span-2"><label className="text-xs font-semibold uppercase tracking-wide">Description</label><input value={description} onChange={(e) => setDescription(e.target.value)} className={inp} placeholder="What is in the parcel?" /></div>
             <div className="space-y-1.5"><label className="text-xs font-semibold uppercase tracking-wide">Weight (kg) <span className="font-normal normal-case opacity-60">(optional)</span></label><input type="number" inputMode="decimal" step="any" min="0" value={weight} onChange={(e) => setWeight(e.target.value)} className={numInp} placeholder="0.0" /></div>
             <div className="space-y-1.5"><label className="text-xs font-semibold uppercase tracking-wide">Delivery Fee (NGN)</label><input type="number" inputMode="decimal" step="0.01" min="0" value={deliveryFee} onChange={(e) => setDeliveryFee(e.target.value)} className={numInp} placeholder="0.00" /></div>
+            <div className="space-y-1.5"><label className="text-xs font-semibold uppercase tracking-wide">Cash to collect on delivery (NGN)</label><input type="number" inputMode="decimal" step="0.01" min="0" value={codAmount} onChange={(e) => setCodAmount(e.target.value)} className={numInp} placeholder="Leave blank if none" /></div>
             <div className="space-y-1.5 sm:col-span-2"><label className="text-xs font-semibold uppercase tracking-wide">Promise date and time <span className="font-normal normal-case opacity-60">(SLA)</span></label><DateTimePicker minDate={new Date().toISOString()} value={promisedDelivery} onChange={setPromisedDelivery} aria-label="Promise date and time" /></div>
             <div className="space-y-1.5 sm:col-span-2"><label className="text-xs font-semibold uppercase tracking-wide">Special Instructions</label><textarea rows={2} value={specialInstructions} onChange={(e) => setSpecialInstructions(e.target.value)} className={textarea} placeholder="Handle with care, fragile, etc." /></div>
           </div>

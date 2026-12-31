@@ -13,6 +13,7 @@ export type QueueEntry = {
   reattemptAt?: string;
   photoDataUrl?: string;
   signatureDataUrl?: string;
+  cashCollected?: number;
   queuedAt: string;
 };
 
@@ -77,6 +78,7 @@ export function useOfflineQueue() {
             note: entry.note || undefined,
             failedReason: entry.failedReason || undefined,
             reattemptAt: entry.reattemptAt || undefined,
+            cashCollected: entry.cashCollected,
           });
         } else if (entry.type === 'pod') {
           const form = new FormData();
@@ -91,7 +93,7 @@ export function useOfflineQueue() {
           await api.post(`/deliveries/${entry.packageId}/proof`, form, {
             headers: { 'Content-Type': 'multipart/form-data' },
           });
-          await api.post(`/deliveries/${entry.packageId}/status`, { status: 'DELIVERED' });
+          await api.post(`/deliveries/${entry.packageId}/status`, { status: 'DELIVERED', cashCollected: entry.cashCollected });
         }
         setQueue((prev) => {
           const next = prev.filter((e) => e.id !== entry.id);

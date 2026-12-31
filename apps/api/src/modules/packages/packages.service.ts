@@ -15,6 +15,7 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { TrackingGateway } from '../tracking/tracking.gateway';
+import { parseCashAmount } from './cash-amount';
 import { TERMINAL_PACKAGE_STATUSES } from './package-status';
 
 // Keep this table as strings so stale compiled @cityrider/types declarations
@@ -220,6 +221,7 @@ export class PackagesService {
     if (dto.expectedPackageCount != null && (!Number.isInteger(Number(dto.expectedPackageCount)) || Number(dto.expectedPackageCount) < 0)) {
       throw new BadRequestException('Expected package count must be a non-negative integer');
     }
+    const codAmount = parseCashAmount(dto.codAmount, 'Cash to collect');
     const trackingNumber = await this.ensureUniqueTrackingNumber();
     const promisedDelivery = dto.promisedDelivery ? new Date(dto.promisedDelivery) : undefined;
     if (promisedDelivery && Number.isNaN(promisedDelivery.getTime())) {
@@ -253,6 +255,7 @@ export class PackagesService {
           weight: dto.weight,
           declaredValue: dto.declaredValue,
           deliveryFee: dto.deliveryFee ?? autoFee,
+          codAmount: codAmount && codAmount > 0 ? codAmount : undefined,
           specialInstructions: dto.specialInstructions,
           promisedDelivery,
           originStreet: dto.originAddress.street,

@@ -16629,6 +16629,7 @@ export namespace Prisma {
     dimensionsHeight: number | null
     declaredValue: Decimal | null
     deliveryFee: Decimal | null
+    codAmount: Decimal | null
   }
 
   export type PackageSumAggregateOutputType = {
@@ -16638,6 +16639,7 @@ export namespace Prisma {
     dimensionsHeight: number | null
     declaredValue: Decimal | null
     deliveryFee: Decimal | null
+    codAmount: Decimal | null
   }
 
   export type PackageMinAggregateOutputType = {
@@ -16653,6 +16655,7 @@ export namespace Prisma {
     dimensionsUnit: string | null
     declaredValue: Decimal | null
     deliveryFee: Decimal | null
+    codAmount: Decimal | null
     currency: string | null
     specialInstructions: string | null
     internalNotes: string | null
@@ -16698,6 +16701,7 @@ export namespace Prisma {
     dimensionsUnit: string | null
     declaredValue: Decimal | null
     deliveryFee: Decimal | null
+    codAmount: Decimal | null
     currency: string | null
     specialInstructions: string | null
     internalNotes: string | null
@@ -16743,6 +16747,7 @@ export namespace Prisma {
     dimensionsUnit: number
     declaredValue: number
     deliveryFee: number
+    codAmount: number
     currency: number
     specialInstructions: number
     internalNotes: number
@@ -16784,6 +16789,7 @@ export namespace Prisma {
     dimensionsHeight?: true
     declaredValue?: true
     deliveryFee?: true
+    codAmount?: true
   }
 
   export type PackageSumAggregateInputType = {
@@ -16793,6 +16799,7 @@ export namespace Prisma {
     dimensionsHeight?: true
     declaredValue?: true
     deliveryFee?: true
+    codAmount?: true
   }
 
   export type PackageMinAggregateInputType = {
@@ -16808,6 +16815,7 @@ export namespace Prisma {
     dimensionsUnit?: true
     declaredValue?: true
     deliveryFee?: true
+    codAmount?: true
     currency?: true
     specialInstructions?: true
     internalNotes?: true
@@ -16853,6 +16861,7 @@ export namespace Prisma {
     dimensionsUnit?: true
     declaredValue?: true
     deliveryFee?: true
+    codAmount?: true
     currency?: true
     specialInstructions?: true
     internalNotes?: true
@@ -16898,6 +16907,7 @@ export namespace Prisma {
     dimensionsUnit?: true
     declaredValue?: true
     deliveryFee?: true
+    codAmount?: true
     currency?: true
     specialInstructions?: true
     internalNotes?: true
@@ -17030,6 +17040,7 @@ export namespace Prisma {
     dimensionsUnit: string | null
     declaredValue: Decimal | null
     deliveryFee: Decimal | null
+    codAmount: Decimal | null
     currency: string
     specialInstructions: string | null
     internalNotes: string | null
@@ -17094,6 +17105,7 @@ export namespace Prisma {
     dimensionsUnit?: boolean
     declaredValue?: boolean
     deliveryFee?: boolean
+    codAmount?: boolean
     currency?: boolean
     specialInstructions?: boolean
     internalNotes?: boolean
@@ -17156,6 +17168,7 @@ export namespace Prisma {
     dimensionsUnit?: boolean
     declaredValue?: boolean
     deliveryFee?: boolean
+    codAmount?: boolean
     currency?: boolean
     specialInstructions?: boolean
     internalNotes?: boolean
@@ -17206,6 +17219,7 @@ export namespace Prisma {
     dimensionsUnit?: boolean
     declaredValue?: boolean
     deliveryFee?: boolean
+    codAmount?: boolean
     currency?: boolean
     specialInstructions?: boolean
     internalNotes?: boolean
@@ -17256,6 +17270,7 @@ export namespace Prisma {
     dimensionsUnit?: boolean
     declaredValue?: boolean
     deliveryFee?: boolean
+    codAmount?: boolean
     currency?: boolean
     specialInstructions?: boolean
     internalNotes?: boolean
@@ -17288,7 +17303,7 @@ export namespace Prisma {
     csFlag?: boolean
   }
 
-  export type PackageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "trackingNumber" | "orderReference" | "customerOrderId" | "description" | "weight" | "dimensionsLength" | "dimensionsWidth" | "dimensionsHeight" | "dimensionsUnit" | "declaredValue" | "deliveryFee" | "currency" | "specialInstructions" | "internalNotes" | "promisedDelivery" | "status" | "originStreet" | "originCity" | "originState" | "originCountry" | "originPostalCode" | "originLandmark" | "destStreet" | "destCity" | "destState" | "destCountry" | "destPostalCode" | "destLandmark" | "senderId" | "recipientId" | "createdById" | "fromZoneId" | "toZoneId" | "createdAt" | "updatedAt" | "reattemptAt" | "manifestId" | "invoicedAt" | "receiptReconciled" | "receiptReconciledAt" | "csFlag", ExtArgs["result"]["package"]>
+  export type PackageOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "trackingNumber" | "orderReference" | "customerOrderId" | "description" | "weight" | "dimensionsLength" | "dimensionsWidth" | "dimensionsHeight" | "dimensionsUnit" | "declaredValue" | "deliveryFee" | "codAmount" | "currency" | "specialInstructions" | "internalNotes" | "promisedDelivery" | "status" | "originStreet" | "originCity" | "originState" | "originCountry" | "originPostalCode" | "originLandmark" | "destStreet" | "destCity" | "destState" | "destCountry" | "destPostalCode" | "destLandmark" | "senderId" | "recipientId" | "createdById" | "fromZoneId" | "toZoneId" | "createdAt" | "updatedAt" | "reattemptAt" | "manifestId" | "invoicedAt" | "receiptReconciled" | "receiptReconciledAt" | "csFlag", ExtArgs["result"]["package"]>
   export type PackageInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     sender?: boolean | CustomerDefaultArgs<ExtArgs>
     recipient?: boolean | RecipientDefaultArgs<ExtArgs>
@@ -17356,6 +17371,7 @@ export namespace Prisma {
       dimensionsUnit: string | null
       declaredValue: Prisma.Decimal | null
       deliveryFee: Prisma.Decimal | null
+      codAmount: Prisma.Decimal | null
       currency: string
       specialInstructions: string | null
       internalNotes: string | null
@@ -17837,6 +17853,7 @@ export namespace Prisma {
     readonly dimensionsUnit: FieldRef<"Package", 'String'>
     readonly declaredValue: FieldRef<"Package", 'Decimal'>
     readonly deliveryFee: FieldRef<"Package", 'Decimal'>
+    readonly codAmount: FieldRef<"Package", 'Decimal'>
     readonly currency: FieldRef<"Package", 'String'>
     readonly specialInstructions: FieldRef<"Package", 'String'>
     readonly internalNotes: FieldRef<"Package", 'String'>
@@ -57991,6 +58008,7 @@ export namespace Prisma {
     dimensionsUnit: 'dimensionsUnit',
     declaredValue: 'declaredValue',
     deliveryFee: 'deliveryFee',
+    codAmount: 'codAmount',
     currency: 'currency',
     specialInstructions: 'specialInstructions',
     internalNotes: 'internalNotes',
@@ -59893,6 +59911,7 @@ export namespace Prisma {
     dimensionsUnit?: StringNullableFilter<"Package"> | string | null
     declaredValue?: DecimalNullableFilter<"Package"> | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: DecimalNullableFilter<"Package"> | Decimal | DecimalJsLike | number | string | null
+    codAmount?: DecimalNullableFilter<"Package"> | Decimal | DecimalJsLike | number | string | null
     currency?: StringFilter<"Package"> | string
     specialInstructions?: StringNullableFilter<"Package"> | string | null
     internalNotes?: StringNullableFilter<"Package"> | string | null
@@ -59954,6 +59973,7 @@ export namespace Prisma {
     dimensionsUnit?: SortOrderInput | SortOrder
     declaredValue?: SortOrderInput | SortOrder
     deliveryFee?: SortOrderInput | SortOrder
+    codAmount?: SortOrderInput | SortOrder
     currency?: SortOrder
     specialInstructions?: SortOrderInput | SortOrder
     internalNotes?: SortOrderInput | SortOrder
@@ -60018,6 +60038,7 @@ export namespace Prisma {
     dimensionsUnit?: StringNullableFilter<"Package"> | string | null
     declaredValue?: DecimalNullableFilter<"Package"> | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: DecimalNullableFilter<"Package"> | Decimal | DecimalJsLike | number | string | null
+    codAmount?: DecimalNullableFilter<"Package"> | Decimal | DecimalJsLike | number | string | null
     currency?: StringFilter<"Package"> | string
     specialInstructions?: StringNullableFilter<"Package"> | string | null
     internalNotes?: StringNullableFilter<"Package"> | string | null
@@ -60079,6 +60100,7 @@ export namespace Prisma {
     dimensionsUnit?: SortOrderInput | SortOrder
     declaredValue?: SortOrderInput | SortOrder
     deliveryFee?: SortOrderInput | SortOrder
+    codAmount?: SortOrderInput | SortOrder
     currency?: SortOrder
     specialInstructions?: SortOrderInput | SortOrder
     internalNotes?: SortOrderInput | SortOrder
@@ -60132,6 +60154,7 @@ export namespace Prisma {
     dimensionsUnit?: StringNullableWithAggregatesFilter<"Package"> | string | null
     declaredValue?: DecimalNullableWithAggregatesFilter<"Package"> | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: DecimalNullableWithAggregatesFilter<"Package"> | Decimal | DecimalJsLike | number | string | null
+    codAmount?: DecimalNullableWithAggregatesFilter<"Package"> | Decimal | DecimalJsLike | number | string | null
     currency?: StringWithAggregatesFilter<"Package"> | string
     specialInstructions?: StringNullableWithAggregatesFilter<"Package"> | string | null
     internalNotes?: StringNullableWithAggregatesFilter<"Package"> | string | null
@@ -64127,6 +64150,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -64184,6 +64208,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -64239,6 +64264,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -64296,6 +64322,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -64352,6 +64379,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -64396,6 +64424,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -64437,6 +64466,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -68807,6 +68837,7 @@ export namespace Prisma {
     dimensionsUnit?: SortOrder
     declaredValue?: SortOrder
     deliveryFee?: SortOrder
+    codAmount?: SortOrder
     currency?: SortOrder
     specialInstructions?: SortOrder
     internalNotes?: SortOrder
@@ -68846,6 +68877,7 @@ export namespace Prisma {
     dimensionsHeight?: SortOrder
     declaredValue?: SortOrder
     deliveryFee?: SortOrder
+    codAmount?: SortOrder
   }
 
   export type PackageMaxOrderByAggregateInput = {
@@ -68861,6 +68893,7 @@ export namespace Prisma {
     dimensionsUnit?: SortOrder
     declaredValue?: SortOrder
     deliveryFee?: SortOrder
+    codAmount?: SortOrder
     currency?: SortOrder
     specialInstructions?: SortOrder
     internalNotes?: SortOrder
@@ -68906,6 +68939,7 @@ export namespace Prisma {
     dimensionsUnit?: SortOrder
     declaredValue?: SortOrder
     deliveryFee?: SortOrder
+    codAmount?: SortOrder
     currency?: SortOrder
     specialInstructions?: SortOrder
     internalNotes?: SortOrder
@@ -68945,6 +68979,7 @@ export namespace Prisma {
     dimensionsHeight?: SortOrder
     declaredValue?: SortOrder
     deliveryFee?: SortOrder
+    codAmount?: SortOrder
   }
 
   export type EnumPackageStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -76537,6 +76572,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -76593,6 +76629,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -77786,6 +77823,7 @@ export namespace Prisma {
     dimensionsUnit?: StringNullableFilter<"Package"> | string | null
     declaredValue?: DecimalNullableFilter<"Package"> | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: DecimalNullableFilter<"Package"> | Decimal | DecimalJsLike | number | string | null
+    codAmount?: DecimalNullableFilter<"Package"> | Decimal | DecimalJsLike | number | string | null
     currency?: StringFilter<"Package"> | string
     specialInstructions?: StringNullableFilter<"Package"> | string | null
     internalNotes?: StringNullableFilter<"Package"> | string | null
@@ -80245,6 +80283,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -80301,6 +80340,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -81047,6 +81087,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -81103,6 +81144,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -82755,6 +82797,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -82810,6 +82853,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -83314,6 +83358,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -83370,6 +83415,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -83539,6 +83585,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83595,6 +83642,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -83754,6 +83802,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -83810,6 +83859,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -84000,6 +84050,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84056,6 +84107,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84242,6 +84294,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -84298,6 +84351,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -84440,6 +84494,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84496,6 +84551,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -84880,6 +84936,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -84936,6 +84993,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -85178,6 +85236,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -85234,6 +85293,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -85517,6 +85577,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85573,6 +85634,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85840,6 +85902,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -85896,6 +85959,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -86065,6 +86129,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86121,6 +86186,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86280,6 +86346,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -86336,6 +86403,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -86594,6 +86662,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86650,6 +86719,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87005,6 +87075,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -87061,6 +87132,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -87449,6 +87521,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87505,6 +87578,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -89790,6 +89864,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -89846,6 +89921,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -89971,6 +90047,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -90027,6 +90104,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -90748,6 +90826,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -90804,6 +90883,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -91030,6 +91110,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -91086,6 +91167,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -91245,6 +91327,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -91301,6 +91384,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -91531,6 +91615,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -91587,6 +91672,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -91813,6 +91899,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -91869,6 +91956,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -92125,6 +92213,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -92181,6 +92270,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -94168,6 +94258,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -94577,6 +94668,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -94633,6 +94725,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -94688,6 +94781,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -96345,6 +96439,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -96520,6 +96615,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -96576,6 +96672,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -96631,6 +96728,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -97143,6 +97241,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -97186,6 +97285,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -97242,6 +97342,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -97297,6 +97398,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -97840,6 +97942,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -97884,6 +97987,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -97939,6 +98043,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -97994,6 +98099,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -98127,6 +98233,7 @@ export namespace Prisma {
     dimensionsUnit?: string | null
     declaredValue?: Decimal | DecimalJsLike | number | string | null
     deliveryFee?: Decimal | DecimalJsLike | number | string | null
+    codAmount?: Decimal | DecimalJsLike | number | string | null
     currency?: string
     specialInstructions?: string | null
     internalNotes?: string | null
@@ -98170,6 +98277,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -98226,6 +98334,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null
@@ -98281,6 +98390,7 @@ export namespace Prisma {
     dimensionsUnit?: NullableStringFieldUpdateOperationsInput | string | null
     declaredValue?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     deliveryFee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    codAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     currency?: StringFieldUpdateOperationsInput | string
     specialInstructions?: NullableStringFieldUpdateOperationsInput | string | null
     internalNotes?: NullableStringFieldUpdateOperationsInput | string | null

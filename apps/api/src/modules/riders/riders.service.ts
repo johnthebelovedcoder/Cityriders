@@ -137,7 +137,8 @@ export class RidersService {
     const remittances = await this.prisma.cODRemittance.findMany({
       where: { riderId: id, remittedAt: null },
     });
-    const expectedAmount = remittances.reduce((s, r) => s + Number(r.expectedAmount), 0);
+    // Cash the rider reported collecting is what they should hand over.
+    const expectedAmount = remittances.reduce((s, r) => s + Number(r.collectedAmount ?? r.expectedAmount), 0);
     return { expectedAmount, packageCount: remittances.length };
   }
 
@@ -145,7 +146,8 @@ export class RidersService {
     const remittances = await this.prisma.cODRemittance.findMany({
       where: { riderId: id, remittedAt: null },
     });
-    const expectedAmount = remittances.reduce((s, r) => s + Number(r.expectedAmount), 0);
+    // Cash the rider reported collecting is what they should hand over.
+    const expectedAmount = remittances.reduce((s, r) => s + Number(r.collectedAmount ?? r.expectedAmount), 0);
     const variance = actualAmount - expectedAmount;
     const isFlagged = Math.abs(variance) > 500;
     if (remittances.length > 0) {

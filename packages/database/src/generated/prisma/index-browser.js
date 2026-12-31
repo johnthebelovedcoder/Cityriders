@@ -244,6 +244,7 @@ exports.Prisma.PackageScalarFieldEnum = {
   dimensionsUnit: 'dimensionsUnit',
   declaredValue: 'declaredValue',
   deliveryFee: 'deliveryFee',
+  codAmount: 'codAmount',
   currency: 'currency',
   specialInstructions: 'specialInstructions',
   internalNotes: 'internalNotes',

@@ -27,7 +27,7 @@ export class DeliveriesController {
 
   @Post(':packageId/status')
   updateStatus(@Param('packageId') packageId: string, @Body() body: any, @Request() req: any) {
-    return this.deliveriesService.updateStatus(packageId, body.status, body.note, body.failedReason, req.user.id, body.reattemptAt);
+    return this.deliveriesService.updateStatus(packageId, body.status, body.note, body.failedReason, req.user.id, body.reattemptAt, body.cashCollected);
   }
 
   @Post(':packageId/proof')

@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../prisma/prisma.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { TrackingGateway } from '../tracking/tracking.gateway';
+import { parseCashAmount } from '../packages/cash-amount';
 
 const ALLOWED_TRANSITIONS: Record<string, string[]> = {
   ASSIGNED: ['PICKED_UP', 'CANCELLED'],
@@ -52,7 +53,7 @@ export class DeliveriesService {
     return assignment.package;
   }
 
-  async updateStatus(packageId: string, status: string, note: string | undefined, failedReason: string | undefined, performedById: string, reattemptAt?: string) {
+  async updateStatus(packageId: string, status: string, note: string | undefined, failedReason: string | undefined, performedById: string, reattemptAt?: string, cashCollected?: unknown) {
     const pkg = await this.prisma.package.findUnique({
       where: { id: packageId },
       include: { recipient: { select: { phone: true, email: true, name: true } } },
@@ -91,11 +92,27 @@ export class DeliveriesService {
       throw new BadRequestException('Submit a delivery photo or recipient signature before marking this package delivered');
     }
 
+    // A cash-on-delivery package can only be completed with the cash amount the rider collected.
+    const expectedCash = Number(pkg.codAmount ?? 0);
+    const collectedCash = status === 'DELIVERED' && expectedCash > 0
+      ? parseCashAmount(cashCollected, 'Cash collected')
+      : undefined;
+    if (status === 'DELIVERED' && expectedCash > 0 && collectedCash === undefined) {
+      throw new BadRequestException(`Enter the cash collected from the recipient (₦${expectedCash.toLocaleString('en-NG')} due)`);
+    }
+
     await this.prisma.$transaction(async (tx) => {
       await tx.package.update({ where: { id: packageId }, data: { status: status as any, ...(reattemptAt ? { reattemptAt: new Date(reattemptAt) } : {}) } });
       await tx.packageStatusEvent.create({
         data: { packageId, status: status as any, note, failedReason: failedReason as any, reattemptAt: reattemptAt ? new Date(reattemptAt) : undefined, performedById, isCustomerVisible: true },
       });
+      if (collectedCash !== undefined) {
+        await tx.cODRemittance.upsert({
+          where: { packageId },
+          create: { riderId: rider.id, packageId, expectedAmount: expectedCash, collectedAmount: collectedCash },
+          update: { collectedAmount: collectedCash },
+        });
+      }
       if (status === 'DELIVERY_ATTEMPTED' || status === 'DELIVERED') {
         await tx.deliveryAttempt.create({
           data: {
