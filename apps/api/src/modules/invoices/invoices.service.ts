@@ -4,8 +4,8 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { InvoiceStatus, BillingCycle, PackageStatus } from '@cityrider/database';
 import { AuditService } from '../audit/audit.service';
 import { randomUUID } from 'node:crypto';
+import { renderInvoicePdf } from './invoice-pdf';
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const PDFDocument = require('pdfkit') as typeof import('pdfkit');
 
 @Injectable()
 export class InvoicesService {
@@ -245,90 +245,8 @@ export class InvoicesService {
   async generatePdf(id: string): Promise<Buffer> {
     const invoice = await this.findOne(id);
     const company = await this.prisma.systemSettings.findUnique({ where: { id: 'default' }, select: { companyName: true, email: true, phone: true, address: true, bankName: true, accountNumber: true, accountName: true, invoiceFooterNote: true } });
-    return new Promise((resolve, reject) => {
-      const doc = new PDFDocument({ margin: 50, size: 'A4' });
-      const chunks: Buffer[] = [];
-      doc.on('data', (c: Buffer) => chunks.push(c));
-      doc.on('end', () => resolve(Buffer.concat(chunks)));
-      doc.on('error', reject);
-
-      const settings = company ?? { companyName: 'CityRider Logistics', email: null, phone: null, address: null, bankName: null, accountNumber: null, accountName: null, invoiceFooterNote: null };
-
-      // Header
-      doc.fontSize(20).font('Helvetica-Bold').text(settings.companyName, 50, 50);
-      doc.fontSize(9).font('Helvetica').fillColor('#6b7280');
-      if (settings.email) doc.text(settings.email, 50, 75);
-      if (settings.phone) doc.text(settings.phone, 50, settings.email ? 88 : 75);
-      if (settings.address) doc.text(settings.address, 50, 101, { width: 280 });
-
-      doc.fontSize(28).font('Helvetica-Bold').fillColor('#111827').text('INVOICE', 400, 50, { align: 'right' });
-      doc.fontSize(10).font('Helvetica').fillColor('#374151')
-        .text(`Invoice #: ${invoice.invoiceNumber}`, 400, 85, { align: 'right' })
-        .text(`Date: ${new Date(invoice.createdAt).toLocaleDateString('en-GB')}`, 400, 100, { align: 'right' })
-        .text(`Due: ${new Date(invoice.dueDate).toLocaleDateString('en-GB')}`, 400, 115, { align: 'right' });
-
-      // Bill To
-      doc.moveTo(50, 140).lineTo(545, 140).stroke('#e5e7eb');
-      doc.fontSize(9).font('Helvetica-Bold').fillColor('#6b7280').text('BILL TO', 50, 150);
-      doc.fontSize(11).font('Helvetica-Bold').fillColor('#111827').text(invoice.customer.name, 50, 164);
-      if (invoice.customer.email) doc.fontSize(9).font('Helvetica').fillColor('#6b7280').text(invoice.customer.email, 50, 178);
-      if (invoice.customer.phone) doc.fontSize(9).font('Helvetica').fillColor('#6b7280').text(invoice.customer.phone, 50, 190);
-
-      // Billing period
-      doc.fontSize(9).fillColor('#6b7280')
-        .text(`Billing period: ${new Date(invoice.billingPeriodStart).toLocaleDateString('en-GB')} – ${new Date(invoice.billingPeriodEnd).toLocaleDateString('en-GB')}`, 50, 210);
-
-      // Line items table
-      const tableTop = 235;
-      doc.rect(50, tableTop, 495, 20).fill('#f3f4f6');
-      doc.fontSize(9).font('Helvetica-Bold').fillColor('#374151')
-        .text('Description', 55, tableTop + 6)
-        .text('Tracking #', 240, tableTop + 6)
-        .text('Qty', 350, tableTop + 6, { width: 40, align: 'center' })
-        .text('Unit Price', 395, tableTop + 6, { width: 80, align: 'right' })
-        .text('Total', 480, tableTop + 6, { width: 60, align: 'right' });
-
-      let y = tableTop + 22;
-      doc.font('Helvetica').fillColor('#111827');
-      for (const item of invoice.lineItems) {
-        doc.fontSize(9)
-          .text(item.description, 55, y, { width: 180 })
-          .text(item.trackingNumber ?? '—', 240, y, { width: 105 })
-          .text(String(item.quantity), 350, y, { width: 40, align: 'center' })
-          .text(`₦${Number(item.unitPrice).toLocaleString()}`, 395, y, { width: 80, align: 'right' })
-          .text(`₦${Number(item.lineTotal).toLocaleString()}`, 480, y, { width: 60, align: 'right' });
-        y += 18;
-        doc.moveTo(50, y - 2).lineTo(545, y - 2).strokeColor('#f3f4f6').stroke();
-      }
-
-      // Totals
-      y += 10;
-      doc.moveTo(350, y).lineTo(545, y).strokeColor('#e5e7eb').stroke();
-      y += 8;
-      doc.fontSize(9).font('Helvetica').fillColor('#374151')
-        .text('Subtotal', 350, y, { width: 125, align: 'right' })
-        .text(`₦${Number(invoice.subtotal).toLocaleString()}`, 480, y, { width: 60, align: 'right' });
-      y += 16;
-      doc.text(`VAT (${(Number(invoice.vatRate) * 100).toFixed(1)}%)`, 350, y, { width: 125, align: 'right' })
-        .text(`₦${Number(invoice.vatAmount).toLocaleString()}`, 480, y, { width: 60, align: 'right' });
-      y += 16;
-      doc.moveTo(350, y).lineTo(545, y).strokeColor('#111827').stroke();
-      y += 8;
-      doc.fontSize(11).font('Helvetica-Bold').fillColor('#111827')
-        .text('TOTAL DUE', 350, y, { width: 125, align: 'right' })
-        .text(`₦${Number(invoice.totalAmount).toLocaleString()}`, 480, y, { width: 60, align: 'right' });
-
-      // Footer
-      const paymentInstructions = settings.bankName && settings.accountNumber
-        ? `Payment instructions: ${settings.bankName} ${settings.accountNumber}${settings.accountName ? ` — ${settings.accountName}` : ''}`
-        : 'Payment instructions: Contact CityRider to confirm bank transfer details.';
-      doc.fontSize(9).font('Helvetica').fillColor('#6b7280')
-        .text(paymentInstructions, 50, 720, { width: 495 })
-        .text(`Status: ${invoice.status}`, 50, 734);
-      if (settings.invoiceFooterNote) doc.text(settings.invoiceFooterNote, 50, 748, { width: 495 });
-
-      doc.end();
-    });
+    const settings = company ?? { companyName: 'CityRiders', email: null, phone: null, address: null, bankName: null, accountNumber: null, accountName: null, invoiceFooterNote: null };
+    return renderInvoicePdf(invoice, settings);
   }
 
   @Cron(CronExpression.EVERY_DAY_AT_MIDNIGHT)

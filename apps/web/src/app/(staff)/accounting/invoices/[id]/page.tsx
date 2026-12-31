@@ -186,7 +186,7 @@ export default function InvoiceDetailPage() {
           {[
             { label: 'Issue Date', val: new Date(inv.createdAt).toLocaleString() },
             { label: 'Due Date', val: new Date(inv.dueDate).toLocaleString() },
-            { label: 'Billing Period', val: `${new Date(inv.billingPeriodStart).toLocaleString()} – ${new Date(inv.billingPeriodEnd).toLocaleString()}` },
+            { label: 'Billing Period', val: `${new Date(inv.billingPeriodStart).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })} – ${new Date(inv.billingPeriodEnd).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` },
             { label: 'Created By', val: `${inv.createdBy?.firstName} ${inv.createdBy?.lastName}` },
           ].map(({ label, val }) => (
             <div key={label}>
