@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { File01, DownloadCloud01, CheckCircle, Clock, AlertCircle, XClose, ChevronRight } from '@untitled-ui/icons-react';
+import { toast } from 'sonner';
 import { api } from '@/lib/api';
 import { Drawer } from '@/components/ui/Drawer';
 
@@ -22,9 +23,27 @@ const fmt = (n: number | string) => `₦${Number(n).toLocaleString()}`;
 function InvoiceDrawer({ invId, onClose }: { invId: string; onClose: () => void }) {
   const { data: inv, isLoading } = useQuery({
     queryKey: ['invoice', invId],
-    queryFn: () => api.get(`/invoices/${invId}`).then((r) => r.data),
+    queryFn: () => api.get(`/portal/invoices/${invId}`).then((r) => r.data),
     enabled: !!invId,
   });
+
+  const [downloading, setDownloading] = useState(false);
+  async function downloadPdf() {
+    setDownloading(true);
+    try {
+      const res = await api.get(`/portal/invoices/${invId}/pdf`, { responseType: 'blob' });
+      const url = URL.createObjectURL(res.data as Blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${inv?.invoiceNumber ?? 'invoice'}.pdf`;
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      toast.error('Could not download the invoice. Please try again.');
+    } finally {
+      setDownloading(false);
+    }
+  }
 
   const badge = inv ? (STATUS_BADGE[inv.status] ?? DRAFT_BADGE) : DRAFT_BADGE;
   const BadgeIcon = badge.icon;
@@ -168,17 +187,16 @@ function InvoiceDrawer({ invId, onClose }: { invId: string; onClose: () => void 
             </div>
           )}
 
-          {/* PDF download */}
+          {/* PDF download: sent with the customer's sign-in, so it is fetched and saved here */}
           <div className="flex justify-end">
-            <a
-              href={`${process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001'}/invoices/${invId}/pdf`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium hover:bg-muted transition-colors"
+            <button
+              onClick={downloadPdf}
+              disabled={downloading}
+              className="inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium hover:bg-muted transition-colors disabled:opacity-60"
             >
               <DownloadCloud01 className="h-4 w-4" />
-              Download PDF
-            </a>
+              {downloading ? 'Preparing…' : 'Download PDF'}
+            </button>
           </div>
         </div>
       )}

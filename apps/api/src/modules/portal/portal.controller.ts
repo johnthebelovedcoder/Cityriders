@@ -1,4 +1,5 @@
-import { Controller, Get, Post, Patch, Param, Query, Body, UseGuards, Request } from '@nestjs/common';
+import { Controller, Get, Post, Patch, Param, Query, Body, UseGuards, Request, Res } from '@nestjs/common';
+import type { Response } from 'express';
 import { ApiTags, ApiBearerAuth } from '@nestjs/swagger';
 import { PortalService } from './portal.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -37,6 +38,18 @@ export class PortalController {
   @Get('invoices')
   getInvoices(@Request() req: any) {
     return this.portalService.getInvoices(req.user.id);
+  }
+
+  @Get('invoices/:id')
+  getInvoice(@Param('id') id: string, @Request() req: any) {
+    return this.portalService.getInvoice(req.user.id, id);
+  }
+
+  @Get('invoices/:id/pdf')
+  async getInvoicePdf(@Param('id') id: string, @Request() req: any, @Res() res: Response) {
+    const { invoiceNumber, buffer } = await this.portalService.getInvoicePdf(req.user.id, id);
+    res.set({ 'Content-Type': 'application/pdf', 'Content-Disposition': `attachment; filename="${invoiceNumber}.pdf"`, 'Content-Length': buffer.length });
+    res.end(buffer);
   }
 
   @Get('statement')

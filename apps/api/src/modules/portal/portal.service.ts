@@ -4,6 +4,7 @@ import { generateTrackingNumber } from '@cityrider/utils';
 import { ConfigService } from '@nestjs/config';
 import { brandedEmail, escapeHtml } from '../notifications/email-layout';
 import { NotificationsService } from '../notifications/notifications.service';
+import { InvoicesService } from '../invoices/invoices.service';
 import { WarehouseService } from '../warehouse/warehouse.service';
 
 @Injectable()
@@ -13,6 +14,7 @@ export class PortalService {
     private readonly notifications: NotificationsService,
     private readonly config: ConfigService,
     private readonly warehouse: WarehouseService,
+    private readonly invoices: InvoicesService,
   ) {}
 
   private async findCustomerByUserId(userId: string) {
@@ -171,11 +173,31 @@ export class PortalService {
   async getInvoices(userId: string) {
     const customer = await this.findCustomerByUserId(userId);
     return this.prisma.invoice.findMany({
-      where: { customerId: customer.id },
+      where: { customerId: customer.id, status: { not: 'DRAFT' } },
       include: { _count: { select: { lineItems: true } } },
       orderBy: { createdAt: 'desc' },
       take: 50,
     });
+  }
+
+  /** One of this customer's own invoices (never a draft), without staff-only details. */
+  async getInvoice(userId: string, id: string) {
+    const customer = await this.findCustomerByUserId(userId);
+    const invoice = await this.prisma.invoice.findFirst({
+      where: { id, customerId: customer.id, status: { not: 'DRAFT' } },
+      include: { lineItems: true, payments: { orderBy: { recordedAt: 'asc' } } },
+    });
+    if (!invoice) throw new NotFoundException('Invoice not found');
+    const { notes: _notes, createdById: _by, ...rest } = invoice;
+    return {
+      ...rest,
+      payments: invoice.payments.map((p) => ({ id: p.id, amount: p.amount, method: p.method, reference: p.reference, recordedAt: p.recordedAt })),
+    };
+  }
+
+  async getInvoicePdf(userId: string, id: string) {
+    const invoice = await this.getInvoice(userId, id);
+    return { invoiceNumber: invoice.invoiceNumber, buffer: await this.invoices.generatePdf(id) };
   }
 
   async getStatement(userId: string) {
