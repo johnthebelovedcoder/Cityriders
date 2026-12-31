@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { NoAccess } from './NoAccess';
 import { StaffSidebar } from './staff-sidebar';
 import { StaffHeader } from './staff-header';
 import { StaffBottomNav } from './staff-bottom-nav';
@@ -48,11 +49,21 @@ function DemoBanner() {
 export function StaffLayoutClient({ children }: { children: React.ReactNode }) {
   const { user, isLoading } = useAuth();
   const router = useRouter();
+  const pathname = usePathname();
+  const [forbidden, setForbidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(() => {
     try { return localStorage.getItem('cr_sidebar_collapsed') === '1'; } catch { return false; }
   });
+
+  // Show a clear message when the API refuses this page to the signed-in role.
+  useEffect(() => {
+    const onForbidden = () => setForbidden(true);
+    window.addEventListener('cr:forbidden', onForbidden);
+    return () => window.removeEventListener('cr:forbidden', onForbidden);
+  }, []);
+  useEffect(() => { setForbidden(false); }, [pathname]);
 
   function toggleCollapse() {
     setCollapsed((c) => {
@@ -112,7 +123,7 @@ export function StaffLayoutClient({ children }: { children: React.ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <StaffHeader onMenuToggle={() => setMobileOpen((o) => !o)} onSearchOpen={() => setSearchOpen(true)} />
         {isDemoModeEnabled && <DemoBanner />}
-        <main className="flex-1 overflow-x-hidden overflow-y-auto p-4 pb-24 md:p-6 md:pb-6">{children}</main>
+        <main className="flex-1 overflow-x-hidden overflow-y-auto p-4 pb-24 md:p-6 md:pb-6">{forbidden && pathname !== '/dashboard' ? <NoAccess /> : children}</main>
       </div>
       <StaffBottomNav />
       <GlobalSearch open={searchOpen} onClose={() => setSearchOpen(false)} />
