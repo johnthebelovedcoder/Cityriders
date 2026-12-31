@@ -26,8 +26,8 @@ import { useAuth } from '@/context/auth-context';
 
 const NAV_ITEMS = [
   { label: 'Dashboard', href: '/dashboard', icon: Home01 },
-  { label: 'Packages',  href: '/packages',  icon: Box },
-  { label: 'Customers', href: '/customers', icon: Users01 },
+  { label: 'Packages',  href: '/packages',  icon: Box, roles: ['ADMINISTRATOR', 'MANAGER', 'DISPATCHER', 'ACCOUNTANT', 'CEO_EXECUTIVE'] },
+  { label: 'Customers', href: '/customers', icon: Users01, roles: ['ADMINISTRATOR', 'MANAGER', 'DISPATCHER', 'ACCOUNTANT', 'CEO_EXECUTIVE'] },
   { label: 'Riders',       href: '/riders',       icon: Truck01,       roles: ['ADMINISTRATOR', 'MANAGER', 'DISPATCHER', 'CEO_EXECUTIVE'] },
   { label: 'Assignments',  href: '/assignments',  icon: ClipboardCheck, roles: ['ADMINISTRATOR', 'MANAGER', 'DISPATCHER', 'CEO_EXECUTIVE'] },
   { label: 'Payments',     href: '/payments',     icon: CreditCard01,  roles: ['ADMINISTRATOR', 'MANAGER', 'ACCOUNTANT', 'CEO_EXECUTIVE'] },
