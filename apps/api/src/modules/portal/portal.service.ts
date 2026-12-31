@@ -4,6 +4,7 @@ import { generateTrackingNumber } from '@cityrider/utils';
 import { ConfigService } from '@nestjs/config';
 import { brandedEmail, escapeHtml } from '../notifications/email-layout';
 import { NotificationsService } from '../notifications/notifications.service';
+import { WarehouseService } from '../warehouse/warehouse.service';
 
 @Injectable()
 export class PortalService {
@@ -11,6 +12,7 @@ export class PortalService {
     private readonly prisma: PrismaService,
     private readonly notifications: NotificationsService,
     private readonly config: ConfigService,
+    private readonly warehouse: WarehouseService,
   ) {}
 
   private async findCustomerByUserId(userId: string) {
@@ -18,6 +20,25 @@ export class PortalService {
     const customer = link?.customerId ? await this.prisma.customer.findUnique({ where: { id: link.customerId } }) : null;
     if (!customer) throw new NotFoundException('No customer account linked to this user');
     return customer;
+  }
+
+  /** The customer's own stock held at the warehouse. */
+  async getStock(userId: string) {
+    const customer = await this.findCustomerByUserId(userId);
+    const { items } = await this.warehouse.getStock(customer.id);
+    return items
+      .filter((i) => i.isActive)
+      .map((i) => ({ id: i.id, name: i.name, sku: i.sku, unit: i.unit, quantity: i.quantity, low: i.low }));
+  }
+
+  /** Stock in and out for this customer; internal notes stay hidden. */
+  async getStockMovements(userId: string, limit?: number) {
+    const customer = await this.findCustomerByUserId(userId);
+    const rows = await this.warehouse.movements(customer.id, { limit });
+    return rows.map((m) => ({
+      id: m.id, type: m.type, itemName: m.item.name, unit: m.item.unit, quantity: m.quantity, balanceAfter: m.balanceAfter,
+      occurredAt: m.occurredAt, recipientName: m.recipientName, reference: m.reference, reason: m.type === 'ADJUSTMENT' ? m.reason : null,
+    }));
   }
 
   async getDashboard(userId: string) {

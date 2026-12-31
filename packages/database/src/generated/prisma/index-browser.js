@@ -217,7 +217,10 @@ exports.Prisma.CustomerScalarFieldEnum = {
   status: 'status',
   taxId: 'taxId',
   createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
+  updatedAt: 'updatedAt',
+  stockReportEnabled: 'stockReportEnabled',
+  stockReportDay: 'stockReportDay',
+  stockReportLastSentAt: 'stockReportLastSentAt'
 };
 
 exports.Prisma.RecipientScalarFieldEnum = {
@@ -737,6 +740,39 @@ exports.Prisma.CustomerPricingOverrideScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.StockItemScalarFieldEnum = {
+  id: 'id',
+  customerId: 'customerId',
+  name: 'name',
+  sku: 'sku',
+  unit: 'unit',
+  quantity: 'quantity',
+  lowStockThreshold: 'lowStockThreshold',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.StockMovementScalarFieldEnum = {
+  id: 'id',
+  itemId: 'itemId',
+  customerId: 'customerId',
+  type: 'type',
+  quantity: 'quantity',
+  balanceAfter: 'balanceAfter',
+  occurredAt: 'occurredAt',
+  groupId: 'groupId',
+  recipientName: 'recipientName',
+  recipientPhone: 'recipientPhone',
+  recipientAddress: 'recipientAddress',
+  packageId: 'packageId',
+  reference: 'reference',
+  reason: 'reason',
+  note: 'note',
+  createdById: 'createdById',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -944,6 +980,12 @@ exports.MaintenanceStatus = exports.$Enums.MaintenanceStatus = {
   CANCELLED: 'CANCELLED'
 };
 
+exports.StockMovementType = exports.$Enums.StockMovementType = {
+  RECEIVED: 'RECEIVED',
+  DISPATCHED: 'DISPATCHED',
+  ADJUSTMENT: 'ADJUSTMENT'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   AuthSession: 'AuthSession',
@@ -986,7 +1028,9 @@ exports.Prisma.ModelName = {
   CustomerPickupLocation: 'CustomerPickupLocation',
   Employee: 'Employee',
   CompanyPayrollRun: 'CompanyPayrollRun',
-  CustomerPricingOverride: 'CustomerPricingOverride'
+  CustomerPricingOverride: 'CustomerPricingOverride',
+  StockItem: 'StockItem',
+  StockMovement: 'StockMovement'
 };
 
 /**

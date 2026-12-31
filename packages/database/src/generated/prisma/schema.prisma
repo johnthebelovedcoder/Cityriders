@@ -367,6 +367,13 @@ model Customer {
   orders             CustomerOrder[]
   portalUsers        User[]                      @relation("CustomerPortalUsers")
   accountAdjustments CustomerAccountAdjustment[]
+  stockItems         StockItem[]
+  stockMovements     StockMovement[]
+
+  // Weekly stock report for customers whose goods CityRiders warehouses (day: 0 = Sunday ... 6 = Saturday).
+  stockReportEnabled    Boolean   @default(false)
+  stockReportDay        Int       @default(6)
+  stockReportLastSentAt DateTime?
 
   @@map("customers")
 }
@@ -1184,4 +1191,62 @@ model CustomerPricingOverride {
   customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
 
   @@map("customer_pricing_overrides")
+}
+
+// ─── Warehousing ─────────────────────────────────────────────────────────────
+
+enum StockMovementType {
+  RECEIVED
+  DISPATCHED
+  ADJUSTMENT
+}
+
+model StockItem {
+  id                String   @id @default(cuid())
+  customerId        String
+  name              String
+  sku               String?
+  unit              String   @default("pcs")
+  quantity          Int      @default(0)
+  lowStockThreshold Int?
+  isActive          Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  customer  Customer        @relation(fields: [customerId], references: [id])
+  movements StockMovement[]
+
+  @@unique([customerId, name])
+  @@index([customerId])
+  @@map("stock_items")
+}
+
+model StockMovement {
+  id               String            @id @default(cuid())
+  itemId           String
+  customerId       String
+  type             StockMovementType
+  /// Signed change: positive when stock comes in, negative when it goes out.
+  quantity         Int
+  balanceAfter     Int
+  occurredAt       DateTime
+  /// Lines recorded together (one receipt or one dispatch) share a groupId.
+  groupId          String?
+  recipientName    String?
+  recipientPhone   String?
+  recipientAddress String?
+  packageId        String?
+  reference        String?
+  reason           String?
+  note             String?
+  createdById      String
+  createdAt        DateTime          @default(now())
+
+  item     StockItem @relation(fields: [itemId], references: [id])
+  customer Customer  @relation(fields: [customerId], references: [id])
+
+  @@index([customerId, occurredAt])
+  @@index([itemId])
+  @@index([groupId])
+  @@map("stock_movements")
 }

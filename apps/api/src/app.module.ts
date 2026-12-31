@@ -21,6 +21,7 @@ import { SettingsModule } from './modules/settings/settings.module';
 import { PaystackModule } from './modules/paystack/paystack.module';
 import { NotificationsModule } from './modules/notifications/notifications.module';
 import { AuditModule } from './modules/audit/audit.module';
+import { WarehouseModule } from './modules/warehouse/warehouse.module';
 import { DispatchModule } from './modules/dispatch/dispatch.module';
 import { InvoicesModule } from './modules/invoices/invoices.module';
 import { AccountingModule } from './modules/accounting/accounting.module';
@@ -63,6 +64,7 @@ import { MaintenanceModule } from './modules/maintenance/maintenance.module';
     SearchModule,
     MaintenanceModule,
     AuditModule,
+    WarehouseModule,
   ],
 })
 export class AppModule {}

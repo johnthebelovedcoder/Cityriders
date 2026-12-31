@@ -24,6 +24,16 @@ export class PortalController {
     return this.portalService.createDeliveryRequest(req.user.id, dto);
   }
 
+  @Get('stock')
+  getStock(@Request() req: any) {
+    return this.portalService.getStock(req.user.id);
+  }
+
+  @Get('stock/movements')
+  getStockMovements(@Request() req: any, @Query('limit') limit?: string) {
+    return this.portalService.getStockMovements(req.user.id, limit ? Number(limit) : undefined);
+  }
+
   @Get('invoices')
   getInvoices(@Request() req: any) {
     return this.portalService.getInvoices(req.user.id);

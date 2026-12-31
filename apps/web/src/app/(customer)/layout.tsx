@@ -3,9 +3,12 @@
 import { useEffect, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
-import { Package, LayoutAlt01, LogOut01, ChevronLeft, ChevronRight, File01, CreditCard01 } from '@untitled-ui/icons-react';
+import { Package, LayoutAlt01, LogOut01, ChevronLeft, ChevronRight, File01, CreditCard01, Archive } from '@untitled-ui/icons-react';
+import { useQuery } from '@tanstack/react-query';
+import { api } from '@/lib/api';
 import { useAuth } from '@/context/auth-context';
 
+const STOCK_NAV = { href: '/portal/stock', label: 'My Stock', icon: Archive };
 const NAV = [
   { href: '/portal', label: 'Dashboard', icon: LayoutAlt01 },
   { href: '/portal/packages', label: 'My Packages', icon: Package },
@@ -17,6 +20,13 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
   const { user, isLoading, logout } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
+  // The My Stock page only appears for customers whose goods CityRiders warehouses.
+  const { data: stock = [] } = useQuery<unknown[]>({
+    queryKey: ['portal-stock'],
+    queryFn: () => api.get('/portal/stock').then((r) => r.data),
+    enabled: user?.role === 'CUSTOMER',
+  });
+  const nav = stock.length > 0 ? [...NAV, STOCK_NAV] : NAV;
   const [collapsed, setCollapsed] = useState(() => {
     try { return localStorage.getItem('cr_portal_sidebar_collapsed') === '1'; } catch { return false; }
   });
@@ -61,7 +71,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
         </div>
 
         <nav className="flex-1 space-y-0.5 p-2 pt-3">
-          {NAV.map(({ href, label, icon: Icon }) => {
+          {nav.map(({ href, label, icon: Icon }) => {
             const active = href === '/portal' ? pathname === '/portal' : pathname.startsWith(href);
             return (
               <Link
@@ -108,7 +118,7 @@ export default function CustomerLayout({ children }: { children: React.ReactNode
       {/* Bottom nav — mobile only */}
       <nav className="fixed bottom-0 left-0 right-0 z-50 border-t bg-card sm:hidden">
         <div className="flex">
-          {NAV.map(({ href, label, icon: Icon }) => {
+          {nav.map(({ href, label, icon: Icon }) => {
             const active = href === '/portal' ? pathname === '/portal' : pathname.startsWith(href);
             return (
               <Link

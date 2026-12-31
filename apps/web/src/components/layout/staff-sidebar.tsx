@@ -36,6 +36,7 @@ const navGroups: NavGroup[] = [
       { label: 'Dashboard', href: '/dashboard', icon: Home01 },
       { label: 'Packages', href: '/packages', icon: Box, roles: ['ADMINISTRATOR', 'MANAGER', 'DISPATCHER', 'ACCOUNTANT', 'CEO_EXECUTIVE'] },
       { label: 'Customers', href: '/customers', icon: Users01, roles: ['ADMINISTRATOR', 'MANAGER', 'DISPATCHER', 'ACCOUNTANT', 'CEO_EXECUTIVE'] },
+      { label: 'Warehouse', href: '/warehouse', icon: Box, roles: ['ADMINISTRATOR', 'MANAGER', 'DISPATCHER', 'CEO_EXECUTIVE'] },
       { label: 'Riders', href: '/riders', icon: Truck01, roles: ['ADMINISTRATOR', 'MANAGER', 'DISPATCHER', 'CEO_EXECUTIVE'] },
       { label: 'Vehicles', href: '/vehicles', icon: Car01, roles: ['ADMINISTRATOR', 'MANAGER', 'CEO_EXECUTIVE'] },
       { label: 'Maintenance', href: '/maintenance', icon: Tool02, roles: ['ADMINISTRATOR', 'MANAGER', 'CEO_EXECUTIVE'] },
